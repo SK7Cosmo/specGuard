@@ -203,6 +203,7 @@ def build_metrics(rows: list[dict[str, str]], registry: dict) -> dict:
         return {phase: {col: sum(1 for r in phase_rows[phase] if ((r.get(field) or "").strip() or "unavailable") == col) for col in columns}
                 for phase in order}
     sessions = {r["session_id"].strip() for r in rows if available(r.get("session_id"))}
+    session_records = sum(available(r.get("session_id")) for r in rows)
     resources = {}
     for field in MEASUREMENTS:
         present = [(r[field], r) for r in rows if number(r.get(field)) is not None]
@@ -212,10 +213,12 @@ def build_metrics(rows: list[dict[str, str]], registry: dict) -> dict:
     ordered_rows = sorted(rows, key=lambda r: (r["date"], r["execution_id"]))
     return {
         "schema_name": "specguard-model-metrics",
-        "schema_version": 1,
+        "schema_version": 2,
         "scope": "Codex development model evidence; execution count is not token usage, cost, or computational consumption",
         "recorded_execution_count": len(rows), "distinct_task_count": len({r["task_id"] for r in rows}),
-        "known_platform_session_count": len(sessions), "missing_session_id_count": sum(not available(r.get("session_id")) for r in rows),
+        "records_with_session_id_count": session_records,
+        "known_platform_session_count": len(sessions),
+        "missing_session_id_count": sum(not available(r.get("session_id")) for r in rows),
         "lifecycle_progression_status": "unavailable: execution records do not establish milestone completion",
         "phases": [{"phase_id": p["phase_id"], "lifecycle_phase": p["lifecycle_phase"], "display_name": p["display_name"],
                     "recorded_execution_count": len(phase_rows[p["lifecycle_phase"]]), "progression_status": "unavailable"} for p in phases],
@@ -247,11 +250,14 @@ def build_metrics(rows: list[dict[str, str]], registry: dict) -> dict:
 def build_report(metrics: dict) -> str:
     lines = ["# Codex development model usage report", "", "This report summarizes **Codex development model usage only**. It does not describe SpecGuard runtime LLM usage.",
              "Execution counts are record counts; they do not represent token usage, monetary cost, or computational consumption.", "",
-             "`MODEL_METRICS.json` uses schema `specguard-model-metrics` version 1. The same sanitized JSON is emitted to `frontend/public/analytics/model-metrics.json` for static frontend builds.", "",
+             f"`MODEL_METRICS.json` uses schema `{metrics['schema_name']}` version {metrics['schema_version']}. The same sanitized JSON is emitted to `frontend/public/analytics/model-metrics.json` for static frontend builds.", "",
              "## Recorded activity", "", "| Measure | Count |", "|---|---:|",
              f"| Recorded executions | {metrics['recorded_execution_count']} |", f"| Distinct tasks | {metrics['distinct_task_count']} |",
-             f"| Known platform sessions | {metrics['known_platform_session_count']} |", f"| Missing session IDs | {metrics['missing_session_id_count']} |",
+             f"| Records with session ID | {metrics['records_with_session_id_count']} |",
+             f"| Distinct known platform sessions | {metrics['known_platform_session_count']} |",
+             f"| Records missing session ID | {metrics['missing_session_id_count']} |",
              f"| Retrospective records | {metrics['retrospective_record_count']} |", "",
+             "Session-ID-bearing records and missing-session records partition the ledger rows; distinct platform sessions deduplicate repeated session IDs.", "",
              "Lifecycle progression status is unavailable from execution counts and is not inferred.", "",
              "## Lifecycle phases", "", "| Phase | ID | Recorded executions | Progression status |", "|---|---|---:|---|"]
     for p in metrics["phases"]: lines.append(f"| {p['display_name']} | {p['phase_id']} | {p['recorded_execution_count']} | unavailable |")

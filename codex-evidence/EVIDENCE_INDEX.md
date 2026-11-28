@@ -23,7 +23,7 @@ The product owner confirmed the canonical model names: `Sol` means `GPT-6.2 Sol`
 
 The [lifecycle registry](models/LIFECYCLE_REGISTRY.yaml) is authoritative for phase IDs, machine-readable lifecycle values, task mappings, and structured-field vocabularies. The validated ledger generates [MODEL_REPORT.md](models/MODEL_REPORT.md) and [MODEL_METRICS.json](models/MODEL_METRICS.json). The SG-05A-META [BUILD evidence](implement/SG-05A-META.md) records the verified baseline, normalization and current execution metadata.
 
-The SG-05A-META Vercel readiness addendum records the local/hosted deployment profiles and official platform documentation checked. `python -m scripts.generate_model_report` also emits `frontend/public/analytics/model-metrics.json`, a schema-versioned sanitized static asset intended for a future frontend-only Vercel project. No dashboard or deployment is claimed.
+The SG-05A-META Vercel readiness addendum records the local/hosted deployment profiles and official platform documentation checked. Its 2026-11-28 closure section records the schema-v2 session-record reconciliation and verified static export. `python -m scripts.generate_model_report` also emits `frontend/public/analytics/model-metrics.json`, a schema-versioned sanitized static asset intended for a future frontend-only Vercel project. No dashboard or deployment is claimed.
 
 SG-04E records developer-confirmed GPT-6.2 Sol / High and the observed Codex session ID. Its [Design evidence](design/SG-04E.md) records the documentation checks and unobserved usage measurements.
 

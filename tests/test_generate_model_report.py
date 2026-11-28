@@ -78,9 +78,23 @@ class ModelReportTests(unittest.TestCase):
 
     def test_missing_sessions_and_retrospective_records_are_separate_metadata(self):
         metrics = build_metrics([row(session_id="N/A", record_origin="retrospective")], self.registry)
+        self.assertEqual(metrics["records_with_session_id_count"], 0)
         self.assertEqual(metrics["known_platform_session_count"], 0)
         self.assertEqual(metrics["missing_session_id_count"], 1)
         self.assertEqual(metrics["retrospective_record_count"], 1)
+
+    def test_session_record_counts_are_distinct_from_unique_platform_sessions(self):
+        records = [row(session_id="S-1"), row(execution_id="SG-05A-02", session_id="S-1"),
+                   row(execution_id="SG-05A-03", session_id="N/A")]
+        metrics = build_metrics(records, self.registry)
+        self.assertEqual(metrics["recorded_execution_count"], 3)
+        self.assertEqual(metrics["records_with_session_id_count"], 2)
+        self.assertEqual(metrics["known_platform_session_count"], 1)
+        self.assertEqual(metrics["missing_session_id_count"], 1)
+        report = generate_report(self.csv_file(records), self.registry_path)
+        self.assertIn("Records with session ID | 2", report)
+        self.assertIn("Distinct known platform sessions | 1", report)
+        self.assertIn("Records missing session ID | 1", report)
 
     def test_unavailable_model_effort_and_measurements_are_valid_and_counted(self):
         metrics = build_metrics([row(model="unavailable", reasoning_effort="unavailable")], self.registry)
@@ -105,7 +119,7 @@ class ModelReportTests(unittest.TestCase):
         metrics = build_metrics([record], self.registry)
         payload = serialize_metrics(metrics)
         self.assertEqual(metrics["schema_name"], "specguard-model-metrics")
-        self.assertEqual(metrics["schema_version"], 1)
+        self.assertEqual(metrics["schema_version"], 2)
         self.assertNotIn("private-execution", payload)
         self.assertNotIn("private-session-token", payload)
         self.assertNotIn("private request note", payload)
@@ -114,7 +128,7 @@ class ModelReportTests(unittest.TestCase):
         canonical, frontend = self.root / "MODEL_METRICS.json", self.root / "public/analytics/model-metrics.json"
         write_metrics(metrics, canonical, frontend)
         self.assertEqual(canonical.read_bytes(), frontend.read_bytes())
-        self.assertEqual(json.loads(frontend.read_text())["schema_version"], 1)
+        self.assertEqual(json.loads(frontend.read_text())["schema_version"], 2)
 
     def test_invalid_vocab_status_measurement_and_identifiers_rejected(self):
         cases = [
@@ -150,7 +164,9 @@ class ModelReportTests(unittest.TestCase):
         report = generate_report(path, self.registry_path)
         self.assertIn("Recorded executions | 2", report)
         self.assertIn("Distinct tasks | 1", report)
-        self.assertIn("Known platform sessions | 1", report)
+        self.assertIn("Records with session ID | 2", report)
+        self.assertIn("Distinct known platform sessions | 1", report)
+        self.assertIn("Records missing session ID | 0", report)
         self.assertNotIn("private request", report)
 
 

@@ -3,17 +3,20 @@
 This report summarizes **Codex development model usage only**. It does not describe SpecGuard runtime LLM usage.
 Execution counts are record counts; they do not represent token usage, monetary cost, or computational consumption.
 
-`MODEL_METRICS.json` uses schema `specguard-model-metrics` version 1. The same sanitized JSON is emitted to `frontend/public/analytics/model-metrics.json` for static frontend builds.
+`MODEL_METRICS.json` uses schema `specguard-model-metrics` version 2. The same sanitized JSON is emitted to `frontend/public/analytics/model-metrics.json` for static frontend builds.
 
 ## Recorded activity
 
 | Measure | Count |
 |---|---:|
-| Recorded executions | 22 |
+| Recorded executions | 23 |
 | Distinct tasks | 17 |
-| Known platform sessions | 4 |
-| Missing session IDs | 17 |
+| Records with session ID | 6 |
+| Distinct known platform sessions | 4 |
+| Records missing session ID | 17 |
 | Retrospective records | 1 |
+
+Session-ID-bearing records and missing-session records partition the ledger rows; distinct platform sessions deduplicate repeated session IDs.
 
 Lifecycle progression status is unavailable from execution counts and is not inferred.
 
@@ -24,7 +27,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | Understand | P01 | 3 | unavailable |
 | Plan | P02 | 8 | unavailable |
 | Design | P03 | 8 | unavailable |
-| Build | P04 | 3 | unavailable |
+| Build | P04 | 4 | unavailable |
 | Test | P05 | 0 | unavailable |
 | Debug & Improve | P06 | 0 | unavailable |
 | Deploy | P07 | 0 | unavailable |
@@ -34,7 +37,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 
 | Value | Count |
 |---|---:|
-| GPT-6 Luna | 12 |
+| GPT-6 Luna | 13 |
 | GPT-6.2 Astra | 1 |
 | GPT-6.2 Sol | 8 |
 | unavailable | 1 |
@@ -44,7 +47,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | Value | Count |
 |---|---:|
 | High | 16 |
-| Medium | 5 |
+| Medium | 6 |
 | unavailable | 1 |
 
 ## Activity type distribution
@@ -55,7 +58,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | automation | 1 |
 | implementation | 1 |
 | initialization | 1 |
-| metadata_maintenance | 1 |
+| metadata_maintenance | 2 |
 | research | 1 |
 | review | 7 |
 | specification | 1 |
@@ -65,7 +68,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | Value | Count |
 |---|---:|
 | agent | 1 |
-| default | 11 |
+| default | 12 |
 | plan | 4 |
 | unavailable | 6 |
 
@@ -73,7 +76,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 
 | Value | Count |
 |---|---:|
-| complete | 21 |
+| complete | 22 |
 | partial | 1 |
 
 ## Phase by model
@@ -83,7 +86,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | understand | 3 | 0 | 0 | 0 |
 | plan | 2 | 0 | 5 | 1 |
 | design | 5 | 0 | 3 | 0 |
-| build | 2 | 1 | 0 | 0 |
+| build | 3 | 1 | 0 | 0 |
 | test | 0 | 0 | 0 | 0 |
 | debug_improve | 0 | 0 | 0 | 0 |
 | deploy | 0 | 0 | 0 | 0 |
@@ -96,7 +99,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | understand | 1 | 2 | 0 |
 | plan | 6 | 1 | 1 |
 | design | 8 | 0 | 0 |
-| build | 1 | 2 | 0 |
+| build | 1 | 3 | 0 |
 | test | 0 | 0 | 0 |
 | debug_improve | 0 | 0 | 0 |
 | deploy | 0 | 0 | 0 |
@@ -104,16 +107,16 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 
 ## Escalations
 
-Known escalation values: 14; escalated: 0; unavailable: 8.
+Known escalation values: 15; escalated: 0; unavailable: 8.
 
 ## Resource measurements
 
 | Measure | Available | Missing | Total |
 |---|---:|---:|---:|
-| duration_seconds | 0 | 22 | N/A |
-| input_tokens | 0 | 22 | N/A |
-| output_tokens | 0 | 22 | N/A |
-| resource_usage | 0 | 22 | N/A |
+| duration_seconds | 0 | 23 | N/A |
+| input_tokens | 0 | 23 | N/A |
+| output_tokens | 0 | 23 | N/A |
+| resource_usage | 0 | 23 | N/A |
 
 ## Timeline records
 

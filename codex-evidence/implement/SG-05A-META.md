@@ -67,10 +67,29 @@ Official platform sources checked: [Next.js on Vercel](https://vercel.com/docs/f
 - `python -B -m unittest tests.test_generate_model_report -v` — 15 passed.
 - `.venv\Scripts\python.exe -B -m unittest discover -s tests -v` with permitted loopback — 34 tests ran; 33 passed, 1 browser test skipped because `SPECGUARD_TEST_BROWSER` was not set.
 - `python -B -m scripts.generate_model_report` — passed; regenerated Markdown, canonical JSON, and the static frontend JSON.
-- `npm.cmd run build --prefix frontend` — passed with Next.js 16.4.6 and static export. `frontend/out/analytics/model-metrics.json` matched the public source asset, SHA-256 `47676BF629E5C8AE7340A97358E39096C6113F3D293458204B72A4A8A937A738`.
+- `npm.cmd run build --prefix frontend` — passed with Next.js 16.4.6 and static export. `frontend/out/analytics/model-metrics.json` matched the public source asset, SHA-256 `6ff32d1ba0ce0b919aa776f91c9978b270d0e9bef378a2f6fb86429aedfd670d`.
 - Public-data assertions — passed: schema name/version, 8 phases, 22 executions, 17 tasks, no current execution/session IDs, and canonical/public JSON byte equality.
 - `git diff --check` — passed after final ledger/evidence/report updates; Git emitted only configured line-ending notices.
 
 Files changed by this incremental execution: `AGENTS.md`, `PLANS.md`, `docs/design/SG-04R-implementation-roadmap.md`, `docs/adr/README.md`, new `docs/adr/SG-05A-vercel-readiness.md`, `scripts/generate_model_report.py`, `tests/test_generate_model_report.py`, `codex-evidence/models/MODEL_USAGE.csv`, regenerated `MODEL_REPORT.md` and `MODEL_METRICS.json`, new `frontend/public/analytics/model-metrics.json`, `codex-evidence/EVIDENCE_INDEX.md`, and this evidence file. `frontend/out/` is ignored build output.
 
 No Vercel project or external infrastructure was provisioned. No cloud authentication, public API, hosted persistence, remote repository, runner or provider was enabled. The successful Next.js static export is not a Vercel deployment or deployment-readiness claim. Requirements, product behavior, and mandatory gate statuses were unchanged; no commit, push or deployment occurred.
+
+## Final metadata and competition alignment — 2026-11-28
+
+- **Execution:** `SG-05A-META-20261128-01`, Phase 04 BUILD / P04, activity `metadata_maintenance`.
+- **Session / model:** `01a2118b-ca45-7a71-bb06-f1afa3ffb4c6`; GPT-6 Luna / Medium, developer-confirmed for this session.
+- **Starting commit:** `546f066e62ff5319ed1f4bf45aaff476c4835f4b`.
+- **Scope and outcome:** Consolidated the repository guidance in `AGENTS.md` to add the approved execution principles without opening another planning session. Corrected the public model metrics to separate ledger rows containing session IDs from distinct platform sessions. The metrics schema is now version 2; no model metadata was inferred.
+
+### Verification and privacy
+
+- `.venv\\Scripts\\python.exe -B -m scripts.generate_model_report` — PASS; ledger validated and Markdown/JSON/static public artifacts regenerated.
+- `.venv\\Scripts\\python.exe -B -m unittest tests.test_generate_model_report -v` — PASS, 16 tests. The first run exposed an outdated report-label assertion and hard-coded schema label; both were corrected, and the passing run followed.
+- `npm.cmd run build --prefix frontend` — PASS; Next.js 16.4.6 produced a static export.
+- Public analytics review — PASS: 23 execution rows; 6 rows with session IDs; 4 distinct platform sessions; 17 rows without IDs; 8 canonical phases. The counts partition all rows and avoid treating duplicated session IDs as separate sessions. The canonical report JSON, frontend public asset, and built export match byte-for-byte (SHA-256 `6ff32d1ba0ce0b919aa776f91c9978b270d0e9bef378a2f6fb86429aedfd670d`). Public JSON excludes actual session and execution identifiers, raw notes, task scope, selection rationale, starting commit, and local paths.
+- `git diff --check` — PASS (line-ending notices only).
+
+### Files and limits
+
+Changed: `AGENTS.md`; `scripts/generate_model_report.py`; `tests/test_generate_model_report.py`; `codex-evidence/models/MODEL_USAGE.csv`, regenerated `MODEL_REPORT.md` and `MODEL_METRICS.json`; `frontend/public/analytics/model-metrics.json`; this evidence record; and `codex-evidence/EVIDENCE_INDEX.md`. No application functionality, requirements, roadmap, mandatory gate status, or SG-05A completion status changed. SG-05A remains PARTIAL pending independent D08 review; D01–D12 remain OPEN. No Vercel deployment was made or verified. No commit or push occurred. SG-05C was not started.
