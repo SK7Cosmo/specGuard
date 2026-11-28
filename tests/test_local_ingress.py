@@ -212,6 +212,29 @@ class IngressTests(unittest.TestCase):
         with self.assertRaises(OSError):
             socket.create_connection((parsed.host, parsed.port), timeout=1)
 
+    def test_staged_components_remain_disabled_with_valid_local_proof(self):
+        with (
+            running_server() as (origin, code),
+            httpx.Client(base_url=origin, trust_env=False) as client,
+        ):
+            self.assertEqual(
+                client.post(
+                    "/api/v1/session",
+                    headers={"Origin": origin, "X-SpecGuard-Bootstrap": code},
+                ).status_code,
+                204,
+            )
+            for method, path in (
+                ("GET", "/api/v1/audits"),
+                ("POST", "/api/v1/audits"),
+                ("GET", "/api/v1/audits/fixture"),
+                ("POST", "/api/v1/audits/fixture/specification"),
+            ):
+                with self.subTest(method=method, path=path):
+                    reply = client.request(method, path, headers={"Origin": origin})
+                    self.assertEqual(reply.status_code, 403)
+                    self.assertEqual(reply.json(), {"error": "access_denied"})
+
 
 @unittest.skipUnless(
     os.environ.get("SPECGUARD_TEST_BROWSER"),
