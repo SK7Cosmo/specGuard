@@ -135,6 +135,7 @@ def _inspect(content, inspector):
 class _Section(NamedTuple):
     level: int
     name: str
+    heading_text: str
     offset: int
     line: int
     body: list[tuple[str, bool]]
@@ -195,7 +196,7 @@ def _markdown_sections(text):
             token = name.rstrip("#")
             if not token or token[-1] in " \t":
                 name = token.rstrip()
-            sections.append(_Section(len(heading[1]), name, start, number, []))
+            sections.append(_Section(len(heading[1]), name, clean, start, number, []))
         elif sections:
             sections[-1].body.append((clean, True))
     return sections, offset
@@ -219,8 +220,15 @@ def _markdown(text):
             _check_id(section.name, CRITERION_ID, criterion_ids, section.line)
             if current is None or section.name[:7] != current[0].name:
                 raise _Invalid("invalid_field", "criterion_parent", section.line)
-            end = sections[index + 1].offset if index + 1 < len(sections) else total
-            expected = "\n".join(line for line, _ in section.body).strip()
+            body = [line for line, _ in section.body]
+            boundary = index + 1
+            while boundary < len(sections) and sections[boundary].level > section.level:
+                descendant = sections[boundary]
+                body.append(descendant.heading_text)
+                body.extend(line for line, _ in descendant.body)
+                boundary += 1
+            end = sections[boundary].offset if boundary < len(sections) else total
+            expected = "\n".join(body).strip()
             if not expected:
                 raise _Invalid("invalid_field", "expected", section.line)
             current[1].append(

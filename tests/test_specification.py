@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 from specguard.specification import (
     AcceptedSpec,
+    SourceLocation,
     SpecFormat,
     SpecRejection,
     stage_specification,
@@ -55,6 +56,95 @@ class SpecificationTests(unittest.TestCase):
         )
         self.assertNotEqual(spec.id, moved.id)
         self.assertEqual(spec.id, stage_specification(MARKDOWN, SpecFormat.MARKDOWN).id)
+
+    def test_markdown_level_four_heading_is_part_of_the_criterion(self):
+        prefix = b"## SG-R001\r\nD\xc3\xa9scription.\r\n"
+        criterion = (
+            b"### SG-R001-AC01\r\nReturn status 200.\r\n"
+            b"#### Required payload\r\nThe body must contain an id.  \r\n"
+        )
+        original = prefix + criterion
+        spec = stage_specification(original, SpecFormat.MARKDOWN)
+        self.assertIsInstance(spec, AcceptedSpec)
+        self.assertEqual(spec.original, original)
+        self.assertEqual(spec.sha256, hashlib.sha256(original).hexdigest())
+        self.assertEqual(spec, stage_specification(original, SpecFormat.MARKDOWN))
+        item = spec.requirements[0].criteria[0]
+        with self.subTest(field="expected"):
+            self.assertEqual(
+                item.expected,
+                "Return status 200.\n#### Required payload\nThe body must contain an id.",
+            )
+        with self.subTest(field="location"):
+            self.assertEqual(
+                item.location, SourceLocation(len(prefix), len(original), 3)
+            )
+            self.assertEqual(spec.source(item.location), criterion)
+
+    def test_markdown_nested_headings_stop_at_criterion_and_requirement_boundaries(
+        self,
+    ):
+        prefix = b"## SG-R001\nFirst requirement.\n"
+        first = (
+            b"### SG-R001-AC01\nPrimary outcome.\n"
+            b"#### Payload\nReturn a record.\n"
+            b"##### Id\nInclude an id.\n"
+            b"###### Type\nUse a string.\n"
+            b"#### Timing\nReturn promptly.\n"
+        )
+        second = (
+            b"### SG-R001-AC02\nSecondary outcome.\n"
+            b"#### Status\nReturn a success status.\n"
+        )
+        next_requirement = b"## SG-R002\nSecond requirement.\n"
+        third = b"### SG-R002-AC01\nPlain outcome."
+        spec = stage_specification(
+            prefix + first + second + next_requirement + third, SpecFormat.MARKDOWN
+        )
+        self.assertIsInstance(spec, AcceptedSpec)
+        self.assertEqual([row.id for row in spec.requirements], ["SG-R001", "SG-R002"])
+        first_requirement, second_requirement = spec.requirements
+        self.assertEqual(len(first_requirement.criteria), 2)
+        self.assertEqual(len(second_requirement.criteria), 1)
+        for item, id_, expected, source, before, line in (
+            (
+                first_requirement.criteria[0],
+                "SG-R001-AC01",
+                (
+                    "Primary outcome.\n#### Payload\nReturn a record.\n"
+                    "##### Id\nInclude an id.\n###### Type\nUse a string.\n"
+                    "#### Timing\nReturn promptly."
+                ),
+                first,
+                prefix,
+                3,
+            ),
+            (
+                first_requirement.criteria[1],
+                "SG-R001-AC02",
+                "Secondary outcome.\n#### Status\nReturn a success status.",
+                second,
+                prefix + first,
+                13,
+            ),
+            (
+                second_requirement.criteria[0],
+                "SG-R002-AC01",
+                "Plain outcome.",
+                third,
+                prefix + first + second + next_requirement,
+                19,
+            ),
+        ):
+            with self.subTest(criterion=id_, field="expected"):
+                self.assertEqual(item.id, id_)
+                self.assertEqual(item.expected, expected)
+            with self.subTest(criterion=id_, field="location"):
+                self.assertEqual(
+                    item.location,
+                    SourceLocation(len(before), len(before) + len(source), line),
+                )
+                self.assertEqual(spec.source(item.location), source)
 
     def test_yaml_catalog_and_original_crlf_unicode_span(self):
         catalog = Path(__file__).resolve().parents[1] / "docs" / "REQUIREMENTS.yaml"
