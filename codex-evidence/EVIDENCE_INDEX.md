@@ -25,6 +25,8 @@ The [SG-05E BUILD evidence](implement/SG-05E.md) maps SG-R020–SG-R028 to the o
 
 The [SG-05E native PR remediation](implement/SG-05E-native-pr-remediation.md) records PR #4's revision collision, the passing reproduction controls and the separate GPT-6.2 Sol / Medium execution in the existing SG-05E session.
 
+The [SG-05E combined-case conflict remediation](implement/SG-05E-combined-case-conflicts.md) records PR #4's cross-group and adjacent field-setup conflicts, the generation boundary fix and the separate GPT-6.2 Sol / Medium execution.
+
 Codex development usage is recorded in [models/MODEL_USAGE.csv](models/MODEL_USAGE.csv). The generated aggregate is [models/MODEL_REPORT.md](models/MODEL_REPORT.md). SG-03B and SG-03C each have separate developer-confirmed planning and execution records. SG-03 is reconciled in a retrospective row; unrecovered fields remain unavailable. SG-03D records the developer-confirmed Luna / High / Default metadata. SG-04A has separate draft and documentation-closure execution records; session IDs and unobserved measurements remain unavailable. Runtime LLM usage is outside this tracking dataset.
 
 SG-04C records developer-confirmed GPT-6.2 Sol / High, current input fingerprints, a 68-criterion independent assessment, reproduced synthetic results and concrete counterexamples. Its [review record](review/SG-04C.md) distinguishes observations from proposed verification and retains unavailable measurements as N/A. SG-04D records developer-confirmed GPT-6 Luna / High and its own execution/check evidence in the design closure report; session and usage measurements remain N/A when unobserved.

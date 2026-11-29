@@ -562,7 +562,28 @@ def _validate_source(
 
 
 def _input_key(inputs: Inputs) -> tuple:
-    return tuple((name, type(value), value) for name, value in inputs)
+    # Records compare by their present, typed fields, independent of field order.
+    return tuple(
+        (name, type(value), value)
+        for name, value in sorted(inputs, key=lambda pair: pair[0])
+    )
+
+
+def _conflicting_field_cases(pending):
+    claims = defaultdict(list)
+    for entries in pending.values():
+        for index, (rule, sample, _) in enumerate(entries):
+            # Workflow actions and failure triggers use separate setup contracts.
+            if isinstance(
+                rule.definition, (FieldRule, NumericRule, CombinedFieldViolation)
+            ):
+                claims[rule.criterion, _input_key(sample.inputs)].append(
+                    (rule, index, sample.expected)
+                )
+    for claims_for_setup in claims.values():
+        if len({expected for _, _, expected in claims_for_setup}) > 1:
+            for rule, index, _ in claims_for_setup:
+                yield rule, index
 
 
 def _combined(
@@ -735,7 +756,6 @@ def generate_cases(
             field_records[rule.criterion][rule.definition.field].append(item)
 
     pending = defaultdict(list)
-    combined_claims = defaultdict(list)
     groups = defaultdict(dict)
     for rule in combined_rules:
         try:
@@ -747,14 +767,7 @@ def generate_cases(
         group_key = tuple(contributor.revision for contributor in contributors)
         for contributor in contributors:
             groups[contributor.revision][group_key] = members
-        combined_claims[rule.criterion, group_key, _input_key(sample.inputs)].append(
-            (rule, sample)
-        )
         pending[rule.revision].append((rule, sample, contributors))
-    for claims in combined_claims.values():
-        for (first, a), (second, b) in combinations(claims, 2):
-            if a.expected != b.expected:
-                flag_conflict(first, second, "conflicting-rule")
 
     for item in prepared:
         rule = item.rule
@@ -770,6 +783,11 @@ def generate_cases(
                 isolated, contributors = _isolated_record(item, sample, group)
                 pending[rule.revision].append((rule, isolated, contributors))
 
+    withheld = set()
+    for rule, index in _conflicting_field_cases(pending):
+        issue(rule, "conflicting-rule")
+        withheld.add((rule.revision, index))
+
     revision_order = lambda ref: (
         ref.object_id,
         ref.revision,
@@ -780,8 +798,8 @@ def generate_cases(
         tuple(
             _record(baseline, *entry)
             for revision in sorted(pending, key=revision_order)
-            if revision not in invalid
-            for entry in pending[revision]
+            for index, entry in enumerate(pending[revision])
+            if (revision, index) not in withheld
         ),
         tuple(
             item

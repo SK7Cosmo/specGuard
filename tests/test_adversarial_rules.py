@@ -464,6 +464,131 @@ class AdversarialRulesTests(unittest.TestCase):
             )
             self.assertIn(code, [diagnostic.code for diagnostic in issue.diagnostics])
 
+    def test_combined_conflicts_use_the_emitted_setup_across_groups(self):
+        # A valid smaller record may also be a larger record with a missing
+        # field. Keep those outcomes compatible in the combined-only controls.
+        def field(name, missing="accept"):
+            return self.rule(
+                name,
+                "25-AC01",
+                FieldRule(
+                    name,
+                    "integer",
+                    True,
+                    1,
+                    "accept",
+                    missing_outcome=missing,
+                    wrong_type_example="bad",
+                    wrong_type_outcome="integer required",
+                ),
+            )
+
+        def combined(name, fields, expected):
+            return self.rule(name, "25-AC01", CombinedFieldViolation(fields, expected))
+
+        a, b, c = (field(name) for name in "abc")
+        d = field("d", "d required")
+        ab = combined("ab", (("a", "missing"), ("b", "missing")), "missing fields")
+        abc = combined(
+            "abc", (("a", "missing"), ("b", "missing"), ("c", "missing")), "all missing"
+        )
+        bc = combined("bc", (("b", "missing"), ("c", "missing")), "missing fields")
+        distinct = combined(
+            "distinct",
+            (("a", "missing"), ("b", "missing"), ("c", "wrong-type")),
+            "invalid c",
+        )
+        null = replace(
+            d,
+            revision=replace(d.revision, object_id="null"),
+            definition=replace(d.definition, field="null", wrong_type_example=None),
+        )
+        empty = replace(
+            d,
+            revision=replace(d.revision, object_id="empty"),
+            definition=replace(d.definition, field="empty", allowed_values=()),
+        )
+        impossible = combined(
+            "impossible", (("a", "out-of-domain"), ("b", "missing")), "unreachable"
+        )
+
+        def generate(*rules):
+            result = generate_cases(self.baseline, rules)
+            self.assertEqual(result, generate_cases(self.baseline, reversed(rules)))
+            return result
+
+        def combined_drafts(result):
+            return [
+                case for case in result.drafts if case.condition == "combined-violation"
+            ]
+
+        def conflicts(result):
+            return [
+                issue.rule.object_id
+                for issue in result.diagnostics
+                if issue.code == "conflicting-rule"
+            ]
+
+        with self.subTest("nested and overlapping groups disagree"):
+            result = generate(a, b, c, ab, abc, bc, distinct, impossible, null, empty)
+            approvals = [
+                approve_case(
+                    self.baseline, case, reviewer="Approver", rationale="Checked"
+                )
+                for case in combined_drafts(result)
+            ]
+            self.assertEqual(
+                [(case.draft.inputs, case.expected) for case in approvals],
+                [((("c", "bad"),), "invalid c")],
+            )
+            self.assertEqual(conflicts(result), ["ab", "abc", "bc"])
+            self.assertTrue(
+                {
+                    ("impossible", "inapplicable", "out-of-domain"),
+                    ("null", "invalid-example", "wrong-type"),
+                    ("empty", "contradictory-domain", None),
+                }.issubset(
+                    {
+                        (issue.rule.object_id, issue.code, issue.condition)
+                        for issue in result.diagnostics
+                    }
+                )
+            )
+
+        with self.subTest("different groups agree and keep all contributors"):
+            agreed = replace(
+                abc, definition=replace(abc.definition, expected="missing fields")
+            )
+            result = generate(a, b, c, ab, agreed, bc, distinct)
+            self.assertEqual(conflicts(result), [])
+            cases = combined_drafts(result)
+            self.assertEqual(
+                [(case.inputs, case.expected, case.rules) for case in cases],
+                [
+                    ((), "missing fields", (ab, a, b)),
+                    ((), "missing fields", (agreed, a, b, c)),
+                    ((), "missing fields", (bc, b, c)),
+                    ((("c", "bad"),), "invalid c", (distinct, a, b, c)),
+                ],
+            )
+            self.assertEqual(len({case.revision for case in cases}), 4)
+
+        with self.subTest("combined and isolated claims share the same setup"):
+            result = generate(a, b, d, ab)
+            self.assertFalse(any(case.inputs == () for case in result.drafts))
+            self.assertEqual(conflicts(result), ["ab", "d"])
+            self.assertTrue(
+                any(
+                    case.rules == (d,) and case.inputs == (("d", 1),)
+                    for case in result.drafts
+                )
+            )
+
+        with self.subTest("isolated claims share the same setup"):
+            result = generate(a, field("b", "b required"))
+            self.assertFalse(any(case.inputs == () for case in result.drafts))
+            self.assertEqual(conflicts(result), ["a", "b"])
+
     def test_decimal_field_inputs_cannot_share_identity_with_string_inputs(self):
         field = FieldRule(
             "count",
