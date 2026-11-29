@@ -16,3 +16,13 @@ class RevisionRef:
                 raise ValueError("Incomplete scoped object identity")
         if type(self.revision) is not int or self.revision < 1:
             raise ValueError("Invalid semantic revision")
+
+
+def validate_reviewer_details(reviewer, rationale):
+    if (
+        not isinstance(reviewer, str)
+        or not reviewer.strip()
+        or not isinstance(rationale, str)
+        or not rationale.strip()
+    ):
+        raise ValueError("Reviewer identity and rationale are required")

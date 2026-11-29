@@ -23,6 +23,7 @@ from typing import Literal
 
 from .baseline import StagedBaseline
 from .domain import RevisionRef
+from .domain import validate_reviewer_details as _reviewer_details
 from .git_snapshot import GitRejection, SnapshotLocation
 from .specification import CRITERION_ID, REQUIREMENT_ID
 
@@ -602,16 +603,6 @@ def analyze_staged_snapshot(
         tuple(findings),
         tuple(targets.values()),
     )
-
-
-def _reviewer_details(reviewer, rationale):
-    if (
-        not isinstance(reviewer, str)
-        or not reviewer.strip()
-        or not isinstance(rationale, str)
-        or not rationale.strip()
-    ):
-        raise ValueError("Reviewer identity and rationale are required")
 
 
 def manual_link(report, target, artifact, *, reviewer, rationale):
