@@ -74,6 +74,11 @@ class Snapshot:
             return location
         return self._blobs[location.object_id]
 
+    @property
+    def unsupported_paths(self) -> frozenset[str]:
+        """Pinned symlink and submodule paths, with no traversal or contents."""
+        return self._unsupported
+
 
 def _safe_path(path):
     return not _PATH_FORBIDDEN.search(path) and all(
