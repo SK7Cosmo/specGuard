@@ -201,6 +201,24 @@ class AuthorityTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(reply.status_code, 403)
             self.assertNotIn("set-cookie", reply.headers)
 
+    async def test_evidence_routes_remain_gated_with_valid_session(self):
+        await self.bootstrap()
+        self.assertEqual((await self.client.get("/api/v1/session")).status_code, 200)
+        for method, suffix in (
+            ("POST", "/reports"),
+            ("GET", "/requirements"),
+            ("GET", "/export?format=json&version=1"),
+            ("GET", ""),
+        ):
+            with self.subTest(method=method, suffix=suffix):
+                reply = await self.client.request(
+                    method,
+                    "/api/v1/audits/synthetic" + suffix,
+                    headers={"Origin": self.origin},
+                )
+                self.assertEqual(reply.status_code, 403)
+                self.assertEqual(reply.json(), {"error": "access_denied"})
+
 
 class ConfigTests(unittest.TestCase):
     def test_explicit_port_and_ipv4_loopback(self):
