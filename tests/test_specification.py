@@ -146,6 +146,99 @@ class SpecificationTests(unittest.TestCase):
                 )
                 self.assertEqual(spec.source(item.location), source)
 
+    def test_password_assignments_in_markdown_use_all_supported_line_endings(self):
+        for endings in (
+            (b"\n",) * 3,
+            (b"\r\n",) * 3,
+            (b"\r",) * 3,
+            (b"\r\n", b"\n", b"\r"),
+        ):
+            first, second, third = endings
+            clean_markdown = MARKDOWN.replace(b"\r\n", first)
+            before = b"# Intro" + first + b"Prelude." + second + b"More text." + third
+            base = before + b"<!-- Password: -->" + third + clean_markdown
+            staged = stage_specification(base, SpecFormat.MARKDOWN)
+            self.assertIsInstance(staged, AcceptedSpec)
+            self.assertEqual(staged.original, base)
+            self.assertEqual(staged.sha256, hashlib.sha256(base).hexdigest())
+            for content in (
+                b"# Password: fixture-only" + third + clean_markdown,
+                b"## Password: fixture-only" + third + clean_markdown,
+                b"<!-- Password: fixture-only -->" + third + clean_markdown,
+                b"<!--Password: fixture-only -->" + third + clean_markdown,
+                clean_markdown + third + b"Password: fixture-only",
+                b"<!--"
+                + third
+                + b"Password: fixture-only"
+                + third
+                + b"-->"
+                + third
+                + clean_markdown,
+            ):
+                with self.subTest(ending=third, position=content[:4]):
+                    result = stage_specification(before + content, SpecFormat.MARKDOWN)
+                    self.assertEqual(
+                        result, SpecRejection("secret_detected", "password_assignment")
+                    )
+                    self.assertNotIn("fixture-only", result.safe_message)
+
+        result = stage_specification(
+            b"\xef\xbb\xbf# Password: fixture-only\r" + MARKDOWN, SpecFormat.MARKDOWN
+        )
+        self.assertEqual(
+            result, SpecRejection("secret_detected", "password_assignment")
+        )
+
+    def test_markdown_code_spans_preserve_literal_comment_delimiters(self):
+        prefix = b"## SG-R001\r\nDescription.\r"
+        first = (
+            b"### SG-R001-AC01 <!-- criterion annotation -->\n"
+            b"Reject `<!--` tokens <!-- inline note --> and return 400.\r"
+            b"#### Payload with `` `<!--` and --> ``\r\n"
+            b"Keep `-->` and `` <!-- --> `` literally.\n"
+            b"<!-- real comment with `\r### SG-R001-AC99\r\nignored text\n-->\r"
+        )
+        second = b"### SG-R001-AC02\r\nThe next criterion survives."
+        original = prefix + first + second
+        spec = stage_specification(original, SpecFormat.MARKDOWN)
+        self.assertIsInstance(spec, AcceptedSpec)
+        self.assertEqual(spec.original, original)
+        self.assertEqual(spec.sha256, hashlib.sha256(original).hexdigest())
+        criteria = spec.requirements[0].criteria
+        self.assertEqual(
+            [item.id for item in criteria], ["SG-R001-AC01", "SG-R001-AC02"]
+        )
+        self.assertEqual(
+            criteria[0].expected,
+            "Reject `<!--` tokens  and return 400.\n"
+            "#### Payload with `` `<!--` and --> ``\n"
+            "Keep `-->` and `` <!-- --> `` literally.",
+        )
+        self.assertEqual(
+            criteria[0].location, SourceLocation(len(prefix), len(prefix + first), 3)
+        )
+        self.assertEqual(
+            criteria[1].location, SourceLocation(len(prefix + first), len(original), 11)
+        )
+        self.assertEqual(spec.source(criteria[0].location), first)
+        self.assertEqual(spec.source(criteria[1].location), second)
+
+    def test_markdown_literal_opener_does_not_hide_next_criterion(self):
+        original = (
+            b"## SG-R001\nDescription.\n### SG-R001-AC01\nReject `<!--` tokens.\n"
+            b"### SG-R001-AC02\nKeep unmatched ` <!-- remove me --> text.\n"
+            b"Keep escaped \\` <!-- remove this too --> \\` text.\n"
+        )
+        spec = stage_specification(original, SpecFormat.MARKDOWN)
+        self.assertIsInstance(spec, AcceptedSpec)
+        self.assertEqual(
+            [item.expected for item in spec.requirements[0].criteria],
+            [
+                "Reject `<!--` tokens.",
+                "Keep unmatched `  text.\nKeep escaped \\`  \\` text.",
+            ],
+        )
+
     def test_yaml_catalog_and_original_crlf_unicode_span(self):
         catalog = Path(__file__).resolve().parents[1] / "docs" / "REQUIREMENTS.yaml"
         spec = stage_specification(catalog.read_bytes(), SpecFormat.YAML)

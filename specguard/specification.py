@@ -28,7 +28,10 @@ SECRET_PATTERNS = MappingProxyType(
     {
         "api_token": re.compile(rb"sk-synth-[A-Za-z0-9_-]{12,}"),
         "password_assignment": re.compile(
-            rb"""(?im)^[ \t]*(?:[#>*-][ \t]+)?["']?password["']?[ \t]*[:=][ \t]*[^ \t\r\n]"""
+            rb"(?i)(?:\A(?:\xef\xbb\xbf)?|(?<=[\r\n]))[ \t]*"
+            rb"(?:(?:#{1,6}|[>*-])[ \t]+|(?P<comment><!--)[ \t]*)?"
+            rb"""["']?password["']?[ \t]*[:=][ \t]*"""
+            rb"(?(comment)(?!-->))[^ \t\r\n]"
         ),
         "private_key": re.compile(rb"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----"),
     }
@@ -39,6 +42,8 @@ PRIORITIES = {"P0", "P1", "P2"}
 ATX = re.compile(r" {0,3}(#{1,6})(?:[ \t]+(.*)|$)")
 FENCE = re.compile(r" {0,3}(`{3,}|~{3,})(.*)")
 LINE = re.compile(r"[^\r\n]*(?:\r\n|\r|\n)|[^\r\n]+$")
+BACKTICK_RUN = re.compile(r"`+")
+INLINE_TOKEN = re.compile(r"<!--|\\[\\`]|`+")
 YAML_TAG_PREFIX = "tag:yaml.org,2002:"
 
 
@@ -141,6 +146,48 @@ class _Section(NamedTuple):
     body: list[tuple[str, bool]]
 
 
+def _markdown_visible_line(line, in_comment):
+    first_comment = len(line)
+    if not in_comment and "<!--" not in line:
+        return line, False, first_comment
+
+    # Index the rightmost run of each width so unmatched openers never rescan
+    # the rest of the line. Matched spans consume disjoint ranges.
+    last_run = {
+        run.end() - run.start(): run.start() for run in BACKTICK_RUN.finditer(line)
+    }
+    visible = []
+    position = visible_start = 0
+    while position < len(line):
+        if in_comment:
+            end = line.find("-->", position)
+            if end < 0:
+                break
+            in_comment = False
+            position = visible_start = end + 3
+            continue
+
+        token = INLINE_TOKEN.search(line, position)
+        if token is None:
+            break
+        position = token.end()
+        if token[0] == "<!--":
+            first_comment = min(first_comment, token.start())
+            visible.append(line[visible_start : token.start()])
+            in_comment = True
+        elif token[0][0] == "`":
+            width = position - token.start()
+            if last_run.get(width, -1) >= position:
+                for run in BACKTICK_RUN.finditer(line, position):
+                    if run.end() - run.start() == width:
+                        position = run.end()
+                        break
+
+    if not in_comment:
+        visible.append(line[visible_start:])
+    return "".join(visible), in_comment, first_comment
+
+
 def _markdown_sections(text):
     offset = 0
     fence = None
@@ -172,19 +219,8 @@ def _markdown_sections(text):
             if sections:
                 sections[-1].body.append((line, False))
             continue
-        visible = []
-        position = 0
         started_in_comment = in_comment
-        while position < len(line):
-            token = "-->" if in_comment else "<!--"
-            end = line.find(token, position)
-            if not in_comment:
-                visible.append(line[position:] if end < 0 else line[position:end])
-            if end < 0:
-                break
-            in_comment = not in_comment
-            position = end + len(token)
-        clean = "".join(visible)
+        clean, in_comment, first_comment = _markdown_visible_line(line, in_comment)
         # A comment preceding a heading on the same physical line is content
         # before that heading. Do not create a heading by removing the comment.
         heading = None if started_in_comment else ATX.fullmatch(line)
@@ -192,7 +228,7 @@ def _markdown_sections(text):
             if len(sections) == MAX_MARKDOWN_HEADINGS:
                 raise _Invalid("markdown_heading_limit")
             # Preserve the token boundary when removing a trailing comment.
-            name = (heading[2] or "").partition("<!--")[0].strip()
+            name = line[heading.start(2) : first_comment].strip() if heading[2] else ""
             token = name.rstrip("#")
             if not token or token[-1] in " \t":
                 name = token.rstrip()

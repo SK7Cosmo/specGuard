@@ -37,3 +37,27 @@ Production and test edits are limited to `specguard/specification.py` and `tests
 Evidence updates are this record, `EVIDENCE_INDEX.md`, `models/LIFECYCLE_REGISTRY.yaml`, `models/MODEL_USAGE.csv`, `models/MODEL_REPORT.md`, `models/MODEL_METRICS.json`, and `frontend/public/analytics/model-metrics.json`. The evidence checkpoint skill was unavailable in the installed skill catalog. Codex used the GitHub connector for read-only review lookup, patch edits, and controlled PowerShell checks. The user confirmed model metadata. The work stayed on the existing branch, with no commit, push, merge or next work package.
 
 Keep PR #1 open for the authorized update and re-review. Resolve the P2 thread after the remediation is on the PR head and verified there. The documented activation conditions remain open.
+
+## Follow-up native review, 2026-11-29
+
+This continues the same SG-05C-R1 execution and Codex session with the previously confirmed GPT-6.2 Sol / Medium settings. The clean branch started this turn at `78bc2db0f9750b49c97e46ca0a6a29cfcb764e46`, the reviewed PR head. GitHub showed both new threads open. The original nested-heading thread was open and marked outdated. [PR #1](https://github.com/SK7Cosmo/SpecGuard/pull/1).
+
+| Finding | Validation and fix |
+|---|---|
+| [P1 · Password assignments after bare CR](https://github.com/SK7Cosmo/SpecGuard/pull/1#discussion_r4728168341) | Confirmed under SG-R004-AC02. Python's multiline start anchor only recognized LF, so ignored content after bare CR could bypass derived inspection and be retained in the original bytes. The raw rule now recognizes the start of input and positions following CR or LF. The bounded review also reproduced misses at a UTF-8 BOM and in ignored ATX headings and line-leading comments. The same rule covers those prefixes and accepts empty labels followed immediately by a comment closer. Raw scanning uses the existing byte buffer and preserves the exact bytes and digest of accepted input. |
+| [P2 · Comment delimiters inside code spans](https://github.com/SK7Cosmo/SpecGuard/pull/1#discussion_r4728168347) | Confirmed under SG-R001-AC01. The scanner opened a cross-line comment at a literal opener and could swallow a later criterion. On each physical line it now skips matched equal-width backtick spans when looking for comment openers. Unmatched and escaped openers stay literal. Real comments still carry state across lines and the first actual comment still delimits heading IDs. Nested headings, criterion boundaries and original-byte source spans were verified. |
+
+The bounded review checked interaction with real comments, escaped or unmatched backticks, mixed-width runs, criterion ID boundaries, raw and derived inspection, and literal line breaks. The backtick lookup records the final run by width to avoid rescanning unmatched openers. Existing fence handling, input bounds and parser structure were retained. Inline backtick handling is confined to one physical line. Multi-line code spans and full CommonMark parsing remain outside this line-oriented implementation. Detector coverage remains limited to the candidate classes and patterns. Integrated intake and sink evidence remain open.
+
+| Check | Observed follow-up result |
+|---|---|
+| Three new specification test methods | All three failed before their production fixes. The test matrix covers LF, CRLF, CR-only and mixed endings, labeled assignments in headings, body and ignored comments, BOM handling, exact clean bytes and digest, one- and two-backtick spans, real comments, nested headings and adjacent criteria. |
+| `python -E -s -B -m unittest tests.test_specification tests.test_git_snapshot -q` | 20 passed, including the earlier nested-heading regressions and canonical fixtures. |
+| `python -E -s -B -m unittest discover -s tests -v` with permitted loopback | 56 discovered, 55 passed, 1 skipped. Real HTTP and protected-route denials passed. Installed Chrome 158.0.8127.37 still differs from the test pin 157.0.8103.79. |
+| Ruff lint and format, offline `uv lock --check`, `experiments/sg04r/validate_documents.py`, and `git diff --check` | Passed. The validator confirmed 54 requirements, 68 criteria and D01–D12 open. |
+| `python -E -s -B -m scripts.generate_model_report` and `tests.test_generate_model_report` | The existing execution row was updated in place. Report regeneration yielded the same Markdown and sanitized JSON bytes because the aggregate inputs did not change. All 16 report-generator tests passed. |
+| `npm.cmd run build --prefix frontend` | Static export passed. The exported analytics asset matched the canonical and public metrics hashes. The export had no API directory. No hosted deployment was exercised. |
+
+Follow-up edits are limited to `specguard/specification.py`, `tests/test_specification.py`, this evidence record and the existing `models/MODEL_USAGE.csv` row. The evidence checkpoint skill remains unavailable. Sandbox escalations were limited to local loopback for full-suite runs. There was no task, branch, dependency, or activation change. No protected capability was activated and no commit, push, merge or next package began.
+
+PR #1 is pending an authorized branch update and verification on its updated head. Keep the review threads open until the fixes are visible and verified there. D01–D12 remain open.
