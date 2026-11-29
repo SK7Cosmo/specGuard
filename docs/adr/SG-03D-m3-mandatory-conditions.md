@@ -78,3 +78,14 @@ The SG-04E remediation plan remains preserved as historical planning evidence; i
 ## SG-05A controlled observations
 
 D08 remains OPEN. The owner approved the terminal bootstrap and session policy for controlled testing. The synthetic HTTP and browser observations await independent review. D11 remains OPEN. Isolated version metadata, reopen and rollback checks precede product persistence and recovery verification. All twelve condition statuses and activation restrictions above continue to apply. [SG-05A decision](SG-05A-local-foundation.md) and [test evidence](../../codex-evidence/implement/SG-05A.md).
+
+## SG-05D controlled observations
+
+| Condition | Component evidence | Remaining review |
+|---|---|---|
+| D02 · OPEN | Tests cover exact matches, paired nonmatches, and attributed in-memory review decisions against the original trace and ghost oracles. | Independent review of the static oracles and the designated structured-rule and explicit-outcome evidence. |
+| D06 · OPEN | SG-05C pins feed bounded syntax workers. Tests cover invalid input, blocked unsupported entries, no source execution, operation rejection and timeout teardown. | Independent review of the applicable intake and parser profile, representative resource bounds and integrated prior-state preservation. |
+| D07 · OPEN | Paired synthetic Python/FastAPI and React/Next.js fixtures exercise syntax-only observations, stable and moved locations, rule negatives and mixed or unsupported scope. | Independent fixture review and an approved supported-stack statement before activation. |
+| D12 · OPEN | A pinned synthetic fixture suite maps component observations to the original acceptance cases. | The independent, integrated 53-case and five-scenario evidence, including reviewed persistence and reopen behavior. |
+
+See [SG-05D BUILD evidence](../../codex-evidence/implement/SG-05D.md) and the [static analysis interface](../architecture/SG-05D-static-analysis.md).

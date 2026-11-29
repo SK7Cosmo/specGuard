@@ -1,0 +1,7 @@
+{
+  "name": "specguard-static-parser",
+  "private": true,
+  "version": "1.0.0",
+  "engines": { "node": ">=22.13.0" },
+  "dependencies": { "typescript": "5.9.3" }
+}

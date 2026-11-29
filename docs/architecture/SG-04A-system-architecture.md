@@ -165,6 +165,8 @@ Source index records are static observations, not proof of behavior. A test iden
 
 The companion [SG-04A architecture traceability matrix](SG-04A-architecture-traceability.csv) maps each of the 68 criterion IDs (therefore all 54 requirement IDs) to the proposed components and the existing test-plan case/method. It is a plan, not evidence that any case was run.
 
+The [SG-05D component case mapping](../../codex-evidence/implement/SG-05D.md#acceptance-case-mapping) records the observed fixture checks and outstanding workflow evidence for static traceability. The [static analysis interface](SG-05D-static-analysis.md) defines the implemented record shapes and scope.
+
 ## 7. Deterministic verification and AI proposals
 
 | Deterministic path | AI-assisted path |

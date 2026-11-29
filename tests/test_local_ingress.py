@@ -229,6 +229,7 @@ class IngressTests(unittest.TestCase):
                 ("POST", "/api/v1/audits"),
                 ("GET", "/api/v1/audits/fixture"),
                 ("POST", "/api/v1/audits/fixture/specification"),
+                ("POST", "/api/v1/audits/fixture/index"),
             ):
                 with self.subTest(method=method, path=path):
                     reply = client.request(method, path, headers={"Origin": origin})
