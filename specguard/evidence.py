@@ -27,6 +27,7 @@ from .static_analysis import (
     SourceSpan,
     StaticAnalysis,
     TraceLink,
+    analysis_matches_baseline,
 )
 
 EVALUATOR_VERSION = "criterion-verdict-v1"
@@ -214,21 +215,8 @@ def _criterion_refs(baseline):
 
 def _check_context(context, audit_id):
     baseline, analysis = context.baseline, context.analysis
-    if (
-        baseline.audit_id != audit_id
-        or not isinstance(analysis, StaticAnalysis)
-        or (
-            analysis.baseline_id,
-            analysis.snapshot_id,
-            analysis.commit,
-            analysis.specification_id,
-        )
-        != (
-            baseline.id,
-            baseline.snapshot.id,
-            baseline.snapshot.commit,
-            baseline.specification.id,
-        )
+    if baseline.audit_id != audit_id or not analysis_matches_baseline(
+        analysis, baseline
     ):
         raise ValueError("current-staged-analysis-required")
 

@@ -219,6 +219,26 @@ class AuthorityTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(reply.status_code, 403)
                 self.assertEqual(reply.json(), {"error": "access_denied"})
 
+    async def test_ai_routes_remain_gated_with_valid_session(self):
+        self.assertEqual((await self.bootstrap()).status_code, 204)
+        self.assertEqual((await self.client.get("/api/v1/session")).status_code, 200)
+        for method, suffix in (
+            ("POST", "/ai-preview"),
+            ("POST", "/ai-approvals"),
+            ("DELETE", "/ai-approvals"),
+            ("POST", "/ai-suggestions"),
+            ("GET", "/ai-suggestions"),
+        ):
+            with self.subTest(method=method, suffix=suffix):
+                response = await self.client.request(
+                    method,
+                    "/api/v1/audits/synthetic" + suffix,
+                    headers={"Origin": self.origin},
+                )
+                self.assertEqual(response.status_code, 403)
+                self.assertEqual(response.json(), {"error": "access_denied"})
+                self.assertEqual(response.headers["cache-control"], "no-store")
+
 
 class ConfigTests(unittest.TestCase):
     def test_explicit_port_and_ipv4_loopback(self):

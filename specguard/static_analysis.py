@@ -186,6 +186,20 @@ class AnalysisRejection:
     path: str | None = None
 
 
+def analysis_matches_baseline(report, baseline):
+    return isinstance(report, StaticAnalysis) and (
+        report.baseline_id,
+        report.snapshot_id,
+        report.commit,
+        report.specification_id,
+    ) == (
+        baseline.id,
+        baseline.snapshot.id,
+        baseline.snapshot.commit,
+        baseline.specification.id,
+    )
+
+
 class _Rejected(Exception):
     pass
 
