@@ -36,6 +36,7 @@ SECRET_PATTERNS = MappingProxyType(
         "private_key": re.compile(rb"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----"),
     }
 )
+_INLINE_PASSWORD = re.compile(r"""(?i)\bpassword["']?\s*[:=]\s*\S""")
 REQUIREMENT_ID = re.compile(r"SG-R[0-9]{3}")
 CRITERION_ID = re.compile(r"SG-R[0-9]{3}-AC[0-9]{2}")
 PRIORITIES = {"P0", "P1", "P2"}
@@ -123,6 +124,16 @@ def inspect_covered_secrets(content: bytes) -> bool | str:
         if pattern.search(content):
             return name
     return True
+
+
+def inspect_output_secrets(content: bytes) -> bool | str:
+    """Apply the covered classes to excerpts and derived output, including inline assignments."""
+    outcome = inspect_covered_secrets(content)
+    if outcome is True and _INLINE_PASSWORD.search(
+        content.decode("utf-8", errors="replace")
+    ):
+        return "password_assignment"
+    return outcome
 
 
 def _inspect(content, inspector):

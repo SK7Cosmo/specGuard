@@ -5,7 +5,11 @@ from dataclasses import dataclass
 from typing import Literal
 from xml.etree.ElementTree import ParseError, XMLParser
 
-from .specification import SECRET_PATTERNS, inspect_covered_secrets
+from .specification import (
+    SECRET_PATTERNS,
+    inspect_covered_secrets,
+    inspect_output_secrets,
+)
 
 MAX_REPORT_BYTES = 16 * 1024**2
 MAX_XML_DEPTH = 64
@@ -16,7 +20,6 @@ type Outcome = Literal["passed", "failed", "error", "skipped"]
 
 _DECLARATION = re.compile(r"<!DOCTYPE\b|<!ENTITY\b")
 _ENCODING = re.compile(r"""\bencoding\s*=\s*(['"])([^'"]+)\1""")
-_INLINE_PASSWORD = re.compile(r"""(?i)\bpassword["']?\s*[:=]\s*\S""")
 _OUTCOMES = {"failure": "failed", "error": "error", "skipped": "skipped"}
 _COUNTERS = {
     "tests": None,
@@ -46,10 +49,8 @@ def safe_text(value: str | None) -> str | None:
     if value is None or len(value) > 4096:
         return None
     try:
-        if (
-            inspect_covered_secrets(value.encode("utf-8")) is True
-            and not _INLINE_PASSWORD.search(value)
-            and all(char >= " " or char in "\r\n\t" for char in value)
+        if inspect_output_secrets(value.encode("utf-8")) is True and all(
+            char >= " " or char in "\r\n\t" for char in value
         ):
             return value
     except Exception:  # noqa: BLE001 - Never retain a detector error containing source.
