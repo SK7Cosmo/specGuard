@@ -28,6 +28,7 @@ from .ai_payload import (
     require_clean,
     response_body,
     validate_endpoint,
+    validate_request_payload,
 )
 from .baseline import StagedBaseline
 from .specification import SECRET_POLICY_VERSION
@@ -104,21 +105,40 @@ class ProviderRequest(NamedTuple):
 class ProviderReply(NamedTuple):
     status: int
     chunks: Iterable[bytes]
+    close: Callable[[], None] | None = None
 
     def __repr__(self):
         return "ProviderReply(body withheld)"
 
 
 class ControlledTransport(Protocol):
-    def start(self, request: ProviderRequest) -> Callable[[], ProviderReply]:
+    def start(
+        self, request: ProviderRequest, authorize: Callable[[], None]
+    ) -> Callable[[], ProviderReply]:
         """Capture the dispatch under the consent lock.
 
         This is the linearization point. The double must capture the exact
         immutable request synchronously and return a response receiver without
         waiting or calling back into consent state. The receiver only produces
-        the response to that capture. It does not start or follow a request.
+        the response to that capture. Call authorize immediately before
+        capture, synchronously on the same thread and within start only.
         """
         ...
+
+
+class ProviderWire(Protocol):
+    endpoint: str
+    policy_version: str
+
+    def screen_source(self, content: bytes) -> None: ...
+
+    def request_body(self, context: bytes) -> bytes: ...
+
+    def proposal_body(self, body: bytes) -> bytes: ...
+
+
+class SendDenied(Exception):
+    """Signals that consent was lost while preparing a controlled request."""
 
 
 class Result(NamedTuple):
@@ -159,11 +179,13 @@ class ControlledAI:
         *,
         config=_DISABLED,
         transport: ControlledTransport | None = None,
+        wire: ProviderWire | None = None,
         clock=time.monotonic,
     ):
         self._lock = Lock()
         self._clock = clock
         self._transport = transport
+        self._wire = wire
         self._history = deque(maxlen=MAX_OPERATIONS * 4)
         self._operations = {}
         self._preview: Preview | None = None
@@ -215,12 +237,20 @@ class ControlledAI:
             else:
                 try:
                     validate_endpoint(config.endpoint)
+                    if self._wire and config.endpoint != self._wire.endpoint:
+                        raise Rejected("endpoint-not-approved")
                 except Rejected as error:
                     self._config_code = str(error)
                 else:
                     self._endpoint = config.endpoint
                     self._config_code = "ready"
             return self._event(self._config_code)
+
+    @property
+    def _policy_version(self):
+        if self._wire:
+            return f"{POLICY_VERSION}/{self._wire.policy_version}"
+        return POLICY_VERSION
 
     def preview(self, target_id, selections) -> Preview | Result:
         with self._lock:
@@ -230,15 +260,28 @@ class ControlledAI:
                 return self._event("invalid-audit-context")
             try:
                 prepared = build_payload(
-                    self._baseline, self._analysis, target_id, selections
+                    self._baseline,
+                    self._analysis,
+                    target_id,
+                    selections,
+                    screen_source=self._wire.screen_source if self._wire else None,
                 )
+                payload = prepared.payload
+                if self._wire:
+                    payload = self._wire.request_body(payload)
+                    validate_request_payload(payload)
             except Rejected as error:
                 self._invalidate()
                 return self._event(str(error))
             except (KeyError, TypeError, UnicodeError, ValueError):
                 self._invalidate()
                 return self._event("invalid-request")
-            if self._preview and self._prepared == prepared:
+            if (
+                self._preview
+                and self._prepared == prepared
+                and self._preview.payload == payload
+                and self._preview.policy_version == self._policy_version
+            ):
                 return self._preview
             self._invalidate()
             self._preview = Preview(
@@ -246,10 +289,10 @@ class ControlledAI:
                 self._baseline.audit_id,
                 self._baseline.id,
                 self._endpoint,
-                prepared.payload,
-                digest(prepared.payload),
+                payload,
+                digest(payload),
                 prepared.redacted_classes,
-                POLICY_VERSION,
+                self._policy_version,
                 SECRET_POLICY_VERSION,
             )
             self._prepared = prepared
@@ -266,7 +309,7 @@ class ControlledAI:
             or preview.audit_id != self._baseline.audit_id
             or preview.baseline_id != self._baseline.id
             or preview.endpoint != self._endpoint
-            or preview.policy_version != POLICY_VERSION
+            or preview.policy_version != self._policy_version
             or preview.secret_policy_version != SECRET_POLICY_VERSION
             or not analysis_matches_baseline(self._analysis, self._baseline)
         ):
@@ -356,7 +399,7 @@ class ControlledAI:
             try:
                 require_clean(operation_id.encode("ascii"))
                 validate_endpoint(preview.endpoint)
-                require_clean(preview.payload)
+                validate_request_payload(preview.payload)
             except Rejected as error:
                 self._invalidate()
                 return self._event(str(error), preview)
@@ -369,8 +412,20 @@ class ControlledAI:
             prepared = self._prepared
             targets = self._baseline._requirement_ids | self._baseline._criterion_ids
             self._operations[key] = _Operation(binding)
+            send_error = None
+
+            def authorize():
+                nonlocal send_error
+                send_error = self._authorization_error(preview, approval)
+                if send_error:
+                    raise SendDenied
+
             try:
-                receive = self._transport.start(request)
+                receive = self._transport.start(request, authorize)
+            except SendDenied:
+                return self._finish(
+                    key, binding, preview, Result(send_error or "transport-failed")
+                )
             except TimeoutError:
                 return self._finish(key, binding, preview, Result("provider-timeout"))
             except Exception:  # noqa: BLE001 - Transport failures may include private data.
@@ -386,22 +441,37 @@ class ControlledAI:
         self._event(result.code, preview)
         return result
 
-    @staticmethod
-    def _receive(receive, policy, prepared, approval, targets):
+    def _receive(self, receive, policy, prepared, approval, targets):
         try:
             reply = receive()
         except TimeoutError:
             return Result("provider-timeout")
         except Exception:  # noqa: BLE001 - Never surface provider data or transport errors.
             return Result("transport-failed")
+        if type(reply) is not ProviderReply:
+            return Result("invalid-response")
         try:
-            if type(reply) is not ProviderReply or type(reply.status) is not int:
+            result = self._parse_reply(reply, policy, prepared, approval, targets)
+        except Exception:  # noqa: BLE001 - Unexpected failures must leave no proposals.
+            result = Result("transport-failed")
+        try:
+            if reply.close is not None:
+                reply.close()
+        except Exception:  # noqa: BLE001 - A stream cleanup error may carry private data.
+            return Result("transport-failed")
+        return result
+
+    def _parse_reply(self, reply, policy, prepared, approval, targets):
+        try:
+            if type(reply.status) is not int:
                 return Result("invalid-response")
             if 300 <= reply.status < 400:
                 return Result("provider-redirect")
             if not 200 <= reply.status < 300:
                 return Result("provider-status")
             body = response_body(reply.chunks, policy.max_response_bytes)
+            if self._wire:
+                body = self._wire.proposal_body(body)
             proposals, rejections = normalize_response(
                 body,
                 prepared,

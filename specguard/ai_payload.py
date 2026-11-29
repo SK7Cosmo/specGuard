@@ -119,6 +119,12 @@ def require_clean(content):
         raise Rejected("unsafe-content")
 
 
+def validate_request_payload(payload):
+    if len(payload) > MAX_REQUEST_BYTES:
+        raise Rejected("request-limit")
+    require_clean(payload)
+
+
 def validate_endpoint(endpoint):
     # An exact configured destination is required. This parser establishes a
     # conservative URL representation, with no DNS or network implications.
@@ -163,7 +169,7 @@ def _target(baseline, target_id):
     raise Rejected("invalid-selection")
 
 
-def _excerpt(selection, artifacts, snapshot, inspected):
+def _excerpt(selection, artifacts, snapshot, inspected, screen_source):
     artifact = artifacts.get(selection.artifact_id)
     if artifact is None:
         raise Rejected("invalid-selection")
@@ -188,6 +194,8 @@ def _excerpt(selection, artifacts, snapshot, inspected):
             raise Rejected("invalid-selection")
         # Inspect the whole pinned object before slicing so that choosing a
         # partial secret cannot evade the covered-class check.
+        if screen_source is not None:
+            screen_source(raw)
         inspected[path] = (raw, inspection(raw))
     raw, covered = inspected[path]
     if artifact.span.source != snapshot.location(path) or end > len(raw):
@@ -204,7 +212,7 @@ def _excerpt(selection, artifacts, snapshot, inspected):
     ), covered
 
 
-def build_payload(baseline, analysis, target_id, selections):
+def build_payload(baseline, analysis, target_id, selections, *, screen_source=None):
     if (
         type(target_id) is not str
         or len(target_id) > 12
@@ -225,6 +233,8 @@ def build_payload(baseline, analysis, target_id, selections):
     ):
         raise Rejected("invalid-selection")
     target, target_text = _target(baseline, target_id)
+    if screen_source is not None:
+        screen_source(baseline.specification.original)
     redacted = inspection(_encode_text(target_text))
     classes = {redacted} if redacted else set()
     selected_ids = {item.artifact_id for item in selections}
@@ -237,7 +247,9 @@ def build_payload(baseline, analysis, target_id, selections):
     inspected, excerpts, rows = {}, [], []
     # Sort selections to make logically identical requests byte-identical.
     for selection in sorted(selections):
-        excerpt, covered = _excerpt(selection, artifacts, baseline.snapshot, inspected)
+        excerpt, covered = _excerpt(
+            selection, artifacts, baseline.snapshot, inspected, screen_source
+        )
         excerpts.append(excerpt)
         if covered:
             classes.add(covered)
@@ -259,9 +271,7 @@ def build_payload(baseline, analysis, target_id, selections):
         ensure_ascii=False,
         separators=(",", ":"),
     ).encode("utf-8")
-    if len(payload) > MAX_REQUEST_BYTES:
-        raise Rejected("request-limit")
-    require_clean(payload)
+    validate_request_payload(payload)
     return Prepared(payload, target, tuple(excerpts), tuple(sorted(classes)))
 
 
@@ -300,15 +310,19 @@ def _non_json_constant(_value):
     raise ValueError
 
 
-def _decode_rows(body):
+def decode_json(body):
     try:
-        data = json.loads(
+        return json.loads(
             body.decode("utf-8"),
             object_pairs_hook=_unique_object,
             parse_constant=_non_json_constant,
         )
     except (ValueError, RecursionError):
         raise Rejected("invalid-response") from None
+
+
+def _decode_rows(body):
+    data = decode_json(body)
     if (
         type(data) is not dict
         or data.keys() != {"schema", "proposals"}
