@@ -125,6 +125,7 @@ class Artifact:
     route_method: str | None = None
     route_path: str | None = field(default=None, repr=False)
     test_only: bool = False
+    assertions: tuple[SourceSpan, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -410,9 +411,19 @@ def _analyze_file(path, location, raw, data, targets, identity, room):
         test_only=is_test_file,
     )
     test_classes = {tuple(bounds) for bounds in data.get("test_classes", ())}
+    assertion_sites = dict(data.get("assertions", ()))
+    assertion_count = sum(len(sites) for sites in assertion_sites.values())
     declarations = {}
     for kind, name, method, route, start, end in data["artifacts"]:
         is_test_class = kind == "python-class" and (start, end) in test_classes
+        assertions = (
+            tuple(
+                span(left + bom, right + bom)
+                for left, right in assertion_sites.get(start, ())
+            )
+            if kind == "python-test"
+            else ()
+        )
         start, end = start + bom, end + bom
         artifact_id = identity("artifact", path, kind, start, end, method, name)
         declarations[artifact_id] = Artifact(
@@ -423,6 +434,7 @@ def _analyze_file(path, location, raw, data, targets, identity, room):
             method,
             route,
             test_only=is_test_file or kind in TEST_KINDS or is_test_class,
+            assertions=assertions,
         )
     declarations = sorted(
         declarations.values(),
@@ -446,7 +458,7 @@ def _analyze_file(path, location, raw, data, targets, identity, room):
             key=lambda item: (item[1], item[2], item[0]),
         )
     )
-    room -= len(declarations) + len(findings) + 1
+    room -= len(declarations) + len(findings) + assertion_count + 1
     matches = set()
     for start, end, target in _references(raw[bom:], data["signals"], targets):
         matches.add((start + bom, end + bom, target))
@@ -527,7 +539,7 @@ def analyze_staged_snapshot(
             if total > MAX_SOURCE_BYTES:
                 raise _Rejected("source-aggregate-byte-limit")
 
-        response_bytes = 0
+        response_bytes = assertion_count = 0
         with (
             tempfile.TemporaryDirectory(prefix="specguard-analysis-") as scratch,
             ExitStack() as workers,
@@ -571,12 +583,17 @@ def analyze_staged_snapshot(
                     if not any(row[0] in STACK_KINDS for row in data["artifacts"]):
                         continue
                 room = (
-                    MAX_AUDIT_RECORDS - len(artifacts) - len(candidates) - len(findings)
+                    MAX_AUDIT_RECORDS
+                    - len(artifacts)
+                    - len(candidates)
+                    - len(findings)
+                    - assertion_count
                 )
                 indexed, links, ghosts = _analyze_file(
                     path, location, raw, data, targets, identity, room
                 )
                 artifacts.extend(indexed)
+                assertion_count += sum(len(item.assertions) for item in indexed)
                 candidates.extend(links)
                 findings.extend(ghosts)
                 _timeout(batch)

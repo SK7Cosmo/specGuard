@@ -253,6 +253,31 @@ def literal(node):
     )
 
 
+def assertion_sites(function, source):
+    """Locate direct single-line field-membership assertions in named tests."""
+    if not isinstance(function, ast.FunctionDef) or function.decorator_list:
+        return []
+    sites = []
+    for statement in function.body:
+        if (
+            not isinstance(statement, ast.Assert)
+            or statement.lineno != statement.end_lineno
+        ):
+            continue
+        expression = statement.test
+        if (
+            isinstance(expression, ast.Compare)
+            and len(expression.ops) == 1
+            and isinstance(expression.ops[0], (ast.In, ast.NotIn))
+            and isinstance(expression.left, ast.Constant)
+            and type(expression.left.value) is str
+            and isinstance(expression.comparators[0], ast.Name)
+            and statement.msg is None
+        ):
+            sites.append(source.span(statement))
+    return sites
+
+
 def inventory(path, text):
     # Normalize physical line endings without changing byte offsets. Offsets
     # for CRLF are retained because both bytes are still present in the buffer.
@@ -267,7 +292,7 @@ def inventory(path, text):
     source = Source(text)
     counts, imports = module_bindings(tree)
     receivers = route_receivers(tree, counts, imports)
-    artifacts, findings, test_classes = [], [], []
+    artifacts, findings, test_classes, assertions = [], [], [], []
     filename = path.rsplit("/", 1)[-1]
     is_test_file = filename.startswith("test_") or filename.endswith("_test.py")
 
@@ -311,6 +336,10 @@ def inventory(path, text):
                 else "python-function"
             )
             add(node, kind, node.name)
+            if kind == "python-test":
+                sites = assertion_sites(node, source)
+                if sites:
+                    assertions.append([source.span(node)[0], sites])
             continue
         for decorator, route in matched:
             add(node, "fastapi-route", node.name, decorator, route)
@@ -331,7 +360,8 @@ def inventory(path, text):
                 and literal(statement.value)
             ):
                 findings.append(["sample-literal-response", *source.span(statement)])
-    if len(artifacts) + len(findings) + len(source.signals) > MAX_RECORDS:
+    record_count = len(artifacts) + len(findings) + len(source.signals)
+    if record_count + sum(len(sites) for _, sites in assertions) > MAX_RECORDS:
         raise ParseLimit
     return {
         "artifacts": artifacts,
@@ -340,6 +370,7 @@ def inventory(path, text):
         "outside": unsupported,
         "test_file": is_test_file,
         "test_classes": test_classes,
+        "assertions": assertions,
     }
 
 
