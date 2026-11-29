@@ -26,7 +26,7 @@ from .domain import RevisionRef
 from .git_snapshot import GitRejection, SnapshotLocation
 from .specification import CRITERION_ID, REQUIREMENT_ID
 
-ANALYZER_VERSION = "sg-05d-v2"
+ANALYZER_VERSION = "sg-05d-v3"
 MAX_FILE_BYTES = 2 * 1024**2
 MAX_PATH_BYTES = 4096
 MAX_SOURCE_FILES = 20_000
@@ -123,6 +123,7 @@ class Artifact:
     span: SourceSpan
     route_method: str | None = None
     route_path: str | None = field(default=None, repr=False)
+    test_only: bool = False
 
 
 @dataclass(frozen=True)
@@ -374,6 +375,21 @@ def _artifact_for(span, artifacts, file):
         yield start, end, target, artifacts[active[0][3]] if active else file
 
 
+def _inherit_test_provenance(declarations):
+    """Preserve test ownership for declarations enclosed by recognized tests."""
+    test_spans = iter([item.span for item in declarations if item.test_only])
+    next_test = next(test_spans, None)
+    test_end = -1
+    for index, artifact in enumerate(declarations):
+        while (
+            next_test is not None and next_test.start_byte <= artifact.span.start_byte
+        ):
+            test_end = max(test_end, next_test.end_byte)
+            next_test = next(test_spans, None)
+        if not artifact.test_only and artifact.span.end_byte <= test_end:
+            declarations[index] = replace(artifact, test_only=True)
+
+
 def _analyze_file(path, location, raw, data, targets, identity, room):
     lines = array("I", [0])
     lines.extend(match.end() for match in re.finditer(rb"\r\n|\r|\n", raw))
@@ -383,15 +399,19 @@ def _analyze_file(path, location, raw, data, targets, identity, room):
         line = bisect_right(lines, start)
         return SourceSpan(location, start, end, line, start - lines[line - 1] + 1)
 
-    file_kind = "test-file" if data["test_file"] else "source-file"
+    is_test_file = data["test_file"]
+    file_kind = "test-file" if is_test_file else "source-file"
     file = Artifact(
         identity("artifact", path, file_kind),
         file_kind,
         path,
         span(bom, len(raw)),
+        test_only=is_test_file,
     )
+    test_classes = {tuple(bounds) for bounds in data.get("test_classes", ())}
     declarations = {}
     for kind, name, method, route, start, end in data["artifacts"]:
+        is_test_class = kind == "python-class" and (start, end) in test_classes
         start, end = start + bom, end + bom
         artifact_id = identity("artifact", path, kind, start, end, method, name)
         declarations[artifact_id] = Artifact(
@@ -401,6 +421,7 @@ def _analyze_file(path, location, raw, data, targets, identity, room):
             span(start, end),
             method,
             route,
+            test_only=is_test_file or kind in TEST_KINDS or is_test_class,
         )
     declarations = sorted(
         declarations.values(),
@@ -412,6 +433,7 @@ def _analyze_file(path, location, raw, data, targets, identity, room):
             item.id,
         ),
     )
+    _inherit_test_provenance(declarations)
     findings = tuple(
         GhostFinding(
             identity("ghost", path, rule, start + bom, end + bom),
@@ -651,9 +673,6 @@ def implementation_gaps(report, links=()):
     links = tuple(links)
     targets = set(report._targets)
     artifacts = set(report.artifacts)
-    test_paths = {
-        item.span.source.path for item in report.artifacts if item.kind == "test-file"
-    }
     decisions = Counter(link.id for link in links)
     linked = set()
     for link in links:
@@ -669,10 +688,7 @@ def implementation_gaps(report, links=()):
             if link.provenance != "reviewer-confirmed":
                 raise ValueError("Confirmed links require reviewer provenance")
             _reviewer_details(link.reviewer, link.rationale)
-            if (
-                link.artifact.kind not in TEST_KINDS
-                and link.artifact.span.source.path not in test_paths
-            ):
+            if not link.artifact.test_only:
                 linked.add(link.target.object_id.split("-AC", 1)[0])
     state = "unlinked" if report.coverage == "supported" else "scope-incomplete"
     return tuple(

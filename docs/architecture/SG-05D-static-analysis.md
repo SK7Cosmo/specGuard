@@ -15,6 +15,8 @@ Artifacts, links and findings are ordered by path and byte location. Stable IDs 
 
 Analyzer version `sg-05d-v2` associates references inside a multiply decorated FastAPI function with its shared function declaration. The endpoint artifacts retain their own decorator locations. Explicit direct or aliased imports of `unittest.TestCase` identify class test methods alongside conventional file and class names.
 
+Analyzer version `sg-05d-v3` records test provenance on existing artifacts. A recognized test class keeps its `python-class` kind. A declaration wholly enclosed by a recognized test inherits test provenance while retaining its own kind and source span. Exact-ID and manual links to those artifacts can be confirmed and retain reviewer attribution. Confirmed test links leave implementation gaps open. File-level classification continues to use the existing filename conventions, so a mixed source file can still supply implementation links through its production declarations.
+
 The TypeScript compiler still supplies the inventory AST and source offsets. Before emitting records for JavaScript input, the bounded worker validates the same pinned text with the locked Babel parser. The validation enables JSX for `.js` and `.jsx`, uses module grammar for `.mjs` and CommonJS grammar for `.cjs`, and checks ordinary JS and JSX without loading checkout configuration. Syntax rejection emits a path notice. This parser shares the worker's time and memory budgets and has a file-read allowance for its installed entry point. [Babel parser options](https://babeljs.io/docs/babel-parser).
 
 ## Recognition limits

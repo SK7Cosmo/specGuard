@@ -438,6 +438,175 @@ class StaticAnalysisTests(unittest.TestCase):
             {"SG-R008", "SG-R009", "SG-R012"},
         )
 
+    def test_explicit_unittest_class_links_leave_implementation_gaps_open(self):
+        baseline = self.pin(
+            {
+                "checks.py": b'''from unittest import TestCase
+import unittest as unit
+from unittest import TestCase as BaseCase
+
+class ApiChecks(TestCase):
+    """SG-R008"""
+    def test_health(self):
+        """SG-R009"""
+
+class AliasChecks(unit.TestCase):
+    """SG-R012"""
+
+class ImportedAliasChecks(BaseCase):
+    """SG-R009-AC01"""
+
+class Service:
+    """SG-R008"""
+''',
+            }
+        )
+        report = self.analyze(baseline)
+        by_owner = {
+            candidate.artifact.name: candidate for candidate in report.candidates
+        }
+        self.assertEqual(
+            {name: link.target.object_id for name, link in by_owner.items()},
+            {
+                "ApiChecks": "SG-R008",
+                "ApiChecks.test_health": "SG-R009",
+                "AliasChecks": "SG-R012",
+                "ImportedAliasChecks": "SG-R009-AC01",
+                "Service": "SG-R008",
+            },
+        )
+        decisions = {
+            name: review_candidate(
+                report,
+                candidate.id,
+                "confirmed",
+                reviewer="operator",
+                rationale="Inspected",
+            )
+            for name, candidate in by_owner.items()
+        }
+        for name, decision in decisions.items():
+            with self.subTest(owner=name):
+                self.assertEqual(
+                    (decision.state, decision.reviewer), ("confirmed", "operator")
+                )
+                gaps = {
+                    gap.requirement.object_id
+                    for gap in implementation_gaps(report, (decision,))
+                }
+                self.assertEqual(
+                    gaps,
+                    {"SG-R009", "SG-R012"}
+                    if name == "Service"
+                    else {"SG-R008", "SG-R009", "SG-R012"},
+                )
+                span = decision.signal_span
+                self.assertEqual(span.source, baseline.snapshot.location("checks.py"))
+                raw = baseline.snapshot.read("checks.py")
+                self.assertEqual(
+                    raw[span.start_byte : span.end_byte],
+                    decision.target.object_id.encode(),
+                )
+                self.assertEqual(decision.artifact.test_only, name != "Service")
+                self.assertEqual(
+                    decision.artifact.kind,
+                    "python-test"
+                    if name == "ApiChecks.test_health"
+                    else "python-class",
+                )
+        self.assertTrue(
+            any(
+                a.kind == "source-file" and a.name == "checks.py"
+                for a in report.artifacts
+            )
+        )
+        self.assertEqual(report, self.analyze(baseline))
+
+    def test_test_class_manual_link_and_conventional_test_file(self):
+        baseline = self.pin(
+            {
+                "checks.py": b"from unittest import TestCase\nclass ManualChecks(TestCase): pass\n",
+                "test_api.py": b'''class TestApi:
+    """SG-R008"""
+    def test_health(self):
+        """SG-R009"""
+''',
+            }
+        )
+        report = self.analyze(baseline)
+        manual = manual_link(
+            report,
+            baseline.requirement_ref("SG-R012"),
+            next(
+                artifact
+                for artifact in report.artifacts
+                if artifact.name == "ManualChecks"
+            ),
+            reviewer="operator",
+            rationale="Inspected test class",
+        )
+        self.assertEqual(
+            {
+                gap.requirement.object_id
+                for gap in implementation_gaps(report, (manual,))
+            },
+            {"SG-R008", "SG-R009", "SG-R012"},
+        )
+        self.assertEqual(
+            [link.artifact.name for link in report.candidates],
+            ["TestApi", "TestApi.test_health"],
+        )
+        for link in report.candidates:
+            confirmed = review_candidate(
+                report,
+                link.id,
+                "confirmed",
+                reviewer="operator",
+                rationale="Inspected test",
+            )
+            self.assertEqual(len(implementation_gaps(report, (confirmed,))), 3)
+
+    @unittest.skipUnless(
+        NODE and TYPESCRIPT.is_file(), "locked local TypeScript compiler required"
+    )
+    def test_typescript_artifact_inside_recognized_test_preserves_test_provenance(self):
+        baseline = self.pin(
+            {
+                "screen.tsx": b"""import { test } from "vitest";
+test("SG-R008", () => {
+  function TestPanel() { return <button>SG-R009</button>; }
+  return <TestPanel />;
+});
+export function Panel() { return <button>SG-R009</button>; }
+"""
+            }
+        )
+        report = self.analyze(baseline, node=NODE)
+        self.assertEqual(
+            [(c.artifact.name, c.target.object_id) for c in report.candidates],
+            [("SG-R008", "SG-R008"), ("TestPanel", "SG-R009"), ("Panel", "SG-R009")],
+        )
+        for link in report.candidates:
+            with self.subTest(owner=link.artifact.name):
+                confirmed = review_candidate(
+                    report,
+                    link.id,
+                    "confirmed",
+                    reviewer="operator",
+                    rationale="Inspected",
+                )
+                gaps = {
+                    gap.requirement.object_id
+                    for gap in implementation_gaps(report, (confirmed,))
+                }
+                self.assertEqual(
+                    gaps,
+                    {"SG-R008", "SG-R012"}
+                    if link.artifact.name == "Panel"
+                    else {"SG-R008", "SG-R009", "SG-R012"},
+                )
+                self.assertEqual(link.artifact.test_only, link.artifact.name != "Panel")
+
     def test_snapshot_identity_locations_and_deterministic_repeat(self):
         first = self.pin({"app.py": PYTHON})
         result = self.analyze(first)

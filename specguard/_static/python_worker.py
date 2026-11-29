@@ -267,11 +267,11 @@ def inventory(path, text):
     source = Source(text)
     counts, imports = module_bindings(tree)
     receivers = route_receivers(tree, counts, imports)
-    artifacts, findings = [], []
+    artifacts, findings, test_classes = [], [], []
     filename = path.rsplit("/", 1)[-1]
     is_test_file = filename.startswith("test_") or filename.endswith("_test.py")
 
-    def add(node, kind, name, decorator=None, route=None):
+    def add(node, kind, name, decorator=None, route=None, *, test_class=False):
         start, end = source.span(node)
         if decorator is not None:
             start = source.span(decorator)[0] - 1
@@ -281,14 +281,17 @@ def inventory(path, text):
         ):
             raise ParseLimit
         artifacts.append([kind, name, method, pattern, start, end])
+        if test_class:
+            test_classes.append([start, end])
 
     for node in tree.body:
         if isinstance(node, ast.ClassDef):
-            add(node, "python-class", node.name)
-            if (is_test_file and node.name.startswith("Test")) or any(
+            is_test_class = (is_test_file and node.name.startswith("Test")) or any(
                 imported_symbol(base, imports, "unittest", {"TestCase"})
                 for base in node.bases
-            ):
+            )
+            add(node, "python-class", node.name, test_class=is_test_class)
+            if is_test_class:
                 for method in node.body:
                     if isinstance(method, FUNCTIONS) and method.name.startswith(
                         "test_"
@@ -336,6 +339,7 @@ def inventory(path, text):
         "signals": source.signals,
         "outside": unsupported,
         "test_file": is_test_file,
+        "test_classes": test_classes,
     }
 
 
