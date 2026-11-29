@@ -791,6 +791,28 @@ def generate_cases(
     )
 
 
+def _review_revision(
+    parent: RevisionRef,
+    operation: Literal["edit", "approve"],
+    expected: str,
+    reviewer: str,
+    rationale: str,
+) -> RevisionRef:
+    # The counter records lineage depth. Sibling decisions at the same depth
+    # need independent identities, even when they share the same predecessor.
+    canonical = json.dumps(
+        ["sg-05e-review-v1", operation, asdict(parent), expected, reviewer, rationale],
+        ensure_ascii=True,
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("ascii")
+    return replace(
+        parent,
+        object_id=hashlib.sha256(canonical).hexdigest(),
+        revision=parent.revision + 1,
+    )
+
+
 def edit_draft(
     baseline: StagedBaseline,
     draft: DraftCase,
@@ -803,10 +825,13 @@ def edit_draft(
         raise ValueError("A draft case is required")
     _current(baseline, draft.revision, draft.criterion)
     validate_reviewer_details(reviewer, rationale)
+    expected = _outcome(expected, draft.condition)
     return replace(
         draft,
-        revision=replace(draft.revision, revision=draft.revision.revision + 1),
-        expected=_outcome(expected, draft.condition),
+        revision=_review_revision(
+            draft.revision, "edit", expected, reviewer, rationale
+        ),
+        expected=expected,
         reviewer=reviewer,
         rationale=rationale,
         previous=draft,
@@ -821,9 +846,9 @@ def approve_case(
         raise ValueError("A draft case is required")
     _current(baseline, draft.revision, draft.criterion)
     validate_reviewer_details(reviewer, rationale)
-    _outcome(draft.expected, draft.condition)
+    expected = _outcome(draft.expected, draft.condition)
     return ApprovedCase(
-        replace(draft.revision, revision=draft.revision.revision + 1),
+        _review_revision(draft.revision, "approve", expected, reviewer, rationale),
         draft,
         reviewer,
         rationale,

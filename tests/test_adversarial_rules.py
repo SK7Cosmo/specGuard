@@ -843,6 +843,122 @@ class AdversarialRulesTests(unittest.TestCase):
                     generate_cases(staged, (rule,)).diagnostics[0].code, "invalid-trace"
                 )
 
+    def test_review_branches_have_distinct_and_repeatable_references(self):
+        staged = self.baseline
+        report = analyze_staged_snapshot(staged)
+        candidate = report.candidates[0]
+        trace = review_candidate(
+            report,
+            candidate.id,
+            "confirmed",
+            reviewer="Trace reviewer",
+            rationale="Inspected",
+        )
+        rule = confirmed(
+            staged,
+            "review-branches",
+            "SG-R024-AC01",
+            NumericRule(
+                "discount", "integer", "accept", "reject", upper=Bound(100, True)
+            ),
+            (trace,),
+        )
+
+        def generate():
+            return generate_cases(staged, (rule,), analysis=report)
+
+        original = generate()
+        draft, untouched, _ = original.drafts
+
+        def edit(parent, outcome, reviewer="Editor"):
+            return edit_draft(
+                staged,
+                parent,
+                outcome,
+                reviewer=reviewer,
+                rationale="Inspected outcome",
+            )
+
+        def approve(parent, reviewer="Approver", rationale="Confirmed outcome"):
+            return approve_case(staged, parent, reviewer=reviewer, rationale=rationale)
+
+        def link(case):
+            return link_case_test(
+                staged,
+                report,
+                case,
+                trace.artifact.id,
+                reviewer="Mapper",
+                rationale="Inspected test",
+            )
+
+        first = edit(draft, "response A")
+        second = edit(draft, "response B")
+        first_approval, second_approval = approve(first), approve(second)
+        first_link, second_link = link(first_approval), link(second_approval)
+        with self.subTest("sibling edits"):
+            self.assertNotEqual(first.revision, second.revision)
+            self.assertNotEqual(
+                first.revision, edit(draft, first.expected, "Other editor").revision
+            )
+        with self.subTest("sibling approvals"):
+            self.assertNotEqual(first_approval.revision, second_approval.revision)
+            self.assertNotEqual(
+                first_approval.revision, approve(first, "Other approver").revision
+            )
+            self.assertNotEqual(
+                first_approval.revision,
+                approve(first, rationale="Different rationale").revision,
+            )
+        with self.subTest("case-to-test identity"):
+            self.assertNotEqual(first_link, second_link)
+            outcomes = {
+                case.revision: case.expected
+                for case in (first_approval, second_approval)
+            }
+            self.assertEqual(
+                [outcomes[first_link.case], outcomes[second_link.case]],
+                ["response A", "response B"],
+            )
+        with self.subTest("approval and edit of the same predecessor"):
+            self.assertNotEqual(first.revision, approve(draft).revision)
+        with self.subTest("sequential edits with identical new payloads"):
+            first_next, second_next = (
+                edit(first, "response C"),
+                edit(second, "response C"),
+            )
+            self.assertNotEqual(first_next.revision, second_next.revision)
+            self.assertIs(first_next.previous, first)
+            self.assertIs(second_next.previous, second)
+            self.assertIs(first_next.previous.previous, draft)
+            self.assertEqual(first_next.revision.revision, first.revision.revision + 1)
+            self.assertIs(approve(first_next).draft, first_next)
+        with self.subTest("replay, state and provenance"):
+            self.assertEqual(edit(draft, "response A"), first)
+            self.assertEqual(approve(first), first_approval)
+            self.assertEqual(
+                link(approve(edit(generate().drafts[0], "response A"))), first_link
+            )
+            self.assertEqual(generate(), original)
+            self.assertEqual(
+                (draft.state, first.state, first_approval.state, untouched.state),
+                ("draft", "draft", "approved", "draft"),
+            )
+            self.assertEqual(
+                (first.reviewer, first_approval.reviewer), ("Editor", "Approver")
+            )
+            self.assertEqual(
+                (first.criterion, first.requirement, first.rules, first.trace_links),
+                (draft.criterion, draft.requirement, draft.rules, draft.trace_links),
+            )
+            self.assertEqual(first_approval.criterion, draft.criterion)
+            self.assertEqual(first_approval.trace_links, draft.trace_links)
+            for record in (first, first_approval):
+                self.assertEqual(record.revision.audit_id, draft.revision.audit_id)
+                self.assertEqual(
+                    record.revision.baseline_id, draft.revision.baseline_id
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
