@@ -422,12 +422,12 @@ def _verdict(ref, requirement, expected, assessments, notice_ids, clarification)
 
 
 def _case_status(assessments):
-    outcomes = {item.review.observed for item, reason in assessments if reason is None}
-    if len(outcomes) == 1:
-        return next(iter(outcomes))
-    if len(outcomes) > 1:
-        return "conflicting-evidence"
     reasons = {reason for _, reason in assessments}
+    outcomes = {item.review.observed for item, reason in assessments if reason is None}
+    if len(outcomes) > 1 or "conflicting-assertion-reviews" in reasons:
+        return "conflicting-evidence"
+    if outcomes:
+        return next(iter(outcomes))
     if reasons == {"test-skipped"}:
         return "skipped"
     if reasons == {"test-error"}:

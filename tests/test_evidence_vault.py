@@ -733,6 +733,181 @@ class VaultTests(unittest.TestCase):
         self.assertEqual(row["verdict"], "unresolved")
         self.assertIn("conflicting-assertion-reviews", row["reason_codes"])
 
+    def approved_review_context(self):
+        cases, links = [], []
+        for key, criterion_id, expected in (
+            ("first", FIELD, EXPECTED),
+            ("sibling", FIELD, EXPECTED),
+            ("other", NOTICE, "Expose coverage diagnostics."),
+        ):
+            criterion = self.baseline.criterion_ref(criterion_id)
+            rule = ConfirmedRule(
+                RevisionRef("fixture-audit", self.baseline.id, key, 1),
+                criterion,
+                DocumentedFailure("missing field", "empty export", expected),
+                "Rule reviewer",
+                "Confirmed case expectation",
+            )
+            draft = generate_cases(self.baseline, (rule,)).drafts[0]
+            case = approve_case(
+                self.baseline, draft, reviewer="Case reviewer", rationale=key
+            )
+            cases.append(case)
+            links.append(
+                link_case_test(
+                    self.baseline,
+                    self.context.analysis,
+                    case,
+                    self.test.id,
+                    reviewer="Link reviewer",
+                    rationale="Exact indexed test",
+                )
+            )
+        return replace(self.context, cases=tuple(cases), case_links=tuple(links))
+
+    def test_approved_case_assertion_review_conflict_precedes_outcome(self):
+        context = self.approved_review_context()
+        case = context.cases[0].revision
+        conflict = "conflicting-assertion-reviews"
+        for outcome, contradictory, expected in (
+            ("passed", True, "conflicting-evidence"),
+            ("failed", True, "conflicting-evidence"),
+            (None, True, "conflicting-evidence"),
+            ("passed", False, "passed"),
+            ("failed", False, "failed"),
+        ):
+            forward = None
+            for reverse in (False, True):
+                with self.subTest(
+                    outcome=outcome, contradictory=contradictory, reverse=reverse
+                ):
+                    store = EvidenceStore()
+                    vault = ControlledEvidenceVault("fixture-audit", store)
+                    inputs = [("reviewed", "passed" if contradictory else outcome)]
+                    if outcome and contradictory:
+                        inputs.append(("independent", outcome))
+                    imports = {
+                        key: vault.import_report(
+                            self.baseline,
+                            report(("test_export", status)),
+                            key=key,
+                            source=key,
+                            acquired_at=WHEN,
+                        )
+                        for key, status in (reversed(inputs) if reverse else inputs)
+                    }
+                    review = self.reviewed(
+                        imports["reviewed"], case=case, observed=inputs[0][1]
+                    )
+                    second = replace(
+                        review,
+                        reviewer="Second reviewer",
+                        relevance="irrelevant" if contradictory else "relevant",
+                        rationale="Second review of the exact assertion",
+                    )
+                    reviews = [review, second]
+                    if "independent" in imports:
+                        reviews.append(
+                            self.reviewed(
+                                imports["independent"], case=case, observed=outcome
+                            )
+                        )
+                    ids = {
+                        vault.record_review(context, row)
+                        for row in (reversed(reviews) if reverse else reviews)
+                    }
+                    reopened = ControlledEvidenceVault("fixture-audit", store)
+                    view = reopened.reopen(context)
+                    row = next(
+                        row
+                        for row in view["cases"]
+                        if row["case"]["object_id"] == case.object_id
+                    )
+                    self.assertEqual(row["status"], expected)
+                    self.assertEqual(set(row["review_ids"]), ids)
+                    self.assertEqual(
+                        view["criteria"][0]["verdict"],
+                        (
+                            "unresolved"
+                            if contradictory
+                            else "verified"
+                            if outcome == "passed"
+                            else "failed"
+                        ),
+                    )
+                    self.assertEqual(
+                        conflict in view["criteria"][0]["reason_codes"], contradictory
+                    )
+                    flagged = [
+                        a
+                        for a in view["assessments"]
+                        if a["current_exclusion"] == conflict
+                    ]
+                    self.assertEqual(len(flagged), 2 if contradictory else 0)
+                    for assessment in flagged:
+                        self.assertEqual(
+                            assessment["review"]["report_id"], imports["reviewed"].id
+                        )
+                        self.assertEqual(assessment["case_link"]["case"], row["case"])
+                    if contradictory:
+                        self.assertIn(
+                            second.rationale,
+                            {a["review"]["rationale"] for a in flagged},
+                        )
+                    exported = reopened.export_json(context)
+                    self.assertEqual(json.loads(exported), view)
+                    if reverse:
+                        self.assertEqual(exported, forward)
+                    else:
+                        forward = exported
+
+    def test_approved_case_conflict_is_scoped_and_rechecks_applicability(self):
+        context = self.approved_review_context()
+        first, sibling, other = context.cases
+        disputed = self.import_(
+            "disputed", report(("test_export", "passed"), ("test_unrelated", "skipped"))
+        )
+        clean = self.import_("clean", report(("test_export", "passed")))
+        review = self.reviewed(disputed, case=first.revision, observed="passed")
+        self.vault.record_review(context, review)
+        self.vault.record_review(
+            context,
+            replace(review, relevance="irrelevant", rationale="Disputed mapping"),
+        )
+        for case in context.cases:
+            self.vault.record_review(
+                context,
+                replace(
+                    self.reviewed(clean, case=case.revision, observed="passed"),
+                    criterion=case.criterion,
+                    expected=case.expected,
+                ),
+            )
+
+        def statuses(ctx):
+            return {
+                row["case"]["object_id"]: row["status"]
+                for row in self.vault.reopen(ctx)["cases"]
+            }
+
+        self.assertEqual(
+            statuses(context),
+            {
+                first.revision.object_id: "conflicting-evidence",
+                sibling.revision.object_id: "passed",
+                other.revision.object_id: "passed",
+            },
+        )
+        stale = replace(context, case_links=context.case_links[1:])
+        self.assertEqual(
+            statuses(stale)[first.revision.object_id], "no-admissible-result"
+        )
+        self.assertIn("stale-case-association", self.criterion(stale)["reason_codes"])
+        self.store.tamper.add(disputed.artifact_digest)
+        self.assertEqual(statuses(context)[first.revision.object_id], "passed")
+        self.assertIn("altered-artifact", self.criterion(context)["reason_codes"])
+        self.assertEqual(self.criterion(context)["verdict"], "verified")
+
 
 if __name__ == "__main__":
     unittest.main()
