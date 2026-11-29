@@ -121,7 +121,8 @@ class Capture:
         self.requests = []
         self.response = response if response is not None else reply(proposal())
 
-    def start(self, request):
+    def start(self, request, authorize):
+        authorize()
         self.requests.append(request)
         return self.receive
 

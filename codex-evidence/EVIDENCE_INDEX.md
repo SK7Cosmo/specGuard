@@ -33,6 +33,8 @@ The [SG-05F native PR remediation](implement/SG-05F-native-pr-remediation.md) re
 
 The [SG-05G BUILD evidence](implement/SG-05G.md) records the exact payload and endpoint oracles, consent and response race checks, inferred-only proposals, and static export privacy verification. The developer confirmed GPT-6.2 Sol / High. D01, D04, D08, D10 and D11 remain OPEN.
 
+The [SG-05G Groq follow-up](implement/SG-05G-groq.md) records the earlier offline provider checkpoint, independently specified Groq wire bytes, HTTPX mock-boundary checks, and separate requirements for controlled receivers and a provider smoke test. It preserves the original implementation evidence and open gates.
+
 Codex development usage is recorded in [models/MODEL_USAGE.csv](models/MODEL_USAGE.csv). The generated aggregate is [models/MODEL_REPORT.md](models/MODEL_REPORT.md). SG-03B and SG-03C each have separate developer-confirmed planning and execution records. SG-03 is reconciled in a retrospective row; unrecovered fields remain unavailable. SG-03D records the developer-confirmed Luna / High / Default metadata. SG-04A has separate draft and documentation-closure execution records; session IDs and unobserved measurements remain unavailable. Runtime LLM usage is outside this tracking dataset.
 
 SG-04C records developer-confirmed GPT-6.2 Sol / High, current input fingerprints, a 68-criterion independent assessment, reproduced synthetic results and concrete counterexamples. Its [review record](review/SG-04C.md) distinguishes observations from proposed verification and retains unavailable measurements as N/A. SG-04D records developer-confirmed GPT-6 Luna / High and its own execution/check evidence in the design closure report; session and usage measurements remain N/A when unobserved.
