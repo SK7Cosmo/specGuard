@@ -26,7 +26,7 @@ from .domain import RevisionRef
 from .git_snapshot import GitRejection, SnapshotLocation
 from .specification import CRITERION_ID, REQUIREMENT_ID
 
-ANALYZER_VERSION = "sg-05d-v1"
+ANALYZER_VERSION = "sg-05d-v2"
 MAX_FILE_BYTES = 2 * 1024**2
 MAX_PATH_BYTES = 4096
 MAX_SOURCE_FILES = 20_000
@@ -41,6 +41,7 @@ MAX_AUDIT_RECORDS = 100_000
 MAX_WORKER_MEMORY = 1024**3
 WORKERS = Path(__file__).resolve().with_name("_static")
 TS_COMPILER = WORKERS / "node_modules/typescript/lib/typescript.js"
+JS_PARSER = WORKERS / "node_modules/@babel/parser/lib/index.js"
 JS_EXTENSIONS = {".ts", ".tsx", ".js", ".jsx", ".mts", ".cts", ".mjs", ".cjs"}
 METADATA_NAMES = {
     ".gitignore",
@@ -296,6 +297,7 @@ def _command(language, node):
         or (os.name == "nt" and node.suffix.lower() != ".exe")
         or not node.is_file()
         or not TS_COMPILER.is_file()
+        or not JS_PARSER.is_file()
     ):
         return None
     worker = WORKERS / "typescript_worker.cjs"
@@ -305,8 +307,10 @@ def _command(language, node):
         "--max-old-space-size=768",
         f"--allow-fs-read={worker}",
         f"--allow-fs-read={TS_COMPILER}",
+        f"--allow-fs-read={JS_PARSER}",
         str(worker),
         str(TS_COMPILER),
+        str(JS_PARSER),
     ]
 
 

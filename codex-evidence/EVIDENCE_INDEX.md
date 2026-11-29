@@ -15,6 +15,10 @@ This index maps lifecycle stages to their evidence locations. Add links to concr
 
 ## Model tracking
 
+The [SG-05D static analysis review](review/SG-05D.md) records seven reproduced findings at `e038d2d`, the separate GPT-6.2 Astra review execution, and the decision to require remediation before merge. The [review oracles](review/sg05d_cases.py) use disposable pinned fixtures.
+
+The [SG-05D remediation record](implement/SG-05D-remediation.md) records passing reproductions for all seven findings and both prior-state controls. A separate GPT-6.2 Sol / High execution records the remediation under the existing SG-05D session. The applicable capability gates remain open.
+
 Codex development usage is recorded in [models/MODEL_USAGE.csv](models/MODEL_USAGE.csv). The generated aggregate is [models/MODEL_REPORT.md](models/MODEL_REPORT.md). SG-03B and SG-03C each have separate developer-confirmed planning and execution records. SG-03 is reconciled in a retrospective row; unrecovered fields remain unavailable. SG-03D records the developer-confirmed Luna / High / Default metadata. SG-04A has separate draft and documentation-closure execution records; session IDs and unobserved measurements remain unavailable. Runtime LLM usage is outside this tracking dataset.
 
 SG-04C records developer-confirmed GPT-6.2 Sol / High, current input fingerprints, a 68-criterion independent assessment, reproduced synthetic results and concrete counterexamples. Its [review record](review/SG-04C.md) distinguishes observations from proposed verification and retains unavailable measurements as N/A. SG-04D records developer-confirmed GPT-6 Luna / High and its own execution/check evidence in the design closure report; session and usage measurements remain N/A when unobserved.

@@ -693,3 +693,125 @@ class StaticAnalysisTests(unittest.TestCase):
             analyze_staged_snapshot(deep, node=Path(NODE)),
             AnalysisRejection("parser-resource-limit", "deep.ts"),
         )
+
+    @unittest.skipUnless(
+        NODE and TYPESCRIPT.is_file(), "locked local TypeScript compiler required"
+    )
+    def test_javascript_grammar_modes_keep_valid_pinned_artifacts(self):
+        baseline = self.pin(
+            {
+                "babel.config.js": b'throw new Error("audited config must not run");',
+                "bad.jsx": b"export function Screen(props: Props) { return <>SG-R008</>; }",
+                "bad.mjs": b'return "SG-R008";',
+                "bad.cjs": b'export const label = "SG-R008";',
+                "bindings.js": b'const x = "SG-R008"; const x = 1;',
+                "good.cjs": b'return "SG-R008";',
+                "good.mjs": b'export const label = "SG-R008";',
+                "pages/screen.jsx": b"export default function Screen() { return <>SG-R008</>; }",
+                "typed.ts": b'export function greet(name: string) { return "SG-R008"; }',
+            }
+        )
+        report = self.analyze(baseline, node=NODE)
+        self.assertEqual(report.coverage, "partial")
+        self.assertEqual(
+            [(n.path, n.reason) for n in report.notices],
+            [
+                (path, "malformed-syntax")
+                for path in ("bad.cjs", "bad.jsx", "bad.mjs", "bindings.js")
+            ],
+        )
+        self.assertEqual(
+            [c.signal_span.source.path for c in report.candidates],
+            ["good.cjs", "good.mjs", "pages/screen.jsx", "typed.ts"],
+        )
+        self.assertIn(
+            ("react-component", "Screen"), {(a.kind, a.name) for a in report.artifacts}
+        )
+
+    @unittest.skipUnless(
+        NODE and TYPESCRIPT.is_file(), "locked local TypeScript compiler required"
+    )
+    def test_commonjs_framework_notice_requires_unshadowed_literal_call(self):
+        baseline = self.pin(
+            {
+                "express.cjs": b'const express = require("express");',
+                "shadowed.cjs": (
+                    b'function read(require) { return require("express"); }\n'
+                    b'{ const require = String; require("koa"); }'
+                ),
+                "mentioned.cjs": b"""const literal = 'require("express")'; // require("koa")""",
+                "supported.cjs": b'const React = require("react");',
+            }
+        )
+        report = self.analyze(baseline, node=NODE)
+        self.assertEqual(report.coverage, "partial")
+        self.assertEqual(
+            [(n.path, n.reason) for n in report.notices],
+            [("express.cjs", "unsupported-framework")],
+        )
+        self.assertEqual(
+            {a.span.source.path for a in report.artifacts},
+            {"shadowed.cjs", "mentioned.cjs", "supported.cjs"},
+        )
+
+    @unittest.skipUnless(
+        NODE and TYPESCRIPT.is_file(), "locked local TypeScript compiler required"
+    )
+    def test_handler_binding_writes_and_shadowing(self):
+        baseline = self.pin(
+            {
+                "handlers.tsx": b"""function readOnly() {}
+const reference = { readOnly };
+readOnly.label = "metadata";
+function localScope(readOnly) { readOnly = replacement; }
+function reassigned() {}
+reassigned = replacement;
+function destructured() {}
+({ callback: destructured = readOnly } = data);
+function iterated() {}
+for (iterated of callbacks) {}
+function updated() {}
+updated++;
+function lowerCase() { return <>ordinary helper</>; }
+export function Panel() {
+  return <><button onClick={(readOnly)} /><button onClick={reassigned} />
+    <button onClick={destructured} /><button onClick={iterated} />
+    <button onClick={updated} /></>;
+}
+""",
+            }
+        )
+        report = self.analyze(baseline, node=NODE)
+        self.assertEqual(
+            [(f.rule, f.span.line) for f in report.findings],
+            [("react-empty-handler", 1)],
+        )
+        self.assertEqual(
+            [a.name for a in report.artifacts if a.kind == "react-component"], ["Panel"]
+        )
+
+    def test_explicit_testcase_aliases_ignore_unrelated_bases(self):
+        baseline = self.pin(
+            {
+                "checks.py": b"""import unittest as ut
+from unittest import TestCase as Base
+from other import TestCase
+class ModuleCase(ut.TestCase):
+    def test_module(self): pass
+class AliasCase(Base):
+    def test_alias(self): pass
+class ForeignCase(TestCase):
+    def test_foreign(self): pass
+""",
+                "test_pytest.py": b"class TestNaming:\n    def test_legacy(self): pass\n",
+            }
+        )
+        report = self.analyze(baseline)
+        self.assertEqual(
+            [a.name for a in report.artifacts if a.kind == "python-test"],
+            [
+                "ModuleCase.test_module",
+                "AliasCase.test_alias",
+                "TestNaming.test_legacy",
+            ],
+        )

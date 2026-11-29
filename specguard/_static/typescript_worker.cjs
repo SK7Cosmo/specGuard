@@ -2,6 +2,7 @@
 
 const readline = require("node:readline");
 const ts = require(process.argv[2]);
+const { parse: parseJavaScript } = require(process.argv[3]);
 if (ts.version !== "5.9.3") process.exit(2);
 
 const MAX_NODES = 100_000;
@@ -12,6 +13,10 @@ const kinds = { ".ts": ts.ScriptKind.TS, ".tsx": ts.ScriptKind.TSX,
   ".js": ts.ScriptKind.JS, ".jsx": ts.ScriptKind.JSX,
   ".mts": ts.ScriptKind.TS, ".cts": ts.ScriptKind.TS,
   ".mjs": ts.ScriptKind.JS, ".cjs": ts.ScriptKind.JS };
+const javascriptModes = new Map([
+  [".js", "unambiguous"], [".jsx", "unambiguous"],
+  [".mjs", "module"], [".cjs", "commonjs"],
+]);
 const methods = new Set(["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]);
 const controls = new Set(["button", "input", "select", "textarea", "form", "a", "option", "label", "summary"]);
 const events = new Set(["onClick", "onDoubleClick", "onChange", "onInput", "onSubmit", "onReset",
@@ -73,6 +78,28 @@ function lexicalScope(node, functionScoped = false) {
   return node;
 }
 
+function forEachWriteTarget(target, visit) {
+  if (ts.isIdentifier(target)) {
+    visit(target);
+  } else if (ts.isParenthesizedExpression(target) || ts.isNonNullExpression(target)
+      || ts.isAsExpression(target) || ts.isTypeAssertionExpression(target)) {
+    forEachWriteTarget(target.expression, visit);
+  } else if (ts.isArrayLiteralExpression(target)) {
+    for (const element of target.elements) forEachWriteTarget(element, visit);
+  } else if (ts.isObjectLiteralExpression(target)) {
+    for (const property of target.properties) {
+      if (ts.isPropertyAssignment(property)) forEachWriteTarget(property.initializer, visit);
+      if (ts.isShorthandPropertyAssignment(property)) visit(property.name);
+      if (ts.isSpreadAssignment(property)) forEachWriteTarget(property.expression, visit);
+    }
+  } else if (ts.isSpreadElement(target)) {
+    forEachWriteTarget(target.expression, visit);
+  } else if (ts.isAssignmentExpression(target, true)) {
+    // A destructuring default only writes its left-hand target.
+    forEachWriteTarget(target.left, visit);
+  }
+}
+
 function localBindings(nodes) {
   const scopes = new Map();
   function bind(scope, name, declaration, value, mutable = false) {
@@ -112,15 +139,22 @@ function localBindings(nodes) {
     }
     return undefined;
   }
-  // A function declaration can be reassigned. Its name is usable only where
-  // every visible reference is a JSX binding or the declaration itself.
+  function invalidate(target) {
+    const binding = resolve(target, target.text);
+    if (binding) binding.value = undefined;
+  }
+  // A write anywhere in the binding's scope precludes a static handler
+  // inference. Reads, property assignments and writes to other bindings do not.
   for (const node of nodes) {
-    if (!ts.isIdentifier(node)) continue;
-    const binding = resolve(node.parent, node.text);
-    if (!binding?.mutable || node === binding.declaration.name) continue;
-    if (ts.isJsxExpression(node.parent) && ts.isJsxAttribute(node.parent.parent)) continue;
-    if (ts.isExportAssignment(node.parent)) continue;
-    binding.value = undefined;
+    if (ts.isAssignmentExpression(node)) {
+      forEachWriteTarget(node.left, invalidate);
+    } else if ((ts.isPrefixUnaryExpression(node) || ts.isPostfixUnaryExpression(node))
+        && (node.operator === ts.SyntaxKind.PlusPlusToken || node.operator === ts.SyntaxKind.MinusMinusToken)) {
+      forEachWriteTarget(node.operand, invalidate);
+    } else if ((ts.isForInStatement(node) || ts.isForOfStatement(node))
+        && !ts.isVariableDeclarationList(node.initializer)) {
+      forEachWriteTarget(node.initializer, invalidate);
+    }
   }
   return resolve;
 }
@@ -177,11 +211,28 @@ function syntaxSignals(nodes, source, text) {
   return { signals: [...signals.values()], markers };
 }
 
+function validJavaScript(extension, text) {
+  const sourceType = javascriptModes.get(extension);
+  if (!sourceType) return true;
+  try {
+    parseJavaScript(text, {
+      sourceType,
+      plugins: extension === ".js" || extension === ".jsx" ? ["jsx"] : [],
+      attachComment: false,
+    });
+    return true;
+  } catch (error) {
+    if (error instanceof SyntaxError) return false;
+    throw error;
+  }
+}
+
 function inventory(path, text) {
   const extension = path.slice(path.lastIndexOf(".")).toLowerCase();
   const source = ts.createSourceFile("snapshot" + extension, text, ts.ScriptTarget.Latest, true, kinds[extension]);
   if (source.parseDiagnostics.length) return { notice: "malformed-syntax" };
   const nodes = syntaxNodes(source);
+  if (!validJavaScript(extension, text)) return { notice: "malformed-syntax" };
   const resolve = localBindings(nodes);
   const { signals, markers } = syntaxSignals(nodes, source, text);
   const artifacts = [];
@@ -201,8 +252,18 @@ function inventory(path, text) {
   const isTestFile = /(?:^|\/)(?:__tests__|tests)\/|\.(?:test|spec)\.[^.]+$/.test(path);
   const packageOf = (node) => node?.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier)
     ? node.moduleSpecifier.text : "";
-  const outside = source.statements.some((node) =>
-    (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && otherFrameworks.has(packageOf(node)));
+  const hasUnsupportedImport = (node) => {
+    if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) {
+      return otherFrameworks.has(packageOf(node));
+    }
+    if (!ts.isCallExpression(node) || node.arguments.length !== 1) return false;
+    const callee = node.expression;
+    const name = node.arguments[0];
+    return ts.isIdentifier(callee) && callee.text === "require"
+      && ts.isStringLiteralLike(name) && otherFrameworks.has(name.text)
+      && !resolve(callee, callee.text);
+  };
+  const outside = nodes.some(hasUnsupportedImport);
 
   for (const node of source.statements) {
     if (ts.isFunctionDeclaration(node)) {
@@ -269,7 +330,7 @@ function inventory(path, text) {
       reactOwners.add(component);
       add(component, "react-component", name?.text ?? "default");
     }
-    if (!ts.isIdentifier(node.tagName) || !controls.has(node.tagName.text)) return;
+    if (ts.isJsxFragment(node) || !ts.isIdentifier(node.tagName) || !controls.has(node.tagName.text)) return;
     // A later attribute or spread can override an earlier explicit handler.
     const used = new Set();
     for (let index = node.attributes.properties.length - 1; index >= 0; index--) {
@@ -316,7 +377,7 @@ function inventory(path, text) {
       || (markers.get(last) ?? []).some(([begin]) => begin >= end && !text.slice(end, begin).trim());
   }
   for (const node of nodes) {
-    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) jsx(node);
+    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node) || ts.isJsxFragment(node)) jsx(node);
     if (ts.isCallExpression(node)) namedTest(node);
     if (ts.isReturnStatement(node) && routes.has(owner(node)) && marked(node) && literal(node.expression)) {
       finding(node, "sample-literal-response");

@@ -103,6 +103,7 @@ class Source:
         if (
             previous is not None
             and previous - self.lines[node.lineno - 2] == node.col_offset
+            and not self.raw[self.lines[node.lineno - 2] : previous].strip()
             and not self.raw[self.lines[node.lineno - 1] : start].strip()
         ):
             return True
@@ -139,8 +140,8 @@ def import_bindings(node):
             )
 
 
-def route_receivers(tree):
-    counts, imports = {}, {}
+def module_bindings(tree):
+    counts = {}
     for node in walk(tree.body, descend_scopes=False):
         names = [name for name, _, _ in import_bindings(node)]
         if isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
@@ -156,34 +157,38 @@ def route_receivers(tree):
             names.append(node.rest)
         for name in names:
             counts[name] = counts.get(name, 0) + 1
-    if "*" in counts:
-        return set()
-    for node in tree.body:
-        for name, module, item in import_bindings(node):
-            if (
-                module == "fastapi"
-                and counts[name] == 1
-                and (item is None or item in FACTORIES)
-            ):
-                imports[name] = item
+    imports = (
+        {
+            name: (module, item)
+            for node in tree.body
+            for name, module, item in import_bindings(node)
+            if counts[name] == 1
+        }
+        if "*" not in counts
+        else {}
+    )
+    return counts, imports
 
-    def factory(node):
-        if isinstance(node, ast.Name):
-            return imports.get(node.id) in FACTORIES
-        return (
-            isinstance(node, ast.Attribute)
-            and isinstance(node.value, ast.Name)
-            and node.value.id in imports
-            and imports[node.value.id] is None
-            and node.attr in FACTORIES
-        )
 
+def imported_symbol(node, imports, module, symbols):
+    if isinstance(node, ast.Name):
+        origin, item = imports.get(node.id, (None, None))
+        return origin == module and item in symbols
+    return (
+        isinstance(node, ast.Attribute)
+        and isinstance(node.value, ast.Name)
+        and imports.get(node.value.id) == (module, None)
+        and node.attr in symbols
+    )
+
+
+def route_receivers(tree, counts, imports):
     return {
         target.id
         for node in tree.body
         if isinstance(node, (ast.Assign, ast.AnnAssign))
         and isinstance(node.value, ast.Call)
-        and factory(node.value.func)
+        and imported_symbol(node.value.func, imports, "fastapi", FACTORIES)
         for target in (node.targets if isinstance(node, ast.Assign) else [node.target])
         if isinstance(target, ast.Name) and counts[target.id] == 1
     }
@@ -260,7 +265,8 @@ def inventory(path, text):
     nodes = walk([tree], bounded=True)
     unsupported = any_framework(nodes)
     source = Source(text)
-    receivers = route_receivers(tree)
+    counts, imports = module_bindings(tree)
+    receivers = route_receivers(tree, counts, imports)
     artifacts, findings = [], []
     filename = path.rsplit("/", 1)[-1]
     is_test_file = filename.startswith("test_") or filename.endswith("_test.py")
@@ -279,7 +285,10 @@ def inventory(path, text):
     for node in tree.body:
         if isinstance(node, ast.ClassDef):
             add(node, "python-class", node.name)
-            if is_test_file and node.name.startswith("Test"):
+            if (is_test_file and node.name.startswith("Test")) or any(
+                imported_symbol(base, imports, "unittest", {"TestCase"})
+                for base in node.bases
+            ):
                 for method in node.body:
                     if isinstance(method, FUNCTIONS) and method.name.startswith(
                         "test_"
@@ -302,6 +311,9 @@ def inventory(path, text):
             continue
         for decorator, route in matched:
             add(node, "fastapi-route", node.name, decorator, route)
+        if len(matched) > 1:
+            # The function body is shared by all of these route artifacts.
+            add(node, "python-function", node.name)
         body = (
             node.body[1:]
             if ast.get_docstring(node, clean=False) is not None
