@@ -3,6 +3,7 @@
 import asyncio
 import unittest
 from contextlib import AsyncExitStack
+from itertools import product
 
 import httpx
 
@@ -238,6 +239,25 @@ class AuthorityTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(response.status_code, 403)
                 self.assertEqual(response.json(), {"error": "access_denied"})
                 self.assertEqual(response.headers["cache-control"], "no-store")
+
+    async def test_runner_routes_remain_gated_with_valid_session(self):
+        self.assertEqual((await self.bootstrap()).status_code, 204)
+        for method, suffix in product(
+            ("GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"),
+            ("/runner-approvals", "/runs", "/runs/recovery"),
+        ):
+            with self.subTest(method=method, suffix=suffix):
+                reply = await self.client.request(
+                    method,
+                    "/api/v1/audits/synthetic" + suffix,
+                    headers={"Origin": self.origin},
+                )
+                self.assertEqual(reply.status_code, 403)
+                if method == "HEAD":
+                    self.assertEqual(reply.content, b"")
+                else:
+                    self.assertEqual(reply.json(), {"error": "access_denied"})
+                self.assertEqual(reply.headers["cache-control"], "no-store")
 
 
 class ConfigTests(unittest.TestCase):

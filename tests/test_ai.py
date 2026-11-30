@@ -312,12 +312,13 @@ class ControlledAITests(unittest.TestCase):
             return self.approve(preview)
 
         with ThreadPoolExecutor(2) as pool:
-            approvals = [pool.submit(approve) for _ in range(2)]
+            pending = [pool.submit(approve) for _ in range(2)]
             start.set()
-            outcomes = [
-                self.ai.dispatch(preview, future.result(5), "same-key").code
-                for future in approvals
-            ]
+            approvals = [future.result(5) for future in pending]
+        outcomes = [
+            self.ai.dispatch(preview, approval, "same-key").code
+            for approval in approvals
+        ]
         self.assertCountEqual(outcomes, ["complete", "consent-required"])
         self.assertEqual(len(self.transport.requests), 1)
 
@@ -328,6 +329,14 @@ class ControlledAITests(unittest.TestCase):
         self.assertEqual(
             self.ai.dispatch(preview, approval, "same-key").code, "operation-conflict"
         )
+        self.assertEqual(len(self.transport.requests), 1)
+
+    def test_new_approval_after_dispatch_reuses_committed_operation(self):
+        preview = self.preview()
+        first = self.ai.dispatch(preview, self.approve(preview), "same-key")
+        later = self.ai.dispatch(preview, self.approve(preview), "same-key")
+        self.assertEqual(first.code, "complete")
+        self.assertIs(later, first)
         self.assertEqual(len(self.transport.requests), 1)
 
     def test_final_expiry_and_inspection_fail_closed_before_capture(self):
