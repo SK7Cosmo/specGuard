@@ -69,3 +69,9 @@ Checked 2026-11-27 against official Vercel documentation:
 - [Vercel CDN cache](https://vercel.com/docs/caching/cdn-cache) states that static files are automatically cached across Vercel's global network for the deployment lifetime.
 
 These sources establish platform behavior only. They do not prove that SpecGuard is compatible, secure, or deployed. No Vercel account, project, environment, credential, or external infrastructure was accessed or configured.
+
+## SG-05I profile separation
+
+`npm run build` produces the existing Local Engineering export in `frontend/out` for the FastAPI loopback app. `npm run build:hosted` produces a separate static export in `frontend/out-hosted`, with stage navigation, capability restrictions and the allowed model metrics. The hosted build entry selects the static profile at build time. Page links use fragments so static navigation does not require a server rewrite or a hosted function.
+
+The third output, `frontend/out-controlled`, is a development fixture. Playwright intercepts its synthetic origin and delegates to in-process Python components. It is excluded from hosted packaging and the production HTTP app denies the fixture route. No fixture audit data ships in the Hosted Demo. The local and hosted build and browser observations are recorded in the [SG-05I BUILD evidence](../../codex-evidence/implement/SG-05I.md).

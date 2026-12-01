@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "build:hosted": "node build.mjs hosted",
+    "build:controlled": "node build.mjs controlled",
+    "test": "node --test checks/*.test.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

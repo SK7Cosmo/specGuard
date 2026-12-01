@@ -256,8 +256,9 @@ class BrowserTests(unittest.TestCase):
                 args=["--disable-background-networking"],
             )
             try:
-                # Reproduction target for the SG-05A browser observation.
-                self.assertEqual(browser.version, "157.0.8103.79")
+                # Optional for exact reproduction of a historical browser run.
+                if expected_version := os.environ.get("SPECGUARD_TEST_BROWSER_VERSION"):
+                    self.assertEqual(browser.version, expected_version)
                 context = browser.new_context(service_workers="block")
                 page = context.new_page()
                 external = []

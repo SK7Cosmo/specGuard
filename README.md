@@ -1,6 +1,6 @@
 # SpecGuard
 
-SpecGuard compares an original specification with implementation evidence. The first BUILD session provides a local session check and an isolated SQLite migration. Audit workflows are gated.
+SpecGuard compares an original specification with implementation evidence. The workspace provides navigation across the audit stages, with a controlled synthetic workflow for engineering verification. Protected product audit operations remain gated.
 
 ## Run the local session check
 
@@ -17,14 +17,35 @@ Open the exact IPv4 loopback URL printed in the interactive terminal and enter i
 
 The launcher uses process memory only. Migration tests create temporary databases, enable foreign keys and WAL, and write application and schema version metadata. Audit inputs and records have no storage or request path.
 
+## Build Hosted Demo
+
+```powershell
+npm.cmd run build:hosted --prefix frontend
+```
+
+The static site is emitted to `frontend/out-hosted`. It includes stage navigation, capability conditions and development ledger analytics. Hosting requires only these static files. Vercel deployment and approval of interactive hosted capabilities are outstanding.
+
+## Exercise the synthetic audit
+
+```powershell
+npm.cmd run build:controlled --prefix frontend
+$env:SPECGUARD_WORKSPACE_BROWSER = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+.\.venv\Scripts\python -B -m unittest discover -s tests -p test_workspace_browser.py -v
+```
+
+Build both the normal Local Engineering and Hosted Demo outputs before running the full browser module. It uses an installed, approved Chromium executable and synthetic data only. Playwright serves the dedicated `frontend/out-controlled` bundle to an intercepted origin and invokes real component code in process. Audit state is kept in memory for that fixture process. The local session browser check uses the existing disposable loopback listener.
+
+Within the fixture, stage a Markdown or YAML specification against an available pinned commit. Inspect criteria and source spans, review trace candidates and ghost findings, and edit or approve cases derived from confirmed fixture rules. Import JUnit XML, inspect and review an assertion against its criterion, and follow the backend verdict back to its evidence. History reopens a selected baseline and downloads the Evidence Vault JSON for that baseline. The capability view displays the real dispatch restrictions and can exercise consent against an inert synthetic preview.
+
 ## Verify
 
-The recorded browser scenario pins Chrome 157.0.8103.79. Set the browser variable to that approved executable. The browser scenario is skipped when the variable is absent. The recorded Chrome version and exact commands are in the [SG-05A evidence](codex-evidence/implement/SG-05A.md).
+Set the browser variable to an approved Chromium executable. The browser scenario is skipped when the variable is absent. To reproduce an exact historical version, also set `SPECGUARD_TEST_BROWSER_VERSION`. The original run used Chrome 157.0.8103.79. [SG-05A evidence](codex-evidence/implement/SG-05A.md)
 
 ```powershell
 $env:SPECGUARD_TEST_BROWSER = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
 .\.venv\Scripts\python -B -m unittest discover -s tests -v
 .\.venv\Scripts\python -B experiments/sg04r/validate_documents.py
+npm.cmd test --prefix frontend
 ```
 
 ## Project records

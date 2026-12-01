@@ -68,3 +68,15 @@ For each artifact, record its title, stage, date, source or command, scope, resu
 SG-05A records developer-confirmed GPT-6.2 Astra / High and the observed session ID. Its [BUILD record](implement/SG-05A.md) links the controlled HTTP, UI, migration and regression evidence.
 
 [SG-05H controlled PR handoff](implement/SG-05H-pr-handoff.md) records the verified candidate fingerprint and owner-authorized publication scope.
+
+[SG-05I workspace integration](implement/SG-05I.md) records the controlled workflow, separate static profiles, acceptance mapping, verification results, and open activation conditions.
+
+[SG-05I independent component review](review/SG-05I.md) records the two P1 findings, browser observations, regression reconciliation, three export checks and separate readiness decisions. The [independent browser driver](review/sg05i_browser_review.py) exercises normal review, revision, export and local-session workflows on Chrome 158.
+
+[SG-05I Round 1 remediation](implement/SG-05I-remediation.md) maps all nine findings to their fixes, regressions and remaining review and activation decisions.
+
+[SG-05I Round 2 remediation](implement/SG-05I-remediation-round2.md) records the explicit baseline selection correction and targeted closure checks for R1-01.
+
+[SG-05I targeted independent re-review](review/SG-05I-re-review.md) closes all nine original findings and records R1-01, the remaining controlled PR blocker.
+
+[SG-05I final independent closure](review/SG-05I-closure.md) verifies R1-01 on Chrome 158, closes all ten findings and records controlled component PR readiness and remaining activation limits.

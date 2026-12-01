@@ -311,6 +311,15 @@ def _report_integrity(store, report):
     )
 
 
+def _require_intact_report(store, report):
+    try:
+        integrity = _report_integrity(store, report)
+    except (OSError, TypeError):
+        raise ValueError("unreadable-artifact") from None
+    if integrity != "intact":
+        raise ValueError(integrity)
+
+
 def _review_state(assessment, context, integrity, test_index, case_links, assertions):
     review = assessment.review
     if review.criterion.baseline_id != context.baseline.id:
@@ -523,7 +532,22 @@ class ControlledEvidenceVault:
             )
             return report
 
+    def import_attempts(self, key: str) -> int:
+        """Count committed attempts, including sanitized failures."""
+        _safe_required(key)
+        with self.store._lock:
+            return len(self.store._state.operations.get(key, ()))
+
     def record_review(self, context: AuditContext, review: AssertionReview) -> str:
+        return self._record_review(context, review)[0]
+
+    def record_review_decision(
+        self, context: AuditContext, review: AssertionReview
+    ) -> bool:
+        """Return whether this decision added a new assessment."""
+        return self._record_review(context, review)[1]
+
+    def _record_review(self, context, review) -> tuple[str, bool]:
         _check_context(context, self.audit_id)
         if review.provenance != "reviewer-confirmed":
             raise ValueError("ineligible-provenance")
@@ -583,6 +607,7 @@ class ControlledEvidenceVault:
                 raise ValueError("unknown-report")
             if report.baseline != _BaselineRef.from_staged(baseline):
                 raise ValueError("report-baseline-mismatch")
+            _require_intact_report(self.store, report)
             result = next(
                 (item for item in report.results if item.id == review.result_id), None
             )
@@ -600,12 +625,17 @@ class ControlledEvidenceVault:
                 "", review, analysis.analyzer_version, span, digest, link, reason
             )
             identifier = _id("assertion-assessment-v1", asdict(body))
-            if identifier not in state.assessments:
-                assessment = replace(body, id=identifier)
-                self.store._state = replace(
-                    state, assessments={**state.assessments, identifier: assessment}
-                )
-            return identifier
+            if identifier in state.assessments:
+                return identifier, False
+            assessment = replace(body, id=identifier)
+            updated = replace(
+                state, assessments={**state.assessments, identifier: assessment}
+            )
+            # Validate at both admission and publication. Supported store writes
+            # share this lock, so verification and publication are serialized.
+            _require_intact_report(self.store, report)
+            self.store._state = updated
+            return identifier, True
 
     def reopen(self, context: AuditContext) -> dict:
         with self.store._lock:
@@ -619,7 +649,11 @@ class ControlledEvidenceVault:
         return runner_store.events(context.baseline)
 
     def export_json(self, context: AuditContext) -> bytes:
-        return _json(self.reopen(context))
+        return self.export_snapshot(context)[1]
+
+    def export_snapshot(self, context: AuditContext) -> tuple[dict, bytes]:
+        audit = self.reopen(context)
+        return audit, _json(audit)
 
     def capture(self, context: AuditContext) -> str:
         """Keep a prior audit projection while reopening re-evaluates current integrity."""
