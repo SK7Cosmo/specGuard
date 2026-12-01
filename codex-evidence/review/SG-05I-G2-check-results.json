@@ -1,0 +1,232 @@
+{
+  "fixture_git_pins": {
+    "a": {
+      "commit": "f77add7c30c2ddf5028e9d2e6a10d97c794cfb58",
+      "tree": "b71a7a98260348c1ecf9da658221afdb5f1cf7c1"
+    },
+    "b": {
+      "commit": "591f453d4dd904bac12613db67327ac86686ce81",
+      "tree": "662fb6c8fa2a76e0cf8469a89a271fd59fb2cf02"
+    },
+    "mixed": {
+      "commit": "070eea28a82846e9d0ce12921947c493325e9b77",
+      "tree": "d92c6c8a65bb126119f3ec2d96e7195cf3316502"
+    },
+    "unsupported": {
+      "commit": "2e563c937f03b82a536ff91cdafcb578d66d7686",
+      "tree": "81dea10c2a4238943e46ea1b785ff5feeee3b123"
+    }
+  },
+  "D02": {
+    "numeric_rows": [
+      [
+        99,
+        "accept"
+      ],
+      [
+        100,
+        "accept"
+      ],
+      [
+        101,
+        "reject"
+      ],
+      [
+        "2.49",
+        "reject"
+      ],
+      [
+        "2.50",
+        "reject"
+      ],
+      [
+        "2.51",
+        "accept"
+      ],
+      [
+        1,
+        "reject"
+      ],
+      [
+        2,
+        "accept"
+      ],
+      [
+        3,
+        "accept"
+      ],
+      [
+        4,
+        "reject"
+      ],
+      [
+        5,
+        "reject"
+      ]
+    ],
+    "named_field_controls": {
+      "tier": {
+        "example": "basic",
+        "domain": [
+          "basic",
+          "plus"
+        ],
+        "outside": "gold"
+      },
+      "region": {
+        "example": "west",
+        "domain": [
+          "west",
+          "east"
+        ],
+        "outside": "south"
+      }
+    },
+    "field_conditions": [
+      "valid",
+      "missing",
+      "wrong-type",
+      "out-of-domain"
+    ],
+    "withhold": [
+      "optional missing",
+      "full Boolean out-of-domain",
+      "empty domain",
+      "contradiction",
+      "conflicting outcome for identical setup",
+      "undeclared transition",
+      "prose-only failure",
+      "absent failure outcome"
+    ],
+    "workflow_oracle": {
+      "review/pay/paid": "accepted",
+      "draft/pay/paid": "rejected",
+      "queued/ship/shipped": "rejected",
+      "packed/ship/shipped": "accepted"
+    },
+    "documented_failure": {
+      "trigger": "gateway-timeout",
+      "outcome": "retry available"
+    },
+    "required_rule_revisions": [
+      "SG-R024-AC01",
+      "SG-R025-AC01",
+      "SG-R026-AC01",
+      "SG-R026-AC02"
+    ],
+    "revision_negative": "An A-bound rule cannot authorize a B draft"
+  },
+  "D06": {
+    "criterion_byte_slices": {
+      "markdown": [
+        35,
+        47
+      ],
+      "yaml": [
+        89,
+        101
+      ]
+    },
+    "fixture_sha256": {
+      "markdown": "1ff1ae28a1b12bb63d7d080bcc307562291024fe354c3a5974703354a7e14fb2",
+      "yaml": "22475336d540823229b929acdcff8fbf8bf0d6314218e6666eed40bec3b10b84",
+      "junit": "2eb43e6c3397d60bed44b7f19e20e72354a659fd6d2ec677e221424e45783eb8"
+    },
+    "junit_outcomes": {
+      "good": "passed",
+      "bad": "failed",
+      "broken": "error",
+      "skip": "skipped"
+    },
+    "forbidden_fixture_classes": [
+      "local external",
+      "network external",
+      "entity expansion"
+    ],
+    "reference_negatives": [
+      "invalid UTF-8",
+      "duplicate YAML key shape",
+      "truncated XML"
+    ]
+  },
+  "D07": {
+    "source_function_lines": {
+      "raise_name": 5,
+      "raise_call": 9,
+      "empty": 13,
+      "ellipsis": 17,
+      "marked": 21,
+      "unmarked": 25,
+      "service": 29,
+      "helper": 32
+    },
+    "backend_candidates": [
+      "raise_name",
+      "raise_call",
+      "empty",
+      "ellipsis"
+    ],
+    "marked_literal_candidates": [
+      "marked"
+    ],
+    "frontend_candidates": [
+      "inline",
+      "attached"
+    ],
+    "token_byte_slices_a": [
+      [
+        163,
+        170
+      ],
+      [
+        171,
+        183
+      ]
+    ],
+    "token_byte_slices_b": [
+      [
+        164,
+        171
+      ],
+      [
+        172,
+        184
+      ]
+    ],
+    "scope_oracle": [
+      "supported",
+      "partial with unsupported notice",
+      "unsupported with diagnostics"
+    ]
+  },
+  "source_review": {
+    "typescript_configured_by_controlled_workspace": false,
+    "workspace_report_baseline_argument": "row.context.baseline",
+    "workspace_report_source_argument": "source"
+  },
+  "traceability": {
+    "requirements": 39,
+    "cases": 53,
+    "scenarios": [
+      "MVP-01",
+      "MVP-02",
+      "MVP-03",
+      "MVP-04",
+      "MVP-05"
+    ],
+    "open_gates": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12"
+    ]
+  }
+}

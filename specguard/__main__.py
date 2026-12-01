@@ -1,20 +1,61 @@
-"""Operator entry point for a disposable, synthetic session check."""
+"""Operator entry point for disposable Local Engineering on loopback."""
 
 import argparse
+import json
+import sqlite3
 import sys
+from pathlib import Path
 
 from .app import EXPORT
+from .evidence import ReportOrigin
+from .git_snapshot import LocalGitRepository
 from .local import LocalAddress
+from .local_workflow import LocalWorkflow
 from .server import bind_listener, make_server
+
+
+def load_synthetic_profile(path):
+    with Path(path).open("rb") as stream:
+        raw = stream.read(64 * 1024 + 1)
+    if len(raw) > 64 * 1024:
+        raise ValueError("Local workflow configuration exceeds its bound")
+    profile = json.loads(raw)
+    if type(profile) is not dict or profile.keys() - {
+        "database",
+        "repository",
+        "git",
+        "node",
+        "commits",
+        "report_origins",
+    }:
+        raise ValueError("Invalid local workflow configuration")
+    repository = LocalGitRepository(
+        Path(profile["repository"]), Path(profile["git"]), 15
+    )
+    origins = {
+        checksum: ReportOrigin(**record)
+        for checksum, record in profile.get("report_origins", {}).items()
+    }
+    return LocalWorkflow(
+        Path(profile["database"]),
+        repository,
+        profile["commits"],
+        Path(profile["node"]),
+        report_origins=origins,
+    )
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    profile = parser.add_mutually_exclusive_group(required=True)
+    profile.add_argument(
         "--local-check",
-        required=True,
         action="store_true",
         help="start the controlled session-only fixture",
+    )
+    profile.add_argument(
+        "--synthetic-workflow",
+        help="opt in using an operator-owned synthetic profile JSON",
     )
     parser.add_argument(
         "--port", type=int, default=0, help="loopback port (0 selects a free port)"
@@ -25,17 +66,22 @@ def main() -> int:
     if not (EXPORT / "index.html").is_file() or not (EXPORT / "_next/static").is_dir():
         parser.exit(2, "Build the local frontend before starting.\n")
     try:
+        workflow = (
+            load_synthetic_profile(args.synthetic_workflow)
+            if args.synthetic_workflow
+            else None
+        )
         with bind_listener(args.port) as listener:
             origin = LocalAddress(listener.getsockname()[1]).origin
 
             def display(code: str):
                 print(f"Open {origin}/\nOne-time terminal code: {code}", flush=True)
 
-            server = make_server(listener, display)
+            server = make_server(listener, display, workflow=workflow)
             server.run(sockets=[listener])
             return 0 if server.started else 1
-    except (ValueError, OSError):
-        parser.exit(2, "Local listener unavailable.\n")
+    except (ValueError, KeyError, TypeError, AttributeError, OSError, sqlite3.Error):
+        parser.exit(2, "Local listener or synthetic profile unavailable.\n")
 
 
 if __name__ == "__main__":

@@ -35,8 +35,9 @@ export function Select({ name, title, options, optional = false }) {
 }
 
 export function ReviewerFields() {
+  const { localWorkflow } = useContext(SelectedBaseline);
   return <div className="form-grid">
-    <label>Reviewer<input name="reviewer" required maxLength={120} autoComplete="off" /></label>
+    {!localWorkflow && <label>Reviewer<input name="reviewer" required maxLength={120} autoComplete="off" /></label>}
     <label>Rationale<input name="rationale" required maxLength={400} autoComplete="off" /></label>
   </div>;
 }

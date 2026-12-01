@@ -6,6 +6,8 @@ SG-04R supersedes the validation-only sequence proposed by SG-04E. The owner aut
 
 The active sequence begins with SG-05A, followed by SG-05C through SG-05N. SG-05B is unassigned. SG-04F0–F8 and SG-04G were unexecuted proposals. Their relevant checks now belong to the corresponding component sessions and SG-05J independent review.
 
+[SG-05I-G1](SG-05I-G1-gate-closure.md) is a Phase 04 BUILD follow-up to merged SG-05I. It reconciles open gates and identifies SG-05J entry dependencies. The numbered acceptance sequence and each activation restriction continue to apply.
+
 ## Progression rules
 
 - Start each task when its design contract and listed prerequisites are ready; record its own lifecycle phase, task/execution/session IDs, actual model metadata, and starting Git commit.

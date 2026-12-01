@@ -1,6 +1,6 @@
 # SpecGuard
 
-SpecGuard compares an original specification with implementation evidence. The workspace provides navigation across the audit stages, with a controlled synthetic workflow for engineering verification. Protected product audit operations remain gated.
+SpecGuard compares an original specification with implementation evidence. Local Engineering provides an opt-in synthetic audit workflow for verification. General protected access, provider dispatch and runner execution remain gated.
 
 ## Run the local session check
 
@@ -25,7 +25,17 @@ npm.cmd run build:hosted --prefix frontend
 
 The static site is emitted to `frontend/out-hosted`. It includes stage navigation, capability conditions and development ledger analytics. Hosting requires only these static files. Vercel deployment and approval of interactive hosted capabilities are outstanding.
 
-## Exercise the synthetic audit
+## Exercise the protected Local Engineering workflow
+
+Build the Local Engineering export with `npm run build --prefix frontend`. From an interactive terminal, run `python -m specguard --synthetic-workflow <profile.json>`. Open the displayed loopback URL and enter the one-time code. The existing `--local-check` profile serves session operations alone.
+
+Use an operator-owned JSON file outside public assets. Provide `database` as an absolute canonical path in an existing private scratch directory, `repository` as the absolute path of a disposable synthetic Git repository, `git` and `node` as absolute paths to trusted installed tools, and `commits` as a list of full pinned commit IDs. Do not change the object store while it is being pinned. Keep the pinned objects available and the same SQLite file for reopen. The setup needs the locked local syntax tooling under `specguard/_static`.
+
+The optional `report_origins` object maps exact raw report SHA-256 strings to operator-reviewed records with `commit`, `specification_digest` and `acquisition_reference` fields. Add an entry only after independently establishing the report's acquisition and originating baseline. Uploading a report without a matching record keeps it available for inspection with an unproven origin. Export distinguishes the receiving baseline from the origin.
+
+Stage the first specification in Requirements. A later upload proposes a revision and leaves the current baseline active until approval. Select the classification and give a rationale. For replacements and splits, enter a JSON object mapping predecessor IDs to arrays of new IDs. A standalone retirement uses an empty mapping. In Adversarial cases, submit a structured rule tied to the selected criterion revision. A numeric rule definition can use `{"field":"discount","kind":"integer","upper":{"value":100,"inclusive":true},"valid_outcome":"accept","violation_outcome":"reject"}` when those values are explicitly specified. Review the generated drafts before linking them to pinned tests. Use History & export to reopen an earlier baseline or download its evaluation. A restarted app requires a new terminal session.
+
+## Exercise the intercepted component fixture
 
 ```powershell
 npm.cmd run build:controlled --prefix frontend

@@ -19,16 +19,27 @@ class StagedBaseline:
     snapshot: Snapshot = field(repr=False)
     _requirement_ids: frozenset[str] = field(repr=False)
     _criterion_ids: frozenset[str] = field(repr=False)
+    _semantic_revisions: dict[str, int] = field(default_factory=dict, repr=False)
 
     def requirement_ref(self, requirement_id: str) -> RevisionRef:
         if requirement_id not in self._requirement_ids:
             raise ValueError("Unknown staged requirement")
-        return RevisionRef(self.audit_id, self.id, requirement_id, 1)
+        return RevisionRef(
+            self.audit_id,
+            self.id,
+            requirement_id,
+            self._semantic_revisions.get(requirement_id, 1),
+        )
 
     def criterion_ref(self, criterion_id: str) -> RevisionRef:
         if criterion_id not in self._criterion_ids:
             raise ValueError("Unknown staged criterion")
-        return RevisionRef(self.audit_id, self.id, criterion_id, 1)
+        return RevisionRef(
+            self.audit_id,
+            self.id,
+            criterion_id,
+            self._semantic_revisions.get(criterion_id, 1),
+        )
 
 
 def stage_baseline(

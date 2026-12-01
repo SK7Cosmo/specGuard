@@ -1,5 +1,7 @@
 """FastAPI shell for the operator's controlled local session check."""
 
+import asyncio
+import re
 import time
 from collections.abc import Callable
 from contextlib import asynccontextmanager
@@ -7,11 +9,13 @@ from pathlib import Path
 
 from fastapi import FastAPI, Request
 from starlette.datastructures import Headers, MutableHeaders
+from starlette.requests import ClientDisconnect
 from starlette.responses import FileResponse, JSONResponse, Response
 from starlette.staticfiles import StaticFiles
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from .local import LOOPBACK, LocalAddress
+from .local_workflow import BODY_LIMITS, WORKFLOW_PATH, WRITES, WorkflowFailure
 from .session import Session
 
 SESSION_PATH = "/api/v1/session"
@@ -43,9 +47,10 @@ def cookie_proof(headers: Headers, name: str) -> bytes:
 
 
 class LocalBoundary:
-    def __init__(self, app: ASGIApp, address: LocalAddress):
+    def __init__(self, app: ASGIApp, address: LocalAddress, workflow: bool = False):
         self.app = app
         self.address = address
+        self.workflow = workflow
 
     def permits(self, scope: Scope) -> bool:
         method, path = scope["method"], scope["path"]
@@ -64,6 +69,20 @@ class LocalBoundary:
             origin or method not in ("GET", "HEAD")
         ):
             return False
+        if self.workflow:
+            if path == WORKFLOW_PATH and method == "GET":
+                return (
+                    not scope["query_string"]
+                    and headers.getlist("content-length") in ([], ["0"])
+                    and "transfer-encoding" not in headers
+                )
+            operation = path.removeprefix(WORKFLOW_PATH + "/")
+            if path == WORKFLOW_PATH + "/" + operation and operation in BODY_LIMITS:
+                return (
+                    method == "POST"
+                    and not scope["query_string"]
+                    and "transfer-encoding" not in headers
+                )
         if "transfer-encoding" in headers or headers.getlist("content-length") not in (
             [],
             ["0"],
@@ -96,6 +115,7 @@ def create_app(
     issue_code: Callable[[str], None],
     *,
     clock: Callable[[], float] = time.monotonic,
+    workflow=None,
 ) -> FastAPI:
     session = Session(clock)
     cookie_name = f"sg_session_{address.port}"
@@ -115,7 +135,7 @@ def create_app(
         openapi_url=None,
         redirect_slashes=False,
     )
-    app.add_middleware(LocalBoundary, address=address)
+    app.add_middleware(LocalBoundary, address=address, workflow=workflow is not None)
 
     @app.post(SESSION_PATH)
     async def bootstrap(request: Request):
@@ -145,6 +165,99 @@ def create_app(
         response = Response(status_code=204)
         response.delete_cookie(cookie_name, httponly=True, samesite="strict", path="/")
         return response
+
+    if workflow is not None:
+        receiving = asyncio.Lock()
+
+        @app.get(WORKFLOW_PATH)
+        async def workflow_status(request: Request):
+            if not session.authorize(cookie_proof(request.headers, cookie_name)):
+                return denied()
+            return {"available": True}
+
+        @app.post(WORKFLOW_PATH + "/{operation}")
+        async def workflow_operation(request: Request, operation: str):
+            proof = cookie_proof(request.headers, cookie_name)
+
+            def authorized():
+                return session.authorize(proof)
+
+            if not authorized():
+                return denied()
+            lengths = request.headers.getlist("content-length")
+            formats = request.headers.getlist("content-type")
+            keys = request.headers.getlist("idempotency-key")
+            if (
+                len(lengths) != 1
+                or not re.fullmatch(r"[1-9][0-9]{0,8}", lengths[0])
+                or formats != ["application/json"]
+                or len(keys) > 1
+                or "content-encoding" in request.headers
+                or (operation in WRITES and not keys)
+            ):
+                return JSONResponse(
+                    {
+                        "code": "invalid-upload",
+                        "message": "Submit a bounded JSON request.",
+                    },
+                    status_code=400,
+                )
+            limit = BODY_LIMITS[operation]
+            length = int(lengths[0])
+            if length > limit:
+                return JSONResponse(
+                    {
+                        "code": "body-limit",
+                        "message": "The request exceeds the upload bound.",
+                    },
+                    status_code=413,
+                )
+            if receiving.locked():
+                return JSONResponse(
+                    {
+                        "code": "busy",
+                        "message": "Finish the current audit operation and retry.",
+                    },
+                    status_code=429,
+                )
+            async with receiving:
+                body = bytearray()
+                try:
+                    async with asyncio.timeout(15):
+                        async for chunk in request.stream():
+                            if len(body) + len(chunk) > length:
+                                return JSONResponse(
+                                    {
+                                        "code": "body-limit",
+                                        "message": "The request exceeds its declared length.",
+                                    },
+                                    status_code=413,
+                                )
+                            body.extend(chunk)
+                    if len(body) != length:
+                        return JSONResponse(
+                            {
+                                "code": "invalid-upload",
+                                "message": "The request is incomplete.",
+                            },
+                            status_code=400,
+                        )
+                    if not authorized():
+                        return denied()
+                    result = workflow.perform(
+                        operation, bytes(body), keys[0] if keys else None, authorized
+                    )
+                    return JSONResponse(result)
+                except WorkflowFailure as error:
+                    return JSONResponse(error.details, status_code=error.status)
+                except (TimeoutError, OSError, ClientDisconnect):
+                    return JSONResponse(
+                        {
+                            "code": "upload-unavailable",
+                            "message": "Retry the bounded upload.",
+                        },
+                        status_code=408,
+                    )
 
     @app.api_route("/", methods=["GET", "HEAD"])
     async def index():

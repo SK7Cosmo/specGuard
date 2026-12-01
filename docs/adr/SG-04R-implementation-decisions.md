@@ -50,4 +50,4 @@ No package was installed, no runtime setting was configured, no database/server/
 
 ## Subsequent disposition
 
-The [SG-05A owner decision](SG-05A-local-foundation.md) approves the session policy and controlled SQLite foundation. All other proposed settings retain their recorded review status.
+The [SG-05A owner decision](SG-05A-local-foundation.md) approves the session policy and controlled SQLite foundation. [SG-05I-G4B](SG-05I-G4B-sqlite-artifacts.md) supersedes the separate artifact file layout for the opt-in synthetic Local Engineering store. Other proposed settings retain their recorded review status.

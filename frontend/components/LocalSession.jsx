@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
+import { hasLocalWorkflow } from "./local-client.mjs";
 
 const sessionPath = "/api/v1/session";
 
-export default function LocalSession() {
+export default function LocalSession({ onWorkflow }) {
   const [active, setActive] = useState(false);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(true);
@@ -11,16 +12,18 @@ export default function LocalSession() {
   useEffect(() => {
     let mounted = true;
     fetch(sessionPath, { cache: "no-store" })
-      .then((response) => {
+      .then(async (response) => {
         if (mounted && response.ok) {
           setActive(true);
           setMessage("Session active.");
+          const workflow = await hasLocalWorkflow();
+          if (mounted) onWorkflow?.(workflow);
         }
       })
       .catch(() => mounted && setMessage("Local service unavailable."))
       .finally(() => mounted && setBusy(false));
     return () => { mounted = false; };
-  }, []);
+  }, [onWorkflow]);
 
   async function submit(event) {
     event.preventDefault();
@@ -33,8 +36,10 @@ export default function LocalSession() {
       if (response.ok) {
         setActive(!active);
         setMessage(active ? "Session ended." : "Session active.");
+        onWorkflow?.(!active && await hasLocalWorkflow());
       } else {
         setActive(false);
+        onWorkflow?.(false);
         setMessage("Session request denied.");
       }
     } catch {
@@ -47,7 +52,7 @@ export default function LocalSession() {
   return (
       <section className="panel">
         <h2>Local session</h2>
-        <p>A local session grants access to session status. Audit operations require separate activation.</p>
+        <p>Start a session with the terminal code. Audit operations require the operator’s synthetic workflow profile.</p>
         <form method="post" onSubmit={submit}>
           {!active && <label>Terminal code
             <input type="password" ref={input} autoComplete="off" spellCheck={false} required />

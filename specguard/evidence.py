@@ -91,6 +91,13 @@ class ImportedResult:
 
 
 @dataclass(frozen=True)
+class ReportOrigin:
+    commit: str
+    specification_digest: str
+    acquisition_reference: str
+
+
+@dataclass(frozen=True)
 class ImportedReport:
     id: str
     baseline: _BaselineRef
@@ -101,6 +108,8 @@ class ImportedReport:
     provenance: Literal["imported"] = field(default="imported", init=False)
     parser_version: str = PARSER_VERSION
     artifact_format: str = "sanitized-junit-results-v1"
+    origin_status: str | None = None
+    origin: ReportOrigin | None = None
 
 
 @dataclass(frozen=True)
@@ -455,6 +464,8 @@ class ControlledEvidenceVault:
         key: str,
         source: str,
         acquired_at: datetime,
+        origin_required: bool = False,
+        origin: ReportOrigin | None = None,
     ) -> ImportedReport:
         if baseline.audit_id != self.audit_id:
             raise ValueError("audit-scope-mismatch")
@@ -469,7 +480,14 @@ class ControlledEvidenceVault:
         acquisition = acquired_at.astimezone(UTC).isoformat()
         binding = keyed_digest(
             self.store._binding_key,
-            _json([baseline.id, source, sha256(content).hexdigest()]),
+            _json(
+                [
+                    baseline.id,
+                    source,
+                    sha256(content).hexdigest(),
+                    asdict(origin) if origin else None,
+                ]
+            ),
             "sha256",
         )
         with self.store._lock:
@@ -486,7 +504,27 @@ class ControlledEvidenceVault:
                     {"schema_version": 1, "results": [asdict(case) for case in cases]}
                 )
                 digest = sha256(artifact).hexdigest()
-                report_id = _id("imported-junit-v1", baseline.id, source, digest)
+                origin_status = None
+                if origin_required:
+                    origin_status = (
+                        "unproven"
+                        if origin is None
+                        else "matched"
+                        if (origin.commit, origin.specification_digest)
+                        == (baseline.snapshot.commit, baseline.specification.sha256)
+                        else "different-baseline"
+                    )
+                report_id = _id(
+                    "imported-junit-v1",
+                    baseline.id,
+                    source,
+                    digest,
+                    *(
+                        [origin_status, asdict(origin) if origin else None]
+                        if origin_required
+                        else []
+                    ),
+                )
                 report = state.reports.get(report_id)
                 if report is None:
                     results = tuple(
@@ -500,6 +538,8 @@ class ControlledEvidenceVault:
                         acquisition,
                         digest,
                         results,
+                        origin_status=origin_status,
+                        origin=origin,
                     )
                 self.store.before_import_publish()
             except ReportRejected as exc:
@@ -621,6 +661,12 @@ class ControlledEvidenceVault:
             span, digest = _assertion(baseline, test, review.line)
             link = case_links.get((review.case, test.id))
             reason = _observation_reason(review, result, case, source.expected, digest)
+            if report.origin_status not in (None, "matched"):
+                reason = (
+                    "unproven-report-origin"
+                    if report.origin is None
+                    else "report-origin-baseline-mismatch"
+                )
             body = _Assessment(
                 "", review, analysis.analyzer_version, span, digest, link, reason
             )
@@ -637,9 +683,11 @@ class ControlledEvidenceVault:
             self.store._state = updated
             return identifier, True
 
-    def reopen(self, context: AuditContext) -> dict:
+    def reopen(self, context: AuditContext, *, include_history=True) -> dict:
         with self.store._lock:
-            return self._view(context, self.store._state)
+            return self._view(
+                context, self.store._state, include_history=include_history
+            )
 
     def runner_history(
         self, context: AuditContext, runner_store: "RunnerStore"
@@ -659,7 +707,7 @@ class ControlledEvidenceVault:
         """Keep a prior audit projection while reopening re-evaluates current integrity."""
         with self.store._lock:
             state = self.store._state
-            view = self._view(context, state)
+            view = self._view(context, state, include_history=False)
             view.pop("verdict_history")
             identifier = _id("audit-capture-v1", view)
             if identifier not in state.history:
@@ -672,7 +720,7 @@ class ControlledEvidenceVault:
                 )
             return identifier
 
-    def _view(self, context, state):
+    def _view(self, context, state, *, include_history=True):
         _check_context(context, self.audit_id)
         baseline, analysis = context.baseline, context.analysis
         cases, case_links = _cases(context)
@@ -809,7 +857,9 @@ class ControlledEvidenceVault:
                 ],
                 "verdict_history": [
                     json.loads(record) for _, record in sorted(state.history.items())
-                ],
+                ]
+                if include_history
+                else [],
             }
         )
 
