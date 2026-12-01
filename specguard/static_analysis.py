@@ -166,6 +166,13 @@ class ImplementationGap:
 
 
 @dataclass(frozen=True)
+class UnmatchedReference:
+    id: str
+    reference: str
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
 class StaticAnalysis:
     snapshot_id: str
     commit: str
@@ -178,6 +185,7 @@ class StaticAnalysis:
     candidates: tuple[TraceLink, ...]
     findings: tuple[GhostFinding, ...]
     _targets: tuple[RevisionRef, ...] = field(repr=False)
+    unmatched_references: tuple[UnmatchedReference, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -348,19 +356,17 @@ def _scope(path):
     return "unsupported-source"
 
 
-def _references(raw, signals, targets):
+def _references(raw, signals):
     for start, end in sorted({tuple(signal) for signal in signals}):
         previous = 0
         offset = start
         text = raw[start:end].decode("utf-8")
         for token in TOKEN.finditer(text):
             value = token.group()
-            if len(value) not in (7, 12) or value not in targets:
-                continue
             if not (REQUIREMENT_ID.fullmatch(value) or CRITERION_ID.fullmatch(value)):
                 continue
             offset += len(text[previous : token.start()].encode("utf-8"))
-            yield offset, offset + len(value), targets[value]
+            yield offset, offset + len(value), value
             previous = token.start()
 
 
@@ -474,9 +480,13 @@ def _analyze_file(path, location, raw, data, targets, identity, room):
     )
     room -= len(declarations) + len(findings) + assertion_count + 1
     matches = set()
-    for start, end, target in _references(raw[bom:], data["signals"], targets):
-        matches.add((start + bom, end + bom, target))
-        if len(matches) > room:
+    unmatched = set()
+    for start, end, reference in _references(raw[bom:], data["signals"]):
+        if reference in targets:
+            matches.add((start + bom, end + bom, targets[reference]))
+        else:
+            unmatched.add((start + bom, end + bom, reference))
+        if len(matches) + len(unmatched) > room:
             raise _Rejected("analysis-record-limit")
     if room < 0:
         raise _Rejected("analysis-record-limit")
@@ -496,7 +506,19 @@ def _analyze_file(path, location, raw, data, targets, identity, room):
             file,
         )
     )
-    return (file, *declarations), candidates, findings
+    return (
+        (file, *declarations),
+        candidates,
+        findings,
+        tuple(
+            UnmatchedReference(
+                identity("unmatched-id", path, start, end, reference),
+                reference,
+                span(start, end),
+            )
+            for start, end, reference in sorted(unmatched)
+        ),
+    )
 
 
 def analyze_staged_snapshot(
@@ -520,7 +542,7 @@ def analyze_staged_snapshot(
     def identity(*parts):
         return _stable_id(ANALYZER_VERSION, snapshot.id, spec.id, *parts)
 
-    artifacts, candidates, findings, notices = [], [], [], []
+    artifacts, candidates, findings, notices, unmatched = [], [], [], [], []
 
     def notice(path, reason):
         notices.append(CoverageNotice(identity("notice", path, reason), path, reason))
@@ -601,15 +623,17 @@ def analyze_staged_snapshot(
                     - len(artifacts)
                     - len(candidates)
                     - len(findings)
+                    - len(unmatched)
                     - assertion_count
                 )
-                indexed, links, ghosts = _analyze_file(
+                indexed, links, ghosts, unknown = _analyze_file(
                     path, location, raw, data, targets, identity, room
                 )
                 artifacts.extend(indexed)
                 assertion_count += sum(len(item.assertions) for item in indexed)
                 candidates.extend(links)
                 findings.extend(ghosts)
+                unmatched.extend(unknown)
                 _timeout(batch)
         _timeout(deadline)
     except _Rejected as error:
@@ -633,6 +657,7 @@ def analyze_staged_snapshot(
         tuple(candidates),
         tuple(findings),
         tuple(targets.values()),
+        tuple(unmatched),
     )
 
 

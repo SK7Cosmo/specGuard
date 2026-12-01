@@ -597,6 +597,35 @@ class VaultTests(unittest.TestCase):
         self.assertEqual(view, json.loads(reopened.export_json(self.context)))
         self.assertFalse(view["requirements"][0]["verified"])
 
+    def test_integrity_required_at_review_admission_and_publication(self):
+        item = self.import_("review", report(("test_export", "passed")))
+        decision = self.reviewed(item, observed="passed")
+        intact = self.store.read_artifact(item.artifact_digest)
+        before = self.vault.capture(self.context)
+        for code, reads in (
+            ("altered-artifact", [b"altered"]),
+            ("missing-artifact", [None]),
+            ("unreadable-artifact", [OSError("fixture private storage detail")]),
+            ("altered-artifact", [intact, b"altered before publication"]),
+        ):
+            with (
+                self.subTest(code=code, final_check=len(reads) == 2),
+                patch.object(self.store, "read_artifact", side_effect=reads),
+                self.assertRaisesRegex(ValueError, f"^{code}$"),
+            ):
+                self.vault.record_review(self.context, decision)
+            restored = self.vault.reopen(self.context)
+            self.assertEqual(restored["assessments"], [])
+            self.assertEqual(restored["criteria"][0]["verdict"], "unresolved")
+            self.assertEqual(restored["verdict_history"][0]["id"], before)
+
+        approved = self.vault.record_review(self.context, decision)
+        self.assertEqual(self.vault.record_review(self.context, decision), approved)
+        verified = self.vault.reopen(self.context)
+        self.assertEqual([item["id"] for item in verified["assessments"]], [approved])
+        self.assertEqual(verified["criteria"][0]["verdict"], "verified")
+        self.assertEqual(json.loads(self.vault.export_json(self.context)), verified)
+
     def test_mixed_scope_requires_notice_only_without_sufficient_evidence(self):
         notice = self.context.analysis.notices[0].id
         context = replace(
