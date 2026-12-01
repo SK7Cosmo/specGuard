@@ -35,6 +35,18 @@ The [SG-05G BUILD evidence](implement/SG-05G.md) records the exact payload and e
 
 The [SG-05G Groq follow-up](implement/SG-05G-groq.md) records the earlier offline provider checkpoint, independently specified Groq wire bytes, HTTPX mock-boundary checks, and separate requirements for controlled receivers and a provider smoke test. It preserves the original implementation evidence and open gates.
 
+The [SG-05H entry and controlled-build evidence](implement/SG-05H.md) records the implementation team's KVM observation, disabled controller and simulated acceptance checks. [Provisioning and verification](../docs/adr/SG-05H-runner-provisioning.md)
+
+The [independent SG-05H security review](review/SG-05H.md) records four P1 and two P2 findings and recommended remediation before controlled component PR review. The [independent fixture](review/sg05h_sqlite.py) ran 15 cases with ten passes and five failures on the reviewed baseline.
+
+The [SG-05H remediation](implement/SG-05H-remediation.md) cross-references all 15 historical cases and records the implementation team's passing revised regressions for all six findings.
+
+The [independent SG-05H re-review](review/SG-05H-re-review.md) recorded five fixed findings, one partial closure, and four additional findings on v3. The [v3 replay](review/sg05h_replay_v3.py) retains the 15 original assertions. The [component fixture](review/sg05h_rereview.py) checks component behavior and durable writes.
+
+The [Round 2 remediation and invariant matrix](implement/SG-05H-remediation-round2.md) records the v4 changes, original and current observations, migration rollback and remaining activation gates. The [v4 compatibility driver](implement/sg05h_replay_v4.py) can run the original cases through either historical SQL callers or current component boundaries. The [Round 2 independent re-review](review/SG-05H-re-review-round2.md) confirms closure of ten prior findings and classifies the three historical raw SQL discrepancies. The [independent fixture](review/sg05h_round2.py) demonstrates a migration recovery defect (R2-01) and isolates the AI test's scheduling assumption. Controlled component PR NOT READY. Real runner activation is BLOCKED.
+
+The [Round 3 remediation](implement/SG-05H-remediation-round3.md) records the v5 fix for R2-01, paired recovery outcomes, the separate AI test correction and the regression results. [Targeted independent closure](review/SG-05H-closure.md) verified all eleven findings. Controlled component PR READY. Real runner activation is BLOCKED.
+
 Codex development usage is recorded in [models/MODEL_USAGE.csv](models/MODEL_USAGE.csv). The generated aggregate is [models/MODEL_REPORT.md](models/MODEL_REPORT.md). SG-03B and SG-03C each have separate developer-confirmed planning and execution records. SG-03 is reconciled in a retrospective row; unrecovered fields remain unavailable. SG-03D records the developer-confirmed Luna / High / Default metadata. SG-04A has separate draft and documentation-closure execution records; session IDs and unobserved measurements remain unavailable. Runtime LLM usage is outside this tracking dataset.
 
 SG-04C records developer-confirmed GPT-6.2 Sol / High, current input fingerprints, a 68-criterion independent assessment, reproduced synthetic results and concrete counterexamples. Its [review record](review/SG-04C.md) distinguishes observations from proposed verification and retains unavailable measurements as N/A. SG-04D records developer-confirmed GPT-6 Luna / High and its own execution/check evidence in the design closure report; session and usage measurements remain N/A when unobserved.
@@ -54,3 +66,5 @@ SG-04R records developer-confirmed GPT-6 Luna / High, the observed Codex session
 For each artifact, record its title, stage, date, source or command, scope, result, limitations, and links to requirement or milestone IDs where relevant. Preserve original inputs and outputs when appropriate, and never fabricate evidence.
 
 SG-05A records developer-confirmed GPT-6.2 Astra / High and the observed session ID. Its [BUILD record](implement/SG-05A.md) links the controlled HTTP, UI, migration and regression evidence.
+
+[SG-05H controlled PR handoff](implement/SG-05H-pr-handoff.md) records the verified candidate fingerprint and owner-authorized publication scope.

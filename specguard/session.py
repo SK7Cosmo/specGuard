@@ -24,6 +24,7 @@ class Session:
     def clear(self):
         self.bootstrap_digest: bytes | None = None
         self.session_digest: bytes | None = None
+        self._principal: str | None = None
         self.issued = self.last_seen = 0.0
 
     def begin(self) -> str:
@@ -40,6 +41,7 @@ class Session:
         token = secrets.token_urlsafe(32)
         self.bootstrap_digest = None
         self.session_digest = digest(token.encode("ascii"))
+        self._principal = secrets.token_hex(16)
         self.issued = self.last_seen = self.clock()
         return token
 
@@ -54,3 +56,7 @@ class Session:
             return False
         self.last_seen = now
         return True
+
+    def authenticated_principal(self, proof: bytes) -> str | None:
+        """Return a session-scoped attribution ID after checking the current proof."""
+        return self._principal if self.authorize(proof) else None

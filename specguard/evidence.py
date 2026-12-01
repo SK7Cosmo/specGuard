@@ -8,7 +8,7 @@ from datetime import UTC, datetime
 from hashlib import sha256
 from hmac import digest as keyed_digest
 from threading import Lock
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 from .adversarial_rules import ApprovedCase, CaseTestLink, approve_case, link_case_test
 from .baseline import StagedBaseline
@@ -29,6 +29,9 @@ from .static_analysis import (
     TraceLink,
     analysis_matches_baseline,
 )
+
+if TYPE_CHECKING:
+    from .runner_store import AuditEvent, RunnerStore
 
 EVALUATOR_VERSION = "criterion-verdict-v1"
 ASSERTION_INSPECTOR_VERSION = "python-field-membership-v1"
@@ -607,6 +610,13 @@ class ControlledEvidenceVault:
     def reopen(self, context: AuditContext) -> dict:
         with self.store._lock:
             return self._view(context, self.store._state)
+
+    def runner_history(
+        self, context: AuditContext, runner_store: "RunnerStore"
+    ) -> "tuple[AuditEvent, ...]":
+        """Read runner audit events for this verified context without feeding verdicts."""
+        _check_context(context, self.audit_id)
+        return runner_store.events(context.baseline)
 
     def export_json(self, context: AuditContext) -> bytes:
         return _json(self.reopen(context))
