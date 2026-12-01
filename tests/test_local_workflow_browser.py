@@ -1,0 +1,211 @@
+"""Production loopback browser and independent process restart with synthetic data."""
+
+import hashlib
+import json
+import multiprocessing
+import os
+import tempfile
+import unittest
+from contextlib import contextmanager
+from pathlib import Path
+
+from test_local_ingress import running_server
+from test_local_workflow import GIT, NODE, REPORT, SPEC, fixture_git
+
+from specguard.__main__ import load_synthetic_profile
+
+BROWSER = os.environ.get("SPECGUARD_WORKSPACE_BROWSER")
+
+
+def _serve(channel, profile):
+    with (
+        channel,
+        running_server(workflow=load_synthetic_profile(profile)) as (origin, code),
+    ):
+        channel.send((origin, code))
+        channel.recv()
+
+
+@contextmanager
+def _process(profile):
+    ctx = multiprocessing.get_context("spawn")
+    parent, child = ctx.Pipe()
+    process = ctx.Process(target=_serve, args=(child, profile))
+    process.start()
+    child.close()
+    try:
+        if not parent.poll(25):
+            raise RuntimeError("Synthetic Local Engineering process did not start")
+        yield parent.recv()
+        parent.send("stop")
+        process.join(10)
+        if process.exitcode != 0:
+            raise RuntimeError(
+                "Synthetic Local Engineering process did not stop cleanly"
+            )
+    finally:
+        parent.close()
+        if process.is_alive():
+            process.terminate()
+            process.join(5)
+
+
+@unittest.skipUnless(
+    BROWSER and GIT and NODE, "approved browser, Git and Node are required"
+)
+class LocalWorkflowBrowserTests(unittest.TestCase):
+    def test_protected_browser_intake_revision_report_export_and_restart(self):
+        from playwright.sync_api import expect, sync_playwright
+
+        with tempfile.TemporaryDirectory() as scratch, sync_playwright() as pw:
+            root = Path(scratch).resolve()
+            commit = fixture_git(root / "repo")
+            database = root / "audit.db"
+            profile = root / "profile.json"
+            hostile = b'<script id="sg-test-script">window.sgUnexpected = true</script>'
+            content = SPEC.replace(b"Synthetic requirement.", hostile)
+            expected_digest = hashlib.sha256(content).hexdigest()
+            report_xml = REPORT.replace(
+                b"test_field", b"&lt;b id='report-mark'&gt;record&lt;/b&gt;"
+            )
+            profile.write_text(
+                json.dumps(
+                    {
+                        "database": str(database),
+                        "repository": str(root / "repo"),
+                        "git": GIT,
+                        "node": NODE,
+                        "commits": [commit],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            browser = pw.chromium.launch(
+                executable_path=BROWSER, args=["--disable-background-networking"]
+            )
+
+            def open_browser(origin, code):
+                context = browser.new_context(service_workers="block")
+                external = []
+
+                def restrict(route):
+                    if route.request.url.startswith(origin + "/"):
+                        route.continue_()
+                    else:
+                        external.append(route.request.url)
+                        route.abort()
+
+                context.route("**/*", restrict)
+                page = context.new_page()
+                page.goto(origin)
+                self.assertEqual(
+                    page.request.get(origin + "/api/v1/workflow").status, 403
+                )
+                page.get_by_label("Terminal code").fill(code)
+                page.get_by_role("button", name="Start session").click()
+                expect(page.get_by_text("Session active.", exact=True)).to_be_visible()
+                page.get_by_role("link", name="Requirements", exact=True).click()
+                expect(page.get_by_label("Pinned Git commit")).to_be_visible()
+                return context, page, external
+
+            def upload(page, source):
+                page.get_by_label("Pinned Git commit").select_option(commit)
+                page.get_by_label("Specification format").select_option("markdown")
+                page.get_by_label("Specification file").set_input_files(
+                    {
+                        "name": "spec.md",
+                        "mimeType": "text/markdown",
+                        "buffer": source,
+                    }
+                )
+
+            try:
+                with _process(profile) as (origin, code):
+                    context, page, external = open_browser(origin, code)
+                    upload(page, content)
+                    page.get_by_role("button", name="Stage baseline").click()
+                    expect(
+                        page.get_by_text("Baseline staged.", exact=True)
+                    ).to_be_visible()
+                    expect(page.locator("#sg-test-script")).to_have_count(0)
+                    self.assertIsNone(page.evaluate("window.sgUnexpected"))
+                    page.get_by_role("link", name="Evidence Vault", exact=True).click()
+                    page.get_by_label("JUnit report").set_input_files(
+                        {
+                            "name": "fixture.xml",
+                            "mimeType": "text/xml",
+                            "buffer": report_xml,
+                        }
+                    )
+                    page.get_by_role("button", name="Import report").click()
+                    expect(
+                        page.get_by_text("JUnit report imported.", exact=True)
+                    ).to_be_visible()
+                    page.locator("summary").filter(has_text="fixture.xml").click()
+                    expect(page.get_by_text("unproven", exact=True)).to_be_visible()
+                    expect(
+                        page.get_by_text("<b id='report-mark'>record</b>", exact=False)
+                    ).to_be_visible()
+                    expect(page.locator("#report-mark")).to_have_count(0)
+                    page.get_by_role("link", name="Requirements", exact=True).click()
+                    upload(page, content.replace(b"required field", b"required fields"))
+                    page.get_by_role("button", name="Propose revision").click()
+                    expect(
+                        page.get_by_text("Revision proposal submitted.", exact=True)
+                    ).to_be_visible()
+                    approve = page.get_by_role("button", name="Approve revision")
+                    form = approve.locator("xpath=ancestor::form")
+                    form.get_by_label("Change classification").select_option("semantic")
+                    form.get_by_label("Rationale").fill(
+                        "The expected export shape has changed."
+                    )
+                    approve.click()
+                    expect(
+                        page.get_by_text("Workspace updated.", exact=True)
+                    ).to_be_visible()
+                    self.assertEqual(external, [])
+                    context.close()
+
+                with _process(profile) as (origin, code):
+                    context, page, external = open_browser(origin, code)
+                    expect(
+                        page.get_by_text("semantic", exact=False).first
+                    ).to_be_visible()
+                    page.get_by_role(
+                        "link", name="History & export", exact=True
+                    ).click()
+                    historical = page.locator("article").filter(
+                        has_text=expected_digest
+                    )
+                    historical.get_by_role("button", name="Reopen baseline").click()
+                    expect(
+                        page.get_by_text(
+                            "This baseline is open for inspection", exact=False
+                        )
+                    ).to_be_visible()
+                    with page.expect_download() as downloaded:
+                        page.get_by_role("button", name="Download audit JSON").click()
+                    payload = json.loads(
+                        downloaded.value.path().read_text(encoding="utf-8")
+                    )
+                    self.assertEqual(payload["baseline"]["commit"], commit)
+                    self.assertEqual(
+                        payload["baseline"]["specification_digest"], expected_digest
+                    )
+                    self.assertEqual(
+                        payload["criteria"][0]["criterion"]["object_id"], "SG-R001-AC01"
+                    )
+                    self.assertEqual(payload["criteria"][0]["verdict"], "unresolved")
+                    self.assertEqual(payload["reports"][0]["origin_status"], "unproven")
+                    self.assertIsNone(payload["reports"][0]["origin"])
+                    self.assertTrue(
+                        any(
+                            item["state"] == "approved"
+                            and item["classification"] == "semantic"
+                            for item in payload["revision_history"]
+                        )
+                    )
+                    self.assertEqual(external, [])
+                    context.close()
+            finally:
+                browser.close()

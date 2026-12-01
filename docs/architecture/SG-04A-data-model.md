@@ -89,6 +89,8 @@ The `RejectedDiscarded` state is transient operationally and must not be written
 
 Database/file split, transactional boundary, schema migration strategy, encryption-at-rest, backup, retention/garbage collection and crash recovery remain unresolved. D11 requires round-trip, altered-artifact, stale-evidence, atomic failed-intake and idempotent retry demonstrations before implementation. No persistence feasibility claim is made.
 
+The subsequent [SG-05I-G4B decision](../adr/SG-05I-G4B-sqlite-artifacts.md) selects atomic digest-keyed SQLite report artifacts for the synthetic Local Engineering profile and records the remaining D11 verification.
+
 ## SG-04D domain contract additions (design proposal)
 
 All decision-bearing identities use composite scope `(audit_id, baseline_id, object_id, revision)`. API references must resolve within that scope; an ID from another audit, a retired ID, a stale revision, or an illegal transition is rejected without changing the active baseline.

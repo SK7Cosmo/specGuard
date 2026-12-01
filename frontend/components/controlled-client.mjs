@@ -1,7 +1,7 @@
 const limits = { stage: 8 * 1024 ** 2, report: 16 * 1024 ** 2 };
 
 /** @param {"stage" | "report"} operation @param {FormData} form */
-async function prepareFile(operation, form) {
+export async function prepareFile(operation, form) {
   const file = form.get("content");
   if (!(file instanceof File) || !file.size || file.size > limits[operation]) {
     throw new Error(operation === "stage" ? "Choose a nonempty specification up to 8 MiB." : "Choose a nonempty XML report up to 16 MiB.");

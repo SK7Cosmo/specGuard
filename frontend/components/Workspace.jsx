@@ -23,7 +23,7 @@ const disabledCapabilities = [
 function Capabilities({ data, model, busy, act }) {
   const ai = data?.ai;
   return <>
-    <div className="feature-grid">{disabledCapabilities.map(([name, gates, message]) =>
+    <div className="feature-grid">{disabledCapabilities.slice(data?.local_workflow ? 2 : 0).map(([name, gates, message]) =>
       <section className="panel" key={name}><div className="row-title"><h2>{name}</h2><Badge value="unavailable" /></div>
         <p>{message}</p><p className="muted">Open conditions · {gates}</p></section>
     )}</div>
@@ -115,6 +115,39 @@ function SourceSpan({ item, title, readSource, busy }) {
   </details>;
 }
 
+function structured(text) {
+  try { return JSON.parse(text); }
+  catch { return text; }
+}
+
+function RevisionProposals({ proposals, busy, act }) {
+  return <section className="panel"><h2>Revision proposals</h2>
+    {!proposals.length && <Empty>No revision proposals are recorded.</Empty>}
+    {proposals.map((item) => <article key={item.id} className="record">
+      <div className="row-title"><code>{item.commit}</code><Badge value={item.state} /></div>
+      <dl className="facts">
+        <Field name="Parent baseline"><code>{item.parent}</code></Field>
+        <Field name="Proposed specification digest"><code>{item.digest}</code></Field>
+        <Field name="Git pin">{label(item.availability)}</Field>
+        {item.reviewer && <Field name="Decision">{item.classification ?? item.state} · {item.reviewer} · {item.rationale}</Field>}
+      </dl>
+      {item.state === "pending" && <ActionForm busy={busy} onSubmit={(form) => {
+        const { lineage, ...fields } = Object.fromEntries(form);
+        act("decide_revision", { ...fields, lineage: structured(lineage), proposal: item.id });
+      }}>
+        <Select name="classification" title="Change classification" optional
+          options={["wording", "semantic", "replacement", "split", "retirement"].map((kind) => [kind, label(kind)])} />
+        <label>Predecessor IDs and successor lists (JSON)<textarea name="lineage" defaultValue="{}" maxLength={4096} /></label>
+        <ReviewerFields />
+        <div className="actions">
+          <button name="decision" value="approve" disabled={item.availability === "unavailable"}>Approve revision</button>
+          <button name="decision" value="decline" className="secondary">Decline revision</button>
+        </div>
+      </ActionForm>}
+    </article>)}
+  </section>;
+}
+
 function Requirements({ data, detail, busy, stage, model, act, readOnly, readSource }) {
   return <>
     {data && <section className="panel"><h2>Specification intake</h2>
@@ -125,9 +158,10 @@ function Requirements({ data, detail, busy, stage, model, act, readOnly, readSou
           <Select name="format" title="Specification format" options={[["markdown", "Markdown"], ["yaml-v1", "YAML v1"]]} />
         </div>
         <label>Specification file<input name="content" type="file" required accept=".md,.markdown,.yaml,.yml" /></label>
-        <button>Stage baseline</button>
+        <button>{data.local_workflow && data.current ? "Propose revision" : "Stage baseline"}</button>
       </ActionForm>
     </section>}
+    {data?.local_workflow && <RevisionProposals proposals={data.revision_proposals} busy={busy || readOnly} act={act} />}
     {data?.requirements?.length ? <section className="panel">
       <h2>Requirement DNA</h2>
       {data.requirements.map((requirement) => <details className="record" key={requirement.id}
@@ -165,6 +199,11 @@ function Traceability({ data, model, busy, act }) {
     <section className="panel"><div className="row-title"><h2>Static scope</h2><Badge value={audit.coverage.status} /></div>
       <p>Syntax-only observations and candidate links describe source structure. Runtime correctness requires admissible evidence.</p>
       {audit.coverage.notices.map((notice) => <p key={notice.id}><code>{notice.path ?? "Scope"}</code> · {label(notice.reason)}</p>)}
+      {data.local_workflow && !!audit.coverage.notices.length && <ActionForm busy={busy} onSubmit={(form) => act("review_scope", Object.fromEntries(form))}>
+        <Select name="criterion" title="Criterion affected by scope" options={model.criteriaOptions} />
+        <Select name="notice" title="Scope notice" options={audit.coverage.notices.map((item) => [item.id, `${item.path ?? "Scope"} · ${label(item.reason)}`])} />
+        <ReviewerFields /><button>Record scope dependency</button>
+      </ActionForm>}
       {data.gaps.map((gap) => <p key={gap.requirement.object_id}><Ref id={gap.requirement.object_id} /> <Badge value={gap.state} /></p>)}
       <details><summary>Unmatched references ({data.unmatched_references.length})</summary>
         {!data.unmatched_references.length && <Empty>No indexed references fall outside the specification.</Empty>}
@@ -216,6 +255,17 @@ function Traceability({ data, model, busy, act }) {
 function Cases({ data, model, busy, act }) {
   return <>
     <section className="panel"><h2>Confirmed typed rules</h2>
+      {data.local_workflow && <ActionForm busy={busy} onSubmit={(form) => {
+        const { scoped, definition, ...fields } = Object.fromEntries(form);
+        const [criterion, revision] = scoped.split(":");
+        act("confirm_rule", { ...fields, criterion, criterion_revision: Number(revision), definition: structured(definition) });
+      }}>
+        <Select name="scoped" title="Criterion revision" options={data.audit.criteria.map(({ criterion }) =>
+          [`${criterion.object_id}:${criterion.revision}`, `${criterion.object_id} · revision ${criterion.revision}`])} />
+        <Select name="kind" title="Rule type" options={["numeric", "field", "combined-field", "workflow", "failure"].map((kind) => [kind, label(kind)])} />
+        <label>Structured rule definition (JSON)<textarea name="definition" required maxLength={4096} /></label>
+        <ReviewerFields /><button>Confirm rule and generate drafts</button>
+      </ActionForm>}
       {!data.rules.length && <Empty>No confirmed rule is available for this specification.</Empty>}
       {data.rules.map((rule) => <details className="record" key={rule.revision.object_id}>
         <summary>{rule.kind} · <code>{rule.criterion.object_id}</code></summary>
@@ -333,7 +383,14 @@ function Evidence({ data, detail, model, busy, act, importReport }) {
         <dl className="facts">
           <Field name="Report"><code>{report.id}</code></Field>
           <Field name="Provenance">{report.provenance} · {report.parser_version}</Field>
-          <Field name="Pinned commit"><code>{report.baseline.commit}</code></Field>
+          <Field name={data.local_workflow ? "Receiving baseline commit" : "Pinned commit"}>
+            <code>{(report.receiving_baseline ?? report.baseline).commit}</code>
+          </Field>
+          {data.local_workflow && <>
+            <Field name="Origin status">{label(report.origin_status)}</Field>
+            <Field name="Origin commit">{report.origin?.commit && <code>{report.origin.commit}</code>}</Field>
+            <Field name="Origin acquisition">{report.origin?.acquisition_reference}</Field>
+          </>}
           <Field name="Artifact digest"><code>{report.artifact_digest}</code></Field>
           <Field name="Imported at">{report.acquired_at}</Field>
         </dl>
@@ -378,23 +435,28 @@ function Verdicts({ data, detail, model }) {
 function History({ data, busy, reopen, exportAudit, act }) {
   return <>
     <section className="panel"><h2>Audit revisions</h2>
-      <p>Reopening rechecks current artifact integrity and the evidence applicable to the selected baseline. This workspace ends when the fixture process exits.</p>
+      <p>Reopening rechecks current artifact integrity and the evidence applicable to the selected baseline.{!data.local_workflow && " This workspace ends when the fixture process exits."}</p>
       {data.revisions.map((revision) => <article className="record" key={revision.id}>
         <div className="row-title"><code>{revision.commit}</code><Badge value={data.current === revision.id ? "current" : "historical"} /></div>
         <dl className="facts"><Field name="Baseline"><code>{revision.id}</code></Field>
-          <Field name="Specification digest"><code>{revision.digest}</code></Field></dl>
-        <button className="secondary" disabled={busy} onClick={() => reopen(revision.id)}>Reopen baseline</button>
+          <Field name="Specification digest"><code>{revision.digest}</code></Field>
+          {revision.availability && <Field name="Git pin">{label(revision.availability)}</Field>}</dl>
+        <button className="secondary" disabled={busy || revision.availability === "unavailable"} onClick={() => reopen(revision.id)}>Reopen baseline</button>
       </article>)}
       <div className="actions"><button onClick={exportAudit} disabled={busy}>Download audit JSON</button>
-        <button className="secondary" onClick={() => act("capture", {})} disabled={busy || data.audit.baseline.id !== data.current}>Capture current verdicts</button></div>
+        {!data.local_workflow && <button className="secondary" onClick={() => act("capture", {})} disabled={busy || data.audit.baseline.id !== data.current}>Capture current verdicts</button>}</div>
     </section>
     <section className="panel"><h2>Captured verdict history</h2>
       {!data.audit.verdict_history.length && <Empty>No snapshots of earlier verdicts.</Empty>}
       {data.audit.verdict_history.map((entry) => <details className="record" key={entry.id}>
         <summary><code>{entry.baseline.commit}</code> · Historical capture</summary>
         <p>Baseline <code>{entry.baseline.id}</code></p>
-        {entry.criteria.map((item) => <p key={item.criterion.object_id}>
+        {(entry.as_recorded?.criteria ?? entry.criteria).map((item) => <p key={item.criterion.object_id}>
           <code>{item.criterion.object_id}</code> · captured as {label(item.verdict)}
+        </p>)}
+        {entry.evaluation === "snapshot-unavailable" && <p>Current evaluation unavailable. Restore the recorded Git pin.</p>}
+        {entry.evaluation === "revalidated" && entry.criteria.map((item) => <p key={item.criterion.object_id}>
+          <code>{item.criterion.object_id}</code> · current evaluation for this baseline: {label(item.verdict)}
         </p>)}
       </details>)}
     </section>
@@ -419,7 +481,7 @@ function deriveModel(data) {
   };
 }
 
-export default function Workspace({ profile, client, extras }) {
+export default function Workspace({ profile, client, extras, localWorkflow, onSessionDenied }) {
   const [hash, setHash] = useState("");
   const [snapshot, setSnapshot] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -430,7 +492,7 @@ export default function Workspace({ profile, client, extras }) {
   const published = useRef(null);
   const requested = client ? activeBaseline(hash) : null;
   const invalidSelection = requested === undefined;
-  const data = !invalidSelection && snapshot?.selection === requested ? snapshot.view : null;
+  const data = client && !invalidSelection && snapshot?.selection === requested ? snapshot.view : null;
   const error = invalidSelection ? "Invalid baseline selection. Open the current baseline or use a valid baseline link."
     : failure?.selection === requested ? failure.message : "";
   const model = useMemo(() => deriveModel(data), [data]);
@@ -473,12 +535,14 @@ export default function Workspace({ profile, client, extras }) {
       const result = await client(operation, payload);
       if (!isCurrent()) return;
       if (receive) receive(result, selection);
-      else publish(result, selection, operation === "stage");
+      else publish(result, selection, operation === "stage" ||
+        (operation === "apply" && payload.operation_name === "decide_revision"));
       if (done) setStatus(done);
       if (operation === "apply" && result.version === payload.version) setStatus("Existing decision retained.");
       if (operation === "report" && result.version === payload.version) setStatus("Report already imported.");
     } catch (failure) {
       if (isCurrent()) {
+        if (failure.sessionDenied) onSessionDenied?.(false);
         if (failure.view?.audit?.baseline.id === selection) publish(failure.view, selection);
         const message = operation === "view" && selection
           ? `Could not open baseline ${selection}. ${failure.message}`
@@ -514,6 +578,14 @@ export default function Workspace({ profile, client, extras }) {
   }, []);
 
   useEffect(() => {
+    if (!client) {
+      sequence.current += 1;
+      pending.current = null;
+      published.current = null;
+      setSnapshot(null);
+      setBusy(false);
+      return;
+    }
     if (client && !invalidSelection && requested === activeBaseline(window.location.hash) && published.current?.selection !== requested) {
       refresh(requested);
     }
@@ -534,7 +606,7 @@ export default function Workspace({ profile, client, extras }) {
   else if (stageId === "requirements") content = <Requirements key={baseline ?? "intake"} {...props} busy={busy}
     readOnly={historical} stage={(form) => {
       if (!historical && baseline === activeBaseline(window.location.hash)) {
-        run("stage", { form, version: data.version, baseline }, "Baseline staged.");
+        run("stage", { form, version: data.version, baseline }, data.local_workflow && baseline ? "Revision proposal submitted." : "Baseline staged.");
       }
     }}
     readSource={(object, offset, received) => run("source", { baseline, object, offset }, "", received)} />;
@@ -563,6 +635,7 @@ export default function Workspace({ profile, client, extras }) {
 
   return <SelectedBaseline.Provider value={{
     baseline: baseline ?? requested ?? null,
+    localWorkflow,
     invalidQuery: invalidSelection ? baselineQuery(hash) : "",
   }}><div className="workspace">
     <a className="skip" href="#workspace-content" onClick={(event) => {

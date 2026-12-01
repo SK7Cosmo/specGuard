@@ -80,3 +80,15 @@ SG-05A records developer-confirmed GPT-6.2 Astra / High and the observed session
 [SG-05I targeted independent re-review](review/SG-05I-re-review.md) closes all nine original findings and records R1-01, the remaining controlled PR blocker.
 
 [SG-05I final independent closure](review/SG-05I-closure.md) verifies R1-01 on Chrome 158, closes all ten findings and records controlled component PR readiness and remaining activation limits.
+
+[SG-05I-G3.1–G3.2 protected Local Engineering](implement/SG-05I-G3.md) records the opt-in synthetic product routes, restart and revision observations, replay against preserved G2 expectations and the remaining independent gate work.
+
+[SG-05I-G1 mandatory gate reconciliation](implement/SG-05I-G1.md) records merged-source inspection, gate and P0 gap traceability, validation, owner-confirmed model use and the handoff for developer review. The [closure plan](../docs/design/SG-05I-G1-gate-closure.md) proposes the dependency order and activation evidence.
+
+[SG-05I-G2 independent mandatory gate assessment](review/SG-05I-G2.md) records all twelve dispositions, original P0 traceability and readiness findings. The [pinned reference results](review/SG-05I-G2-check-results.json) and [reference driver](review/sg05i_g2_checks.py) cover D02, D06 and D07 without executing the audited application. The [recommended G3 scope](../docs/design/SG-05I-G3-recommended-scope.md) awaits developer approval.
+
+[SG-05I-G4A independent protected workflow review](review/SG-05I-G4A.md) records six readiness decisions, three reproduced P1 findings, the D11 storage disposition and advancement for each open gate. The [independent driver](review/sg05i_g4a_checks.py) preserves the ASGI and Chrome checks and the failing expectations for remediation.
+
+[SG-05I-G4B remediation](implement/SG-05I-G4B.md) records before/after replay of the three preserved G4A findings and the developer-approved artifact layout.
+
+[SG-05I-G4C independent closure review](review/SG-05I-G4C.md) closes the three original findings for the controlled component, records the SQLite ADR disposition and remaining D11 obligations, and documents separate PR, product and acceptance decisions. The [independent G4C driver](review/sg05i_g4c_checks.py) extends the preserved G4A checks through service restart and Chrome.

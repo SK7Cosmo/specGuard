@@ -146,6 +146,8 @@ class ControlledWorkspace:
         ):
             raise ValueError("A fixture revision must equal its pinned commit")
         self._rules = rules
+        self._node = None
+        self._preview_enabled = True
         self._runner_history = runner_history
         self._vault = ControlledEvidenceVault(audit_id, store or EvidenceStore())
         self._revisions = {}
@@ -161,69 +163,74 @@ class ControlledWorkspace:
                 raise WorkspaceError(
                     "stale-parent", "Open the current baseline before staging."
                 )
-            if revision not in self._snapshots:
-                raise WorkspaceError(
-                    "unknown-snapshot", "Select a pinned fixture commit."
-                )
-            try:
-                format_ = SpecFormat(format_)
-            except ValueError:
-                raise WorkspaceError(
-                    "spec-format", "Choose Markdown or YAML v1."
-                ) from None
-            specification = stage_specification(content, format_)
-            if isinstance(specification, SpecRejection):
-                raise WorkspaceError(
-                    specification.code,
-                    specification.safe_message,
-                    line=specification.line,
-                    rule=specification.rule,
-                )
-            baseline = stage_baseline(
-                self.audit_id, specification, self._snapshots[revision]
-            )
+            baseline = self._parse_baseline(revision, format_, content)
             if baseline.id == self._current:
                 return
             staged = self._revisions.get(baseline.id)
-            if staged is None:
-                analysis = analyze_staged_snapshot(baseline)
-                if isinstance(analysis, AnalysisRejection):
-                    raise WorkspaceError(
-                        analysis.code,
-                        "Static analysis could not complete. Retry with a supported fixture.",
-                    )
-                rules = tuple(self._rules(baseline)) if self._rules else ()
-                generation = generate_cases(baseline, rules, analysis=analysis)
-                staged = _Revision(
-                    AuditContext(baseline, analysis, links=analysis.candidates),
-                    rules,
-                    generation,
-                    generation.drafts,
-                    ControlledAI(
-                        baseline,
-                        analysis,
-                        config=AIConfig(True, "https://provider.example.invalid/trace"),
-                    ),
-                    _source_allowed(specification.original),
-                )
-            if self._current:
-                prior = self._revisions[self._current]
-                try:
-                    self._vault.capture(prior.context)
-                except OSError:
-                    raise WorkspaceError(
-                        "history-unavailable",
-                        "Earlier evidence could not be read. Restore access and retry staging.",
-                    ) from None
-                if prior.approval:
-                    prior.consent = prior.ai.revoke(prior.approval).code
-                elif prior.consent == "preview-built":
-                    prior.consent = "preview-not-built"
+            self._activate(staged or self._build_revision(baseline))
+
+    def _parse_baseline(self, revision, format_, content):
+        if revision not in self._snapshots:
+            raise WorkspaceError("unknown-snapshot", "Select a pinned fixture commit.")
+        try:
+            format_ = SpecFormat(format_)
+        except ValueError:
+            raise WorkspaceError("spec-format", "Choose Markdown or YAML v1.") from None
+        specification = stage_specification(content, format_)
+        if isinstance(specification, SpecRejection):
+            raise WorkspaceError(
+                specification.code,
+                specification.safe_message,
+                line=specification.line,
+                rule=specification.rule,
+            )
+        return stage_baseline(self.audit_id, specification, self._snapshots[revision])
+
+    def _build_revision(self, baseline):
+        analysis = analyze_staged_snapshot(baseline, node=self._node)
+        if isinstance(analysis, AnalysisRejection):
+            raise WorkspaceError(
+                analysis.code,
+                "Static analysis could not complete. Retry with a supported fixture.",
+            )
+        rules = tuple(self._rules(baseline)) if self._rules else ()
+        generation = generate_cases(baseline, rules, analysis=analysis)
+        return _Revision(
+            AuditContext(baseline, analysis, links=analysis.candidates),
+            rules,
+            generation,
+            generation.drafts,
+            ControlledAI(
+                baseline,
+                analysis,
+                config=AIConfig(True, "https://provider.example.invalid/trace"),
+            )
+            if self._preview_enabled
+            else None,
+            _source_allowed(baseline.specification.original),
+        )
+
+    def _activate(self, staged):
+        baseline = staged.context.baseline
+        if self._current:
+            prior = self._revisions[self._current]
+            try:
+                self._vault.capture(prior.context)
+            except OSError:
+                raise WorkspaceError(
+                    "history-unavailable",
+                    "Earlier evidence could not be read. Restore access and retry staging.",
+                ) from None
+            if prior.approval:
+                prior.consent = prior.ai.revoke(prior.approval).code
+            elif prior.consent == "preview-built":
+                prior.consent = "preview-not-built"
+            if prior.ai is not None:
                 prior.ai.set_context(prior.context.baseline, prior.context.analysis)
-                prior.preview = prior.approval = None
-            self._revisions[baseline.id] = staged
-            self._current = baseline.id
-            self._version += 1
+            prior.preview = prior.approval = None
+        self._revisions[baseline.id] = staged
+        self._current = baseline.id
+        self._version += 1
 
     def _check_version(self, version):
         if type(version) is not int or version != self._version:
@@ -339,7 +346,9 @@ class ControlledWorkspace:
                         if row.preview
                         else None
                     ),
-                },
+                }
+                if row.ai is not None
+                else None,
             )
             # The Vault has already applied its projection. In particular, an
             # already inspected, redacted AI preview must stay byte-exact.

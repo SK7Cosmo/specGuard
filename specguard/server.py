@@ -29,11 +29,12 @@ def make_server(
     issue_code: Callable[[str], None],
     *,
     clock: Callable[[], float] = time.monotonic,
+    workflow=None,
 ) -> uvicorn.Server:
     host, port = listener.getsockname()
     if host != LOOPBACK:
         raise ValueError("A loopback listener is required")
-    app = create_app(LocalAddress(port), issue_code, clock=clock)
+    app = create_app(LocalAddress(port), issue_code, clock=clock, workflow=workflow)
     # Protocol exceptions may include request bytes. Suppress transport and access
     # logs at their source, including tracebacks and malformed-request warnings.
     log_config = {

@@ -4,4 +4,6 @@ On 2026-11-25 the product owner approved the SG-04R session policy for implement
 
 The owner approved the SG-04R SQLite layout for isolated temporary or explicitly designated development databases, synthetic fixtures, and nondestructive versioned migrations. SG-05A stores schema metadata only. D11 review precedes any product persistence.
 
+The later [SG-05I-G4B decision](SG-05I-G4B-sqlite-artifacts.md) selects digest-keyed SQLite report artifacts for the opt-in synthetic Local Engineering workflow.
+
 Official registry packages may be fetched as necessary using project-local environments, pins and locks, with framework telemetry disabled. The approval covers the minimum same-origin frontend and controlled tests. All twelve conditions remain OPEN. See the [implementation evidence](../../codex-evidence/implement/SG-05A.md).
