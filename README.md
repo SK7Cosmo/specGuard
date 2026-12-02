@@ -35,6 +35,8 @@ The optional `report_origins` object maps exact raw report SHA-256 strings to op
 
 Stage the first specification in Requirements. A later upload proposes a revision and leaves the current baseline active until approval. Select the classification and give a rationale. For replacements and splits, enter a JSON object mapping predecessor IDs to arrays of new IDs. A standalone retirement uses an empty mapping. In Adversarial cases, submit a structured rule tied to the selected criterion revision. A numeric rule definition can use `{"field":"discount","kind":"integer","upper":{"value":100,"inclusive":true},"valid_outcome":"accept","violation_outcome":"reject"}` when those values are explicitly specified. Review the generated drafts before linking them to pinned tests. Use History & export to reopen an earlier baseline or download its evaluation. A restarted app requires a new terminal session.
 
+Set `"ai_preview": true` in the synthetic profile to enable the authenticated AI trace panel. Select a requirement or criterion and a pinned source excerpt to inspect the exact Groq body and destination before approving or declining. This preview works without a credential. Approval applies to one dispatch attempt within the current session and audit version. Restart requires a new preview and approval. Real provider dispatch remains disabled. The test harness uses an in-process HTTPX transport to exercise inferred suggestions and human trace review. [Controlled HTTPS verification protocol](docs/design/SG-05I-G5-https-verification.md)
+
 ## Exercise the intercepted component fixture
 
 ```powershell

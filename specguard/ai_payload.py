@@ -42,6 +42,24 @@ _ROW_FIELDS = {
 }
 
 
+EXCHANGE_REJECTIONS = frozenset(
+    {
+        "response-limit",
+        "invalid-response",
+        "credential-unavailable",
+        "unsafe-content",
+        "endpoint-not-approved",
+        "consent-expired",
+        "consent-required",
+        "stale-preview",
+        "inspection-incomplete",
+        "request-limit",
+        "request-mismatch",
+        "transport-failed",
+    }
+)
+
+
 def digest(content: bytes) -> str:
     return sha256(content).hexdigest()
 

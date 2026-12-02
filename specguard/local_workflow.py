@@ -1,5 +1,6 @@
 """Opt-in, single-operator Local Engineering audit over a private SQLite file."""
 
+import asyncio
 import base64
 import binascii
 import json
@@ -13,21 +14,25 @@ from hashlib import sha256
 from hmac import compare_digest, digest
 from pathlib import Path
 
+from .ai import Result, SendDenied
+from .ai_payload import EXCHANGE_REJECTIONS, Rejected
 from .evidence import EvidenceStore, ReportOrigin
 from .git_snapshot import GitRejection
 from .junit import MAX_REPORT_BYTES, ReportRejected, safe_text
+from .local_ai import LocalAI, ai_error
 from .local_audit import LocalAuditWorkspace
-from .local_workflow_records import deserialize, serialize
+from .local_workflow_records import AI_GRAPH, LEGACY_GRAPH, load_graph, save_graph
 from .storage import immediate
 from .workspace import WorkspaceError, _Revision, _source_allowed
 
 WORKFLOW_PATH = "/api/v1/workflow"
 READS = frozenset({"view", "source", "export"})
 WRITES = frozenset({"stage", "report", "apply"})
+AI_DISPATCH = "ai-dispatch"
 SPEC_BYTES = 8 * 1024**2
 METADATA_BYTES = 32 * 1024
 BODY_LIMITS = {
-    **dict.fromkeys(READS | {"apply"}, METADATA_BYTES),
+    **dict.fromkeys(READS | {"apply", AI_DISPATCH}, METADATA_BYTES),
     "stage": 4 * ((SPEC_BYTES + 2) // 3) + METADATA_BYTES,
     "report": 4 * ((MAX_REPORT_BYTES + 2) // 3) + METADATA_BYTES,
 }
@@ -36,7 +41,6 @@ MAX_ARTIFACT_BYTES = 128 * 1024**2
 MAX_OPERATIONS = 4096
 MAX_SNAPSHOT_BYTES = 128 * 1024**2
 APPLICATION_ID = 0x53474155
-SCHEMA_VERSION = 1
 
 _KEY = re.compile(r"[A-Za-z0-9_-]{1,120}\Z")
 _SHA256 = re.compile(r"[0-9a-f]{64}\Z")
@@ -52,6 +56,18 @@ _REVIEW = frozenset(
         "clarify_criterion",
     }
 )
+_AI_APPLY = frozenset({"preview_ai", "consent_ai", "review_ai"})
+_CONFLICT = frozenset(
+    {
+        "stale-view",
+        "stale-parent",
+        "stale-preview",
+        "consent-required",
+        "consent-expired",
+        "in-progress",
+        "suggestion-reviewed",
+    }
+)
 _SAFE_ERRORS = {
     "altered-artifact": "The stored evidence artifact failed integrity verification.",
     "missing-artifact": "The stored evidence artifact is unavailable.",
@@ -59,6 +75,21 @@ _SAFE_ERRORS = {
     "report-baseline-mismatch": "Select a report imported against this baseline.",
     "idempotency-conflict": "This operation key is bound to different input.",
 }
+
+
+def _checked_graph(
+    state, integrity, version, snapshots, audit_id, *, allow_g5_migration=False
+):
+    if (
+        type(state) is not bytes
+        or len(state) > MAX_STATE_BYTES
+        or type(integrity) is not str
+        or not compare_digest(sha256(state).hexdigest(), integrity)
+    ):
+        raise ValueError("local-audit-integrity")
+    return load_graph(
+        state, snapshots, version, audit_id, allow_g5_migration=allow_g5_migration
+    )
 
 
 class WorkflowFailure(Exception):
@@ -71,6 +102,44 @@ def _invalid():
     return WorkflowFailure(
         422, "invalid-request", "The request contains invalid or unsupported fields."
     )
+
+
+def _workspace_failure(error):
+    status = 409 if error.details["code"] in _CONFLICT else 422
+    problem = WorkflowFailure(status, error.details["code"], error.details["message"])
+    problem.details = error.details
+    return problem
+
+
+def _require_authority(authorized):
+    if not authorized():
+        raise WorkflowFailure(403, "access_denied", "Local session required.")
+
+
+def _replay(db, operation, operation_key, binding):
+    row = db.execute(
+        "SELECT binding,selection FROM operations WHERE operation=? AND key=?",
+        (operation, operation_key),
+    ).fetchone()
+    if row and not compare_digest(row[0], binding):
+        raise WorkflowFailure(
+            409, "idempotency-conflict", _SAFE_ERRORS["idempotency-conflict"]
+        )
+    return row
+
+
+def _insert_operation(db, operation, operation_key, binding, selection):
+    db.execute(
+        "INSERT INTO operations VALUES (?, ?, ?, ?)",
+        (operation, operation_key, binding, selection),
+    )
+
+
+def _check_operation_limit(db):
+    if db.execute("SELECT count(*) FROM operations").fetchone()[0] >= MAX_OPERATIONS:
+        raise WorkflowFailure(
+            422, "audit-limit", "The audit operation limit was reached."
+        )
 
 
 def _bytes(value, limit):
@@ -126,7 +195,18 @@ class _SqliteEvidence(EvidenceStore):
 class LocalWorkflow:
     """Only operator-selected snapshots and trusted tooling can enter this profile."""
 
-    def __init__(self, database, repository, commits, node, *, report_origins=None):
+    def __init__(
+        self,
+        database,
+        repository,
+        commits,
+        node,
+        *,
+        report_origins=None,
+        ai_preview=False,
+        ai_environment=None,
+        groq_test_handler=None,
+    ):
         database = Path(database)
         commits = tuple(commits)
         if (
@@ -161,6 +241,7 @@ class LocalWorkflow:
                     raise ValueError("Local Git pins exceed the profile bound")
                 self.snapshots[commit] = snapshot
         self.report_origins = dict(report_origins or {})
+        self.ai = LocalAI(ai_preview, ai_environment or {}, groq_test_handler)
         if len(self.report_origins) > 256:
             raise ValueError("Too many origin records")
         for report_digest, origin in self.report_origins.items():
@@ -190,16 +271,17 @@ class LocalWorkflow:
                 objects = db.execute(
                     "SELECT name FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%'"
                 ).fetchall()
-                if (app_id, version) == (APPLICATION_ID, SCHEMA_VERSION):
+                if app_id == APPLICATION_ID and version in (LEGACY_GRAPH, AI_GRAPH):
                     if {name for (name,) in objects} != {
                         "audit",
                         "artifacts",
                         "operations",
                     }:
                         raise ValueError("Unexpected local audit schema")
+                    self._migrate_graph(db, version)
                 elif (app_id, version, objects) == (0, 0, []):
                     db.execute(f"PRAGMA application_id={APPLICATION_ID}")
-                    db.execute(f"PRAGMA user_version={SCHEMA_VERSION}")
+                    db.execute(f"PRAGMA user_version={LEGACY_GRAPH}")
                     db.execute("""CREATE TABLE audit (
                         singleton INTEGER PRIMARY KEY CHECK(singleton=1),
                         id TEXT NOT NULL, actor TEXT NOT NULL, binding BLOB NOT NULL,
@@ -223,6 +305,19 @@ class LocalWorkflow:
             if db.execute("PRAGMA journal_mode=WAL").fetchone() != ("wal",):
                 raise ValueError("WAL mode is required")
 
+    def _migrate_graph(self, db, version):
+        audit_id, state, integrity = db.execute(
+            "SELECT id, state, integrity FROM audit WHERE singleton=1"
+        ).fetchone()
+        if state is None and version == LEGACY_GRAPH and integrity is None:
+            return
+        graph, attempts = _checked_graph(
+            state, integrity, version, self.snapshots, audit_id, allow_g5_migration=True
+        )
+        if version == LEGACY_GRAPH and attempts:
+            self._write_graph(db, graph, attempts)
+            self._before_commit()
+
     def _restore(self, db):
         audit_id, actor, key, state, integrity = db.execute(
             "SELECT id, actor, binding, state, integrity FROM audit WHERE singleton=1"
@@ -231,14 +326,12 @@ class LocalWorkflow:
         workspace = LocalAuditWorkspace(
             audit_id, self.snapshots, node=self.node, store=store
         )
-        if state is not None:
-            if len(state) > MAX_STATE_BYTES or not compare_digest(
-                sha256(state).hexdigest(), integrity
-            ):
-                raise ValueError("local-audit-integrity")
-            current, version, revisions, vault, proposals, scope_reviews = deserialize(
-                state, self.snapshots
+        graph_version = db.execute("PRAGMA user_version").fetchone()[0]
+        if state is not None or graph_version != LEGACY_GRAPH or integrity is not None:
+            graph, workspace.ai_attempts = _checked_graph(
+                state, integrity, graph_version, self.snapshots, audit_id
             )
+            current, version, revisions, vault, proposals, scope_reviews = graph
             workspace._current = current
             workspace._version = version
             workspace._revisions = {
@@ -286,42 +379,67 @@ class LocalWorkflow:
             identifier: (row.context, row.rules, row.generation, row.drafts)
             for identifier, row in workspace._revisions.items()
         }
-        state = serialize(
-            (
-                workspace._current,
-                workspace._version,
-                revisions,
-                replace(store._state, artifacts={}),
-                workspace.proposals,
-                workspace.scope_reviews,
-            )
+        record = (
+            workspace._current,
+            workspace._version,
+            revisions,
+            replace(store._state, artifacts={}),
+            workspace.proposals,
+            workspace.scope_reviews,
         )
+        return self._write_graph(db, record, workspace.ai_attempts)
+
+    def _write_graph(self, db, record, attempts):
+        state = save_graph(record, attempts)
         if len(state) > MAX_STATE_BYTES:
             raise WorkflowFailure(
                 422,
                 "audit-limit",
                 "The audit exceeds the Local Engineering storage bound.",
             )
+        self.screen_credential(state)
+        integrity = sha256(state).hexdigest()
         db.execute(
             "UPDATE audit SET state=?, integrity=? WHERE singleton=1",
-            (state, sha256(state).hexdigest()),
+            (state, integrity),
         )
+        if attempts:
+            db.execute(f"PRAGMA user_version={AI_GRAPH}")
+        return integrity
 
     def _before_commit(self):
         """Fault-injection seam after the audit, artifact and retry records are staged."""
 
-    def _read(self, workspace, operation, data):
+    def screen_credential(self, content):
+        try:
+            self.ai.wire.screen_source(content)
+        except Rejected as error:
+            raise _workspace_failure(ai_error(str(error))) from None
+
+    def _view(self, workspace, baseline, principal, result=None):
+        view = workspace.view(baseline) if result is None else result
+        if "audit" in view:
+            view["ai"] = self.ai.project(
+                workspace, view["audit"]["baseline"]["id"], principal
+            )
+        return view
+
+    def _read(self, workspace, operation, data, principal):
         if operation == "view" and data.keys() == {"baseline"}:
-            return workspace.view(data["baseline"])
+            return self._view(workspace, data["baseline"], principal)
         if operation == "export" and data.keys() == {"baseline"}:
-            return workspace.export_snapshot(data["baseline"])
+            result = workspace.export_snapshot(data["baseline"])
+            self._view(workspace, data["baseline"], principal, result["view"])
+            return result
         if operation == "source" and data.keys() == {"baseline", "object", "offset"}:
             return workspace.source_page(
                 data["baseline"], data["object"], data["offset"]
             )
         raise _invalid()
 
-    def _write(self, workspace, actor, operation, data, operation_key):
+    def _write(
+        self, workspace, actor, operation, data, operation_key, principal, expiry
+    ):
         arguments = data.get("arguments")
         baseline, version = data.get("baseline"), data.get("version")
         if operation == "stage" and data.keys() == {
@@ -339,6 +457,7 @@ class LocalWorkflow:
                     problem.code, f"The pinned Git input {identity} could not be read."
                 )
             content = _bytes(data["content"], SPEC_BYTES)
+            self.screen_credential(content)
             workspace.stage(
                 version,
                 revision,
@@ -356,6 +475,7 @@ class LocalWorkflow:
             workspace._check_version(version)
             row = workspace._select(baseline, mutable=True)
             content = _bytes(data["content"], MAX_REPORT_BYTES)
+            self.screen_credential(content)
             workspace._vault.import_report(
                 row.context.baseline,
                 content,
@@ -379,6 +499,17 @@ class LocalWorkflow:
                 workspace.apply(
                     name, baseline, version, {**arguments, "reviewer": actor}
                 )
+            elif name in _AI_APPLY:
+                self.ai.apply(
+                    name,
+                    workspace,
+                    baseline,
+                    version,
+                    arguments,
+                    actor,
+                    principal,
+                    expiry,
+                )
             elif name == "decide_revision":
                 workspace.decide_revision(
                     baseline, version, **arguments, reviewer=actor
@@ -393,7 +524,7 @@ class LocalWorkflow:
             raise _invalid()
         return workspace._current
 
-    def perform(self, operation, raw, operation_key, authorized):
+    def _request(self, operation, raw, operation_key):
         try:
             data = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_pairs)
             if type(data) is not dict:
@@ -404,86 +535,72 @@ class LocalWorkflow:
                 if operation in ("stage", "report") and type(content) is str
                 else 0
             )
+            metadata = {k: v for k, v in data.items() if k != "content"}
             if len(raw) - encoded_length > METADATA_BYTES or not _safe_metadata(
-                {k: v for k, v in data.items() if k != "content"}
+                metadata
+            ):
+                raise _invalid()
+            if self.ai.wire.credential and (
+                self.ai.wire.credential in json.dumps(metadata, ensure_ascii=False)
+                or self.ai.wire.credential in (operation_key or "")
             ):
                 raise _invalid()
         except (ValueError, UnicodeError, RecursionError):
             raise _invalid() from None
-        if operation in WRITES and (
+        if (operation in WRITES or operation == AI_DISPATCH) and (
             not operation_key
             or not _KEY.fullmatch(operation_key)
             or safe_text(operation_key) is None
         ):
             raise _invalid()
+        return data
+
+    def perform(
+        self, operation, raw, operation_key, authorized, *, principal=None, expiry=None
+    ):
+        data = self._request(operation, raw, operation_key)
+        consent_changed = published = False
         try:
             with closing(self._connect()) as db:
                 if operation in READS:
                     db.execute("BEGIN")
                     workspace, _, _ = self._restore(db)
-                    result = self._read(workspace, operation, data)
+                    result = self._read(workspace, operation, data, principal)
                 else:
                     with immediate(db):
-                        if not authorized():
-                            raise WorkflowFailure(
-                                403, "access_denied", "Local session required."
-                            )
+                        _require_authority(authorized)
                         workspace, actor, key = self._restore(db)
                         bound = digest(key, raw, "sha256")
-                        replay = db.execute(
-                            "SELECT binding,selection FROM operations WHERE operation=? AND key=?",
-                            (operation, operation_key),
-                        ).fetchone()
+                        replay = _replay(db, operation, operation_key, bound)
                         if replay:
-                            if not compare_digest(replay[0], bound):
-                                raise WorkflowFailure(
-                                    409,
-                                    "idempotency-conflict",
-                                    _SAFE_ERRORS["idempotency-conflict"],
-                                )
-                            result = workspace.view(replay[1])
-                            if not authorized():
-                                raise WorkflowFailure(
-                                    403, "access_denied", "Local session required."
-                                )
+                            result = self._view(workspace, replay[1], principal)
+                            _require_authority(authorized)
                             return result
-                        if (
-                            db.execute("SELECT count(*) FROM operations").fetchone()[0]
-                            >= MAX_OPERATIONS
-                        ):
-                            raise WorkflowFailure(
-                                422,
-                                "audit-limit",
-                                "The audit operation limit was reached.",
-                            )
+                        _check_operation_limit(db)
+                        consent_changed = operation == "apply" and data.get(
+                            "operation_name"
+                        ) in ("preview_ai", "consent_ai")
                         selection = self._write(
-                            workspace, actor, operation, data, operation_key
+                            workspace,
+                            actor,
+                            operation,
+                            data,
+                            operation_key,
+                            principal,
+                            expiry,
                         )
                         self._save(db, workspace)
-                        result = workspace.view(selection)
-                        db.execute(
-                            "INSERT INTO operations VALUES (?, ?, ?, ?)",
-                            (operation, operation_key, bound, selection),
+                        result = self._view(workspace, selection, principal)
+                        _insert_operation(
+                            db, operation, operation_key, bound, selection
                         )
                         self._before_commit()
-                        if not authorized():
-                            raise WorkflowFailure(
-                                403, "access_denied", "Local session required."
-                            )
-                if not authorized():
-                    raise WorkflowFailure(
-                        403, "access_denied", "Local session required."
-                    )
+                        _require_authority(authorized)
+                _require_authority(authorized)
+                published = True
                 return result
         except WorkspaceError as error:
-            status = (
-                409 if error.details["code"] in {"stale-view", "stale-parent"} else 422
-            )
-            problem = WorkflowFailure(
-                status, error.details["code"], error.details["message"]
-            )
-            problem.details = error.details
-            raise problem from None
+            raise _workspace_failure(error) from None
         except ReportRejected as error:
             raise WorkflowFailure(
                 422,
@@ -509,3 +626,193 @@ class LocalWorkflow:
                     code, "The requested audit operation could not complete."
                 ),
             ) from None
+        finally:
+            if consent_changed and not published:
+                self.ai.clear()
+
+    async def dispatch_ai(self, raw, operation_key, authorized, principal):
+        data = self._request(AI_DISPATCH, raw, operation_key)
+        if (
+            data.keys() != {"baseline", "version", "preview_id"}
+            or type(data["preview_id"]) is not str
+        ):
+            raise _invalid()
+        baseline, preview_id = data["baseline"], data["preview_id"]
+        pending = None
+        owns_flight = False
+        try:
+            with closing(self._connect()) as db, immediate(db):
+                _require_authority(authorized)
+                workspace, operator, key = self._restore(db)
+                binding = digest(key, raw, "sha256")
+                if replay := _replay(db, AI_DISPATCH, operation_key, binding):
+                    result = self._view(workspace, replay[1], principal)
+                    _require_authority(authorized)
+                    return result
+                if not self.ai.enabled:
+                    raise ai_error("ai-disabled")
+                if self.ai.in_flight is not None:
+                    raise ai_error("in-progress")
+                _check_operation_limit(db)
+                workspace._check_version(data["version"])
+                row = workspace._select(baseline, mutable=True)
+                pending = self.ai.select(
+                    workspace, row.context.baseline.id, principal, preview_id
+                )
+                if pending.reserved:
+                    raise ai_error(
+                        "in-progress"
+                        if pending.state == "dispatching"
+                        else "consent-required"
+                    )
+                request = pending.controller.authorized_request(
+                    pending.preview, pending.approval
+                )
+                if isinstance(request, Result):
+                    raise ai_error(request.code)
+                record = self.ai.record(workspace, preview_id)
+                approval, preview = pending.approval, pending.preview
+                required = {
+                    "status": "consent-approved",
+                    "decision": "approve",
+                    "audit_id": preview.audit_id,
+                    "baseline": baseline,
+                    "version": pending.version,
+                    "actor": approval.actor,
+                    "payload_digest": approval.payload_digest,
+                    "endpoint_digest": approval.endpoint_digest,
+                    "endpoint": request.endpoint,
+                    "model": self.ai.model,
+                    "policy": preview.policy_version,
+                    "secret_policy": preview.secret_policy_version,
+                    "send_outcome": "not-submitted",
+                }
+                if operator != approval.actor or any(
+                    record[field] != value for field, value in required.items()
+                ):
+                    raise ai_error("consent-required")
+                record["status"] = "dispatching"
+                record["reserved_at"] = datetime.now(UTC).isoformat()
+                record["send_outcome"] = "unknown"
+                integrity = self._save(db, workspace)
+                _insert_operation(db, AI_DISPATCH, operation_key, binding, baseline)
+                self._before_commit()
+                _require_authority(authorized)
+
+            pending.state = "dispatching"
+            pending.reserved = True
+            self.ai.in_flight = pending
+            owns_flight = True
+            sent = False
+            send_outcome = "not-submitted"
+
+            def authorize(accept=None):
+                nonlocal sent, send_outcome
+                if sent or self.ai.in_flight is not pending:
+                    raise SendDenied
+                _require_authority(authorized)
+                if self.ai.pending is not pending or pending.state != "dispatching":
+                    raise SendDenied
+                # Hold cross-connection SQLite writer exclusion across the
+                # verified state read and synchronous, non-awaiting submission.
+                with closing(self._connect()) as db, immediate(db):
+                    durable, actor, durable_key = self._restore(db)
+                    persisted = db.execute(
+                        "SELECT integrity FROM audit WHERE singleton=1"
+                    ).fetchone()
+                    if (
+                        persisted != (integrity,)
+                        or durable_key != key
+                        or not pending.matches(durable, principal, baseline)
+                        or _replay(db, AI_DISPATCH, operation_key, binding)
+                        != (binding, baseline)
+                    ):
+                        raise SendDenied
+                    stored = self.ai.record(durable, preview_id)
+                    if (
+                        stored != record
+                        or actor != approval.actor
+                        or pending.approval is not approval
+                    ):
+                        raise SendDenied
+                    checked = pending.controller.authorized_request(
+                        pending.preview, pending.approval
+                    )
+                    if isinstance(checked, Result):
+                        raise Rejected(checked.code)
+                    if checked != request:
+                        raise SendDenied
+                    _require_authority(authorized)
+                    sent = True
+                    send_outcome = "unknown"
+                    if accept is not None:
+                        accept()
+                    send_outcome = "submitted-or-partial"
+
+            result = await self._exchange_ai(request, authorize, pending)
+            with closing(self._connect()) as db, immediate(db):
+                _require_authority(authorized)
+                workspace, _, _ = self._restore(db)
+                record = self.ai.record(workspace, preview_id)
+                record["send_outcome"] = send_outcome
+                if record["status"] == "dispatching":
+                    if self.ai.pending is not pending or not pending.matches(
+                        workspace, principal, baseline
+                    ):
+                        result = Result("authorization-changed")
+                    self.ai.complete(record, result)
+                self._save(db, workspace)
+                self._before_commit()
+                view = self._view(workspace, baseline, principal)
+                _require_authority(authorized)
+            pending.state = record["status"]
+            pending.approval = None
+            if view["ai"]["preview"] and view["ai"]["preview"]["id"] == preview_id:
+                view["ai"]["state"] = pending.state
+            return view
+        except WorkspaceError as error:
+            raise _workspace_failure(error) from None
+        except (sqlite3.Error, OSError):
+            raise WorkflowFailure(
+                503,
+                "audit-store-unavailable",
+                "The audit store is unavailable. Retry safely.",
+            ) from None
+        except (ValueError, KeyError, TypeError, UnicodeError, RecursionError):
+            raise _invalid() from None
+        finally:
+            if owns_flight:
+                self.ai.in_flight = None
+                if pending.state == "dispatching" and self.ai.pending is pending:
+                    self.ai.clear()
+
+    async def _exchange_ai(self, request, authorize, pending):
+        if self.ai.exchange is None:
+            return Result("transport-gated")
+
+        def check_authority(accept=None):
+            try:
+                authorize(accept)
+            except WorkflowFailure:
+                # Keep local session and durable-binding denials distinct from
+                # failures originating in the untrusted provider exchange.
+                raise SendDenied from None
+
+        try:
+            reply = await self.ai.exchange.send(request, check_authority)
+            return pending.controller.parse_authorized_reply(
+                pending.preview, pending.approval, reply
+            )
+        except asyncio.CancelledError:
+            if self.ai.pending is pending:
+                self.ai.clear()
+            raise
+        except (SendDenied, WorkflowFailure):
+            return Result("authorization-changed")
+        except Rejected as error:
+            code = str(error)
+            return Result(code if code in EXCHANGE_REJECTIONS else "transport-failed")
+        except TimeoutError:
+            return Result("provider-timeout")
+        except Exception:  # noqa: BLE001 - Provider and transport failures may contain secrets.
+            return Result("transport-failed")

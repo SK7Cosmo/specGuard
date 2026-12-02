@@ -92,3 +92,19 @@ SG-05A records developer-confirmed GPT-6.2 Astra / High and the observed session
 [SG-05I-G4B remediation](implement/SG-05I-G4B.md) records before/after replay of the three preserved G4A findings and the developer-approved artifact layout.
 
 [SG-05I-G4C independent closure review](review/SG-05I-G4C.md) closes the three original findings for the controlled component, records the SQLite ADR disposition and remaining D11 obligations, and documents separate PR, product and acceptance decisions. The [independent G4C driver](review/sg05i_g4c_checks.py) extends the preserved G4A checks through service restart and Chrome.
+
+[SG-05I-G5 protected AI integration](implement/SG-05I-G5.md) records exact Groq preview and single-use local consent, socket-free handoff, durable inferred suggestions and human review. The [HTTPS verification protocol](../docs/design/SG-05I-G5-https-verification.md) records the separate controlled wire proof and live-provider prerequisites.
+
+[SG-05I-G5R independent AI integration and transport security review](review/SG-05I-G5R.md) records first-write, durable-reservation, diagnostic and compatibility findings and the separate HTTPS readiness decision. The [reproduction driver](review/sg05i_g5r_checks.py) covers socket-free transport, synthetic secret sinks, the original MVP-02 component flow and rollback/reopen behavior.
+
+[SG-05I-G5F AI transport security remediation](implement/SG-05I-G5F.md) records the before/after replay, write boundary and graph migration. The [revised HTTPS protocol](../docs/design/SG-05I-G5-https-verification.md) is pending separate approval and independent wire observation.
+
+[SG-05I-G5C independent AI security remediation closure](review/SG-05I-G5C.md) records the six dispositions, four new findings, verification results and the remaining component and wire prerequisites. The [independent G5C driver](review/sg05i_g5c_checks.py) exercises the send boundary, diagnostics and migration with socket-free provider fixtures.
+
+[SG-05I-G5F2 targeted TLS authorization and diagnostic remediation](implement/SG-05I-G5F2.md) records the four before/after results, socket-free request-bearing boundary, unchanged oracle limitation and developer-approved schema contract.
+
+[SG-05I-G5C2 targeted independent AI security closure](review/SG-05I-G5C2.md) records the original timeout, the passing [independent Proactor replacement](review/sg05i_g5c2_checks.py), the remaining server startup logging finding and the component and wire readiness decisions.
+
+[SG-05I-G5F3 startup logging remediation](implement/SG-05I-G5F3.md) records the preserved reproductions, scoped ingress diagnostics and regression results.
+
+[SG-05I-G5C3 independent startup logging closure](review/SG-05I-G5C3.md) records the dispositions, preserved regression results, and remaining HTTPS prerequisites. The [repeated-load driver](review/sg05i_g5c3_checks.py) checks library and root handlers, Uvicorn ingress warnings, stderr, and the logging fallback.

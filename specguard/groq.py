@@ -1,18 +1,23 @@
-"""Candidate Groq wire format and a socket-free Local Engineering HTTPX harness."""
+"""Groq wire format and controlled HTTPX transports."""
 
 from __future__ import annotations
 
+import asyncio
+import inspect
 import json
 import re
 import time
 from collections.abc import Mapping
 from dataclasses import dataclass, field
+from functools import wraps
 from typing import ClassVar
 
 import httpx
 
-from .ai import AIConfig, ControlledAI, ProviderReply, TransportPolicy
+from .ai import AIConfig, ControlledAI, ProviderReply, SendDenied, TransportPolicy
 from .ai_payload import (
+    EXCHANGE_REJECTIONS,
+    MAX_CHUNKS,
     SCHEMA,
     Rejected,
     decode_json,
@@ -68,6 +73,7 @@ def _credential(environment: Mapping[str, str]) -> str | None:
 @dataclass(frozen=True, slots=True)
 class _GroqWire:
     credential: str | None = field(repr=False)
+    allow_keyless_preview: bool = False
     endpoint: ClassVar[str] = ENDPOINT
 
     @property
@@ -76,15 +82,14 @@ class _GroqWire:
 
     def screen_source(self, content: bytes):
         if self.credential is None:
-            raise Rejected("credential-unavailable")
+            if not self.allow_keyless_preview:
+                raise Rejected("credential-unavailable")
+            return
         if self.credential.encode("ascii") in content:
             raise Rejected("unsafe-content")
 
     def check_credential(self, text: str):
-        if self.credential is None:
-            raise Rejected("credential-unavailable")
-        if self.credential in text:
-            raise Rejected("unsafe-content")
+        self.screen_source(text.encode("utf-8"))
 
     def request_body(self, context: bytes) -> bytes:
         text = context.decode("utf-8")
@@ -165,6 +170,180 @@ class _GroqWire:
         return content
 
 
+def _request_headers(wire, request):
+    if (
+        request.endpoint != ENDPOINT
+        or request.method != "POST"
+        or request.content_type != "application/json"
+        or request.policy != TransportPolicy(ENDPOINT)
+    ):
+        raise Rejected("endpoint-not-approved")
+    if wire.credential is None:
+        raise Rejected("credential-unavailable")
+    validate_request_payload(request.payload)
+    wire.check_credential(request.payload.decode("utf-8"))
+    body = decode_json(request.payload)
+    if type(body) is not dict or body.get("model") != MODEL:
+        raise Rejected("request-mismatch")
+    return {
+        "host": _HOST,
+        "authorization": f"Bearer {wire.credential}",
+        "accept": "application/json",
+        "accept-encoding": "identity",
+        "content-type": request.content_type,
+        "content-length": str(len(request.payload)),
+        "connection": "close",
+        "user-agent": "SpecGuard/0.1",
+    }
+
+
+def _verify_prepared(prepared, request, headers):
+    if (
+        prepared.method != request.method
+        or str(prepared.url) != request.endpoint
+        or prepared.content != request.payload
+        or set(prepared.headers) != headers.keys()
+        or any(
+            prepared.headers.get_list(key) != [value] for key, value in headers.items()
+        )
+    ):
+        raise Rejected("request-mismatch")
+
+
+def _http_timeout(policy):
+    return httpx.Timeout(
+        connect=policy.connect_timeout,
+        read=policy.read_timeout,
+        write=policy.write_timeout,
+        pool=policy.pool_timeout,
+    )
+
+
+def _confidential_exchange(method):
+    @wraps(method)
+    async def bounded(*args, **kwargs):
+        # Raise outside the handler, with a fresh exception and traceback. Even
+        # an explicitly inspected __context__ must not retain peer input.
+        try:
+            return await method(*args, **kwargs)
+        except asyncio.CancelledError:
+            failure = asyncio.CancelledError()
+        except (httpx.TimeoutException, TimeoutError):
+            failure = TimeoutError()
+        except SendDenied:
+            failure = SendDenied()
+        except Rejected as exc:
+            code = exc.args[0] if len(exc.args) == 1 else None
+            failure = Rejected(
+                code
+                if type(code) is str and code in EXCHANGE_REJECTIONS
+                else "transport-failed"
+            )
+            del code
+        except Exception:  # noqa: BLE001 - Unknown peer/dependency exceptions are tainted.
+            failure = Rejected("transport-failed")
+        del args, kwargs
+        raise failure from None
+
+    return bounded
+
+
+class GroqExchange:
+    """Bound the bytes at the HTTPX boundary and authorize the final handoff."""
+
+    def __init__(self, wire, transport):
+        self._wire = wire
+        self._transport = transport
+
+    @_confidential_exchange
+    async def send(self, request, authorize):
+        headers = _request_headers(self._wire, request)
+        clock = asyncio.get_running_loop().time
+        deadline = clock() + CANDIDATE_DEADLINE_SECONDS
+        captured = False
+
+        def handoff(prepared, write=None):
+            nonlocal captured
+            if captured:
+                raise SendDenied
+            _verify_prepared(prepared, request, headers)
+
+            def commit():
+                if clock() >= deadline:
+                    raise TimeoutError
+                if asyncio.current_task().cancelling():
+                    raise SendDenied
+                if write is not None:
+                    write()
+
+            if write is None:
+                authorize()
+                commit()
+            else:
+                authorize(commit)
+            captured = True
+
+        transport = self._transport(handoff)
+        async with (
+            asyncio.timeout_at(deadline),
+            httpx.AsyncClient(
+                transport=transport,
+                trust_env=False,
+                follow_redirects=False,
+                timeout=_http_timeout(request.policy),
+            ) as client,
+        ):
+            outbound = client.build_request(
+                "POST",
+                ENDPOINT,
+                content=request.payload,
+                headers=headers,
+            )
+            _verify_prepared(outbound, request, headers)
+            # Only use HTTPX for preparation. Calling the transport directly
+            # avoids client logging, cookie retention and redirect parsing.
+            response = await transport.handle_async_request(outbound)
+            try:
+                if not captured:
+                    raise SendDenied
+                if not 200 <= response.status_code < 300:
+                    return ProviderReply(response.status_code, ())
+                if response.headers.get_list("content-encoding") not in (
+                    [],
+                    ["identity"],
+                ):
+                    raise Rejected("invalid-response")
+                if response.is_stream_consumed:
+                    if len(response.content) > request.policy.max_response_bytes:
+                        raise Rejected("response-limit")
+                    return ProviderReply(response.status_code, (response.content,))
+                body = bytearray()
+                count = 0
+                async for chunk in response.aiter_raw():
+                    count += 1
+                    if (
+                        count > MAX_CHUNKS
+                        or len(body) + len(chunk) > request.policy.max_response_bytes
+                    ):
+                        raise Rejected("response-limit")
+                    body.extend(chunk)
+                return ProviderReply(response.status_code, (bytes(body),))
+            finally:
+                await response.aclose()
+
+
+def mock_groq_exchange(wire, handler):
+    def transport(handoff):
+        async def receive(prepared):
+            handoff(prepared)
+            response = handler(prepared)
+            return await response if inspect.isawaitable(response) else response
+
+        return httpx.MockTransport(receive)
+
+    return GroqExchange(wire, transport)
+
+
 class _MockHTTPXTransport:
     """Exercise HTTPX preparation and handoff through MockTransport exclusively."""
 
@@ -175,59 +354,26 @@ class _MockHTTPXTransport:
 
     def start(self, request, authorize):
         policy = request.policy
-        if (
-            request.endpoint != ENDPOINT
-            or request.method != "POST"
-            or request.content_type != "application/json"
-            or policy != TransportPolicy(ENDPOINT)
-        ):
-            raise ValueError("request-mismatch")
-        validate_request_payload(request.payload)
-        self._wire.check_credential(request.payload.decode("utf-8"))
+        headers = _request_headers(self._wire, request)
         deadline = self._clock() + CANDIDATE_DEADLINE_SECONDS
-        headers = {
-            "host": _HOST,
-            "authorization": f"Bearer {self._wire.credential}",
-            "accept": "application/json",
-            "accept-encoding": "identity",
-            "content-type": request.content_type,
-            "content-length": str(len(request.payload)),
-        }
 
         def check_deadline():
             if self._clock() >= deadline:
                 raise TimeoutError
 
-        def inspect_prepared(prepared):
-            if (
-                prepared.method != request.method
-                or str(prepared.url) != request.endpoint
-                or prepared.content != request.payload
-                or set(prepared.headers) - headers.keys() - {"connection", "user-agent"}
-                or any(
-                    prepared.headers.get_list(key) != [value]
-                    for key, value in headers.items()
-                )
-            ):
-                raise ValueError("request-mismatch")
-
         def handoff(prepared):
-            inspect_prepared(prepared)
+            _verify_prepared(prepared, request, headers)
             check_deadline()
             authorize()
             return self._handler(prepared)
 
+        transport = httpx.MockTransport(handoff)
         client = httpx.Client(
-            transport=httpx.MockTransport(handoff),
+            transport=transport,
             verify=policy.verify_tls,
             trust_env=policy.trust_env,
             follow_redirects=policy.follow_redirects,
-            timeout=httpx.Timeout(
-                connect=policy.connect_timeout,
-                read=policy.read_timeout,
-                write=policy.write_timeout,
-                pool=policy.pool_timeout,
-            ),
+            timeout=_http_timeout(policy),
         )
         response = None
 
@@ -245,10 +391,10 @@ class _MockHTTPXTransport:
                 headers=headers,
                 content=request.payload,
             )
-            inspect_prepared(prepared)
+            _verify_prepared(prepared, request, headers)
             check_deadline()
             authorize()
-            response = client.send(prepared, stream=True, follow_redirects=False)
+            response = transport.handle_request(prepared)
             check_deadline()
         except httpx.TimeoutException:
             close()

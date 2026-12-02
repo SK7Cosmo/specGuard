@@ -1,6 +1,7 @@
 """Controlled real HTTP and browser observations of the local foundation."""
 
 import io
+import logging
 import multiprocessing
 import os
 import socket
@@ -10,11 +11,50 @@ import threading
 import time
 import unittest
 from contextlib import contextmanager, redirect_stderr, redirect_stdout
+from types import SimpleNamespace
 from unittest.mock import Mock
 
 import httpx
 
 from specguard.server import bind_listener, make_server
+
+
+class ServerLoggingTests(unittest.TestCase):
+    def test_repeated_construction_preserves_unrelated_handlers(self):
+        records = io.StringIO()
+        handler = logging.StreamHandler(records)
+        self.addCleanup(handler.close)
+        library_names = ("httpx", "httpcore", "httpcore.http11", "fixture.unrelated")
+        ingress_names = ("uvicorn", "uvicorn.access", "uvicorn.error", "uvicorn.asgi")
+        for name in (*library_names, *ingress_names):
+            logger = logging.getLogger(name)
+            self.addCleanup(setattr, logger, "handlers", logger.handlers)
+            self.addCleanup(setattr, logger, "propagate", logger.propagate)
+            self.addCleanup(setattr, logger, "disabled", logger.disabled)
+            self.addCleanup(logger.setLevel, logger.level)
+            logger.handlers = [handler]
+            logger.propagate = False
+            logger.disabled = False
+            logger.setLevel(logging.INFO)
+
+        listener = SimpleNamespace(getsockname=lambda: ("127.0.0.1", 8765))
+        stderr = io.StringIO()
+        with redirect_stderr(stderr):
+            for iteration in range(3):
+                make_server(listener, lambda _: None)
+                self.assertFalse(handler._closed)
+                for name in library_names:
+                    logger = logging.getLogger(name)
+                    self.assertEqual(logger.handlers, [handler])
+                    self.assertEqual(logger.level, logging.INFO)
+                    self.assertFalse(logger.disabled or logger.propagate)
+                    logger.info("unrelated %s %d", name, iteration)
+                for name in ingress_names:
+                    logging.getLogger(name).error("synthetic ingress marker")
+
+        self.assertEqual(len(records.getvalue().splitlines()), 3 * len(library_names))
+        self.assertNotIn("synthetic ingress marker", records.getvalue())
+        self.assertEqual(stderr.getvalue(), "")
 
 
 @contextmanager

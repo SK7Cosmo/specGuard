@@ -9,10 +9,13 @@ import unittest
 from contextlib import contextmanager
 from pathlib import Path
 
+from test_local_ai import KEY, provider_reply
 from test_local_ingress import running_server
 from test_local_workflow import GIT, NODE, REPORT, SPEC, fixture_git
 
 from specguard.__main__ import load_synthetic_profile
+from specguard.git_snapshot import LocalGitRepository
+from specguard.local_workflow import LocalWorkflow
 
 BROWSER = os.environ.get("SPECGUARD_WORKSPACE_BROWSER")
 
@@ -54,6 +57,110 @@ def _process(profile):
     BROWSER and GIT and NODE, "approved browser, Git and Node are required"
 )
 class LocalWorkflowBrowserTests(unittest.TestCase):
+    def test_protected_ai_exact_preview_inert_suggestion_and_review(self):
+        from playwright.sync_api import expect, sync_playwright
+
+        captures = []
+
+        def provider(request):
+            captures.append(request.content)
+            return provider_reply(
+                request, "<b id='injected-ai-node'>Fixture rationale</b>"
+            )
+
+        with tempfile.TemporaryDirectory() as scratch, sync_playwright() as pw:
+            root = Path(scratch).resolve()
+            commit = fixture_git(root / "repo")
+            workflow = LocalWorkflow(
+                root / "audit.db",
+                LocalGitRepository(root / "repo", Path(GIT), 15),
+                (commit,),
+                Path(NODE),
+                ai_preview=True,
+                groq_test_handler=provider,
+                ai_environment={"GROQ_API_KEY": KEY},
+            )
+            browser = pw.chromium.launch(
+                executable_path=BROWSER, args=["--disable-background-networking"]
+            )
+            try:
+                with running_server(workflow=workflow) as (origin, code):
+                    context = browser.new_context(service_workers="block")
+                    external = []
+
+                    def restrict(route):
+                        url = route.request.url
+                        if url.startswith(origin + "/"):
+                            route.continue_()
+                        else:
+                            external.append(url)
+                            route.abort()
+
+                    context.route("**/*", restrict)
+                    page = context.new_page()
+                    page.goto(origin)
+                    expect(
+                        page.get_by_role("heading", name="AI trace assistance")
+                    ).to_have_count(0)
+                    page.get_by_label("Terminal code").fill(code)
+                    page.get_by_role("button", name="Start session").click()
+                    page.get_by_role("link", name="Requirements", exact=True).click()
+                    page.get_by_label("Pinned Git commit").select_option(commit)
+                    page.get_by_label("Specification format").select_option("markdown")
+                    page.get_by_label("Specification file").set_input_files(
+                        {
+                            "name": "spec.md",
+                            "mimeType": "text/markdown",
+                            "buffer": SPEC,
+                        }
+                    )
+                    page.get_by_role("button", name="Stage baseline").click()
+                    expect(
+                        page.get_by_text("Baseline staged.", exact=True)
+                    ).to_be_visible()
+                    page.get_by_role("link", name="Capabilities").click()
+                    panel = page.get_by_role(
+                        "heading", name="AI trace assistance"
+                    ).locator("xpath=ancestor::section")
+                    panel.get_by_label("Trace target").select_option("SG-R001-AC01")
+                    excerpt = panel.get_by_label("Source excerpt")
+                    excerpt.select_option(
+                        label=excerpt.locator("option")
+                        .filter(has_text="service.py")
+                        .first.text_content()
+                    )
+                    panel.get_by_role("button", name="Build Groq preview").click()
+                    expect(
+                        panel.get_by_role("heading", name="Exact request body")
+                    ).to_be_visible()
+                    body = panel.locator("pre").text_content()
+                    self.assertNotIn(KEY, body)
+                    panel.get_by_role("button", name="Approve exact preview").click()
+                    expect(
+                        panel.get_by_role("button", name="Get fixture suggestions")
+                    ).to_be_visible()
+                    self.assertEqual(captures, [])
+                    panel.get_by_role("button", name="Get fixture suggestions").click()
+                    expect(
+                        panel.get_by_text("awaiting review", exact=True)
+                    ).to_be_visible()
+                    self.assertEqual(captures, [body.encode("utf-8")])
+                    expect(
+                        panel.get_by_text(
+                            "<b id='injected-ai-node'>Fixture rationale</b>", exact=True
+                        )
+                    ).to_be_visible()
+                    expect(page.locator("#injected-ai-node")).to_have_count(0)
+                    panel.get_by_label("Review rationale").fill(
+                        "I reviewed the pinned route."
+                    )
+                    panel.get_by_role("button", name="Confirm trace link").click()
+                    expect(panel.get_by_text("confirmed", exact=True)).to_be_visible()
+                    self.assertEqual(external, [])
+                    context.close()
+            finally:
+                browser.close()
+
     def test_protected_browser_intake_revision_report_export_and_restart(self):
         from playwright.sync_api import expect, sync_playwright
 
