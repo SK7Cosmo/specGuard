@@ -18,6 +18,7 @@ from .adversarial_rules import (
 )
 from .domain import RevisionRef
 from .junit import safe_text
+from .local_ai import ai_export
 from .local_workflow_records import UnavailablePin
 from .workspace import ControlledWorkspace, WorkspaceError, _reviewer, _safe_projection
 
@@ -195,6 +196,7 @@ class LocalAuditWorkspace(ControlledWorkspace):
         self._preview_enabled = False
         self.proposals = []
         self.scope_reviews = []
+        self.ai_attempts = []
 
     @staticmethod
     def _require_pin(snapshot):
@@ -488,12 +490,14 @@ class LocalAuditWorkspace(ControlledWorkspace):
                     "as_recorded": capture,
                 }
             )
+        activity = ai_export(self.ai_attempts, audit["baseline"]["id"])
         return {
             **selected,
-            "schema_version": 2,
+            "schema_version": 3 if activity else 2,
             "verdict_history": histories,
             "revision_history": _safe_projection(self._revision_history()),
             "scope_reviews": _safe_projection(self.scope_reviews),
+            **({"ai_activity": activity} if activity else {}),
         }
 
     def export_snapshot(self, baseline_id):

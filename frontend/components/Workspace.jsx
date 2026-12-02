@@ -20,14 +20,18 @@ const disabledCapabilities = [
   ["Isolated runner", "D03, D08, D09, D11", "Execution requires a single-use approval bound to the exact invocation, baseline and isolation policy. Unverified cleanup blocks further attempts pending recovery."],
 ];
 
-function Capabilities({ data, model, busy, act }) {
+function Capabilities({ data, model, busy, act, dispatch, readOnly, LocalAIPanel }) {
   const ai = data?.ai;
   return <>
     <div className="feature-grid">{disabledCapabilities.slice(data?.local_workflow ? 2 : 0).map(([name, gates, message]) =>
       <section className="panel" key={name}><div className="row-title"><h2>{name}</h2><Badge value="unavailable" /></div>
         <p>{message}</p><p className="muted">Open conditions · {gates}</p></section>
     )}</div>
-    {ai && <section className="panel">
+    {LocalAIPanel && ai && <LocalAIPanel {...{ ai, model, busy, act, dispatch, readOnly }} />}
+    {data?.local_workflow && !ai && <section className="panel"><h2>AI trace assistance</h2>
+      <p>AI preview is disabled in this Local Engineering profile.</p>
+    </section>}
+    {!data?.local_workflow && ai && <section className="panel">
       <div className="row-title"><h2>Synthetic consent preview</h2><Badge value={ai.state} /></div>
       <p>Use fixture data to inspect consent binding. Transport stays disabled, so no provider proposals are available.</p>
       <ActionForm busy={busy} onSubmit={(form) => act("preview_ai", Object.fromEntries(form))}>
@@ -481,7 +485,7 @@ function deriveModel(data) {
   };
 }
 
-export default function Workspace({ profile, client, extras, localWorkflow, onSessionDenied }) {
+export default function Workspace({ profile, client, extras, localWorkflow, onSessionDenied, LocalAIPanel }) {
   const [hash, setHash] = useState("");
   const [snapshot, setSnapshot] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -538,7 +542,8 @@ export default function Workspace({ profile, client, extras, localWorkflow, onSe
       else publish(result, selection, operation === "stage" ||
         (operation === "apply" && payload.operation_name === "decide_revision"));
       if (done) setStatus(done);
-      if (operation === "apply" && result.version === payload.version) setStatus("Existing decision retained.");
+      if (operation === "apply" && result.version === payload.version &&
+          !["preview_ai", "consent_ai"].includes(payload.operation_name)) setStatus("Existing decision retained.");
       if (operation === "report" && result.version === payload.version) setStatus("Report already imported.");
     } catch (failure) {
       if (isCurrent()) {
@@ -602,7 +607,12 @@ export default function Workspace({ profile, client, extras, localWorkflow, onSe
   const props = { data, model, detail, act, busy: busy || historical };
   let content;
   if (stageId === "overview") content = <Overview data={data} extras={extras} />;
-  else if (stageId === "capabilities") content = <Capabilities {...props} />;
+  else if (stageId === "capabilities") content = <Capabilities {...props} LocalAIPanel={LocalAIPanel} readOnly={historical}
+    dispatch={(previewId) => {
+      if (!historical && baseline === activeBaseline(window.location.hash)) {
+        run("ai-dispatch", { baseline, version: data.version, preview_id: previewId }, "AI result recorded.");
+      }
+    }} />;
   else if (stageId === "requirements") content = <Requirements key={baseline ?? "intake"} {...props} busy={busy}
     readOnly={historical} stage={(form) => {
       if (!historical && baseline === activeBaseline(window.location.hash)) {

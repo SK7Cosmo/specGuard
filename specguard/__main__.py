@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import sqlite3
 import sys
 from pathlib import Path
@@ -27,6 +28,7 @@ def load_synthetic_profile(path):
         "node",
         "commits",
         "report_origins",
+        "ai_preview",
     }:
         raise ValueError("Invalid local workflow configuration")
     repository = LocalGitRepository(
@@ -42,6 +44,8 @@ def load_synthetic_profile(path):
         profile["commits"],
         Path(profile["node"]),
         report_origins=origins,
+        ai_preview=profile.get("ai_preview", False),
+        ai_environment=os.environ,
     )
 
 

@@ -15,8 +15,14 @@ from starlette.staticfiles import StaticFiles
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from .local import LOOPBACK, LocalAddress
-from .local_workflow import BODY_LIMITS, WORKFLOW_PATH, WRITES, WorkflowFailure
-from .session import Session
+from .local_workflow import (
+    AI_DISPATCH,
+    BODY_LIMITS,
+    WORKFLOW_PATH,
+    WRITES,
+    WorkflowFailure,
+)
+from .session import MAX_SECONDS, Session
 
 SESSION_PATH = "/api/v1/session"
 EXPORT = Path(__file__).resolve().parents[1] / "frontend" / "out"
@@ -123,10 +129,15 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app):
         try:
+            if workflow is not None:
+                workflow.ai.clear()
+                workflow.ai.clock = clock
             issue_code(session.begin())
             yield
         finally:
             session.clear()
+            if workflow is not None:
+                workflow.ai.clear()
 
     app = FastAPI(
         lifespan=lifespan,
@@ -162,6 +173,8 @@ def create_app(
         if not session.authorize(cookie_proof(request.headers, cookie_name)):
             return denied()
         session.clear()
+        if workflow is not None:
+            workflow.ai.clear()
         response = Response(status_code=204)
         response.delete_cookie(cookie_name, httponly=True, samesite="strict", path="/")
         return response
@@ -182,7 +195,8 @@ def create_app(
             def authorized():
                 return session.authorize(proof)
 
-            if not authorized():
+            principal = session.authenticated_principal(proof)
+            if principal is None:
                 return denied()
             lengths = request.headers.getlist("content-length")
             formats = request.headers.getlist("content-type")
@@ -193,7 +207,7 @@ def create_app(
                 or formats != ["application/json"]
                 or len(keys) > 1
                 or "content-encoding" in request.headers
-                or (operation in WRITES and not keys)
+                or ((operation in WRITES or operation == AI_DISPATCH) and not keys)
             ):
                 return JSONResponse(
                     {
@@ -220,9 +234,9 @@ def create_app(
                     },
                     status_code=429,
                 )
-            async with receiving:
-                body = bytearray()
-                try:
+            try:
+                async with receiving:
+                    body = bytearray()
                     async with asyncio.timeout(15):
                         async for chunk in request.stream():
                             if len(body) + len(chunk) > length:
@@ -242,22 +256,37 @@ def create_app(
                             },
                             status_code=400,
                         )
-                    if not authorized():
-                        return denied()
+                if not authorized():
+                    return denied()
+                if operation == AI_DISPATCH:
+                    result = await workflow.dispatch_ai(
+                        operation_key=keys[0],
+                        raw=bytes(body),
+                        authorized=authorized,
+                        principal=principal,
+                    )
+                else:
                     result = workflow.perform(
-                        operation, bytes(body), keys[0] if keys else None, authorized
+                        operation,
+                        bytes(body),
+                        keys[0] if keys else None,
+                        authorized,
+                        principal=principal,
+                        expiry=session.issued + MAX_SECONDS,
                     )
-                    return JSONResponse(result)
-                except WorkflowFailure as error:
-                    return JSONResponse(error.details, status_code=error.status)
-                except (TimeoutError, OSError, ClientDisconnect):
-                    return JSONResponse(
-                        {
-                            "code": "upload-unavailable",
-                            "message": "Retry the bounded upload.",
-                        },
-                        status_code=408,
-                    )
+                response = JSONResponse(result)
+                workflow.screen_credential(response.body)
+                return response
+            except WorkflowFailure as error:
+                return JSONResponse(error.details, status_code=error.status)
+            except (TimeoutError, OSError, ClientDisconnect):
+                return JSONResponse(
+                    {
+                        "code": "upload-unavailable",
+                        "message": "Retry the bounded upload.",
+                    },
+                    status_code=408,
+                )
 
     @app.api_route("/", methods=["GET", "HEAD"])
     async def index():

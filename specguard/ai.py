@@ -1,8 +1,4 @@
-"""Process-local consent and the inert provider boundary for SG-05G.
-
-The only transport port is for the controlled harness. The application has
-no caller, network adapter, route registration, or activation setting.
-"""
+"""Process-local consent and shared request and response validation."""
 
 from __future__ import annotations
 
@@ -371,6 +367,35 @@ class ControlledAI:
         ):
             return "stale-preview"
         return None
+
+    def authorized_request(self, preview, approval):
+        """Rebuild the exact transport input from the applicable local consent."""
+        with self._lock:
+            if error := self._authorization_error(preview, approval):
+                return Result(error)
+            try:
+                validate_endpoint(preview.endpoint)
+                validate_request_payload(preview.payload)
+            except Rejected as error:
+                self._invalidate()
+                return Result(str(error))
+            if error := self._authorization_error(preview, approval):
+                return Result(error)
+            return ProviderRequest(
+                preview.endpoint, preview.payload, TransportPolicy(preview.endpoint)
+            )
+
+    def parse_authorized_reply(self, preview, approval, reply):
+        with self._lock:
+            if error := self._authorization_error(preview, approval):
+                return Result(error)
+            return self._parse_reply(
+                reply,
+                TransportPolicy(preview.endpoint),
+                self._prepared,
+                approval,
+                self._baseline._requirement_ids | self._baseline._criterion_ids,
+            )
 
     def dispatch(self, preview, approval, operation_id) -> Result:
         with self._lock:

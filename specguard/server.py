@@ -1,5 +1,6 @@
 """One loopback socket, one lifespan, and a fixed diagnostic boundary."""
 
+import logging
 import socket
 import time
 from collections.abc import Callable
@@ -8,6 +9,9 @@ import uvicorn
 
 from .app import create_app
 from .local import LOOPBACK, LocalAddress
+
+_INGRESS_LOGGERS = ("uvicorn", "uvicorn.error", "uvicorn.asgi")
+_DISCARD_INGRESS = logging.NullHandler()
 
 
 def bind_listener(port: int) -> socket.socket:
@@ -35,17 +39,16 @@ def make_server(
     if host != LOOPBACK:
         raise ValueError("A loopback listener is required")
     app = create_app(LocalAddress(port), issue_code, clock=clock, workflow=workflow)
-    # Protocol exceptions may include request bytes. Suppress transport and access
-    # logs at their source, including tracebacks and malformed-request warnings.
-    log_config = {
-        "version": 1,
-        "disable_existing_loggers": False,
-        "handlers": {"discard": {"class": "logging.NullHandler"}},
-        "loggers": {
-            name: {"handlers": ["discard"], "propagate": False}
-            for name in ("uvicorn", "uvicorn.access", "uvicorn.error", "uvicorn.asgi")
-        },
-    }
+    # Ingress diagnostics can contain request bytes. Configure only the
+    # Uvicorn loggers used by this loopback server. dictConfig also closes
+    # registered handlers elsewhere in the process, so bypass it.
+    for name in _INGRESS_LOGGERS:
+        logger = logging.getLogger(name)
+        logger.propagate = False
+        logger.handlers = [_DISCARD_INGRESS]
+    # Uvicorn removes access handlers to skip access logging in h11. Disable
+    # this logger as well so a warning cannot reach logging.lastResort.
+    logging.getLogger("uvicorn.access").disabled = True
     return uvicorn.Server(
         uvicorn.Config(
             app,
@@ -56,7 +59,7 @@ def make_server(
             proxy_headers=False,
             server_header=False,
             access_log=False,
-            log_config=log_config,
+            log_config=None,
             lifespan="on",
         )
     )
