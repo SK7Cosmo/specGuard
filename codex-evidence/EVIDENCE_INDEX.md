@@ -116,3 +116,5 @@ SG-05A records developer-confirmed GPT-6.2 Astra / High and the observed session
 [SG-05I-G6F runner integration security remediation](implement/SG-05I-G6F.md) records the original failures and the hydrated browser and ingress checks submitted for independent closure. The eight original product cases and D01–D12 remain open.
 
 [SG-05I-G6C independent runner integration closure](review/SG-05I-G6C.md) records the replay of the original findings, the hydrated browser and ingress dispositions, and the remaining acceptance and activation evidence. The [independent driver](review/sg05i_g6c_checks.py) covers revocation during discovery, history restoration and byte preservation at the store boundary.
+
+[SG-05I-G7 remaining gate reconciliation](implement/SG-05I-G7.md) records the verified G6 merge, D01–D12 dispositions, local and external proof prerequisites, and the SG-05J entry decision. The [D12 fixture manifest](implement/SG-05I-G7-fixture-manifest.csv) inventories the original 53 P0 cases and five MVP scenarios. The [document preflight](implement/sg05i_g7_check_manifest.py) checks exact source mappings. All gates are OPEN and formal acceptance is unstarted.
