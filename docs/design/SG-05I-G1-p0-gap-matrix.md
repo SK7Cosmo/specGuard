@@ -64,6 +64,12 @@ Evidence joins use [SG-05A authority and storage](../../codex-evidence/implement
 
 ## Five MVP scenarios
 
+The [SG-05I-G6 requirement evidence](../../codex-evidence/implement/SG-05I-G6.md#requirement-traceability) adds controlled observations for the runner criteria and the disabled product boundary. The original runner acceptance cases and MVP-03 remain pending.
+
+[SG-05I-G6F](../../codex-evidence/implement/SG-05I-G6F.md#acceptance-case-reconciliation) reconciles the eight G6 cases after controlled session, revision and apply admission remediation. Independent finding closure and the original product outcomes remain pending.
+
+[SG-05I-G6C](../../codex-evidence/review/SG-05I-G6C.md#original-acceptance-cases) closes G6R-01 through G6R-03 at controlled component scope. The eight original G6 cases and MVP-03 remain pending. D01–D12 remain OPEN.
+
 | Original scenario | Implementation | Evidence | Remaining independent product observations |
 |---|---|---|---|
 | MVP-01 | W+P | I* | B then E. Audit the original pinned two-stack fixture in actual Local Engineering with AI disabled. Join links, backend stub candidate, mapped omitted-field failure and unrelated pass unresolved with unsupported-proof reason. Restart/reopen and verify parseable JSON carries the same baseline and outcomes. |

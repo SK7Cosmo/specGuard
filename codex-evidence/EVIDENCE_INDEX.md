@@ -108,3 +108,11 @@ SG-05A records developer-confirmed GPT-6.2 Astra / High and the observed session
 [SG-05I-G5F3 startup logging remediation](implement/SG-05I-G5F3.md) records the preserved reproductions, scoped ingress diagnostics and regression results.
 
 [SG-05I-G5C3 independent startup logging closure](review/SG-05I-G5C3.md) records the dispositions, preserved regression results, and remaining HTTPS prerequisites. The [repeated-load driver](review/sg05i_g5c3_checks.py) checks library and root handlers, Uvicorn ingress warnings, stderr, and the logging fallback.
+
+[SG-05I-G6 isolated runner integration and containment](implement/SG-05I-G6.md) records the verified G5 merge, gated Local Engineering runner view, controlled regressions and pending host, guest and reviewer decisions. It maps the runner criteria to controlled observations and the remaining original acceptance cases. D01–D12 remain OPEN.
+
+[SG-05I-G6R independent review](review/SG-05I-G6R.md) records one P1 and two P2 findings, eight pending original cases, disabled-route checks and separate readiness verdicts. The [UI driver](review/sg05i_g6r_ui.mjs) and [SQLite driver](review/sg05i_g6r_store.py) retain the failing candidate expectations.
+
+[SG-05I-G6F runner integration security remediation](implement/SG-05I-G6F.md) records the original failures and the hydrated browser and ingress checks submitted for independent closure. The eight original product cases and D01–D12 remain open.
+
+[SG-05I-G6C independent runner integration closure](review/SG-05I-G6C.md) records the replay of the original findings, the hydrated browser and ingress dispositions, and the remaining acceptance and activation evidence. The [independent driver](review/sg05i_g6c_checks.py) covers revocation during discovery, history restoration and byte preservation at the store boundary.

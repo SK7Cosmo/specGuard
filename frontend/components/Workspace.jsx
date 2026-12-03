@@ -17,16 +17,36 @@ const disabledCapabilities = [
   ["Protected audit operations", "D04, D08, D11, D12", "Audit records and mutations require reviewed authority, data handling and persistence controls."],
   ["Git and specification intake", "D01, D06, D11", "Repository selection is limited to pinned synthetic commits in the controlled verification workspace."],
   ["Live AI provider", "D01, D04, D08, D10, D11", "A dispatch requires consent to the exact sanitized bytes and endpoint for the current audit. Provider dispatch is disabled."],
-  ["Isolated runner", "D03, D08, D09, D11", "Execution requires a single-use approval bound to the exact invocation, baseline and isolation policy. Unverified cleanup blocks further attempts pending recovery."],
 ];
+
+function DisabledRunner({ runner }) {
+  return <section className="panel" aria-labelledby="runner-title">
+    <div className="row-title"><h2 id="runner-title">Isolated runner</h2><Badge value="unavailable" /></div>
+    <p>Execution requires a single-use approval for the exact invocation, baseline, and isolation policy. Unverified cleanup blocks further attempts pending recovery.</p>
+    <p id="runner-restrictions">Approvals, execution, and recovery are disabled pending review of {runner?.open_gates.join(", ") ?? "D03, D08, D09, D11"}.</p>
+    {runner && <p>{runner.selection === "unstaged" ? "Stage a baseline to see its runner status."
+      : runner.selection === "current" ? "Current audit baseline." : "Historical baseline."}</p>}
+    {runner && <div className="actions">
+      <button type="button" disabled aria-describedby="runner-restrictions">Approve invocation</button>
+      <button type="button" disabled aria-describedby="runner-restrictions">Run tests</button>
+      <button type="button" disabled aria-describedby="runner-restrictions">Cancel run</button>
+      <button type="button" disabled aria-describedby="runner-restrictions">Recover runner</button>
+    </div>}
+  </section>;
+}
 
 function Capabilities({ data, model, busy, act, dispatch, readOnly, LocalAIPanel }) {
   const ai = data?.ai;
+  const baseline = data?.audit?.baseline;
+  const selection = baseline ? (data.current === baseline.id ? "current" : "historical") : "unstaged";
+  const runner = data?.local_workflow && data.runner?.state === "unavailable"
+    && data.runner.selection === selection && data.runner.baseline === (baseline?.id ?? null)
+    && data.runner.commit === (baseline?.commit ?? null) ? data.runner : null;
   return <>
     <div className="feature-grid">{disabledCapabilities.slice(data?.local_workflow ? 2 : 0).map(([name, gates, message]) =>
       <section className="panel" key={name}><div className="row-title"><h2>{name}</h2><Badge value="unavailable" /></div>
         <p>{message}</p><p className="muted">Open conditions · {gates}</p></section>
-    )}</div>
+    )}<DisabledRunner runner={runner} /></div>
     {LocalAIPanel && ai && <LocalAIPanel {...{ ai, model, busy, act, dispatch, readOnly }} />}
     {data?.local_workflow && !ai && <section className="panel"><h2>AI trace assistance</h2>
       <p>AI preview is disabled in this Local Engineering profile.</p>
@@ -69,7 +89,7 @@ function Capabilities({ data, model, busy, act, dispatch, readOnly, LocalAIPanel
   </>;
 }
 
-function Overview({ data, extras }) {
+function Overview({ data }) {
   const audit = data?.audit;
   const counts = verdictCounts(audit?.criteria ?? []);
   return <>
@@ -96,7 +116,6 @@ function Overview({ data, extras }) {
       : "Audit data is unavailable in this profile. Browse the stages and capability conditions."}</Empty>
       <StageLink stage={data ? "requirements" : "capabilities"}>{data ? "Open specification intake" : "View capability conditions"}</StageLink>
     </section>}
-    {extras}
   </>;
 }
 
@@ -485,7 +504,7 @@ function deriveModel(data) {
   };
 }
 
-export default function Workspace({ profile, client, extras, localWorkflow, onSessionDenied, LocalAIPanel }) {
+export default function Workspace({ profile, client: configuredClient, extras, session, LocalAIPanel }) {
   const [hash, setHash] = useState("");
   const [snapshot, setSnapshot] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -494,9 +513,14 @@ export default function Workspace({ profile, client, extras, localWorkflow, onSe
   const pending = useRef(null);
   const sequence = useRef(0);
   const published = useRef(null);
-  const requested = client ? activeBaseline(hash) : null;
+  const grant = session?.grant ?? 0;
+  const checkSession = session?.check;
+  const localWorkflow = Boolean(grant);
+  const client = !session || localWorkflow ? configuredClient : undefined;
+  const requested = configuredClient ? activeBaseline(hash) : null;
   const invalidSelection = requested === undefined;
-  const data = client && !invalidSelection && snapshot?.selection === requested ? snapshot.view : null;
+  const data = client && !invalidSelection && snapshot?.grant === grant && snapshot.selection === requested
+    ? snapshot.view : null;
   const error = invalidSelection ? "Invalid baseline selection. Open the current baseline or use a valid baseline link."
     : failure?.selection === requested ? failure.message : "";
   const model = useMemo(() => deriveModel(data), [data]);
@@ -520,18 +544,20 @@ export default function Workspace({ profile, client, extras, localWorkflow, onSe
       throw new Error("The workspace returned a different baseline. Refresh and retry.");
     }
     if (actual !== selection) selectInLocation(actual);
-    const next = { selection: actual, view };
+    const next = { selection: actual, view, grant };
     published.current = next;
     setSnapshot(next);
   }
 
   async function run(operation, payload, done, receive) {
+    const permitted = () => !session || session.isCurrent(grant);
+    if (!client || !permitted()) return;
     const selection = activeBaseline(window.location.hash);
     if (selection === undefined || (operation === "view" && payload.baseline !== selection)) return;
-    if (pending.current?.selection === selection) return;
+    if (pending.current?.selection === selection && pending.current.grant === grant) return;
     const ticket = ++sequence.current;
-    pending.current = { selection };
-    const isCurrent = () => ticket === sequence.current && selection === activeBaseline(window.location.hash);
+    pending.current = { selection, grant };
+    const isCurrent = () => permitted() && ticket === sequence.current && selection === activeBaseline(window.location.hash);
     setBusy(true);
     setFailure(null);
     setStatus("");
@@ -547,7 +573,10 @@ export default function Workspace({ profile, client, extras, localWorkflow, onSe
       if (operation === "report" && result.version === payload.version) setStatus("Report already imported.");
     } catch (failure) {
       if (isCurrent()) {
-        if (failure.sessionDenied) onSessionDenied?.(false);
+        if (failure.sessionDenied && session) {
+          session.deny();
+          return;
+        }
         if (failure.view?.audit?.baseline.id === selection) publish(failure.view, selection);
         const message = operation === "view" && selection
           ? `Could not open baseline ${selection}. ${failure.message}`
@@ -572,15 +601,37 @@ export default function Workspace({ profile, client, extras, localWorkflow, onSe
   }
 
   useEffect(() => {
-    function changed() { setHash(window.location.hash); }
+    let previous;
+    function changed() {
+      const next = window.location.hash;
+      const nextStage = activeStage(next);
+      if (previous === undefined || nextStage !== activeStage(previous) ||
+          (nextStage === "capabilities" && activeBaseline(next) !== activeBaseline(previous))) {
+        checkSession?.();
+      }
+      previous = next;
+      setHash(next);
+    }
+    function visible() {
+      if (document.visibilityState === "visible") checkSession();
+    }
+    function restored(event) {
+      if (event.persisted) checkSession();
+    }
     changed();
     window.addEventListener("hashchange", changed);
     window.addEventListener("popstate", changed);
+    if (checkSession) {
+      document.addEventListener("visibilitychange", visible);
+      window.addEventListener("pageshow", restored);
+    }
     return () => {
       window.removeEventListener("hashchange", changed);
       window.removeEventListener("popstate", changed);
+      document.removeEventListener("visibilitychange", visible);
+      window.removeEventListener("pageshow", restored);
     };
-  }, []);
+  }, [checkSession]);
 
   useEffect(() => {
     if (!client) {
@@ -588,13 +639,16 @@ export default function Workspace({ profile, client, extras, localWorkflow, onSe
       pending.current = null;
       published.current = null;
       setSnapshot(null);
+      setFailure(null);
+      setStatus("");
       setBusy(false);
       return;
     }
-    if (client && !invalidSelection && requested === activeBaseline(window.location.hash) && published.current?.selection !== requested) {
+    if (!invalidSelection && requested === activeBaseline(window.location.hash) &&
+        (published.current?.selection !== requested || published.current?.grant !== grant)) {
       refresh(requested);
     }
-  }, [client, requested]);
+  }, [client, requested, grant]);
 
   function act(operation, arguments_) {
     if (!historical && baseline === activeBaseline(window.location.hash)) {
@@ -606,7 +660,7 @@ export default function Workspace({ profile, client, extras, localWorkflow, onSe
 
   const props = { data, model, detail, act, busy: busy || historical };
   let content;
-  if (stageId === "overview") content = <Overview data={data} extras={extras} />;
+  if (stageId === "overview") content = <Overview data={data} />;
   else if (stageId === "capabilities") content = <Capabilities {...props} LocalAIPanel={LocalAIPanel} readOnly={historical}
     dispatch={(previewId) => {
       if (!historical && baseline === activeBaseline(window.location.hash)) {
@@ -671,14 +725,16 @@ export default function Workspace({ profile, client, extras, localWorkflow, onSe
           <Field name="Specification digest"><code>{audit.baseline.specification_digest}</code></Field>
         </dl>}
       </header>
-      {client && <div className="workspace-status">
-        <p role="status">{busy ? "Loading workspace…" : status}</p>
+      {(client || session) && <div className="workspace-status">
+        <p role="status">{busy || session?.busy ? "Loading workspace…" : client ? status : stageId !== "overview" && session.message}</p>
         {error && <p role="alert">{error}</p>}
-        <button className="secondary" disabled={busy || invalidSelection} onClick={() => refresh()}>Refresh workspace</button>
+        <button className="secondary" disabled={busy || session?.busy || invalidSelection}
+          onClick={checkSession ?? (() => refresh())}>Refresh workspace</button>
         {error && requested !== null && !data && <button className="secondary" onClick={() => selectInLocation(null, true)}>Open current baseline</button>}
       </div>}
       {historical && <Empty>This baseline is open for inspection and export. Open the current baseline to record changes.</Empty>}
       {content}
+      {stageId === "overview" && (session?.panel ?? extras)}
     </main>
   </div></SelectedBaseline.Provider>;
 }

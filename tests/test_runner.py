@@ -204,6 +204,46 @@ class RunnerTests(unittest.TestCase):
         self.denied("approval-invalid", self.execute, expiring)
         self.assertEqual(self.adapter.calls, [])
 
+    def test_same_commit_with_different_specification_requires_fresh_approval(self):
+        approval = self.approve()
+        revised = stage_baseline(
+            self.base.audit_id,
+            stage_specification(
+                self.base.specification.original.replace(
+                    b"Approve once.", b"One approval."
+                ),
+                SpecFormat.MARKDOWN,
+            ),
+            self.base.snapshot,
+        )
+        revised_manifest = Manifest.for_baseline(revised, INVOCATION, IMAGE)
+        self.assertEqual(revised_manifest.commit, self.manifest.commit)
+        self.assertNotEqual(revised_manifest.digest, self.manifest.digest)
+        self.denied("baseline-mismatch", self.execute, approval, current=revised)
+        self.denied(
+            "approval-invalid",
+            self.execute,
+            approval,
+            revised_manifest,
+            current=revised,
+        )
+        self.assertEqual(self.adapter.calls, [])
+
+        fresh = self.controller.approve(
+            revised, revised_manifest, PRINCIPAL, 2000, decision_id=uuid4().hex
+        )
+        attempt = self.execute(fresh.id, revised_manifest, current=revised)
+        self.assertEqual(attempt.manifest_digest, revised_manifest.digest)
+        self.assertEqual(attempt.state, "completed")
+        self.assertEqual(self.adapter.calls.count(("start", attempt.id)), 1)
+        self.denied(
+            "approval-invalid",
+            self.execute,
+            fresh.id,
+            revised_manifest,
+            current=revised,
+        )
+
     def test_approval_is_rechecked_after_preflight(self):
         for revoke in (False, True):
             with self.subTest(revoke=revoke):
