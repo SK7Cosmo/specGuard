@@ -129,6 +129,176 @@ class LocalWorkflowHarness(unittest.IsolatedAsyncioTestCase):
 
 
 class LocalWorkflowTests(LocalWorkflowHarness):
+    async def test_disabled_runner_status_follows_selected_revision_and_session(self):
+        codes = []
+        workflow = self.workflow()
+        app = create_app(self.addr, codes.append, workflow=workflow)
+        async with app.router.lifespan_context(app):
+            client = await self.session(app)
+            with patch.object(workflow, "_restore", wraps=workflow._restore) as restore:
+                denied = await self.send(client, "view", {"baseline": None})
+                self.assertEqual(denied.json(), {"error": "access_denied"})
+                restore.assert_not_called()
+            await self.bootstrap(client, codes[-1])
+
+            def runner(selection, baseline=None):
+                return {
+                    "state": "unavailable",
+                    "open_gates": ["D03", "D08", "D09", "D11"],
+                    "selection": selection,
+                    "baseline": baseline,
+                    "commit": self.commit if baseline else None,
+                }
+
+            empty = await self.send(client, "view", {"baseline": None})
+            self.assertEqual(empty.json()["runner"], runner("unstaged"))
+            first = (await self.send(client, "stage", self.stage(), "first")).json()
+            baseline = first["current"]
+            self.assertEqual(first["runner"], runner("current", baseline))
+            # Same Git commit, distinct specification bytes and baseline identity.
+            pending = (
+                await self.send(
+                    client,
+                    "stage",
+                    {
+                        **self.stage(
+                            SPEC.replace(
+                                b"Synthetic requirement.", b"Reviewed requirement."
+                            )
+                        ),
+                        "baseline": baseline,
+                        "version": first["version"],
+                    },
+                    "wording",
+                )
+            ).json()
+            self.assertEqual(pending["runner"], runner("current", baseline))
+            approved = (
+                await self.send(
+                    client,
+                    "apply",
+                    {
+                        "baseline": baseline,
+                        "version": pending["version"],
+                        "operation_name": "decide_revision",
+                        "arguments": {
+                            "proposal": pending["revision_proposals"][0]["id"],
+                            "classification": "wording",
+                            "decision": "approve",
+                            "rationale": "The acceptance outcome is unchanged.",
+                            "lineage": {},
+                        },
+                    },
+                    "approve-revision",
+                )
+            ).json()
+            current = approved["current"]
+            self.assertNotEqual(current, baseline)
+            self.assertEqual(approved["runner"], runner("current", current))
+            historical = await self.send(client, "view", {"baseline": baseline})
+            self.assertEqual(
+                historical.json()["runner"], runner("historical", baseline)
+            )
+            self.assertIsNone(historical.json()["runner_history"])
+            unknown = await self.send(client, "view", {"baseline": "f" * 64})
+            self.assertEqual(unknown.status_code, 422)
+            self.assertNotIn("runner", unknown.json())
+
+            revoked = await client.delete(
+                "/api/v1/session", headers={"origin": self.addr.origin}
+            )
+            self.assertEqual(revoked.status_code, 204)
+            denied = await self.send(client, "view", {"baseline": current})
+            self.assertEqual(denied.status_code, 403)
+            self.assertNotIn("runner", denied.json())
+
+        app = create_app(self.addr, codes.append, workflow=self.workflow())
+        async with app.router.lifespan_context(app):
+            client = await self.session(app)
+            await self.bootstrap(client, codes[-1])
+            reopened = await self.send(client, "view", {"baseline": None})
+            self.assertEqual(reopened.json()["runner"], runner("current", current))
+
+    async def test_protected_runner_routes_deny_before_receive_or_store_access(self):
+        codes = []
+        workflow = self.workflow()
+        app = create_app(self.addr, codes.append, workflow=workflow)
+        async with app.router.lifespan_context(app):
+            client = await self.session(app)
+            await self.bootstrap(client, codes[-1])
+            staged = (await self.send(client, "stage", self.stage(), "stage")).json()
+            selection = {"baseline": staged["current"]}
+            imported = await self.send(
+                client,
+                "report",
+                {
+                    **selection,
+                    "version": staged["version"],
+                    "source": "synthetic.xml",
+                    "content": encoded(REPORT),
+                },
+                "imported-report",
+            )
+            self.assertEqual(imported.status_code, 200)
+            self.assertEqual(len(imported.json()["audit"]["reports"]), 1)
+            original_export = await self.send(client, "export", selection)
+            self.assertEqual(original_export.status_code, 200)
+            audit_id = staged["audit_id"]
+
+            async def unreadable_body():
+                self.fail("A disabled runner route received a request body")
+                yield b"unreachable"
+
+            with patch.object(
+                workflow, "_connect", side_effect=AssertionError("audit read")
+            ):
+                for prefix in (f"/api/v1/audits/{audit_id}", "/api/v1/workflow"):
+                    for suffix in (
+                        "/runner-approvals",
+                        "/runs",
+                        "/runs/cancel",
+                        "/runs/recovery",
+                    ):
+                        path = prefix + suffix
+                        with self.subTest(path=path):
+                            reply = await client.post(
+                                path,
+                                content=unreadable_body(),
+                                headers={
+                                    "origin": self.addr.origin,
+                                    "content-type": "application/json",
+                                    "content-length": "17",
+                                },
+                            )
+                            self.assertEqual(reply.status_code, 403)
+                            self.assertEqual(reply.json(), {"error": "access_denied"})
+                            self.assertEqual(reply.headers["cache-control"], "no-store")
+
+            for operation in ("approve_runner", "run", "cancel_run", "recover_run"):
+                with self.subTest(operation=operation):
+                    result = await self.send(
+                        client,
+                        "apply",
+                        {
+                            **selection,
+                            "version": imported.json()["version"],
+                            "operation_name": operation,
+                            "arguments": {},
+                        },
+                        operation,
+                    )
+                    self.assertEqual(result.status_code, 422)
+                    self.assertEqual(result.json()["code"], "invalid-request")
+            intact = await self.send(client, "view", {"baseline": None})
+            self.assertEqual(intact.json(), imported.json())
+            after = await self.send(client, "export", selection)
+            self.assertEqual(after.json(), original_export.json())
+            with closing(sqlite3.connect(self.database)) as db:
+                self.assertEqual(
+                    db.execute("SELECT key FROM operations ORDER BY key").fetchall(),
+                    [("imported-report",), ("stage",)],
+                )
+
     async def test_continuing_requirement_owns_criterion_replacement_after_restart(
         self,
     ):

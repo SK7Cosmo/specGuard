@@ -57,6 +57,103 @@ def _process(profile):
     BROWSER and GIT and NODE, "approved browser, Git and Node are required"
 )
 class LocalWorkflowBrowserTests(unittest.TestCase):
+    def test_runner_controls_are_inert_in_authenticated_local_browser(self):
+        from playwright.sync_api import expect, sync_playwright
+
+        with tempfile.TemporaryDirectory() as scratch, sync_playwright() as pw:
+            root = Path(scratch).resolve()
+            commit = fixture_git(root / "repo")
+            workflow = LocalWorkflow(
+                root / "audit.db",
+                LocalGitRepository(root / "repo", Path(GIT), 15),
+                (commit,),
+                Path(NODE),
+            )
+            with (
+                pw.chromium.launch(
+                    executable_path=BROWSER, args=["--disable-background-networking"]
+                ) as browser,
+                running_server(workflow=workflow) as (origin, code),
+            ):
+                context = browser.new_context(
+                    viewport={"width": 390, "height": 844}, service_workers="block"
+                )
+                external = []
+                mutations = []
+
+                def restrict(route):
+                    request = route.request
+                    if not request.url.startswith(origin + "/"):
+                        external.append(request.url)
+                        route.abort()
+                    else:
+                        if request.method not in ("GET", "HEAD"):
+                            mutations.append((request.method, request.url))
+                        route.continue_()
+
+                context.route("**/*", restrict)
+                page = context.new_page()
+                page.goto(origin)
+                buttons = (
+                    "Approve invocation",
+                    "Run tests",
+                    "Cancel run",
+                    "Recover runner",
+                )
+                runner = page.get_by_role("region", name="Isolated runner")
+                capabilities = page.get_by_role("link", name="Capabilities", exact=True)
+                capabilities.click()
+                expect(runner.get_by_role("button")).to_have_count(0)
+                page.get_by_role("link", name="Overview", exact=True).click()
+                page.get_by_label("Terminal code").fill(code)
+                page.get_by_role("button", name="Start session").click()
+                capabilities.click()
+                expect(
+                    runner.get_by_text("Stage a baseline to see its runner status.")
+                ).to_be_visible()
+
+                page.get_by_role("link", name="Requirements", exact=True).click()
+                page.get_by_label("Pinned Git commit").select_option(commit)
+                page.get_by_label("Specification format").select_option("markdown")
+                page.get_by_label("Specification file").set_input_files(
+                    {"name": "spec.md", "mimeType": "text/markdown", "buffer": SPEC}
+                )
+                page.get_by_role("button", name="Stage baseline").click()
+                expect(page.get_by_text("Baseline staged.", exact=True)).to_be_visible()
+                capabilities.click()
+                expect(
+                    runner.get_by_text("Current audit baseline.", exact=True)
+                ).to_be_visible()
+                expect(page.get_by_text(commit, exact=True)).to_be_visible()
+                expect(
+                    runner.get_by_text("D03, D08, D09, D11", exact=False)
+                ).to_be_visible()
+                self.assertTrue(
+                    page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                )
+                before = list(mutations)
+                for name in buttons:
+                    button = runner.get_by_role("button", name=name, exact=True)
+                    expect(button).to_be_disabled()
+                    expect(button).to_have_attribute(
+                        "aria-describedby", "runner-restrictions"
+                    )
+                    button.evaluate("button => button.click()")
+                # The authorized view refresh is the only POST on navigation/reload.
+                page.reload()
+                expect(runner.get_by_role("button", name="Run tests")).to_be_disabled()
+                self.assertEqual(
+                    mutations[len(before) :],
+                    [("POST", origin + "/api/v1/workflow/view")],
+                )
+
+                page.get_by_role("link", name="Overview", exact=True).click()
+                page.get_by_role("button", name="End session").click()
+                expect(page.get_by_text("Session ended.", exact=True)).to_be_visible()
+                capabilities.click()
+                expect(runner.get_by_role("button")).to_have_count(0)
+                self.assertEqual(external, [])
+
     def test_protected_ai_exact_preview_inert_suggestion_and_review(self):
         from playwright.sync_api import expect, sync_playwright
 

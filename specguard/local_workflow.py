@@ -57,6 +57,8 @@ _REVIEW = frozenset(
     }
 )
 _AI_APPLY = frozenset({"preview_ai", "consent_ai", "review_ai"})
+_AUDIT_APPLY = frozenset({"decide_revision", "confirm_rule", "review_scope"})
+_APPLY = _REVIEW | _AI_APPLY | _AUDIT_APPLY
 _CONFLICT = frozenset(
     {
         "stale-view",
@@ -493,8 +495,6 @@ class LocalWorkflow:
             "arguments",
         }:
             name = data["operation_name"]
-            if type(arguments) is not dict or "reviewer" in arguments:
-                raise _invalid()
             if name in _REVIEW:
                 workspace.apply(
                     name, baseline, version, {**arguments, "reviewer": actor}
@@ -510,14 +510,8 @@ class LocalWorkflow:
                     principal,
                     expiry,
                 )
-            elif name == "decide_revision":
-                workspace.decide_revision(
-                    baseline, version, **arguments, reviewer=actor
-                )
-            elif name == "confirm_rule":
-                workspace.confirm_rule(baseline, version, **arguments, reviewer=actor)
-            elif name == "review_scope":
-                workspace.review_scope(baseline, version, **arguments, reviewer=actor)
+            elif name in _AUDIT_APPLY:
+                getattr(workspace, name)(baseline, version, **arguments, reviewer=actor)
             else:
                 raise _invalid()
         else:
@@ -553,11 +547,21 @@ class LocalWorkflow:
             or safe_text(operation_key) is None
         ):
             raise _invalid()
+        if operation == "apply" and (
+            data.keys() != {"baseline", "version", "operation_name", "arguments"}
+            or type(data["operation_name"]) is not str
+            or data["operation_name"] not in _APPLY
+            or type(data["arguments"]) is not dict
+            or "reviewer" in data["arguments"]
+        ):
+            raise _invalid()
         return data
 
     def perform(
         self, operation, raw, operation_key, authorized, *, principal=None, expiry=None
     ):
+        if operation == "apply":
+            _require_authority(authorized)
         data = self._request(operation, raw, operation_key)
         consent_changed = published = False
         try:

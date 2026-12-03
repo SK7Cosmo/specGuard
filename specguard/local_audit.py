@@ -418,8 +418,14 @@ class LocalAuditWorkspace(ControlledWorkspace):
 
     def _view(self, baseline_id, audit=None):
         result = super()._view(baseline_id, audit)
+        selected = None
+        selection = "unstaged"
         if "audit" in result:
             result["audit"] = self._product_export(result["audit"])
+            selected = result["audit"]["baseline"]
+            selection = (
+                "current" if selected["id"] == result["current"] else "historical"
+            )
         for revision in result["revisions"]:
             snapshot = self._revisions[revision["id"]].context.baseline.snapshot
             revision["availability"] = (
@@ -429,6 +435,13 @@ class LocalAuditWorkspace(ControlledWorkspace):
             **result,
             "revision_proposals": _safe_projection(self._revision_history()),
             "local_workflow": True,
+            "runner": {
+                "state": "unavailable",
+                "open_gates": ["D03", "D08", "D09", "D11"],
+                "selection": selection,
+                "baseline": selected["id"] if selected else None,
+                "commit": selected["commit"] if selected else None,
+            },
         }
 
     def _product_export(self, audit):
