@@ -144,16 +144,21 @@ def _check_operation_limit(db):
         )
 
 
-def _bytes(value, limit):
-    if type(value) is not str or len(value) > 4 * ((limit + 2) // 3):
+def _bytes(value, limit, *, limit_code):
+    if type(value) is not str:
         raise _invalid()
-    try:
-        result = base64.b64decode(value, validate=True)
-    except (ValueError, binascii.Error):
-        raise _invalid() from None
-    if not result or len(result) > limit:
-        raise _invalid()
-    return result
+    if len(value) <= 4 * ((limit + 2) // 3):
+        try:
+            result = base64.b64decode(value, validate=True)
+        except (ValueError, binascii.Error):
+            raise _invalid() from None
+        if not result:
+            raise _invalid()
+        if len(result) <= limit:
+            return result
+    raise WorkflowFailure(
+        422, limit_code, "The upload exceeds the configured byte limit."
+    )
 
 
 def _safe_metadata(value, depth=0):
@@ -458,7 +463,7 @@ class LocalWorkflow:
                 raise WorkspaceError(
                     problem.code, f"The pinned Git input {identity} could not be read."
                 )
-            content = _bytes(data["content"], SPEC_BYTES)
+            content = _bytes(data["content"], SPEC_BYTES, limit_code="spec_byte_limit")
             self.screen_credential(content)
             workspace.stage(
                 version,
@@ -476,7 +481,9 @@ class LocalWorkflow:
         }:
             workspace._check_version(version)
             row = workspace._select(baseline, mutable=True)
-            content = _bytes(data["content"], MAX_REPORT_BYTES)
+            content = _bytes(
+                data["content"], MAX_REPORT_BYTES, limit_code="report-byte-limit"
+            )
             self.screen_credential(content)
             workspace._vault.import_report(
                 row.context.baseline,
@@ -560,14 +567,15 @@ class LocalWorkflow:
     def perform(
         self, operation, raw, operation_key, authorized, *, principal=None, expiry=None
     ):
-        if operation == "apply":
-            _require_authority(authorized)
+        _require_authority(authorized)
         data = self._request(operation, raw, operation_key)
+        _require_authority(authorized)
         consent_changed = published = False
         try:
             with closing(self._connect()) as db:
                 if operation in READS:
                     db.execute("BEGIN")
+                    _require_authority(authorized)
                     workspace, _, _ = self._restore(db)
                     result = self._read(workspace, operation, data, principal)
                 else:
@@ -635,12 +643,14 @@ class LocalWorkflow:
                 self.ai.clear()
 
     async def dispatch_ai(self, raw, operation_key, authorized, principal):
+        _require_authority(authorized)
         data = self._request(AI_DISPATCH, raw, operation_key)
         if (
             data.keys() != {"baseline", "version", "preview_id"}
             or type(data["preview_id"]) is not str
         ):
             raise _invalid()
+        _require_authority(authorized)
         baseline, preview_id = data["baseline"], data["preview_id"]
         pending = None
         owns_flight = False
@@ -754,6 +764,7 @@ class LocalWorkflow:
                     send_outcome = "submitted-or-partial"
 
             result = await self._exchange_ai(request, authorize, pending)
+            _require_authority(authorized)
             with closing(self._connect()) as db, immediate(db):
                 _require_authority(authorized)
                 workspace, _, _ = self._restore(db)

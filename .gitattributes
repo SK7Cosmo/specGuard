@@ -1,0 +1,5 @@
+# The handoff verifier and independent review pin these exact LF bytes.
+/codex-evidence/implement/SG-05I-G8F-handoff-contract.json text eol=lf
+/codex-evidence/review/SG-05I-G8R.md text eol=lf
+/codex-evidence/review/sg05i_g8r_checks.py text eol=lf
+/codex-evidence/implement/sg05i_g8_verify.py text eol=lf

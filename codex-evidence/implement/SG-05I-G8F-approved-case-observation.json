@@ -1,0 +1,112 @@
+{
+  "baseline": "a9845098ef0425019194863d5c64c46f5be901a187360babfea55f81f75d340f",
+  "candidate_case_ids": [
+    "SG-R029-AC01",
+    "SG-R029-AC02"
+  ],
+  "cases": {
+    "SG-R001-AC01": {
+      "acquisition_reference": "test_omitted",
+      "approved_expected": "Export includes records.",
+      "artifact_digest": "442b7c42cc895bde158c16092e672c079ecf5d4cbb78a9817953b8718ac3ef55",
+      "case_revision": {
+        "audit_id": "audit-9e6e984d143e0ac05208343029eada32",
+        "baseline_id": "a9845098ef0425019194863d5c64c46f5be901a187360babfea55f81f75d340f",
+        "object_id": "5f9234bb49b8ee1dafab8df6f1b08f49a95af1572590ea43cac700df6d0922aa",
+        "revision": 2
+      },
+      "case_status": "failed",
+      "indexed_test": "test_omitted",
+      "reason": "assertion-mismatch",
+      "report_id": "352e6e856b07682af859afacd62e83ae05ef7b3f092e75396775b337c98128dd",
+      "report_outcome": "failed",
+      "report_sha256": "cfafcc2d2772547c5cadf5e2c210a3452d19ef5596a694fdc342cccb8efc0b5a",
+      "result_id": "3d00bfee8c5b262e881f6562bd7f555a5a2ba37fa55e8ab5439462a13d4f0f37",
+      "reviewed_line": 2,
+      "reviewer": "operator-816a519f8190c1ccbb5a7742d3a46dec",
+      "verdict": "failed"
+    },
+    "SG-R002-AC01": {
+      "acquisition_reference": "test_unrelated",
+      "approved_expected": "Export includes owner.",
+      "artifact_digest": "e14d68fc32e6ddcb4f4ff2b81a91c161f2e44028944c8e7386cbecdbe297a3be",
+      "case_revision": {
+        "audit_id": "audit-9e6e984d143e0ac05208343029eada32",
+        "baseline_id": "a9845098ef0425019194863d5c64c46f5be901a187360babfea55f81f75d340f",
+        "object_id": "2ea1daa881d9d57ccde11a0d5143b099051529b0d399942fc7b14f0d09a7db90",
+        "revision": 2
+      },
+      "case_status": "no-admissible-result",
+      "indexed_test": "test_unrelated",
+      "reason": "unsupported-assertion",
+      "report_id": "d98c539467d63b79cb218583a02835b8278e5fba2804bceeb44e902be96ce214",
+      "report_outcome": "passed",
+      "report_sha256": "502e0b9909bad5a063f0d244ccbf6755f2018d29896957737a72c5ed82d88685",
+      "result_id": "58da677ff68668630175d525935dff3b231a20319fdf577b1ad8e5b6aea969e4",
+      "reviewed_line": 5,
+      "reviewer": "operator-816a519f8190c1ccbb5a7742d3a46dec",
+      "verdict": "unresolved"
+    },
+    "SG-R003-AC01": {
+      "acquisition_reference": "test_present",
+      "approved_expected": "Export includes value.",
+      "artifact_digest": "6a70d54f216ac8c6dc88cc2b6beb5d030cc2f5899a8e5c9b564b8e45193fb451",
+      "case_revision": {
+        "audit_id": "audit-9e6e984d143e0ac05208343029eada32",
+        "baseline_id": "a9845098ef0425019194863d5c64c46f5be901a187360babfea55f81f75d340f",
+        "object_id": "b0a5914845ff326d5306dcc6522723a9fd37fd83ec61f3c5edbac4dd875bb316",
+        "revision": 2
+      },
+      "case_status": "passed",
+      "indexed_test": "test_present",
+      "reason": "assertion-supports-expectation",
+      "report_id": "41146cee305d2f5e6b1e46807ffb366caea9e9f6e2185bbb22307850bff8c77f",
+      "report_outcome": "passed",
+      "report_sha256": "928a641c186f035293594b8416d94383586b6ff5ec3981303c3b5d389374dda1",
+      "result_id": "78853e42bd63fce0c2e6e02706fb0c432fde15f774f099c57ccb24d3474fd3c4",
+      "reviewed_line": 8,
+      "reviewer": "operator-816a519f8190c1ccbb5a7742d3a46dec",
+      "verdict": "verified"
+    },
+    "SG-R004-AC01": {
+      "acquisition_reference": "test_skipped",
+      "approved_expected": "Export includes skipped.",
+      "artifact_digest": "9df7dae723d1f58ec59beb478038db90976962dc85182965b9aab73f2d2d2444",
+      "case_revision": {
+        "audit_id": "audit-9e6e984d143e0ac05208343029eada32",
+        "baseline_id": "a9845098ef0425019194863d5c64c46f5be901a187360babfea55f81f75d340f",
+        "object_id": "aec99391da3f6893e2e4605249487631ac59bf610d2cf4b3eb36bdacbbb42fe8",
+        "revision": 2
+      },
+      "case_status": "skipped",
+      "indexed_test": "test_skipped",
+      "reason": "test-skipped",
+      "report_id": "e35ab608d61c54ccc1103b3b2246d7300e0b407159dccb2cb3844528c1ff6848",
+      "report_outcome": "skipped",
+      "report_sha256": "6bfd498897ce498853ede7b56d31dabaef73b3a73802232b0d382812b6cdfc4e",
+      "result_id": "29169e18706969c293172ad0af1318dce01a5b26407bc976c5744a11c1475343",
+      "reviewed_line": 11,
+      "reviewer": "operator-816a519f8190c1ccbb5a7742d3a46dec",
+      "verdict": "unresolved"
+    },
+    "SG-R005-AC01": {
+      "approved_expected": "Export includes missing.",
+      "case_revision": {
+        "audit_id": "audit-9e6e984d143e0ac05208343029eada32",
+        "baseline_id": "a9845098ef0425019194863d5c64c46f5be901a187360babfea55f81f75d340f",
+        "object_id": "6d388942571b538408b04cdee554c0a704d68d710eef14f822e72a1ffae24a55",
+        "revision": 2
+      },
+      "case_status": "no-result",
+      "indexed_test": "test_missing",
+      "reason": "no-admissible-assertion",
+      "reviewed_line": 14,
+      "reviewer": "operator-816a519f8190c1ccbb5a7742d3a46dec",
+      "verdict": "unresolved"
+    }
+  },
+  "fixture_commit": "3287e9279dfc301a7e8b9bbeeb9f5292242660f7",
+  "reopened_export_sha256": "c9de64576b0cfbeaba546f7ec23b4d0cb8da3dc532eb9a0b793eacc6caf9f112",
+  "specification_sha256": "8e1d564dfaf27ddaa6d1c2c4f485f43e219ee7c5ca4b2b6d124b717e2ecf1222",
+  "test_source_sha256": "7099334fe3b44b66852bbb0733050862a38b0b922e82a8c607e5fc15a4480423"
+}

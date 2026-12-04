@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "candidate_base": "00442ddd86206d3aaf0c397144e14922c7a037f2",
+  "original_oracles": "The original case and scenario text in docs/TEST_PLAN.md and docs/REQUIREMENTS.yaml governs. G7 carries the source-traced actions, outcomes and 58 identities. G2 and G4A supply independently authored expected observations from prior review. The G8 additions require an independent reviewer.",
+  "text_sha256_basis": "UTF-8 repository text with CRLF converted to LF for hashing. Payload digests in the G2 reference and the canonical YAML upload hash the actual fixed bytes.",
+  "text_sha256": {
+    "docs/REQUIREMENTS.yaml": "9d399e0068278a02404707a3de040cc9f18d73479f3421ea7e52544efc21a877",
+    "docs/TEST_PLAN.md": "ab862b54d3bf41ea6452387c7c1bb1fb7275aa5ab4d1835e32f8ee3134241be2",
+    "uv.lock": "ea94755157a3d9379e6e8a6ef965176458063f331db967fe26200fe2d80055aa",
+    "frontend/package-lock.json": "3208861f9edc84cc8772d59beb078af439086b4d3330c248f310a6105e673b17",
+    "specguard/_static/package-lock.json": "fb02b44348af2eefd40d0734eb5326278509f90c21af34d828f6cd6bc7431b78",
+    "codex-evidence/implement/SG-05I-G7-fixture-manifest.csv": "b3c44a05f91e973061b43252c5bdc6749c605f005b9266f3ef5bebb3e0e02393",
+    "codex-evidence/review/SG-05I-G2-check-results.json": "c34e1e98be258ac5f4bed2551be1e2da327077c1f671545e01da1344f7b6301b",
+    "codex-evidence/review/sg05i_g2_checks.py": "8bbc42ea747ff519e97fe8f2ff12d6fe22fe815d6d35e8b41af14e12d86ae6b4",
+    "codex-evidence/review/sg05i_g4a_checks.py": "3243ed618d566121593487565fb0934bff8ed06ef99de223addb4f4439236439",
+    "codex-evidence/review/sg05i_g4c_checks.py": "0bcd799e4df5a0596974b3c2967d4dff3ae70417cad210016a62bdb25ed5bd2e",
+    "codex-evidence/review/sg05i_g5c3_checks.py": "48add3912cc5b0ff6fb4f2dd9c5344beb95554f945bd76794b7223cf1538b900",
+    "codex-evidence/review/sg05i_g6c_checks.py": "149ff6f3187e155cefabf25665bce544a185c6a4acaa408bb5a19512a2c2c714",
+    "specguard/local_workflow.py": "94c23223460090a25fcc9033213cd5d351dbe87d4753056b73d3f95c416b02f4",
+    "tests/test_local_workflow.py": "2b69a51ff18430bd90d839739f0147572999a06b8b05550b543d51f207f30644",
+    "tests/test_local_workflow_reference.py": "e96a216918ff209f7090124eb8108f509566000bb7cf9f28a5726f602545b4c5",
+    "tests/test_g8_offline.py": "292025a40efeca2103549e77088e742435aad9013ad6685c26b5b35c3c86ab57",
+    "tests/test_specification.py": "a839c02446f92aaf2c7825b0e537c8b86516553102bb9c7afa9093ba4b5a4037"
+  },
+  "effective_versions": {
+    "Python": "3.12.7",
+    "SQLite": "3.45.3",
+    "Git": "2.53.0.windows.2",
+    "Node": "26.3.0",
+    "Chrome": "158.0.8127.107",
+    "Playwright": "1.65.2",
+    "FastAPI": "0.139.0",
+    "PyYAML": "6.0.3",
+    "Uvicorn": "0.49.0",
+    "Next": "16.4.6",
+    "React": "19.3.1",
+    "TypeScript": "5.9.3",
+    "Babel_parser": "7.29.15"
+  },
+  "fixtures": {
+    "SPEC": "Frozen canonical SHA-256 above; two ordered Markdown sections, one UTF-8 CRLF YAML record, distinct invalid parser inputs and synthetic supported detector classes. Exact G2 Markdown/YAML payload digests and criterion byte slices are under D06 in the pinned G2 JSON.",
+    "SOURCE": "G2 fixture_git_pins records four exact commit and tree pairs. The protected reference rebuilds and compares the independent pairs before serving them. Malformed and missing objects and escape controls use the disposable Git fixtures in test_git_snapshot.py and G4A/G4C.",
+    "REVISIONS": "G4A and G4C independent predecessor and history fixtures plus protected component controls. Semantic alternatives use explicit synthetic revisions, version and parent controls.",
+    "TRACE": "G2 D07 pins exact token byte offsets for original and moved source, recognized FastAPI and React findings and negative counterparts.",
+    "RULES": "G2 D02 pins literal bounds, named field domains, transitions, timeout and withheld outcomes. G4A pins three reviewed failure fixtures in source with named assertion lines.",
+    "REPORT": "G2 D06 pins JUnit bytes and four outcomes. G4A/G4C pin literal report inputs, separate current, unknown and foreign origin controls, and inspected malformed/tamper cases. Reports are synthetic imports.",
+    "SCOPES": "G2 A and B are supported, mixed is partial with outside.go notice, and unsupported retains diagnostics with no indexed artifacts. G4A independently specifies seven mixed-audit verdict and reason pairs.",
+    "AUTH": "G4A and G6C pin method, authority, no-receive and store expectations. G8 uses eight hostile authority variations with harmless request headers and no body plus a synthetic expiry clock.",
+    "RECOVERY": "G4C pins graph/history and artifact controls. G8 exits a disposable writer after staging all rows and before commit, expects the earlier export and complete pre-fault rows on reopen, then expects one report and operation added by an exact retry.",
+    "EXPORT": "G4A/G4C assert exact protected JSON scope and expected conclusions. Non-AI export uses version 2. Hosted export admits static public analytics and no local API or audit data.",
+    "HTTPS": "External fixture, receiver trusts and independent outbound observation pending separate authorization.",
+    "RUNNER": "External approved host/guest, numeric policy and observed workload and cleanup proof pending separate authorization."
+  },
+  "offline_scenarios": {
+    "MVP-01": {
+      "schema_version": 2,
+      "coverage": "supported",
+      "criterion_verdicts": {
+        "SG-R001-AC01": "failed",
+        "SG-R002-AC01": "unresolved"
+      },
+      "unrelated_reason": "unsupported-assertion",
+      "finding": "backend stub candidate",
+      "report_acquisition": [
+        "omitted-field",
+        "unrelated-pass"
+      ]
+    },
+    "MVP-04": {
+      "coverage": "partial",
+      "notice_path": "outside.go",
+      "criterion_verdict_and_reason": {
+        "SG-R001-AC01": [
+          "failed",
+          "assertion-mismatch"
+        ],
+        "SG-R002-AC01": [
+          "unresolved",
+          "unsupported-assertion"
+        ],
+        "SG-R003-AC01": [
+          "unresolved",
+          "conflicting-evidence"
+        ],
+        "SG-R004-AC01": [
+          "unresolved",
+          "unsupported-scope"
+        ],
+        "SG-R005-AC01": [
+          "verified",
+          "assertion-supports-expectation"
+        ],
+        "SG-R006-AC01": [
+          "unresolved",
+          "no-admissible-assertion"
+        ],
+        "SG-R007-AC01": [
+          "unresolved",
+          "report-origin-baseline-mismatch"
+        ]
+      }
+    },
+    "MVP-05": {
+      "criterion_expected_assertion_line": {
+        "SG-R024-AC01": [
+          "accept",
+          "test_discount",
+          3
+        ],
+        "SG-R026-AC01": [
+          "rejected",
+          "test_transition",
+          6
+        ],
+        "SG-R026-AC02": [
+          "retry available",
+          "test_timeout",
+          9
+        ]
+      },
+      "mapped_verdict": "failed"
+    }
+  },
+  "limits": "The G2 object graph is reproducibly byte-pinned. The historical G4 review drivers pin literal payloads and compare actual Git identities within each run. Their timestamped synthetic commits are not a single pre-frozen cross-scenario object graph. The new G8 harness and any remaining whole-case joins require independent review."
+}
