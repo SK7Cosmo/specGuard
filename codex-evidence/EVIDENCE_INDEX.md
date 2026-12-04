@@ -118,3 +118,19 @@ SG-05A records developer-confirmed GPT-6.2 Astra / High and the observed session
 [SG-05I-G6C independent runner integration closure](review/SG-05I-G6C.md) records the replay of the original findings, the hydrated browser and ingress dispositions, and the remaining acceptance and activation evidence. The [independent driver](review/sg05i_g6c_checks.py) covers revocation during discovery, history restoration and byte preservation at the store boundary.
 
 [SG-05I-G7 remaining gate reconciliation](implement/SG-05I-G7.md) records the verified G6 merge, D01–D12 dispositions, local and external proof prerequisites, and the SG-05J entry decision. The [D12 fixture manifest](implement/SG-05I-G7-fixture-manifest.csv) inventories the original 53 P0 cases and five MVP scenarios. The [document preflight](implement/sg05i_g7_check_manifest.py) checks exact source mappings. All gates are OPEN and formal acceptance is unstarted.
+
+[SG-05I-G8 offline product integration](implement/SG-05I-G8.md) records the protected authority fix, disposable loopback and storage checks, and separate readiness decisions. The [fixture and oracle pins](implement/SG-05I-G8-fixture-oracles.json), [58 original case and scenario observations](implement/SG-05I-G8-case-results.csv) and [evidence verifier](implement/sg05i_g8_verify.py) support independent review. D01–D12 remain OPEN and SG-05J entry is NOT READY.
+
+[SG-05I-G8F offline remediation](implement/SG-05I-G8F.md) records the before-and-after evidence for G8R-01 through G8R-03. The [handoff contract](implement/SG-05I-G8F-handoff-contract.json) binds the reviewed dispositions and preserved scenario expectations to the [approved-case observation](implement/SG-05I-G8F-approved-case-observation.json) and [protected browser observation](implement/SG-05I-G8F-browser-observation.json). Independent closure is pending.
+
+[SG-05I-G8F2 authoritative observation integrity](implement/SG-05I-G8F2.md) records the G8C-01 reproduction, the reviewed matrix and contract integrity checks, and independent closure requirements.
+
+[SG-05I-G8C2 independent observation integrity closure](review/SG-05I-G8C2.md) records exact red/green replay, the reviewed verifier trust boundary, [independent mutation controls](review/sg05i_g8c2_checks.py) and the Windows Git checkout blocker.
+
+[SG-05I-G8F3 checkout portability](implement/SG-05I-G8F3.md) records the raw-pinned artifact inventory, scoped LF policy and disposable Git round trips. G8C2-01 awaits independent closure.
+
+[SG-05I-G8C3 independent checkout closure](review/SG-05I-G8C3.md) records the G8C2-01 closure, [fresh-clone controls](review/sg05i_g8c3_checkout.py) and controlled component PR readiness.
+
+[SG-05I-G8R independent offline verification](review/SG-05I-G8R.md) records 40 criterion dispositions, three scenario rehearsals, the nine partial observations and six readiness decisions. Its [independent controls](review/sg05i_g8r_checks.py) cover store-admission ordering, handoff integrity, real upload limits, both router fixtures and concurrent durable retries. The controlled component PR is on hold.
+
+[SG-05I-G8C independent offline closure](review/SG-05I-G8C.md) records the two original closures, the remaining verifier finding, 35 observed and five partial offline criteria, three rehearsals and six readiness decisions. The [closure controls](review/sg05i_g8c_checks.py) exercise store admission, handoff changes and fresh protected observations. G8C-01 holds the controlled component PR.

@@ -1,0 +1,181 @@
+{
+  "approved_case": {
+    "case": {
+      "audit_id": "audit-7d0847b127e723c75b797d13c6d86757",
+      "baseline_id": "dfd5cc89606ebde74ef30a71040a3d4f5dca750a1e9556bde405bf44c53389db",
+      "object_id": "7932b99139eeb9fe1276ccd58801e4b701070377e71fc69ed346ffe272e89886",
+      "revision": 3
+    },
+    "criterion": {
+      "audit_id": "audit-7d0847b127e723c75b797d13c6d86757",
+      "baseline_id": "dfd5cc89606ebde74ef30a71040a3d4f5dca750a1e9556bde405bf44c53389db",
+      "object_id": "SG-R003-AC01",
+      "revision": 1
+    },
+    "draft_revision": {
+      "audit_id": "audit-7d0847b127e723c75b797d13c6d86757",
+      "baseline_id": "dfd5cc89606ebde74ef30a71040a3d4f5dca750a1e9556bde405bf44c53389db",
+      "object_id": "f523988090e78468573febbeadba36398f678efc9dec1bcc2291817c6ae26c23",
+      "revision": 2
+    },
+    "expected": "Accept exactly 100 records.",
+    "rationale": "Approved the saved case revision.",
+    "requirement": {
+      "audit_id": "audit-7d0847b127e723c75b797d13c6d86757",
+      "baseline_id": "dfd5cc89606ebde74ef30a71040a3d4f5dca750a1e9556bde405bf44c53389db",
+      "object_id": "SG-R003",
+      "revision": 1
+    },
+    "review_ids": [],
+    "reviewer": "operator-65f7789d8932cf2e9124d9211f7cf1b4",
+    "status": "no-result",
+    "test_links": []
+  },
+  "baseline": {
+    "audit_id": "audit-7d0847b127e723c75b797d13c6d86757",
+    "commit": "f2ae0dddd9bb00e5a8aebf5660803cd547b2912d",
+    "id": "dfd5cc89606ebde74ef30a71040a3d4f5dca750a1e9556bde405bf44c53389db",
+    "specification_digest": "0e657c8f30b789efcbacbf2c442ea4f58110c52baa70dc1e0b0e3344351e414e",
+    "tree": "b27cc93be9fc5053715cdf00d4af022401a0bfe6"
+  },
+  "candidate_case_ids": [
+    "SG-R006-AC01",
+    "SG-R010-AC01",
+    "SG-R027-AC01"
+  ],
+  "clarifications": [
+    {
+      "criterion": {
+        "audit_id": "audit-7d0847b127e723c75b797d13c6d86757",
+        "baseline_id": "dfd5cc89606ebde74ef30a71040a3d4f5dca750a1e9556bde405bf44c53389db",
+        "object_id": "SG-R001-AC01",
+        "revision": 1
+      },
+      "rationale": "No maximum response time is defined.",
+      "reason": "vague",
+      "reviewer": "operator-65f7789d8932cf2e9124d9211f7cf1b4"
+    },
+    {
+      "criterion": {
+        "audit_id": "audit-7d0847b127e723c75b797d13c6d86757",
+        "baseline_id": "dfd5cc89606ebde74ef30a71040a3d4f5dca750a1e9556bde405bf44c53389db",
+        "object_id": "SG-R002-AC01",
+        "revision": 1
+      },
+      "rationale": "Retention and notification need separate checks.",
+      "reason": "compound",
+      "reviewer": "operator-65f7789d8932cf2e9124d9211f7cf1b4"
+    }
+  ],
+  "export_sha256": "41a7c80b2c7aa98268338ab50af376d03299052d7e72885eb695dcdfb0bdb1f0",
+  "fixture_spans": {
+    "service.py": [
+      53,
+      102,
+      3
+    ],
+    "test_example.py": [
+      0,
+      50,
+      1
+    ]
+  },
+  "links": [
+    {
+      "artifact": {
+        "assertions": [],
+        "id": "de2b224db9e59708d76b16ac537aa54c4bafa1b7ca165bc5b618526cb506f364",
+        "kind": "fastapi-route",
+        "name": "example",
+        "route_method": "GET",
+        "route_path": "/fixture",
+        "span": {
+          "column": 1,
+          "end_byte": 102,
+          "line": 3,
+          "source": {
+            "byte_length": 146,
+            "commit": "f2ae0dddd9bb00e5a8aebf5660803cd547b2912d",
+            "mode": "100644",
+            "object_id": "335df7d0b399c5e3387646e529e48b222edb7b2b",
+            "path": "service.py",
+            "tree": "b27cc93be9fc5053715cdf00d4af022401a0bfe6"
+          },
+          "start_byte": 53
+        },
+        "test_only": false
+      },
+      "id": "338048950e657c032ee9597a868e8767cddaabbabd529f4e30683dd2a90f8b38",
+      "origin": "manual",
+      "provenance": "reviewer-confirmed",
+      "rationale": "Inspected the pinned source location.",
+      "reviewer": "operator-65f7789d8932cf2e9124d9211f7cf1b4",
+      "signal_span": null,
+      "state": "confirmed",
+      "target": {
+        "audit_id": "audit-7d0847b127e723c75b797d13c6d86757",
+        "baseline_id": "dfd5cc89606ebde74ef30a71040a3d4f5dca750a1e9556bde405bf44c53389db",
+        "object_id": "SG-R003",
+        "revision": 1
+      }
+    },
+    {
+      "artifact": {
+        "assertions": [
+          {
+            "column": 5,
+            "end_byte": 50,
+            "line": 2,
+            "source": {
+              "byte_length": 52,
+              "commit": "f2ae0dddd9bb00e5a8aebf5660803cd547b2912d",
+              "mode": "100644",
+              "object_id": "15985e47255dff05056aded18fca92c05ad042c3",
+              "path": "test_example.py",
+              "tree": "b27cc93be9fc5053715cdf00d4af022401a0bfe6"
+            },
+            "start_byte": 23
+          }
+        ],
+        "id": "f9d8d213c83eed235c1ca583d37eb1d86bcb1291c262bc52ef05481816f9332f",
+        "kind": "python-test",
+        "name": "test_field",
+        "route_method": null,
+        "route_path": null,
+        "span": {
+          "column": 1,
+          "end_byte": 50,
+          "line": 1,
+          "source": {
+            "byte_length": 52,
+            "commit": "f2ae0dddd9bb00e5a8aebf5660803cd547b2912d",
+            "mode": "100644",
+            "object_id": "15985e47255dff05056aded18fca92c05ad042c3",
+            "path": "test_example.py",
+            "tree": "b27cc93be9fc5053715cdf00d4af022401a0bfe6"
+          },
+          "start_byte": 0
+        },
+        "test_only": true
+      },
+      "id": "41ee96ff8eaaebe667969ad4d8ba6e718ce5a62032af51c4aee4874e27ad988d",
+      "origin": "manual",
+      "provenance": "reviewer-confirmed",
+      "rationale": "Inspected the pinned source location.",
+      "reviewer": "operator-65f7789d8932cf2e9124d9211f7cf1b4",
+      "signal_span": null,
+      "state": "confirmed",
+      "target": {
+        "audit_id": "audit-7d0847b127e723c75b797d13c6d86757",
+        "baseline_id": "dfd5cc89606ebde74ef30a71040a3d4f5dca750a1e9556bde405bf44c53389db",
+        "object_id": "SG-R003",
+        "revision": 1
+      }
+    }
+  ],
+  "numeric_clarification": null,
+  "untouched_draft": {
+    "expected": "Reject input.",
+    "records": 101
+  }
+}

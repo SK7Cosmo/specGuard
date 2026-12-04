@@ -129,6 +129,121 @@ class LocalWorkflowHarness(unittest.IsolatedAsyncioTestCase):
 
 
 class LocalWorkflowTests(LocalWorkflowHarness):
+    async def test_protected_upload_limits_identify_refused_input_and_preserve_audit(
+        self,
+    ):
+        codes = []
+        app = create_app(self.addr, codes.append, workflow=self.workflow())
+        async with app.router.lifespan_context(app):
+            client = await self.session(app)
+            await self.bootstrap(client, codes[-1])
+            staged = await self.send(client, "stage", self.stage(), "stage")
+            self.assertEqual(staged.status_code, 200, staged.text)
+            view = staged.json()
+            baseline = view["current"]
+            imported = await self.send(
+                client,
+                "report",
+                {
+                    "baseline": baseline,
+                    "version": view["version"],
+                    "source": "prior.xml",
+                    "content": encoded(REPORT),
+                },
+                "prior",
+            )
+            self.assertEqual(imported.status_code, 200, imported.text)
+            view = imported.json()
+            for operation, limit, content, code in (
+                ("stage", "SPEC_BYTES", SPEC, "spec_byte_limit"),
+                ("report", "MAX_REPORT_BYTES", REPORT, "report-byte-limit"),
+                ("report", "MAX_REPORT_BYTES", REPORT[:10], "malformed-xml"),
+                (
+                    "report",
+                    "MAX_REPORT_BYTES",
+                    b"<testsuite>" * 65 + b"</testsuite>" * 65,
+                    "xml-depth-limit",
+                ),
+            ):
+                with self.subTest(code=code):
+                    data = (
+                        self.stage(content)
+                        if operation == "stage"
+                        else {"source": "refused.xml", "content": encoded(content)}
+                    )
+                    data |= {"baseline": baseline, "version": view["version"]}
+                    if "byte" in code:
+                        with patch(
+                            f"specguard.local_workflow.{limit}", len(content) - 1
+                        ):
+                            refused = await self.send(client, operation, data, code)
+                    else:
+                        refused = await self.send(client, operation, data, code)
+                    self.assertEqual(refused.status_code, 422, refused.text)
+                    self.assertEqual(refused.json()["code"], code)
+            reopened = await self.send(client, "view", {"baseline": baseline})
+            self.assertEqual(reopened.json()["version"], view["version"])
+            self.assertEqual(
+                reopened.json()["audit"]["reports"], view["audit"]["reports"]
+            )
+
+    async def test_absolute_expiry_during_request_validation_denies_before_store(self):
+        workflow = self.workflow()
+        request = workflow._request
+        now = [0]
+
+        def expire_after_validation(*args):
+            data = request(*args)
+            now[0] = MAX_SECONDS
+            return data
+
+        for operation, payload, key in (
+            ("view", {"baseline": None}, None),
+            ("source", {"baseline": "fixture", "object": "fixture", "offset": 0}, None),
+            ("export", {"baseline": "fixture"}, None),
+            ("stage", self.stage(), "expiry-stage"),
+            (
+                "report",
+                {
+                    "baseline": "fixture",
+                    "version": 0,
+                    "source": "fixture.xml",
+                    "content": encoded(REPORT),
+                },
+                "expiry-report",
+            ),
+            (
+                "apply",
+                {
+                    "baseline": "fixture",
+                    "version": 0,
+                    "operation_name": "review_scope",
+                    "arguments": {},
+                },
+                "expiry-review",
+            ),
+        ):
+            with self.subTest(operation=operation):
+                now[0] = 0
+                codes = []
+                app = create_app(
+                    self.addr, codes.append, clock=lambda: now[0], workflow=workflow
+                )
+                async with app.router.lifespan_context(app):
+                    client = await self.session(app)
+                    await self.bootstrap(client, codes[-1])
+                    with (
+                        patch.object(
+                            workflow, "_request", side_effect=expire_after_validation
+                        ),
+                        patch.object(
+                            workflow, "_connect", wraps=workflow._connect
+                        ) as opened,
+                    ):
+                        denied = await self.send(client, operation, payload, key)
+                        self.assertEqual(denied.status_code, 403)
+                        opened.assert_not_called()
+
     async def test_disabled_runner_status_follows_selected_revision_and_session(self):
         codes = []
         workflow = self.workflow()

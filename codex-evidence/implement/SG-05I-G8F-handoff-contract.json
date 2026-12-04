@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "dispositions": "codex-evidence/review/SG-05I-G8R.md, including the nine partials and G8R-03",
+    "scenario_expectations": "docs/TEST_PLAN.md and the three literal scenario assertions in codex-evidence/review/sg05i_g4a_checks.py",
+    "updates": "Observed candidate changes are admissible when their specific protected test and intact receipt are bound here. Promotion does not close independent review or a formal case."
+  },
+  "original_input_sha256": {
+    "docs/TEST_PLAN.md": "ab862b54d3bf41ea6452387c7c1bb1fb7275aa5ab4d1835e32f8ee3134241be2",
+    "docs/REQUIREMENTS.yaml": "9d399e0068278a02404707a3de040cc9f18d73479f3421ea7e52544efc21a877",
+    "codex-evidence/implement/SG-05I-G7-fixture-manifest.csv": "b3c44a05f91e973061b43252c5bdc6749c605f005b9266f3ef5bebb3e0e02393",
+    "codex-evidence/implement/SG-05I-G8-fixture-oracles.json": "2d23df291db4aa1016a4b3fc8c577aad949e7c7a3ace2947dee5a2030e4d820c",
+    "codex-evidence/review/sg05i_g4a_checks.py": "3243ed618d566121593487565fb0934bff8ed06ef99de223addb4f4439236439"
+  },
+  "independent_review_bytes_sha256": {
+    "codex-evidence/review/SG-05I-G8R.md": "55fe2a0fa0d6f93e98f34889cc80a6ba91bf4a663344923473b842b3404e9ab7",
+    "codex-evidence/review/sg05i_g8r_checks.py": "09b5505a164549fbfa604cd6728f2fdc0bc0c4a77da103ef8a4e318912e094b6"
+  },
+  "candidate_sha256": {
+    "specguard/local_workflow.py": "96bdea488dd4b1059f3bdfa68c4966d30160a3264c604d175ad2fa9d73259739",
+    "codex-evidence/implement/sg05i_g8_verify.py": "951f27c1228548ba42944948f01579d64f648feb5bae950b41558c4c281ae147",
+    "tests/test_g8f_dispatch.py": "ca2eacab4f128d58095014f1f51c4d851ce34d2411ed99c76944da802a1b0a81",
+    "tests/test_g8f_case_evidence.py": "c378f1231fddc4eda8f09a104f866fb65b9dce24e1a8fabce727d596c29bcf57",
+    "tests/test_g8f_browser.py": "051bd61334702f31b04f0a6c71f62e92ef89d8d0db688128881495d6d5545894",
+    "tests/test_g8f_handoff.py": "5adf3c365a82a081774586530b18f271d560be18ecd5ecb6fe00032b0145ea6f"
+  },
+  "reviewed_partial_criteria": [
+    "SG-R005-AC01",
+    "SG-R006-AC01",
+    "SG-R007-AC01",
+    "SG-R010-AC01",
+    "SG-R018-AC01",
+    "SG-R027-AC01",
+    "SG-R029-AC01",
+    "SG-R029-AC02",
+    "SG-R032-AC01",
+    "SG-R032-AC02"
+  ],
+  "evidence_updates": {
+    "SG-R006-AC01": {
+      "replay": "tests/test_g8f_browser.py::test_clarifications_manual_links_and_draft_choices_reopen; codex-evidence/implement/SG-05I-G8F-browser-observation.json",
+      "receipt": "SG-05I-G8F-browser-observation.json",
+      "receipt_sha256": "0c960327cb03306edabd36ed4ff72e29396f95b86bd823164ab653be18a2b71f"
+    },
+    "SG-R010-AC01": {
+      "replay": "tests/test_g8f_browser.py::test_clarifications_manual_links_and_draft_choices_reopen; codex-evidence/implement/SG-05I-G8F-browser-observation.json",
+      "receipt": "SG-05I-G8F-browser-observation.json",
+      "receipt_sha256": "0c960327cb03306edabd36ed4ff72e29396f95b86bd823164ab653be18a2b71f"
+    },
+    "SG-R027-AC01": {
+      "replay": "tests/test_g8f_browser.py::test_clarifications_manual_links_and_draft_choices_reopen; codex-evidence/implement/SG-05I-G8F-browser-observation.json",
+      "receipt": "SG-05I-G8F-browser-observation.json",
+      "receipt_sha256": "0c960327cb03306edabd36ed4ff72e29396f95b86bd823164ab653be18a2b71f"
+    },
+    "SG-R029-AC01": {
+      "replay": "tests/test_g8f_case_evidence.py::test_approved_cases_join_results_and_verdicts_after_process_restart; codex-evidence/implement/SG-05I-G8F-approved-case-observation.json",
+      "receipt": "SG-05I-G8F-approved-case-observation.json",
+      "receipt_sha256": "61ed91253d6e5ba71bf6d45cfda53263ce33735a902f3a9cce1919ce8d14221b"
+    },
+    "SG-R029-AC02": {
+      "replay": "tests/test_g8f_case_evidence.py::test_approved_cases_join_results_and_verdicts_after_process_restart; codex-evidence/implement/SG-05I-G8F-approved-case-observation.json",
+      "receipt": "SG-05I-G8F-approved-case-observation.json",
+      "receipt_sha256": "61ed91253d6e5ba71bf6d45cfda53263ce33735a902f3a9cce1919ce8d14221b"
+    },
+    "SG-R031-AC01": {
+      "replay": "tests/test_g8_offline.py::test_real_loopback_denies_before_continue_or_store_open; tests/test_local_workflow.py::test_absolute_expiry_during_request_validation_denies_before_store; codex-evidence/review/sg05i_g4a_checks.py::test_authority_and_bounded_receive_inventory; tests/test_local_ingress.py; codex-evidence/review/sg05i_g6c_checks.py; tests/test_g8f_dispatch.py"
+    }
+  },
+  "offline_scenarios": {
+    "MVP-01": {
+      "schema_version": 2,
+      "coverage": "supported",
+      "criterion_verdicts": {
+        "SG-R001-AC01": "failed",
+        "SG-R002-AC01": "unresolved"
+      },
+      "unrelated_reason": "unsupported-assertion",
+      "finding": "backend stub candidate",
+      "report_acquisition": [
+        "omitted-field",
+        "unrelated-pass"
+      ]
+    },
+    "MVP-04": {
+      "coverage": "partial",
+      "notice_path": "outside.go",
+      "criterion_verdict_and_reason": {
+        "SG-R001-AC01": [
+          "failed",
+          "assertion-mismatch"
+        ],
+        "SG-R002-AC01": [
+          "unresolved",
+          "unsupported-assertion"
+        ],
+        "SG-R003-AC01": [
+          "unresolved",
+          "conflicting-evidence"
+        ],
+        "SG-R004-AC01": [
+          "unresolved",
+          "unsupported-scope"
+        ],
+        "SG-R005-AC01": [
+          "verified",
+          "assertion-supports-expectation"
+        ],
+        "SG-R006-AC01": [
+          "unresolved",
+          "no-admissible-assertion"
+        ],
+        "SG-R007-AC01": [
+          "unresolved",
+          "report-origin-baseline-mismatch"
+        ]
+      }
+    },
+    "MVP-05": {
+      "criterion_expected_assertion_line": {
+        "SG-R024-AC01": [
+          "accept",
+          "test_discount",
+          3
+        ],
+        "SG-R026-AC01": [
+          "rejected",
+          "test_transition",
+          6
+        ],
+        "SG-R026-AC02": [
+          "retry available",
+          "test_timeout",
+          9
+        ]
+      },
+      "mapped_verdict": "failed"
+    }
+  },
+  "retained_replay_sha256": "889c02a2a48122ccf7504ac4da8387a7ff796ad159c9c2004b2a83f173b83fb3"
+}
