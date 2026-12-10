@@ -34,11 +34,18 @@ def make_server(
     *,
     clock: Callable[[], float] = time.monotonic,
     workflow=None,
+    github_insights=None,
 ) -> uvicorn.Server:
     host, port = listener.getsockname()
     if host != LOOPBACK:
         raise ValueError("A loopback listener is required")
-    app = create_app(LocalAddress(port), issue_code, clock=clock, workflow=workflow)
+    app = create_app(
+        LocalAddress(port),
+        issue_code,
+        clock=clock,
+        workflow=workflow,
+        github_insights=github_insights,
+    )
     # Ingress diagnostics can contain request bytes. Configure only the
     # Uvicorn loggers used by this loopback server. dictConfig also closes
     # registered handlers elsewhere in the process, so bypass it.
