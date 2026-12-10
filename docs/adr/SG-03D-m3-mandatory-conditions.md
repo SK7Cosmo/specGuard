@@ -89,3 +89,7 @@ D08 remains OPEN. The owner approved the terminal bootstrap and session policy f
 | D12 · OPEN | A pinned synthetic fixture suite maps component observations to the original acceptance cases. | The independent, integrated 53-case and five-scenario evidence, including reviewed persistence and reopen behavior. |
 
 See [SG-05D BUILD evidence](../../codex-evidence/implement/SG-05D.md) and the [static analysis interface](../architecture/SG-05D-static-analysis.md).
+
+## SG-05I-G10 controlled observations
+
+D01–D12 remain **OPEN**. The authorized read-only GitHub proof exercised the supplementary metadata route and provides bounded D08-related observations. Existing offline fixtures supply further component evidence for D01, D04, D08, D10 and D11. The designation and independent review of the corresponding closure evidence remain pending, including the two-receiver HTTPS proof for D10. G10 does not satisfy the G11 production runner or supported-profile Git qualification obligations. D12 still requires the pinned joined corpus and full independent design dry run. [Condition-by-condition reconciliation](../../codex-evidence/verify/SG-05I-G10.md#conditions-and-acceptance)

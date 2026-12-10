@@ -79,3 +79,7 @@ Origin and Host checks run before protected reads or writes. Originless requests
 
 SG-04C is a design/security review of documentation, proof sketches, and inert counterexamples; it does not report a production exploit. Its observed false assurance cases are confined to synthetic SG-04B expressions. The supported conclusion is that the design and evidence are insufficient for implementation readiness, with the specific gate impact recorded per finding in [SG-04D closure evidence](../../codex-evidence/design/SG-04D-closure.md). No independent penetration test or product security test was performed for SG-04D.
 
+### Controlled outbound verification
+
+Local Engineering GitHub metadata acquisition uses a configured public repository and an authenticated local read or same-origin refresh. Its upstream operation is read-only, with fixed headers and no audit inputs. The G10 proof supplied a bounded transport in a disposable process. The product launcher supplies no live transport. Groq dispatch still requires the separate reviewed conditions and a preview-bound, single-use authorization. Runner execution has its own approval and isolation gates. The Hosted Demo GitHub view is synthetic and reaches no protected route. [GitHub integration boundary](../adr/SG-GH-01-github-insights.md) · [G10 verification](../../codex-evidence/verify/SG-05I-G10.md)
+
