@@ -1,0 +1,102 @@
+{
+  "transport_calls": [
+    {
+      "batch": 1,
+      "resource": "repository",
+      "status": 200,
+      "headers_elapsed_ms": 469
+    },
+    {
+      "batch": 1,
+      "resource": "commits",
+      "status": 200,
+      "headers_elapsed_ms": 485
+    },
+    {
+      "batch": 1,
+      "resource": "pulls",
+      "status": 200,
+      "headers_elapsed_ms": 390
+    },
+    {
+      "batch": 1,
+      "resource": "runs",
+      "status": 200,
+      "headers_elapsed_ms": 328
+    },
+    {
+      "batch": 1,
+      "resource": "languages",
+      "status": 200,
+      "headers_elapsed_ms": 391
+    },
+    {
+      "batch": 2,
+      "resource": "repository",
+      "status": 200,
+      "headers_elapsed_ms": 110
+    },
+    {
+      "batch": 2,
+      "resource": "commits",
+      "status": 200,
+      "headers_elapsed_ms": 47
+    },
+    {
+      "batch": 2,
+      "resource": "pulls",
+      "status": 200,
+      "headers_elapsed_ms": 47
+    },
+    {
+      "batch": 2,
+      "resource": "runs",
+      "status": 200,
+      "headers_elapsed_ms": 16
+    },
+    {
+      "batch": 2,
+      "resource": "languages",
+      "status": 200,
+      "headers_elapsed_ms": 31
+    }
+  ],
+  "unauthenticated_read": 403,
+  "bootstrap": 204,
+  "originless_refresh": 403,
+  "foreign_origin_refresh": 403,
+  "preflight_transport_calls": 0,
+  "initial": {
+    "http_status": 200,
+    "state": "ready",
+    "reason": null,
+    "configured_repository_matched": true,
+    "projected_counts": {
+      "commits": 10,
+      "pulls": 10,
+      "runs": 0,
+      "languages": 3
+    },
+    "reported_language_bytes": 1654235
+  },
+  "cache": {
+    "same_snapshot": true,
+    "transport_calls": 5
+  },
+  "manual_refresh": {
+    "http_status": 200,
+    "state": "ready",
+    "reason": null,
+    "configured_repository_matched": true,
+    "projected_counts": {
+      "commits": 10,
+      "pulls": 10,
+      "runs": 0,
+      "languages": 3
+    },
+    "reported_language_bytes": 1654235
+  },
+  "end_session": 204,
+  "ended_session_read": 403,
+  "scope_denials": 0
+}
