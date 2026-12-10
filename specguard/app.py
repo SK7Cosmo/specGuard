@@ -15,6 +15,7 @@ from starlette.staticfiles import StaticFiles
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from .local import LOOPBACK, LocalAddress
+from .local_report_recovery import include_recovery, perform_report
 from .local_workflow import (
     AI_DISPATCH,
     BODY_LIMITS,
@@ -201,11 +202,20 @@ def create_app(
             lengths = request.headers.getlist("content-length")
             formats = request.headers.getlist("content-type")
             keys = request.headers.getlist("idempotency-key")
+            recovery = request.headers.getlist("x-specguard-report-recovery")
             if (
                 len(lengths) != 1
                 or not re.fullmatch(r"[1-9][0-9]{0,8}", lengths[0])
                 or formats != ["application/json"]
                 or len(keys) > 1
+                or (
+                    recovery
+                    and (
+                        operation != "report"
+                        or len(recovery) != 1
+                        or not re.fullmatch(r"[0-9a-f]{32}", recovery[0])
+                    )
+                )
                 or "content-encoding" in request.headers
                 or ((operation in WRITES or operation == AI_DISPATCH) and not keys)
             ):
@@ -265,6 +275,16 @@ def create_app(
                         authorized=authorized,
                         principal=principal,
                     )
+                elif operation == "report":
+                    result = perform_report(
+                        workflow,
+                        bytes(body),
+                        keys[0],
+                        authorized,
+                        recovery=recovery[0] if recovery else None,
+                        principal=principal,
+                        expiry=session.issued + MAX_SECONDS,
+                    )
                 else:
                     result = workflow.perform(
                         operation,
@@ -274,6 +294,8 @@ def create_app(
                         principal=principal,
                         expiry=session.issued + MAX_SECONDS,
                     )
+                    if operation == "view":
+                        result = include_recovery(workflow, result, authorized)
                 response = JSONResponse(result)
                 workflow.screen_credential(response.body)
                 return response

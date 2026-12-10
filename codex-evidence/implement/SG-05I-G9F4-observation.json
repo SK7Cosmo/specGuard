@@ -1,0 +1,187 @@
+{
+  "scope": "Local Engineering synthetic Windows fixtures. Each before/after scenario has its own durable audit.",
+  "driver_sha256": {
+    "review_api_reopen.py": "2e54dbb868bcc27adc61b7814e85ed6b9644f6fe4c5ff5f7735a635c32bec88a",
+    "review_recovery.py": "742fe9f87202f890a628549e986254379895330262a7c5a6cf02daa359431ea7"
+  },
+  "G9F3-01": {
+    "before": {
+      "reopened": {
+        "audit": "audit-be9593bab531ae14e602c3e9ca3a2469",
+        "baseline": "52c5faef14fe24e9db8cd4ef85b05636590fb706ef419e16d1c3a0200301f805",
+        "version": 3,
+        "prior_export_digest": "0a8039f9262bbd288658f0f782c27cfd7c386685e5c10d4e05d0eabfbc582e8c",
+        "reviewed_links": [
+          "4c8d3b2cff0e08080a8efef4b6aa3cf7bf2713977529bb28e23583d246cfd9b9"
+        ],
+        "artifacts": [
+          "d275c843d0630d6e51f3b212fc9d41f07a0cfb72df2ccfaacda80f56b8087abf"
+        ],
+        "recovery": [
+          {
+            "reason": "No result was recorded for this report import.",
+            "reference": "9418daaf7340292bf93594ca",
+            "retry_available": true,
+            "source": "pending.xml",
+            "status": "incomplete"
+          }
+        ]
+      },
+      "after_browser_retry": {
+        "audit": "audit-be9593bab531ae14e602c3e9ca3a2469",
+        "baseline": "52c5faef14fe24e9db8cd4ef85b05636590fb706ef419e16d1c3a0200301f805",
+        "version": 4,
+        "prior_export_digest": "0a8039f9262bbd288658f0f782c27cfd7c386685e5c10d4e05d0eabfbc582e8c",
+        "reviewed_links": [
+          "4c8d3b2cff0e08080a8efef4b6aa3cf7bf2713977529bb28e23583d246cfd9b9"
+        ],
+        "artifacts": [
+          "02d595bbc0fea6b1442f133a5ef0a7d6c5ce7aea17a19d9e496e10c16930283b",
+          "d275c843d0630d6e51f3b212fc9d41f07a0cfb72df2ccfaacda80f56b8087abf"
+        ],
+        "recovery": [
+          {
+            "reason": "No result was recorded for this report import.",
+            "reference": "9418daaf7340292bf93594ca",
+            "retry_available": false,
+            "source": "pending.xml",
+            "status": "incomplete"
+          }
+        ]
+      },
+      "original_intent_and_actual_receipt": [
+        {
+          "binding": "9418daaf7340292bf93594ca6936a80fa5a9a23135d62abc79f2618cf436f5d6",
+          "key": "review-api-key",
+          "operation": "report-intent",
+          "selection": "{\"baseline\": \"52c5faef14fe24e9db8cd4ef85b05636590fb706ef419e16d1c3a0200301f805\", \"version\": 3, \"source\": \"pending.xml\"}"
+        },
+        {
+          "binding": "9418daaf7340292bf93594ca6936a80fa5a9a23135d62abc79f2618cf436f5d6",
+          "key": "6e780f093f1fd564caac4354ee5931160f6a9b96121010e91d4423608e2d4b3c",
+          "operation": "report",
+          "selection": "52c5faef14fe24e9db8cd4ef85b05636590fb706ef419e16d1c3a0200301f805"
+        }
+      ],
+      "browser_key": "6e780f093f1fd564caac4354ee5931160f6a9b96121010e91d4423608e2d4b3c",
+      "browser_text": "Report import recovery\npending.xml Incomplete\n\nNo result was recorded for this report import. The original audit version is no longer available for retry.\n\nImport reference 9418daaf7340292bf93594ca",
+      "original_api_replay": [
+        409,
+        "stale-view"
+      ]
+    },
+    "after": {
+      "audit_revision_before": 3,
+      "audit_revision_after": 4,
+      "baseline": "ed421578a96c8b61d260b85b6149f432c06f4f3f922c701a65917a19c468d566",
+      "caller_key": "review-api-key",
+      "original_request_binding": "0dafbf9391aaee1452a69827865081c8cc051519252969368476781cd98e54d0",
+      "terminal_receipt_binding": "0dafbf9391aaee1452a69827865081c8cc051519252969368476781cd98e54d0",
+      "artifacts_before": [
+        "d275c843d0630d6e51f3b212fc9d41f07a0cfb72df2ccfaacda80f56b8087abf"
+      ],
+      "artifacts_after": [
+        "02d595bbc0fea6b1442f133a5ef0a7d6c5ce7aea17a19d9e496e10c16930283b",
+        "d275c843d0630d6e51f3b212fc9d41f07a0cfb72df2ccfaacda80f56b8087abf"
+      ],
+      "report_receipts_after": [
+        "prior-report",
+        "review-api-key"
+      ],
+      "links_before": [
+        "7afeb6d87ce035ab274f4a29a6623f85f3a78e7a26220a2550efe69afd0fce9b"
+      ],
+      "links_after": [
+        "7afeb6d87ce035ab274f4a29a6623f85f3a78e7a26220a2550efe69afd0fce9b"
+      ],
+      "prior_export_sha256": "0fa6f2f787064681d7d84a503ab4a09d9e6fc5114fc583b7be8a596db5f32e7a",
+      "recovery_before": {
+        "reference": "9f22d83b0ca1039a754238a188aa5e82",
+        "source": "pending.xml",
+        "reason": "No result was recorded for this report import.",
+        "status": "incomplete",
+        "retry_available": true
+      },
+      "recovery_after": [
+        {
+          "reference": "9f22d83b0ca1039a754238a188aa5e82",
+          "source": "pending.xml",
+          "reason": "A result is recorded for this report import.",
+          "status": "recorded",
+          "retry_available": false
+        }
+      ],
+      "terminal_report_count": 2,
+      "browser_key": "8237c4471e661cc033f19a6246efd953b4d52a20314aacccb506cafc00dddc0c"
+    }
+  },
+  "G9F3-02": {
+    "before": {
+      "rollback_response": [
+        503,
+        "audit-store-unavailable"
+      ],
+      "reopened": {
+        "audit": "audit-b4d6ff114de1d0638fbe063cee3c314c",
+        "baseline": "ca0ae0706c9c3945853a42de96379d616df921ba00712869753a2b73ab145351",
+        "version": 4,
+        "prior_export_digest": "df1e4131684d1c8d7791f522ee1b567b11acd09f1c2f6b50455678cf9e274e2f",
+        "reviewed_links": [
+          "79576d4b30e1ef23b1c536f284d28faa378b56e1924d77c7cbe9c8d97ec45510"
+        ],
+        "artifacts": [
+          "d275c843d0630d6e51f3b212fc9d41f07a0cfb72df2ccfaacda80f56b8087abf"
+        ],
+        "recovery": []
+      },
+      "failed_key_rows": [],
+      "exact_replay_report_counts": [
+        2,
+        2
+      ]
+    },
+    "after": {
+      "audit_revision_before": 4,
+      "audit_revision_after": 5,
+      "baseline": "fe352963e5d8c271885f389cf620064c7641dd0be25dfd97bacd44c781ca4d79",
+      "caller_key": "pending-report",
+      "original_request_binding": "2bea8b70bf3ac2b4fc7b2d47ba43d911636d497edc298578137aadb591d8b6b9",
+      "terminal_receipt_binding": "2bea8b70bf3ac2b4fc7b2d47ba43d911636d497edc298578137aadb591d8b6b9",
+      "artifacts_before": [
+        "d275c843d0630d6e51f3b212fc9d41f07a0cfb72df2ccfaacda80f56b8087abf"
+      ],
+      "artifacts_after": [
+        "86677c4bf0e837c0415b6ad517f79e629bf2e687f15255aeb58e78545d073939",
+        "d275c843d0630d6e51f3b212fc9d41f07a0cfb72df2ccfaacda80f56b8087abf"
+      ],
+      "report_receipts_after": [
+        "pending-report",
+        "report"
+      ],
+      "links_before": [
+        "6ecb7b759aee85fb784114408a80808e3e47a023de89bdd673ed05088ac4115d"
+      ],
+      "links_after": [
+        "6ecb7b759aee85fb784114408a80808e3e47a023de89bdd673ed05088ac4115d"
+      ],
+      "prior_export_sha256": "9f8b8d59ff03d1947cd2c59aeb8151d46607efc7ab3db037ccc3510fab136b88",
+      "recovery_before": {
+        "reference": "1093a1c32bde761b599b246e7b806e6f",
+        "source": "pending.xml",
+        "reason": "The audit store could not commit this report import.",
+        "status": "incomplete",
+        "retry_available": true
+      },
+      "recovery_after": [
+        {
+          "reference": "1093a1c32bde761b599b246e7b806e6f",
+          "source": "pending.xml",
+          "reason": "A result is recorded for this report import.",
+          "status": "recorded",
+          "retry_available": false
+        }
+      ],
+      "terminal_report_count": 2
+    }
+  }
+}

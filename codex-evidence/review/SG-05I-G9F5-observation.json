@@ -1,0 +1,58 @@
+{
+  "archived_driver_sha256": {
+    "review_api_reopen.py": "2e54dbb868bcc27adc61b7814e85ed6b9644f6fe4c5ff5f7735a635c32bec88a",
+    "review_recovery.py": "742fe9f87202f890a628549e986254379895330262a7c5a6cf02daa359431ea7",
+    "sg05i_g4a_checks.py": "afc1b0a01617579484d2de1fc5ae1a771be6a84f3ac1ecf9dca73e8f9f76c956"
+  },
+  "candidate_files_matched": 75,
+  "candidate_head": "530b94c224b36ca4055328a92e0896c86c7cc95b",
+  "candidate_manifest_sha256": "0e9ae12f638cecc8fac8f0c45a9d1a9b3ed4479b7669bd24e83eeae0b4f45637",
+  "candidate_scope": "Working copy SpecGuard sources, frontend components and tests, excluding installed dependencies and caches.",
+  "execution": "SG-05I-G9F5-20261205-01",
+  "g4a": {
+    "changed_source": 409,
+    "corrected_passes": 1,
+    "exact_replay": 200,
+    "exact_retry": 200,
+    "original_failures": 1
+  },
+  "independent_driver_sha256": "39920a72708550c1d20a8cf32df4189d91311529daad4cdc39d0366fb6b4b717",
+  "observations": [
+    {
+      "end_version": 4,
+      "exact_replays": 2,
+      "kind": "handled-rollback",
+      "new_artifact": "02d595bbc0fea6b1442f133a5ef0a7d6c5ce7aea17a19d9e496e10c16930283b",
+      "operation_binding": "0c2497c0e30da35685c58ad5d1d514bcd1926a627e5edb1fa3a0522ffd297b4a",
+      "previous_artifacts": 1,
+      "previous_links": 1,
+      "prior_export_sha256": "2b91284e37ca324d8b4386d3ffd2c833904af82b740598c6a9532655aab12ba5",
+      "reference": "376f6aba8a436419a58c3fd8693a267b",
+      "start_version": 3,
+      "terminal_receipt_count": 1
+    },
+    {
+      "end_version": 4,
+      "exact_replays": 2,
+      "kind": "hard-exit",
+      "new_artifact": "02d595bbc0fea6b1442f133a5ef0a7d6c5ce7aea17a19d9e496e10c16930283b",
+      "operation_binding": "fcf6bf67e0f9ba72108231363cd5b05d66a0832805e0ebd11a669697bf9ca42f",
+      "previous_artifacts": 1,
+      "previous_links": 1,
+      "prior_export_sha256": "c86ba2676a828d5f734c8ee0e954207e35d2ca293ae227277f5435b47c9ddbef",
+      "reference": "bc50295a8b0261604c797930cc51a4bc",
+      "start_version": 3,
+      "terminal_receipt_count": 1
+    }
+  ],
+  "p0_bounded_build": {
+    "external-blocked": 13,
+    "observed": 40
+  },
+  "p0_supported_profile": {
+    "external-blocked": 13,
+    "observed": 38,
+    "partial": 2
+  },
+  "reused_wsl_raw_trace_files_verified": 36
+}

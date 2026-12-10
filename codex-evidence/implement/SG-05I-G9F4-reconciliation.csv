@@ -1,0 +1,2 @@
+requirement_id,acceptance_criterion_id,mapped_case_id,register_gates,g9f3_bounded,g9f4_bounded,g9f3_supported,g9f4_supported,acceptance_status,implementation_observation,remaining_verification
+SG-R036,SG-R036-AC01,SG-R036-AC01,D09 D11 D12,partial,partial,partial,partial,pending,Both corrected recovery oracles passed including browser and persisted state. The two preserved independent defect probes assert the former failures.,Independent disposition of the conflicting historical G4A rollback and changed-source replay assertions. Real runner evidence remains external.

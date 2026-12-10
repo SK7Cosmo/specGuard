@@ -7,81 +7,82 @@
     "initialization": 1,
     "metadata_maintenance": 3,
     "planning": 1,
-    "remediation": 19,
+    "remediation": 21,
     "research": 1,
-    "review": 30,
-    "specification": 1
+    "review": 32,
+    "specification": 1,
+    "testing": 2
   },
   "completion_status_distribution": {
     "blocked": 1,
-    "complete": 69,
-    "partial": 11
+    "complete": 72,
+    "partial": 14
   },
-  "contemporaneous_record_count": 79,
-  "distinct_task_count": 53,
+  "contemporaneous_record_count": 85,
+  "distinct_task_count": 59,
   "escalation": {
-    "escalated_count": 50,
-    "known_count": 73,
+    "escalated_count": 56,
+    "known_count": 79,
     "missing_count": 8,
     "outcome_distribution": {
-      "permitted": 50
+      "permitted": 56
     }
   },
   "execution_mode_distribution": {
     "agent": 1,
-    "default": 70,
+    "default": 76,
     "plan": 4,
     "unavailable": 6
   },
-  "known_platform_session_count": 23,
+  "known_platform_session_count": 26,
   "lifecycle_progression_status": "unavailable: execution records do not establish milestone completion",
   "metadata_completeness": {
     "activity_type": {
-      "available_count": 81,
+      "available_count": 87,
       "missing_count": 0
     },
     "completion_status": {
-      "available_count": 81,
+      "available_count": 87,
       "missing_count": 0
     },
     "duration_seconds": {
       "available_count": 0,
-      "missing_count": 81
+      "missing_count": 87
     },
     "execution_mode": {
-      "available_count": 75,
+      "available_count": 81,
       "missing_count": 6
     },
     "input_tokens": {
       "available_count": 0,
-      "missing_count": 81
+      "missing_count": 87
     },
     "model": {
-      "available_count": 79,
+      "available_count": 85,
       "missing_count": 2
     },
     "output_tokens": {
       "available_count": 0,
-      "missing_count": 81
+      "missing_count": 87
     },
     "phase_id": {
-      "available_count": 81,
+      "available_count": 87,
       "missing_count": 0
     },
     "reasoning_effort": {
-      "available_count": 78,
+      "available_count": 84,
       "missing_count": 3
     },
     "record_origin": {
-      "available_count": 81,
+      "available_count": 87,
       "missing_count": 0
     },
     "resource_usage": {
       "available_count": 0,
-      "missing_count": 81
+      "missing_count": 87
     },
     "session_id": {
-      "available_count": 64,
+      "available_count": 70,
       "missing_count": 17
     }
   },
@@ -90,8 +91,8 @@
     "Astra": 1,
     "GPT-6 Luna": 13,
     "GPT-6.1 Sol": 1,
-    "GPT-6.2 Astra": 11,
-    "GPT-6.2 Sol": 48,
+    "GPT-6.2 Astra": 13,
+    "GPT-6.2 Sol": 52,
     "Sol": 5,
     "unavailable": 2
   },
@@ -109,8 +110,8 @@
       "Astra": 1,
       "GPT-6 Luna": 3,
       "GPT-6.1 Sol": 1,
-      "GPT-6.2 Astra": 11,
-      "GPT-6.2 Sol": 40,
+      "GPT-6.2 Astra": 13,
+      "GPT-6.2 Sol": 44,
       "Sol": 5,
       "unavailable": 1
     },
@@ -176,7 +177,7 @@
       "unavailable": 0
     },
     "build": {
-      "High": 41,
+      "High": 47,
       "Medium": 19,
       "unavailable": 2
     },
@@ -238,7 +239,7 @@
       "lifecycle_phase": "build",
       "phase_id": "P04",
       "progression_status": "unavailable",
-      "recorded_execution_count": 62
+      "recorded_execution_count": 68
     },
     {
       "display_name": "Test",
@@ -270,34 +271,34 @@
     }
   ],
   "reasoning_effort_distribution": {
-    "High": 56,
+    "High": 62,
     "Medium": 22,
     "unavailable": 3
   },
-  "recorded_execution_count": 81,
-  "records_with_session_id_count": 64,
+  "recorded_execution_count": 87,
+  "records_with_session_id_count": 70,
   "resources": {
     "duration_seconds": {
       "available_count": 0,
-      "missing_count": 81,
+      "missing_count": 87,
       "total": null,
       "values": []
     },
     "input_tokens": {
       "available_count": 0,
-      "missing_count": 81,
+      "missing_count": 87,
       "total": null,
       "values": []
     },
     "output_tokens": {
       "available_count": 0,
-      "missing_count": 81,
+      "missing_count": 87,
       "total": null,
       "values": []
     },
     "resource_usage": {
       "available_count": 0,
-      "missing_count": 81,
+      "missing_count": 87,
       "total": null,
       "values": []
     }
@@ -1278,6 +1279,78 @@
       "reasoning_effort": "Medium",
       "sequence": 81,
       "task_id": "SG-05I-G8F3"
+    },
+    {
+      "activity_type": "testing",
+      "completion_status": "partial",
+      "date": "2026-12-04",
+      "execution_mode": "default",
+      "lifecycle_phase": "build",
+      "model": "GPT-6.2 Sol",
+      "phase_id": "P04",
+      "reasoning_effort": "High",
+      "sequence": 82,
+      "task_id": "SG-05I-G9"
+    },
+    {
+      "activity_type": "remediation",
+      "completion_status": "partial",
+      "date": "2026-12-04",
+      "execution_mode": "default",
+      "lifecycle_phase": "build",
+      "model": "GPT-6.2 Sol",
+      "phase_id": "P04",
+      "reasoning_effort": "High",
+      "sequence": 83,
+      "task_id": "SG-05I-G9F"
+    },
+    {
+      "activity_type": "testing",
+      "completion_status": "complete",
+      "date": "2026-12-04",
+      "execution_mode": "default",
+      "lifecycle_phase": "build",
+      "model": "GPT-6.2 Sol",
+      "phase_id": "P04",
+      "reasoning_effort": "High",
+      "sequence": 84,
+      "task_id": "SG-05I-G9F2"
+    },
+    {
+      "activity_type": "review",
+      "completion_status": "complete",
+      "date": "2026-12-04",
+      "execution_mode": "default",
+      "lifecycle_phase": "build",
+      "model": "GPT-6.2 Astra",
+      "phase_id": "P04",
+      "reasoning_effort": "High",
+      "sequence": 85,
+      "task_id": "SG-05I-G9F3"
+    },
+    {
+      "activity_type": "remediation",
+      "completion_status": "partial",
+      "date": "2026-12-05",
+      "execution_mode": "default",
+      "lifecycle_phase": "build",
+      "model": "GPT-6.2 Astra",
+      "phase_id": "P04",
+      "reasoning_effort": "High",
+      "sequence": 86,
+      "task_id": "SG-05I-G9F4"
+    },
+    {
+      "activity_type": "review",
+      "completion_status": "complete",
+      "date": "2026-12-05",
+      "execution_mode": "default",
+      "lifecycle_phase": "build",
+      "model": "GPT-6.2 Sol",
+      "phase_id": "P04",
+      "reasoning_effort": "High",
+      "sequence": 87,
+      "task_id": "SG-05I-G9F5"
     }
   ]
 }

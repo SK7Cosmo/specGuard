@@ -3,3 +3,7 @@
 /codex-evidence/review/SG-05I-G8R.md text eol=lf
 /codex-evidence/review/sg05i_g8r_checks.py text eol=lf
 /codex-evidence/implement/sg05i_g8_verify.py text eol=lf
+
+# Preserve the independent recovery probes' original mixed line endings.
+/codex-evidence/implement/sg05i_g9f4_reproductions/review_api_reopen.py -text
+/codex-evidence/implement/sg05i_g9f4_reproductions/review_recovery.py -text

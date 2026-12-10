@@ -131,6 +131,18 @@ SG-05A records developer-confirmed GPT-6.2 Astra / High and the observed session
 
 [SG-05I-G8C3 independent checkout closure](review/SG-05I-G8C3.md) records the G8C2-01 closure, [fresh-clone controls](review/sg05i_g8c3_checkout.py) and controlled component PR readiness.
 
+[SG-05I-G9 consolidated offline verification](implement/SG-05I-G9.md) records current BUILD results, prerequisite decisions and limitations. The [58-row reconciliation](implement/SG-05I-G9-reconciliation.csv) retains the G8 baseline and points to the [five targeted protected checks](../tests/test_g9_offline.py). Formal acceptance and D01–D12 remain pending and open respectively.
+
+[SG-05I-G9F targeted offline remediation](implement/SG-05I-G9F.md) records the G9F recovery result, independent observation prerequisites and control outcomes. Apply the [three-criterion update](implement/SG-05I-G9F-reconciliation.csv) to the preserved G9 reconciliation for current BUILD status.
+
+[SG-05I-G9F2 Git child-process observation](implement/SG-05I-G9F2.md) records the native WSL Git filesystem and network trace, observer controls and platform limits. Apply the [two Git dispositions](implement/SG-05I-G9F2-reconciliation.csv) after the G9F update. The [trace receipt](implement/SG-05I-G9F2-observation.json) and [driver](implement/sg05i_g9f2_trace.py) support independent review.
+
+[SG-05I-G9F3 independent G9 review](review/SG-05I-G9F3.md) verifies both bounded WSL Git observations and records two protected recovery failures. The reviewed P0 totals are 39 observed offline, one partial and 13 externally blocked. The controlled component PR and G9 closure remain on hold.
+
+[G9F4 recovery remediation](implement/SG-05I-G9F4.md) records both baseline failures, corrected operation and receipt observations, and the outstanding historical G4A assertion. The [recovery disposition](implement/SG-05I-G9F4-reconciliation.csv) retains the G9F3 totals pending independent review.
+
+[SG-05I-G9F5 independent closure](review/SG-05I-G9F5.md) records both recovery dispositions, the preserved G4A failure and independent corrected oracle. The [driver](review/sg05i_g9f5_checks.py), [observation receipt](review/SG-05I-G9F5-observation.json) and [criterion delta](review/SG-05I-G9F5-reconciliation.csv) support the bounded BUILD result. The [consolidated remaining work](../PLANS.md#consolidated-remaining-work) includes a local launch recipe and the reviewed proof dependencies.
+
 [SG-05I-G8R independent offline verification](review/SG-05I-G8R.md) records 40 criterion dispositions, three scenario rehearsals, the nine partial observations and six readiness decisions. Its [independent controls](review/sg05i_g8r_checks.py) cover store-admission ordering, handoff integrity, real upload limits, both router fixtures and concurrent durable retries. The controlled component PR is on hold.
 
 [SG-05I-G8C independent offline closure](review/SG-05I-G8C.md) records the two original closures, the remaining verifier finding, 35 observed and five partial offline criteria, three rehearsals and six readiness decisions. The [closure controls](review/sg05i_g8c_checks.py) exercise store admission, handoff changes and fresh protected observations. G8C-01 holds the controlled component PR.

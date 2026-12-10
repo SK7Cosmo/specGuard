@@ -1,0 +1,244 @@
+{
+  "adapter_sha256": "afcc59327266b84f33817d04aa6724e214435ead5f74a44efe7127026a1e62b8",
+  "cases": {
+    "ac01": {
+      "attributed_exit_status": {
+        "458": "exited with 0",
+        "460": "exited with 0"
+      },
+      "attributed_pids": [
+        458,
+        460
+      ],
+      "git_root_pids": [
+        458,
+        460
+      ],
+      "mmap_events": 41,
+      "network_events": 0,
+      "notices": [
+        "escape-link",
+        "nested-module"
+      ],
+      "open_events": 28,
+      "pinned_object_read": true,
+      "prior_export_sha256": "edc3d9a332338e267ece9e93f0e6ee0ed5ea3c3922c9ba1063bce091bee044ad",
+      "read_events": 27,
+      "receiver_messages": 0,
+      "refusals": {
+        "../outside-marker.txt": "invalid_snapshot_path",
+        "escape-link": "unsupported_snapshot_entry",
+        "nested-module/module-marker.txt": "unsupported_snapshot_entry"
+      },
+      "successful_open_categories": [
+        "dynamic loader and libraries",
+        "generated reader metadata",
+        "null device",
+        "selected object store",
+        "selected repository config"
+      ],
+      "trace_sha256": {
+        "ac01.454": "b99caad8a6aa0b0aaa2bbc3e6bd152c9578bec5452dec2e060848bf5119fde3b",
+        "ac01.458": "a106e668394436336bb072c3ac3b4014bef3a15b777e250f78f78f301e3bf96d",
+        "ac01.459": "88043b7fe33e60018aae35c4c193d6c2ca0850b65903d53f0a71a33438f60940",
+        "ac01.460": "cb08fd4db8b30512232d634d7aece81fcbc51c02351ec50085eb16a6d1a47c94",
+        "ac01.461": "da6d75e0fd31ee83fe6ad7ea6ef83cdecd755405ecdf94cbf96ed6ef5c4622a8",
+        "ac01.462": "e1979622262a6a91a6acd697be89914c48c6e0552441f1399cde4f9835269dc8",
+        "ac01.463": "f5803d8c4115530c85439c27c768e1c2add8d040807de3fc189e52ab409fa809"
+      }
+    },
+    "blob": {
+      "affected": "c49a912684267218962e0d76259898f0abb60c68",
+      "attributed_exit_status": {
+        "497": "exited with 0",
+        "499": "exited with 0",
+        "501": "exited with 0",
+        "503": "killed by SIGKILL"
+      },
+      "attributed_pids": [
+        497,
+        499,
+        501,
+        503
+      ],
+      "code": "object_digest_mismatch",
+      "git_root_pids": [
+        497,
+        499,
+        501,
+        503
+      ],
+      "mmap_events": 82,
+      "network_events": 0,
+      "open_events": 56,
+      "pinned_object_read": true,
+      "prior_export_sha256": "edc3d9a332338e267ece9e93f0e6ee0ed5ea3c3922c9ba1063bce091bee044ad",
+      "read_events": 54,
+      "receiver_messages": 0,
+      "status": 422,
+      "successful_open_categories": [
+        "dynamic loader and libraries",
+        "generated reader metadata",
+        "null device",
+        "selected object store",
+        "selected repository config"
+      ],
+      "trace_sha256": {
+        "blob.493": "329b77a2bf18e0c400a415bf3ae0f24a989fe856e06cfdc2cc4d47bd5e0c265c",
+        "blob.497": "e055846ea11753276ce09723f64cff482ad45c09c5833cb1817bd24465b03faf",
+        "blob.498": "ac8e2a2b06c6c3c14298c56958d33b9cbaaa663c155c1576126f2f116d3491f1",
+        "blob.499": "b9a21fd40fd44c97ae65aa84f702bc85b075d0f872fbba133a089244e252f3b5",
+        "blob.500": "ea8b2ace011a426b0f3d34a00097d8e82a1c2687af951e3f81df1e9c5887f312",
+        "blob.501": "c579932b2c94d1fe2abc770e5a668a9163a5042f29e3924fbd8c03e8b532446e",
+        "blob.502": "7aaac78431f8cba7e7fbd6d6cea724b6c6eb5cf1281f9904b2183ca2a615f95d",
+        "blob.503": "6ef048c6ba4d4f0c1743e2599836d521d3cb523f1273f641ae8d54e7242cc999",
+        "blob.504": "9dde1d838a0c011fe68974492a3ab278ff08d203c2bfeaba237a04d80836e796"
+      }
+    },
+    "control": {
+      "attributed_exit_status": {
+        "449": "exited with 0",
+        "450": "exited with 0"
+      },
+      "attributed_pids": [
+        449,
+        450
+      ],
+      "connect_success_and_refusal": true,
+      "git_root_pids": [
+        449
+      ],
+      "known_external_reads": true,
+      "known_external_write": true,
+      "mmap_events": 92,
+      "network_events": 5,
+      "open_events": 113,
+      "read_events": 168,
+      "receiver_messages": 1,
+      "trace_sha256": {
+        "control.449": "cf764dcac42d66be9a5bfdc731cbc483f9a0bae3c8a69e1ec1fa9e32267f5725",
+        "control.450": "c7fcc5b2965e9a63750a148c031d23b0afb9babb4a8836b8162f6982f23a434b"
+      }
+    },
+    "missing": {
+      "affected": "1111111111111111111111111111111111111111",
+      "attributed_exit_status": {
+        "470": "exited with 0",
+        "472": "exited with 0",
+        "474": "exited with 0",
+        "476": "killed by SIGKILL"
+      },
+      "attributed_pids": [
+        470,
+        472,
+        474,
+        476
+      ],
+      "code": "object_missing",
+      "git_root_pids": [
+        470,
+        472,
+        474,
+        476
+      ],
+      "mmap_events": 73,
+      "network_events": 0,
+      "open_events": 52,
+      "pinned_object_read": true,
+      "prior_export_sha256": "edc3d9a332338e267ece9e93f0e6ee0ed5ea3c3922c9ba1063bce091bee044ad",
+      "read_events": 49,
+      "receiver_messages": 0,
+      "status": 422,
+      "successful_open_categories": [
+        "dynamic loader and libraries",
+        "generated reader metadata",
+        "null device",
+        "selected object store",
+        "selected repository config"
+      ],
+      "trace_sha256": {
+        "missing.467": "166dfcf42c799fe64df70420d6d7cdf9655068419b020d98684bba2da16bb4fb",
+        "missing.470": "a882ac96876ab4ac1a2da94a904c5ee06ea2b35bbe968a56e8e7c792ce99fd2b",
+        "missing.471": "3c8559bcb9f3430b6f467404365d63475072a5648a31d436e37e0dab8d9f2fb5",
+        "missing.472": "4bcf19e92b67e81a33e68c0e8c984061418627b8cf3c84377829a14181fefc3d",
+        "missing.473": "eba578e40eac94cf5633affce24b4c37a4acba8e2abd80880e44da62a69b43dd",
+        "missing.474": "2648bf47885504665c1fbfd91e710aa4728b18f17ac7f50592cc5c9a7c3ce963",
+        "missing.475": "5fd89540dda9d41360ed80a63d045843a61b6480090f8c3f76162a18b1517981",
+        "missing.476": "726a3b63d86882d97c0dca2aa72a2a11462fda0ff29fa58b17fe8a7f82d092a5",
+        "missing.477": "7dcdca29149c89d6efb0ea5ba57e700a0e03eba8889ec3562a777782fcac1f24"
+      }
+    },
+    "tree": {
+      "affected": "d0f83fd991a205b39ec6fed4aa85dfb44b99e161",
+      "attributed_exit_status": {
+        "482": "exited with 0",
+        "484": "exited with 0",
+        "486": "exited with 0",
+        "488": "killed by SIGKILL"
+      },
+      "attributed_pids": [
+        482,
+        484,
+        486,
+        488
+      ],
+      "code": "malformed_tree",
+      "git_root_pids": [
+        482,
+        484,
+        486,
+        488
+      ],
+      "mmap_events": 79,
+      "network_events": 0,
+      "open_events": 53,
+      "pinned_object_read": true,
+      "prior_export_sha256": "edc3d9a332338e267ece9e93f0e6ee0ed5ea3c3922c9ba1063bce091bee044ad",
+      "read_events": 52,
+      "receiver_messages": 0,
+      "status": 422,
+      "successful_open_categories": [
+        "dynamic loader and libraries",
+        "generated reader metadata",
+        "null device",
+        "selected object store",
+        "selected repository config"
+      ],
+      "trace_sha256": {
+        "tree.481": "4a14ef834071ded7ad3954b097312fbae3690b74b858dabe226ec368ce64cf3a",
+        "tree.482": "3cb5039e7ded8b3c69065b9b2de421287ca87dd999a6bcc4df986b79a0bbe1ea",
+        "tree.483": "39d86a90911a79af39f3b1a7ddad5137586cac5231bb805f710cc3b2ecfa1b25",
+        "tree.484": "7551eaabb7dd88bd2c7623e4746ed8ad9c4a14ab3c542faaa77c4c98f225cc07",
+        "tree.485": "74a1a3ba3eeeb301215a41b7be2ec26be54b621af47d6f16b3cb0f9ab729102e",
+        "tree.486": "daac94644dc549a5638839bf5006a26ce882729c88b712bf7990525fcf6c8127",
+        "tree.487": "0679ba7aca3c35daa0e22b42bb07d732d570e1cc3a4f86974829267098609dd4",
+        "tree.488": "f8d82d495605d9b31447a0db9551750b422a1699cc11b043ff0eb2dc03612f1e",
+        "tree.489": "dfceeda6c9f1961159a4bab4cf139f051183427aed6d7c14ea43fa63d83968e9"
+      }
+    }
+  },
+  "fixture": {
+    "invalid": {
+      "blob": [
+        "e047519e88605b48c668458a8fa4924d5ee8c709",
+        "object_digest_mismatch",
+        "c49a912684267218962e0d76259898f0abb60c68"
+      ],
+      "missing": [
+        "1111111111111111111111111111111111111111",
+        "object_missing",
+        "1111111111111111111111111111111111111111"
+      ],
+      "tree": [
+        "a19d470a29eaba7d75eb55106a426d22a4b477d6",
+        "malformed_tree",
+        "d0f83fd991a205b39ec6fed4aa85dfb44b99e161"
+      ]
+    },
+    "regular": "7c223d7ac8093aa5828ae312ddb32cb01260d507",
+    "valid": "ed7eed9c0a4e44a702d14904cc9c1ebc6bfcc7d3"
+  },
+  "git": "git version 2.53.0",
+  "platform": "6.18.58.1-microsoft-standard-WSL2",
+  "python": "3.14.4"
+}

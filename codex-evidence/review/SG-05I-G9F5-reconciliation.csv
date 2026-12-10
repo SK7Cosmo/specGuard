@@ -1,0 +1,2 @@
+requirement_id,acceptance_criterion_id,mapped_case_id,register_gates,g9f4_bounded,g9f5_bounded,g9f4_supported,g9f5_supported,acceptance_status,evidence,remaining_verification
+SG-R036,SG-R036-AC01,SG-R036-AC01,D09 D11 D12,partial,observed,partial,observed,pending,SG-05I-G9F5-observation.json,Physical isolated runner recovery and the designated D09 D11 D12 evidence and formal SG-05J replay remain due.
