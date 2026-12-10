@@ -385,6 +385,8 @@ function ReportResults({ report, reviews, detail, model, busy, act }) {
 
 function Evidence({ data, detail, model, busy, act, importReport }) {
   const reviews = new Map();
+  const retryable = process.env.NEXT_PUBLIC_SPECGUARD_PROFILE === "local"
+    ? (data.report_recovery ?? []).filter((attempt) => attempt.retry_available) : [];
   for (const review of data.audit.assessments) {
     const id = review.review.result_id;
     if (!reviews.has(id)) reviews.set(id, []);
@@ -394,10 +396,28 @@ function Evidence({ data, detail, model, busy, act, importReport }) {
     <section className="panel"><h2>Import JUnit XML</h2>
       <p>Reports up to 16 MiB are checked by the Evidence Vault. A passing test result requires assertion review before it can support a verdict.</p>
       <ActionForm busy={busy} onSubmit={importReport}>
+        {process.env.NEXT_PUBLIC_SPECGUARD_PROFILE === "local" && retryable.length > 0 && <label>Report operation
+          <select name="recovery" key={retryable.map((attempt) => attempt.reference).join(",")}
+            defaultValue={retryable.length === 1 ? retryable[0].reference : ""} required>
+            {retryable.length > 1 && <option value="" disabled>Choose an import</option>}
+            {retryable.map((attempt) => <option value={attempt.reference} key={attempt.reference}>
+              Retry {attempt.source} ({attempt.reference})</option>)}
+            <option value="new">Start a new import</option>
+          </select></label>}
         <label>JUnit report<input name="content" type="file" accept=".xml" required /></label>
         <button>Import report</button>
       </ActionForm>
     </section>
+    {process.env.NEXT_PUBLIC_SPECGUARD_PROFILE === "local" && data.report_recovery?.length > 0 &&
+      <section className="panel" aria-labelledby="report-recovery-title">
+      <h2 id="report-recovery-title">Report import recovery</h2>
+      {data.report_recovery.map((attempt) => <div className="record" key={attempt.reference}>
+        <strong>{attempt.source}</strong> <Badge value={attempt.status === "recorded" ? "Result recorded" : "Incomplete"} />
+        <p>{attempt.reason} {attempt.status === "incomplete" && (attempt.retry_available
+          ? "Select the same JUnit file to retry this import." : "The original audit version is no longer available for retry.")}</p>
+        <p className="muted">Import reference <code>{attempt.reference}</code></p>
+      </div>)}
+    </section>}
     <section className="panel"><h2>Reports and reviews</h2>
       {!data.audit.reports.length && <Empty>No JUnit reports have been imported.</Empty>}
       {data.audit.reports.map((report) => <details className="record" key={report.id}

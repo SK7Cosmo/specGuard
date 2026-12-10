@@ -1,5 +1,15 @@
 # SG-05I-G1 P0 product acceptance gap matrix
 
+The [independent G9F5 disposition](../../codex-evidence/review/SG-05I-G9F5-reconciliation.csv) records SG-R036-AC01 as observed in protected offline BUILD. The bounded totals are 40 observed and 13 externally blocked. Supported-profile accounting is 38 observed, two partial and 13 externally blocked. Both partial rows are Git criteria. All formal statuses are pending. [Independent report](../../codex-evidence/review/SG-05I-G9F5.md)
+
+The [G9F4 recovery disposition](../../codex-evidence/implement/SG-05I-G9F4-reconciliation.csv) retains the independent G9F3 downgrade. Both recovery scenarios pass on the candidate. One historical rollback check conflicts with durable operation identity. The bounded BUILD totals remain 39 observed, one partial and 13 externally blocked. Supported-profile totals remain 37 observed, three partial and 13 externally blocked.
+
+The [G9F2 Git disposition update](../../codex-evidence/implement/SG-05I-G9F2-reconciliation.csv) records both canonical Git observations in WSL/Linux. Native Windows process observation remains a platform qualification obligation. D06 and D12 stay open.
+
+The [G9F disposition update](../../codex-evidence/implement/SG-05I-G9F-reconciliation.csv) advances interrupted report recovery to observed at the BUILD boundary. Independent child-process filesystem and network observation remain due for the two Git intake criteria.
+
+The [SG-05I-G9 reconciliation](../../codex-evidence/implement/SG-05I-G9-reconciliation.csv) records the current BUILD disposition, canonical case and gate joins, observed evidence and remaining obligations for every P0 criterion and MVP scenario. The [G9 report](../../codex-evidence/implement/SG-05I-G9.md) explains the disposition changes and the two external verification tracks. The G8 results below record the reviewed starting point. Formal acceptance remains pending throughout.
+
 The [independent G8C dispositions](../../codex-evidence/review/SG-05I-G8C.md) record 35 observed and five partial offline criterion rows and three rehearsals. SG-R029-AC02 now has both approved-case associations, and SG-R031-AC01's controlled dispatch admission finding is closed. SG-R036-AC01 retains the crash diagnostic qualification. G8C-01 and G8R-02 are closed at component scope. The Windows Git checkout failure is closed and the controlled component PR is ready for developer publication. See the [G8C3 checkout review](../../codex-evidence/review/SG-05I-G8C3.md). See the [G8C2 closure](../../codex-evidence/review/SG-05I-G8C2.md). All original acceptance rows remain pending. The earlier findings and scope are preserved in the [G8R disposition matrix](../../codex-evidence/review/SG-05I-G8R.md).
 
 All 53 criteria are mapped and all five original scenarios have a coverage assessment. **Product acceptance is pending for every row.** The precise fixture, action, verification method and oracle for each ID are in the [original test plan](../TEST_PLAN.md#p0-acceptance-cases) and [requirements catalog](../REQUIREMENTS.yaml). Short gap descriptions below support planning. Use the full original oracle during acceptance.

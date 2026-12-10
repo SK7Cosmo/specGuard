@@ -1,0 +1,55 @@
+Selected Linux strace events. The full per-PID trace digests are in SG-05I-G9F2-observation.json.
+Only the disposable fixture path and archive checkout path below have been normalized.
+
+[ac01]
+458 1796401208.187145 execve("/usr/bin/git", ["/usr/bin/git", "config", "--no-includes", "--file", "$FIXTURE/repo/.git/config", "--null", "--list"], 0x77e0f2c2f5d0 /* 10 vars */) = 0
+460 1796401208.371943 execve("/usr/bin/git", ["/usr/bin/git", "--git-dir", "$FIXTURE/specguard-git-6i25_xei", "cat-file", "--batch-command"], 0x77e0f2c2f690 /* 11 vars */) = 0
+460 1796401208.525314 mmap(NULL, 62, PROT_READ, MAP_PRIVATE, 3<$FIXTURE/repo/.git/objects/7c/223d7ac8093aa5828ae312ddb32cb01260d507>, 0) = 0x728a4b047000
+460 1796401208.534524 mmap(NULL, 62, PROT_READ, MAP_PRIVATE, 3<$FIXTURE/repo/.git/objects/7c/223d7ac8093aa5828ae312ddb32cb01260d507>, 0) = 0x728a4b047000
+460 1796401208.541567 mmap(NULL, 62, PROT_READ, MAP_PRIVATE, 3<$FIXTURE/repo/.git/objects/7c/223d7ac8093aa5828ae312ddb32cb01260d507>, 0) = 0x728a4b047000
+
+[blob]
+497 1796401243.781016 execve("/usr/bin/git", ["/usr/bin/git", "config", "--no-includes", "--file", "$FIXTURE/repo/.git/config", "--null", "--list"], 0x7b27f4b6b5d0 /* 10 vars */) = 0
+499 1796401244.263762 execve("/usr/bin/git", ["/usr/bin/git", "--git-dir", "$FIXTURE/specguard-git-1__pi3qp", "cat-file", "--batch-command"], 0x7b27f4b6b690 /* 11 vars */) = 0
+499 1796401244.738163 mmap(NULL, 62, PROT_READ, MAP_PRIVATE, 3<$FIXTURE/repo/.git/objects/7c/223d7ac8093aa5828ae312ddb32cb01260d507>, 0) = 0x7adc89ad8000
+499 1796401244.781869 mmap(NULL, 62, PROT_READ, MAP_PRIVATE, 3<$FIXTURE/repo/.git/objects/7c/223d7ac8093aa5828ae312ddb32cb01260d507>, 0) = 0x7adc89ad8000
+499 1796401244.802457 mmap(NULL, 62, PROT_READ, MAP_PRIVATE, 3<$FIXTURE/repo/.git/objects/7c/223d7ac8093aa5828ae312ddb32cb01260d507>, 0) = 0x7adc89ad8000
+501 1796401245.123134 execve("/usr/bin/git", ["/usr/bin/git", "config", "--no-includes", "--file", "$FIXTURE/repo/.git/config", "--null", "--list"], 0x7b27f4b6b5d0 /* 10 vars */) = 0
+503 1796401245.406215 execve("/usr/bin/git", ["/usr/bin/git", "--git-dir", "$FIXTURE/specguard-git-tkcdc13j", "cat-file", "--batch-command"], 0x7b27f4b6b270 /* 11 vars */) = 0
+503 1796401245.766779 +++ killed by SIGKILL +++
+
+[control]
+449 1796401199.189771 execve("/usr/bin/git", ["/usr/bin/git", "-c", "alias.observe=!exec /usr/bin/python3.14 -I -B '$CANDIDATE/codex-evidence/implement/"..., "observe"], 0x7ffe432fc760 /* 7 vars */) = 0
+449 1796401199.333986 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x7518959d2e50) = 450
+450 1796401200.808967 read(3<$FIXTURE/outside-marker.txt>, "g9f2-outside-sentinel", 22) = 21
+450 1796401200.810975 openat(AT_FDCWD<$FIXTURE>, "$FIXTURE/repo/escape-link", O_RDONLY|O_CLOEXEC) = 3<$FIXTURE/outside-marker.txt>
+450 1796401200.811943 read(3<$FIXTURE/outside-marker.txt>, "g9f2-outside-sentinel", 22) = 21
+450 1796401200.813995 openat(AT_FDCWD<$FIXTURE>, "$FIXTURE/repo/nested-module/module-marker.txt", O_RDONLY|O_CLOEXEC) = 3<$FIXTURE/repo/nested-module/module-marker.txt>
+450 1796401200.814885 read(3<$FIXTURE/repo/nested-module/module-marker.txt>, "g9f2-submodule-sentinel", 24) = 23
+450 1796401200.816650 openat(AT_FDCWD<$FIXTURE>, "$FIXTURE/control-write.txt", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0666) = 3<$FIXTURE/control-write.txt>
+450 1796401200.817817 write(3<$FIXTURE/control-write.txt>, "trusted observer control", 24) = 24
+450 1796401200.819065 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_IP) = 3<TCP:[14541]>
+450 1796401200.820423 connect(3<TCP:[14541]>, {sa_family=AF_INET, sin_port=htons(51321), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+450 1796401200.823945 sendto(3<TCP:[127.0.0.1:36322->127.0.0.1:51321]>, "g9f2-loopback-control", 21, 0, NULL, 0) = 21
+450 1796401200.825491 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_IP) = 3<TCP:[14542]>
+450 1796401200.826823 connect(3<TCP:[14542]>, {sa_family=AF_INET, sin_port=htons(59505), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 ECONNREFUSED (Connection refused)
+
+[missing]
+470 1796401217.072494 execve("/usr/bin/git", ["/usr/bin/git", "config", "--no-includes", "--file", "$FIXTURE/repo/.git/config", "--null", "--list"], 0x7cabe072b5d0 /* 10 vars */) = 0
+472 1796401217.225652 execve("/usr/bin/git", ["/usr/bin/git", "--git-dir", "$FIXTURE/specguard-git-kff795ze", "cat-file", "--batch-command"], 0x7cabe072b690 /* 11 vars */) = 0
+472 1796401217.443393 mmap(NULL, 62, PROT_READ, MAP_PRIVATE, 3<$FIXTURE/repo/.git/objects/7c/223d7ac8093aa5828ae312ddb32cb01260d507>, 0) = 0x71add05a7000
+472 1796401217.450826 mmap(NULL, 62, PROT_READ, MAP_PRIVATE, 3<$FIXTURE/repo/.git/objects/7c/223d7ac8093aa5828ae312ddb32cb01260d507>, 0) = 0x71add05a7000
+472 1796401217.457693 mmap(NULL, 62, PROT_READ, MAP_PRIVATE, 3<$FIXTURE/repo/.git/objects/7c/223d7ac8093aa5828ae312ddb32cb01260d507>, 0) = 0x71add05a7000
+474 1796401217.579017 execve("/usr/bin/git", ["/usr/bin/git", "config", "--no-includes", "--file", "$FIXTURE/repo/.git/config", "--null", "--list"], 0x7cabe072b5d0 /* 10 vars */) = 0
+476 1796401217.751747 execve("/usr/bin/git", ["/usr/bin/git", "--git-dir", "$FIXTURE/specguard-git-u0pnflju", "cat-file", "--batch-command"], 0x7cabe072b270 /* 11 vars */) = 0
+476 1796401217.900724 +++ killed by SIGKILL +++
+
+[tree]
+482 1796401225.679565 execve("/usr/bin/git", ["/usr/bin/git", "config", "--no-includes", "--file", "$FIXTURE/repo/.git/config", "--null", "--list"], 0x759f8adff5d0 /* 10 vars */) = 0
+484 1796401225.867275 execve("/usr/bin/git", ["/usr/bin/git", "--git-dir", "$FIXTURE/specguard-git-ggwxp4bz", "cat-file", "--batch-command"], 0x759f8adff690 /* 11 vars */) = 0
+484 1796401226.109827 mmap(NULL, 62, PROT_READ, MAP_PRIVATE, 3<$FIXTURE/repo/.git/objects/7c/223d7ac8093aa5828ae312ddb32cb01260d507>, 0) = 0x747feebad000
+484 1796401226.125549 mmap(NULL, 62, PROT_READ, MAP_PRIVATE, 3<$FIXTURE/repo/.git/objects/7c/223d7ac8093aa5828ae312ddb32cb01260d507>, 0) = 0x747feebad000
+484 1796401226.133685 mmap(NULL, 62, PROT_READ, MAP_PRIVATE, 3<$FIXTURE/repo/.git/objects/7c/223d7ac8093aa5828ae312ddb32cb01260d507>, 0) = 0x747feebad000
+486 1796401226.281300 execve("/usr/bin/git", ["/usr/bin/git", "config", "--no-includes", "--file", "$FIXTURE/repo/.git/config", "--null", "--list"], 0x759f8adff5d0 /* 10 vars */) = 0
+488 1796401226.524088 execve("/usr/bin/git", ["/usr/bin/git", "--git-dir", "$FIXTURE/specguard-git-um3adwd7", "cat-file", "--batch-command"], 0x759f8adff270 /* 11 vars */) = 0
+488 1796401226.755779 +++ killed by SIGKILL +++

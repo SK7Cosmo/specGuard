@@ -90,3 +90,112 @@ SG-04F0–F8 and SG-04G were proposals only. The SG-05 work packages retain the 
 | SG-05I-G8C2 | Phase 04 BUILD, [independent observation integrity closure](codex-evidence/review/SG-05I-G8C2.md). | G8C-01 and G8R-02 closed at component scope. Controlled PR on hold because a standard Windows Git checkout fails exact-byte validation. D01–D12 OPEN and SG-05J entry NOT READY. |
 | SG-05I-G8F3 | Phase 04 BUILD, [raw-pinned evidence checkout portability](codex-evidence/implement/SG-05I-G8F3.md). | G8C2-01 submitted for independent closure. D01–D12 OPEN and SG-05J entry NOT READY. |
 | SG-05I-G8C3 | Phase 04 BUILD, [independent checkout portability closure](codex-evidence/review/SG-05I-G8C3.md). | G8C2-01 closed. Controlled component PR ready for developer publication. D01–D12 OPEN, capability activation withheld and SG-05J entry NOT READY. |
+| SG-05I-G9 | Phase 04 BUILD, [consolidated offline verification](codex-evidence/implement/SG-05I-G9.md) and [P0 evidence reconciliation](codex-evidence/implement/SG-05I-G9-reconciliation.csv). | PARTIAL. Three original partial rows now have complete bounded BUILD observations. Git intake and interruption proof remain partial. D01–D12 OPEN, controlled HTTPS and runner execution gated, SG-05J entry NOT READY. |
+| SG-05I-G9F | Phase 04 BUILD, [targeted offline gap remediation](codex-evidence/implement/SG-05I-G9F.md) and [three-criterion disposition update](codex-evidence/implement/SG-05I-G9F-reconciliation.csv). | PARTIAL. Protected import recovery observed. Independent Git child-process filesystem and network observations require an approved tracing environment. D01–D12 OPEN, SG-05J entry NOT READY. |
+| SG-05I-G9F2 | Phase 04 BUILD, [independent Git child-process observation](codex-evidence/implement/SG-05I-G9F2.md) and [Git disposition update](codex-evidence/implement/SG-05I-G9F2-reconciliation.csv). | Both Git oracles observed in scoped WSL/Linux verification. Native Windows syscall evidence remains outstanding for platform qualification. D01–D12 OPEN, SG-05J entry NOT READY. |
+| SG-05I-G9F4 | Phase 04 BUILD, [targeted recovery lifecycle remediation](codex-evidence/implement/SG-05I-G9F4.md) following the [independent G9F3 review](codex-evidence/review/SG-05I-G9F3.md). | PARTIAL. Both recovery scenarios pass their corrected outcomes. One preserved G4A assertion conflicts with durable failed-operation identity. Controlled component PR held for independent disposition. |
+| SG-05I-G9F5 | Phase 04 BUILD, [independent recovery closure](codex-evidence/review/SG-05I-G9F5.md) and [consolidated remaining work](#consolidated-remaining-work). | Offline recovery findings closed. Supported-profile Git observations, D01–D12 and SG-05J remain pending. |
+
+## Consolidated remaining work
+
+The three management phases organize the remaining work. The eight lifecycle phases, approved scope, activation rules, mandatory conditions and original acceptance oracles govern every phase. The [implementation roadmap](docs/design/SG-04R-implementation-roadmap.md), [mandatory register](docs/adr/SG-03D-m3-mandatory-conditions.md) and [test plan](docs/TEST_PLAN.md) remain authoritative.
+
+### 1. Product Completion and Integration
+
+- The protected synthetic Local Engineering workflow is available for developer hands-on testing now. It provides pinned Markdown/YAML intake, clarifications, deterministic source and trace inspection, reviewer links and ghost dispositions, typed rule and case review, JUnit import and recovery, criterion verdicts, revision/history and JSON export. The optional synthetic AI preview supports consent inspection. Runner availability is visible and execution controls are disabled.
+- Complete the real runner implementation under an approved proof-only scope. This includes the protected principal/session/baseline-bound approval, durable intent and launch recheck, production VM adapter and trusted guest agent, pinned input and bounded output handling, enforced limits, verified teardown and restart recovery, and provenance publication only after cleanup. Reuse the disabled controller, store, route denials and inventory contracts from SG-05H and G6C. [Runner provisioning](docs/adr/SG-05H-runner-provisioning.md) · [Independent runner review](codex-evidence/review/SG-05I-G6C.md)
+- Implement the minimal G10 proof harness and observer wiring under the separately approved protocol. The candidate HTTPS sender and synthetic consent/storage/UI already exist. Compare the actual send boundary with independent receiver evidence. Keep the fixture-only and production activation paths gated. [AI transport ADR](docs/adr/SG-05I-G5-ai-consent.md) · [G10 protocol](docs/design/SG-05I-G5-https-verification.md)
+- Assemble the immutable joined D12 corpus and complete any confirmed harness gaps. Pin candidate and fixture trees, input/report bytes, source and assertion identities, policy/toolchain locks, acquisition records, environment and all 58 observations. The G7 manifest, G8 pins and independent evidence supply starting material. The interactive fixture below is for hands-on testing. Developer decisions cover the fixture and oracle owners, reviewers, toolchain and storage profile and separate proof-track authorization. [D12 fixture manifest](codex-evidence/implement/SG-05I-G7-fixture-manifest.csv) · [Fixture freeze](codex-evidence/implement/SG-05I-G7.md#d12-fixture-readiness)
+- Carry forward existing local implementation for qualification. Run the designated checks on the frozen profile and implement only confirmed gaps. Keep static Hosted Demo separate and use the existing static export for a separately authorized early Vercel preview when a meaningful sanitized demo is ready. Record the exact preview revision and verify actual hosted behavior separately. Any use of paid infrastructure requires explicit authorization. [Vercel profile register](docs/adr/SG-05A-vercel-readiness.md)
+
+#### Launch the synthetic Local Engineering profile
+
+Use an interactive PowerShell at the repository root on a disposable operator-controlled Windows instance. The reviewed toolchain used Python 3.12.7, Git 2.53.0.windows.2, Node 26.3.0 and Chrome 158.0.8127.107. Use the pinned Python and parser dependencies. The parser lock requires Node >=22.13.0. For a fresh local environment, run:
+
+```powershell
+uv sync --locked --no-python-downloads
+npm.cmd ci --prefix frontend --ignore-scripts
+npm.cmd ci --prefix specguard/_static --ignore-scripts
+npm.cmd run build --prefix frontend
+```
+
+Reuse the reviewed synthetic repository builder and bytes used by the protected browser tests. The builder creates a scratch Git commit locally from a FastAPI stub, a named literal assertion and a React page. It does not execute any of them. Use an existing private local filesystem with enough headroom for SQLite and its WAL.
+
+```powershell
+$demo = Join-Path (Get-Location).Path ('build\demo-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $demo -ErrorAction Stop | Out-Null
+Remove-Item Env:GROQ_API_KEY -ErrorAction SilentlyContinue
+@'
+import json
+import sys
+from hashlib import sha256
+from pathlib import Path
+
+sys.path.insert(0, str(Path("tests").resolve()))
+from test_local_workflow import GIT, NODE, REPORT, SPEC, fixture_git
+
+root = Path(sys.argv[1]).resolve(strict=True)
+repo = root / "repo"
+commit = fixture_git(repo)
+(root / "demo.md").write_bytes(SPEC)
+(root / "demo-next.md").write_bytes(SPEC.replace(b"required field.", b"required fields."))
+(root / "fixture.xml").write_bytes(REPORT)
+(root / "profile.json").write_text(json.dumps({
+    "database": str(root / "audit.db"),
+    "repository": str(repo),
+    "git": GIT,
+    "node": NODE,
+    "commits": [commit],
+    "ai_preview": False,
+    "report_origins": {
+        sha256(REPORT).hexdigest(): {
+            "commit": commit,
+            "specification_digest": sha256(SPEC).hexdigest(),
+            "acquisition_reference": "reviewed-synthetic-fixture",
+        },
+    },
+}), encoding="utf-8")
+'@ | .\.venv\Scripts\python.exe -E -s -B - $demo
+if ($LASTEXITCODE -ne 0) { throw 'Synthetic fixture preparation failed.' }
+.\.venv\Scripts\python.exe -m specguard --synthetic-workflow (Join-Path $demo 'profile.json')
+```
+
+1. Open the exact printed IPv4 loopback URL and use the one-time terminal code. In **Requirements**, select the sole pin, Markdown, and `demo.md`. Stage the baseline. Inspect SG-R001-AC01, the requirement's source and the indexed scope.
+2. Open **Traceability**. Add a manual link from SG-R001-AC01 to the fixture route in `service.py` with a rationale. Inspect the stub candidate and its location. Record a disposition if desired. Static findings and reviewed relationships do not produce runtime proof.
+3. In **Evidence Vault**, upload `fixture.xml`. Expand the report and `test_example · test_field`. Confirm the pinned assertion at line 2 of `test_example.py`, select SG-R001-AC01 and record its relevance, observed failure and rationale. Review the verdict with its evidence in **Verdicts**. The origin entry attests to the synthetic bytes created above. A report without a separately reviewed matching origin is inspectable and unproven.
+4. In **Requirements**, upload `demo-next.md` at the same commit and choose **Propose revision**. Inspect the prior active baseline, then approve a semantic change with a rationale. Stop with Ctrl+C, start the same profile again and use the new code. In **History & export**, use **Reopen baseline** on the earlier entry marked historical and download its JSON. Keep the original Git objects, profile and database together and private.
+5. For rule review, use a disposable audit whose specification explicitly declares the rule. In **Adversarial cases**, confirm a typed definition, inspect drafts, approve the expected outcome and link the case to an indexed test. The original rule/fixture examples are in the [README](README.md#exercise-the-protected-local-engineering-workflow) and [protected case-evidence driver](tests/test_g8f_case_evidence.py). To inspect consent, opt into `"ai_preview": true` in the private profile before launching, choose a criterion and source excerpt under **Capabilities**, and build the exact preview. Live dispatch and isolated runner execution remain disabled.
+
+`python -m specguard --local-check` is the session-only launcher. `npm.cmd run build:controlled --prefix frontend` produces the intercepted Playwright fixture. `npm.cmd run build:hosted --prefix frontend` produces the static `frontend/out-hosted` demo, with public-safe navigation and ledger analytics. These profiles have separate verification and exposure rules. [Profile commands](README.md)
+
+### 2. Security Qualification and Mandatory Gate Closure
+
+Use synthetic data and independent observers. Freeze the runtime, inputs, expected outcomes and retention policy before execution. Reuse evidence only when the oracle, exercised boundary, provenance and relevant candidate/policy pins match. Rerun changed or uncovered cases and record failed and unobservable outcomes. Review each proof packet with the developer before its gated capability advances. All twelve conditions are **OPEN**.
+
+| Gate | Dependencies and designated closure evidence |
+|---|---|
+| D01 | With D04/D06/D08/D11, independently prove both specification formats reject covered markers or unavailable/failing inspection before persistence. Compare accepted bytes and spans. Inspect temporary storage, database/WAL, logs, caches, browser/export and session sinks. Join the outbound absence check in D10. |
+| D02 | Use D06/D07 pinned inputs and D08/D11 for the protected join. Replay independent paired syntax and exact rule outcomes, combined bounds, inapplicable violations and conflicting/undeclared cases. Document reviewer confirmation and draft/approved state before case use. |
+| D03 | With D08/D09/D11, observe durable approval consumption and a single real launch matching the exact manifest. Check replay, changed invocation/baseline, expiry, failure/setup/restart and verified recovery with fresh approval. |
+| D04 | With D01/D05/D06/D08, inventory untrusted fields and observe inert text in actual source, intake, report, evidence, history, error and export views. Record DOM and content controls and lack of unexpected requests, navigation or mutation. Add receiver/runner projections during their proof tracks. |
+| D05 | With D06/D08/D11, use approved acquisition and assertion oracles. Check same/foreign/unknown origin, mapped/unmapped, relevant/unrelated, skipped/missing, conflicting and damaged evidence, attributed reviews and matching historical/reopened/exported eligibility. |
+| D06 | Freeze toolchain, object-store and parser/worker bounds with D01/D08/D11. Observe protected clean, forbidden, malformed and over-limit Git/Markdown/YAML/JUnit inputs, correct identities/reasons, immutable source and preserved earlier audit. Complete both Git observations below. |
+| D07 | Use D06's reviewed profile. Verify equivalent FastAPI and Next.js App/Pages Router positives and negatives, exact tokens and stable/moved spans, supported/mixed/unsupported scope and repeatability. Independently observe syntax-only analysis with execution sentinels untouched. |
+| D08 | Independently inventory real listener, routes and methods. Observe valid same-origin proof and attributed mutation, wrong Host/port and Origin, duplicates, absent/invalid/expired/revoked proof, bootstrap replay, originless read/write distinction, restart and commit-boundary denial. Verify pre-body/side-effect denial wherever applicable. General protected exposure needs separate review and authorization. |
+| D09 | With D03/D08/D11 and the authorized G11 host/guest, observe physical isolation, effective limits, no egress/host credentials/writable source/fallback, process-tree cleanup, teardown after partial allocation, a durable block on uncertainty and verified recovery. |
+| D10 | With D01/D04/D08/D11 and the authorized G10 two-receiver protocol, observe actual TLS/peer and exact authorized bytes, ordering at the irrevocable send, redirect refusal, zero sends before approval or after invalidation, uncertain-delivery/replay behavior, redaction/diagnostic isolation and bounded failure/fallback. |
+| D11 | With D01/D05/D06/D08, approve the private filesystem, writer topology and backup/retention profile. Observe atomic abort/commit, crash/reopen, exact retry, integrity on read, revision/pin preservation, contention, checkpoint/WAL and capacity, and consistent/stale backup restore. Add protected HTTPS/runner persistence and sanitized runner provenance through their tracks. |
+| D12 | Join D01–D11 as applicable to the independently dry-run 53 criteria and five scenarios. Require frozen input/candidate/tool/oracle identities, per-row expected and actual results, evidence digests, reviewer and remaining failures. Obtain the developer's entry decision for SG-05J. |
+
+**Git supported-profile qualification.** Obtain developer approval of platform, toolchain, private source/observer policy, access and reviewer. Run the actual protected intake and same-pin controls on native Windows with the frozen supported Python 3.12 toolchain and approved file/process/network tracing authority. Use an ETW or equivalent observer that independently follows successful Git child starts and descendants through exit, resolves opened/read/mapped paths including Windows reparse points, attributes mutations and attempted connections including denied attempts, and correlates a separate receiver. Exercise direct, symlink and populated-submodule access, known write, successful and refused connect controls. Repeat SG-R032-AC01 (relative escape, symlink, submodule) and AC02 (missing commit, malformed tree, mismatched blob), with affected object/reason, unchanged source and active pin, zero retrieval and earlier rows/export intact. Record exact toolchain, PID/FD inventories, filtered trace limits and protected raw captures or durable archive reference and digests. The existing non-admin ETW activation was denied. If the developer designates Linux as supported, repeat the full designated observation on that approved Linux profile under Python 3.12 and native Git. The Ubuntu WSL/Python 3.14.4 trace supplies bounded BUILD evidence, and the Windows Python 3.12 functional check supplies functional evidence for that separate profile. [Original Git oracles](docs/TEST_PLAN.md#p0-acceptance-cases) · [Independent trace scope](codex-evidence/review/SG-05I-G9F3.md#git-criteria-and-observer-validation)
+
+**G10 controlled HTTPS.** Authorize disposable Windows CPython 3.12.7/OpenSSL 3.0.15 Proactor/IOCP with HTTPX 0.28.1, h11 0.16.0, HTTPcore 1.0.9, AnyIO 4.16.0 and Certifi 2026.11.20. Pin the candidate, lock, minimal harness diff and evidence identity. Approve operator, independent observer and wire oracle, receiver A's hostname/numeric IPv4/port/two paths, distinct redirect B, isolated CA/certificate fingerprints, synthetic bearer custody, A-only sender egress, separate B reachability/denial controls and transient capture disposal. Use the existing 3 s connect, 5 s write, 20 s read, 30 s overall, 1 MiB/4,096-chunk bounds. Observe TCP attempts and actual egress separately from handshakes, encryption, the sole guarded submission and receiver arrivals. Handle cancellations, revocation and restart alongside response, redaction and redirect controls. A real Groq run would require a separate endpoint/model, approved data, egress, credential, retention and cost decision. The original oracle specifies a controlled provider. [G10 protocol](docs/design/SG-05I-G5-https-verification.md)
+
+**G11 isolated runner.** Authorize the dedicated non-root Linux/KVM host, operator, independent host/guest observer, QEMU/backend, signed Debian amd64 media, authenticated signer and pinned raw image/digest/length, firmware, kernel, agent, dependency lock and benign invocations. The candidate WSL2/QEMU 10.2.1 probe established feasibility only. Approve the immutable source, separate bounded overlay/scratch, no guest NIC or writable host share, and independently enforced host egress. Verify the approved targets of 600 s wall time, one vCPU, 2 GiB guest RAM, 128 workload processes, 2 GiB scratch, 10 MiB output, 30 s teardown and one concurrent attempt. Establish effective host CPU rate and memory overhead and confirm any total CPU budget before claiming it. Observe normal launch, missing/failed setup before and after allocation, changed/replayed inputs, each measured overrun, timeout descendants, crash/restart, uncertain cleanup and operator-attributed recovery. Retain sanitized records of provenance, enforcement and verified inventory/teardown with earlier evidence. [Provisioning and proof](docs/adr/SG-05H-runner-provisioning.md) · [G11 handoff](codex-evidence/implement/SG-05I-G7.md#real-isolated-runner)
+
+### 3. Independent Product Acceptance and Launch
+
+- **SG-05J entry is pending.** Require the joined D12 design dry run, reviewed applicable D01–D12 packets and separate authorization of the pinned candidate, profile and independent acceptance reviewer. BUILD reviewers must be independent of the area under review. The TEST reviewer must also be independent of critical oracle authorship. One BUILD reviewer may cover several qualified proof packets where that independence holds. Controlled component publication, proof-only receiver or runner execution, formal acceptance, production capability activation and deployment are separate decisions. [SG-05J entry and exit](docs/design/SG-04R-implementation-roadmap.md#sessions) · [Independent handoff](codex-evidence/implement/SG-05I-G7.md#recommended-execution-sequence)
+- Execute the original **53 P0 criteria across 39 requirements**. All formal results are pending. The local group has 40 bounded case observations including two Git supported-profile qualifications. Seven require G10 (SG-R004-AC02 and both criteria of SG-R013, SG-R038 and SG-R039). Six require G11 (SG-R016-AC01, SG-R033-AC01 and both criteria of SG-R034 and SG-R035). SG-R036's protected report recovery and D09's real runner recovery evidence remain distinct obligations. Retain all original expected/actual outcomes, artifact references and unresolved findings. [P0 cases and exit criteria](docs/TEST_PLAN.md#exit-criteria) · [Per-row reconciliation](codex-evidence/implement/SG-05I-G9-reconciliation.csv)
+- Execute all five original scenarios. **MVP-01** must join the omitted-field failure, stub candidate and unrelated passing unsupported proof with reopened export. **MVP-02** needs independently captured controlled-provider consent/order, inferred output, unchanged verdicts and failure/fallback. **MVP-03** needs physical isolation, setup/timeout/teardown/recovery, sanitized result and earlier evidence. **MVP-04** must reproduce foreign-origin and conflicting current results, all three scope outcomes, notices and affected/unaffected verdicts in reopen/export. **MVP-05** must bind the reviewed discount edge, timeout and invalid transition to their three fixture failures. MVP-01/04/05 have bounded rehearsals. MVP-02/03 remain externally blocked. [Original scenario oracles](docs/TEST_PLAN.md#end-to-end-acceptance-and-additional-failure-paths)
+- After reviewed passes for the full P0 criteria, scenarios and applicable gates, the product owner may decide MVP acceptance. Follow SG-05K with version-scoped reproducible checks and separately authorized CI isolation. For SG-05N rehearse a fresh package and install/start/reopen/export and obtain authorization for publication or deployment. P1's four features and 12 criteria stay in SG-05L after the MVP and regression prerequisites. The three P2 proposal-only repair criteria stay in SG-05M after SG-05L, with the original no-mutation boundary. Packaging claims track the reviewed delivery scope. [Canonical progression](docs/design/SG-04R-implementation-roadmap.md)

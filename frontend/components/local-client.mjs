@@ -11,7 +11,11 @@ export default async function localClient(operation, payload) {
     ? { ...fields, ...await prepareFile(operation, form) } : fields;
   const body = JSON.stringify(input);
   const headers = new Headers({ "Content-Type": "application/json" });
-  if (operation === "apply" && input.operation_name === "preview_ai") {
+  const recovery = operation === "report" && form?.get("recovery");
+  if (typeof recovery === "string" && recovery && recovery !== "new") {
+    headers.set("X-SpecGuard-Report-Recovery", recovery);
+  }
+  if (recovery === "new" || (operation === "apply" && input.operation_name === "preview_ai")) {
     headers.set("Idempotency-Key", crypto.randomUUID());
   } else if (operation === "stage" || operation === "report" || operation === "apply" || operation === "ai-dispatch") {
     const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(body));
@@ -32,7 +36,13 @@ export default async function localClient(operation, payload) {
     throw Object.assign(new Error(info.length ? `${message} (${info.join(", ")})` : message),
       { sessionDenied: response.status === 403 });
   }
-  return response.json();
+  const result = await response.json();
+  if (headers.has("X-SpecGuard-Report-Recovery") && !result.report_recovery?.some(
+    (/** @type {{reference: string, status: string}} */ attempt) =>
+      attempt.reference === recovery && attempt.status === "recorded")) {
+    throw new Error("Refresh the audit to confirm the selected import.");
+  }
+  return result;
 }
 
 export async function hasLocalWorkflow() {
