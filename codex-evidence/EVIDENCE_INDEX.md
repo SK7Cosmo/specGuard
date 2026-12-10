@@ -147,6 +147,8 @@ SG-05A records developer-confirmed GPT-6.2 Astra / High and the observed session
 
 [SG-05I-G10 implementation](implement/SG-05I-G10.md) and [verification](verify/SG-05I-G10.md) record the independent egress decisions, deferred two-receiver proof, bounded read-only [GitHub receipt](implement/SG-05I-G10-github-live.json), offline replay, profile isolation and open acceptance conditions.
 
+[SG-05I-G11 qualification and proof handoff](implement/SG-05I-G11.md) and [verification](verify/SG-05I-G11.md) record the Windows and WSL2 observations, Linux/KVM decision request, replay results and remaining runner, Git and condition evidence. The task maps to P04 BUILD and has a contemporaneous partial execution record in the [model ledger](models/MODEL_USAGE.csv).
+
 [SG-05I-G8R independent offline verification](review/SG-05I-G8R.md) records 40 criterion dispositions, three scenario rehearsals, the nine partial observations and six readiness decisions. Its [independent controls](review/sg05i_g8r_checks.py) cover store-admission ordering, handoff integrity, real upload limits, both router fixtures and concurrent durable retries. The controlled component PR is on hold.
 
 [SG-05I-G8C independent offline closure](review/SG-05I-G8C.md) records the two original closures, the remaining verifier finding, 35 observed and five partial offline criteria, three rehearsals and six readiness decisions. The [closure controls](review/sg05i_g8c_checks.py) exercise store admission, handoff changes and fresh protected observations. G8C-01 holds the controlled component PR.

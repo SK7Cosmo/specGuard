@@ -93,3 +93,7 @@ See [SG-05D BUILD evidence](../../codex-evidence/implement/SG-05D.md) and the [s
 ## SG-05I-G10 controlled observations
 
 D01–D12 remain **OPEN**. The authorized read-only GitHub proof exercised the supplementary metadata route and provides bounded D08-related observations. Existing offline fixtures supply further component evidence for D01, D04, D08, D10 and D11. The designation and independent review of the corresponding closure evidence remain pending, including the two-receiver HTTPS proof for D10. G10 does not satisfy the G11 production runner or supported-profile Git qualification obligations. D12 still requires the pinned joined corpus and full independent design dry run. [Condition-by-condition reconciliation](../../codex-evidence/verify/SG-05I-G10.md#conditions-and-acceptance)
+
+## SG-05I-G11 qualification
+
+D01–D12 remain **OPEN**. D03, D08, D09 and D11 still require protected invocation, effective isolation and durable recovery observations from an approved environment. The two SG-R032 criteria remain partial for D06 supported-profile qualification. D12 still needs the reviewed joined corpus and design dry run. [G11 condition dispositions](../../codex-evidence/verify/SG-05I-G11.md#conditions)
