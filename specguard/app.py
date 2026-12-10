@@ -14,6 +14,7 @@ from starlette.responses import FileResponse, JSONResponse, Response
 from starlette.staticfiles import StaticFiles
 from starlette.types import ASGIApp, Receive, Scope, Send
 
+from .github_insights import GITHUB_INSIGHTS_PATH
 from .local import LOOPBACK, LocalAddress
 from .local_report_recovery import include_recovery, perform_report
 from .local_workflow import (
@@ -54,10 +55,17 @@ def cookie_proof(headers: Headers, name: str) -> bytes:
 
 
 class LocalBoundary:
-    def __init__(self, app: ASGIApp, address: LocalAddress, workflow: bool = False):
+    def __init__(
+        self,
+        app: ASGIApp,
+        address: LocalAddress,
+        workflow: bool = False,
+        github_insights: bool = False,
+    ):
         self.app = app
         self.address = address
         self.workflow = workflow
+        self.github_insights = github_insights
 
     def permits(self, scope: Scope) -> bool:
         method, path = scope["method"], scope["path"]
@@ -97,6 +105,8 @@ class LocalBoundary:
             return False
         if path == SESSION_PATH:
             return method in ("GET", "POST", "DELETE") and not scope["query_string"]
+        if self.github_insights and path == GITHUB_INSIGHTS_PATH:
+            return method in ("GET", "POST") and not scope["query_string"]
         return method in ("GET", "HEAD") and (
             path == "/" or path.startswith("/_next/static/")
         )
@@ -123,6 +133,7 @@ def create_app(
     *,
     clock: Callable[[], float] = time.monotonic,
     workflow=None,
+    github_insights=None,
 ) -> FastAPI:
     session = Session(clock)
     cookie_name = f"sg_session_{address.port}"
@@ -147,7 +158,12 @@ def create_app(
         openapi_url=None,
         redirect_slashes=False,
     )
-    app.add_middleware(LocalBoundary, address=address, workflow=workflow is not None)
+    app.add_middleware(
+        LocalBoundary,
+        address=address,
+        workflow=workflow is not None,
+        github_insights=github_insights is not None,
+    )
 
     @app.post(SESSION_PATH)
     async def bootstrap(request: Request):
@@ -179,6 +195,18 @@ def create_app(
         response = Response(status_code=204)
         response.delete_cookie(cookie_name, httponly=True, samesite="strict", path="/")
         return response
+
+    if github_insights is not None:
+
+        @app.api_route(GITHUB_INSIGHTS_PATH, methods=["GET", "POST"])
+        async def github_metadata(request: Request):
+            proof = cookie_proof(request.headers, cookie_name)
+            if not session.authorize(proof):
+                return denied()
+            result = await github_insights.read(refresh=request.method == "POST")
+            if not session.authorize(proof):
+                return denied()
+            return JSONResponse(result)
 
     if workflow is not None:
         receiving = asyncio.Lock()

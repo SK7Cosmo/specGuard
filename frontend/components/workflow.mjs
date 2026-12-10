@@ -9,9 +9,10 @@ export const stages = [
   ["capabilities", "Capabilities"],
 ];
 
-/** @param {string} hash */
-export function activeStage(hash) {
+/** @param {string} hash @param {boolean} [githubEnabled] */
+export function activeStage(hash, githubEnabled = false) {
   const id = hash.slice(1).split(/[/?]/)[0];
+  if (githubEnabled && id === "github-insights") return id;
   return stages.some(([stage]) => stage === id) ? id : "overview";
 }
 

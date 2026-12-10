@@ -58,12 +58,18 @@ class ServerLoggingTests(unittest.TestCase):
 
 
 @contextmanager
-def running_server(clock=time.monotonic, *, workflow=None):
+def running_server(clock=time.monotonic, *, workflow=None, github_insights=None):
     codes = []
     with bind_listener(0) as listener:
         host, port = listener.getsockname()
         assert host == "127.0.0.1"
-        server = make_server(listener, codes.append, clock=clock, workflow=workflow)
+        server = make_server(
+            listener,
+            codes.append,
+            clock=clock,
+            workflow=workflow,
+            github_insights=github_insights,
+        )
         thread = threading.Thread(
             target=server.run, kwargs={"sockets": [listener]}, daemon=True
         )

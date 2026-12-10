@@ -95,6 +95,7 @@ SG-04F0–F8 and SG-04G were proposals only. The SG-05 work packages retain the 
 | SG-05I-G9F2 | Phase 04 BUILD, [independent Git child-process observation](codex-evidence/implement/SG-05I-G9F2.md) and [Git disposition update](codex-evidence/implement/SG-05I-G9F2-reconciliation.csv). | Both Git oracles observed in scoped WSL/Linux verification. Native Windows syscall evidence remains outstanding for platform qualification. D01–D12 OPEN, SG-05J entry NOT READY. |
 | SG-05I-G9F4 | Phase 04 BUILD, [targeted recovery lifecycle remediation](codex-evidence/implement/SG-05I-G9F4.md) following the [independent G9F3 review](codex-evidence/review/SG-05I-G9F3.md). | PARTIAL. Both recovery scenarios pass their corrected outcomes. One preserved G4A assertion conflicts with durable failed-operation identity. Controlled component PR held for independent disposition. |
 | SG-05I-G9F5 | Phase 04 BUILD, [independent recovery closure](codex-evidence/review/SG-05I-G9F5.md) and [consolidated remaining work](#consolidated-remaining-work). | Offline recovery findings closed. Supported-profile Git observations, D01–D12 and SG-05J remain pending. |
+| SG-GH-01 | Phase 04 BUILD, supplementary [GitHub Insights](codex-evidence/implement/SG-GH-01.md). | Protected metadata component and static Hosted Demo fixture implemented. Live egress remains gated. P0 and milestone progression continue under the existing handoff below. |
 
 ## Consolidated remaining work
 

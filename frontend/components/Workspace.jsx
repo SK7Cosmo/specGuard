@@ -11,6 +11,7 @@ const stageDescriptions = {
   verdicts: "Read criteria, verdict reasons and supporting observations.",
   history: "Reopen a baseline or export the backend audit record.",
   capabilities: "Inspect capability availability and the conditions that govern use.",
+  "github-insights": "Explore public repository activity. GitHub metadata does not contribute to SpecGuard evidence or verdicts.",
 };
 
 const disabledCapabilities = [
@@ -524,7 +525,7 @@ function deriveModel(data) {
   };
 }
 
-export default function Workspace({ profile, client: configuredClient, extras, session, LocalAIPanel }) {
+export default function Workspace({ profile, client: configuredClient, extras, session, LocalAIPanel, GitHubPanel }) {
   const [hash, setHash] = useState("");
   const [snapshot, setSnapshot] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -544,7 +545,9 @@ export default function Workspace({ profile, client: configuredClient, extras, s
   const error = invalidSelection ? "Invalid baseline selection. Open the current baseline or use a valid baseline link."
     : failure?.selection === requested ? failure.message : "";
   const model = useMemo(() => deriveModel(data), [data]);
-  const stageId = activeStage(hash);
+  const githubEnabled = Boolean(GitHubPanel);
+  const stageId = activeStage(hash, githubEnabled);
+  const insights = stageId === "github-insights";
   const detail = activeDetail(hash);
   const audit = data?.audit;
   const baseline = audit?.baseline.id ?? null;
@@ -552,7 +555,7 @@ export default function Workspace({ profile, client: configuredClient, extras, s
 
   function selectInLocation(selection, keepPrevious = false) {
     const current = window.location.hash;
-    const next = workspaceHref(activeStage(current), activeDetail(current), selection);
+    const next = workspaceHref(activeStage(current, githubEnabled), activeDetail(current), selection);
     if (keepPrevious) window.history.pushState(window.history.state, "", next);
     else window.history.replaceState(window.history.state, "", next);
     setHash(next);
@@ -624,8 +627,8 @@ export default function Workspace({ profile, client: configuredClient, extras, s
     let previous;
     function changed() {
       const next = window.location.hash;
-      const nextStage = activeStage(next);
-      if (previous === undefined || nextStage !== activeStage(previous) ||
+      const nextStage = activeStage(next, githubEnabled);
+      if (previous === undefined || nextStage !== activeStage(previous, githubEnabled) ||
           (nextStage === "capabilities" && activeBaseline(next) !== activeBaseline(previous))) {
         checkSession?.();
       }
@@ -651,7 +654,7 @@ export default function Workspace({ profile, client: configuredClient, extras, s
       document.removeEventListener("visibilitychange", visible);
       window.removeEventListener("pageshow", restored);
     };
-  }, [checkSession]);
+  }, [checkSession, githubEnabled]);
 
   useEffect(() => {
     if (!client) {
@@ -680,7 +683,8 @@ export default function Workspace({ profile, client: configuredClient, extras, s
 
   const props = { data, model, detail, act, busy: busy || historical };
   let content;
-  if (stageId === "overview") content = <Overview data={data} />;
+  if (insights) content = <GitHubPanel session={session} />;
+  else if (stageId === "overview") content = <Overview data={data} />;
   else if (stageId === "capabilities") content = <Capabilities {...props} LocalAIPanel={LocalAIPanel} readOnly={historical}
     dispatch={(previewId) => {
       if (!historical && baseline === activeBaseline(window.location.hash)) {
@@ -728,31 +732,31 @@ export default function Workspace({ profile, client: configuredClient, extras, s
     }}>Skip to workspace content</a>
     <aside className="sidebar">
       <div className="identity"><div className="brand-mark" aria-hidden="true">SG</div><div><strong>SpecGuard</strong><span>Audit workspace</span></div></div>
-      <nav aria-label="Audit stages">{stages.map(([key, value]) =>
+      <nav aria-label="Workspace views">{stages.map(([key, value]) =>
         <StageLink key={key} stage={key} aria-current={stageId === key ? "page" : undefined}>{value}</StageLink>
-      )}</nav>
+      )}{githubEnabled && <StageLink stage="github-insights" aria-current={insights ? "page" : undefined}>GitHub Insights</StageLink>}</nav>
       <p className="profile"><span className="profile-dot" aria-hidden="true" />{profile}</p>
     </aside>
     <main id="workspace-content" tabIndex={-1}>
       <header className="page-header">
-        <div className="row-title"><p className="eyebrow">{audit ? data.audit_id : profile}</p>
-          <Badge value={audit ? historical ? "historical baseline" : "staged baseline" : data ? "awaiting intake" : "audit unavailable"} /></div>
-        <h1>{stages.find(([key]) => key === stageId)[1]}</h1>
+        <div className="row-title"><p className="eyebrow">{!insights && audit ? data.audit_id : profile}</p>
+          {!insights && <Badge value={audit ? historical ? "historical baseline" : "staged baseline" : data ? "awaiting intake" : "audit unavailable"} />}</div>
+        <h1>{insights ? "GitHub Insights" : stages.find(([key]) => key === stageId)[1]}</h1>
         <p>{stageDescriptions[stageId]}</p>
-        {audit && <dl className="baseline facts">
+        {!insights && audit && <dl className="baseline facts">
           <Field name="Pinned commit"><code>{audit.baseline.commit}</code></Field>
           <Field name="Baseline"><code>{audit.baseline.id}</code></Field>
           <Field name="Specification digest"><code>{audit.baseline.specification_digest}</code></Field>
         </dl>}
       </header>
-      {(client || session) && <div className="workspace-status">
+      {!insights && (client || session) && <div className="workspace-status">
         <p role="status">{busy || session?.busy ? "Loading workspace…" : client ? status : stageId !== "overview" && session.message}</p>
         {error && <p role="alert">{error}</p>}
         <button className="secondary" disabled={busy || session?.busy || invalidSelection}
           onClick={checkSession ?? (() => refresh())}>Refresh workspace</button>
         {error && requested !== null && !data && <button className="secondary" onClick={() => selectInLocation(null, true)}>Open current baseline</button>}
       </div>}
-      {historical && <Empty>This baseline is open for inspection and export. Open the current baseline to record changes.</Empty>}
+      {!insights && historical && <Empty>This baseline is open for inspection and export. Open the current baseline to record changes.</Empty>}
       {content}
       {stageId === "overview" && (session?.panel ?? extras)}
     </main>

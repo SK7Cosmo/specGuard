@@ -73,6 +73,7 @@ task_mappings:
   SG-05L: P04
   SG-05M: P04
   SG-05N: P08
+  SG-GH-01: P04
 vocabularies:
   activity_type:
     - initialization

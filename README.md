@@ -37,6 +37,12 @@ Stage the first specification in Requirements. A later upload proposes a revisio
 
 Set `"ai_preview": true` in the synthetic profile to enable the authenticated AI trace panel. Select a requirement or criterion and a pinned source excerpt to inspect the exact Groq body and destination before approving or declining. This preview works without a credential. Approval applies to one dispatch attempt within the current session and audit version. Restart requires a new preview and approval. Real provider dispatch remains disabled. The test harness uses an in-process HTTPX transport to exercise inferred suggestions and human trace review. [Controlled HTTPS verification protocol](docs/design/SG-05I-G5-https-verification.md)
 
+## GitHub Insights
+
+Open **GitHub Insights** from the workspace navigation. Hosted Demo shows a labelled synthetic snapshot for `SK7Cosmo/SpecGuard` with example activity and language shares. The snapshot is built into the static export.
+
+In Local Engineering, start a session with the synthetic workflow as described above. The view defaults to `SK7Cosmo/SpecGuard`. Set a different public repository at startup by appending `--github-repository OWNER/REPO`. Live access is disabled, and the local view reports that state. The controlled tests exercise manual refresh, stale data and GitHub links through deterministic responses. GitHub metadata is separate from the audit record and verdicts. [Integration boundary](docs/adr/SG-GH-01-github-insights.md)
+
 ## Exercise the intercepted component fixture
 
 ```powershell

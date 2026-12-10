@@ -9,6 +9,14 @@ test("navigation handles direct links and malformed hashes", () => {
   assert.equal(activeDetail("#requirements/%"), undefined);
 });
 
+test("GitHub Insights navigation is enabled only in profiles with a view", () => {
+  const baseline = "a".repeat(64);
+  const href = workspaceHref("github-insights", undefined, baseline);
+  assert.equal(activeStage(href), "overview");
+  assert.equal(activeStage(href, true), "github-insights");
+  assert.equal(activeBaseline(href), baseline);
+});
+
 test("navigation round-trips a baseline together with stage and criterion", () => {
   const baseline = "a".repeat(64);
   const href = workspaceHref("requirements", "SG-R024-AC01", baseline);

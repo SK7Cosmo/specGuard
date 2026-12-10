@@ -92,6 +92,13 @@ details[open] > summary { margin-bottom: .6rem; }
 .summary-link { display: inline-flex; align-items: center; gap: .35rem; text-decoration: none; }
 .summary-link:hover { text-decoration: underline; }
 .plain-list { padding-left: 1.3rem; }
+.insights-repository { overflow-wrap: anywhere; }
+.insights-list { list-style: none; padding: 0; margin: 0; }
+.insights-list li { display: flex; align-items: start; justify-content: space-between; gap: .6rem; padding: .65rem 0; overflow-wrap: anywhere; }
+.insights-list li + li { border-top: 1px solid var(--line); }
+.insights-list .insights-language { display: grid; gap: .25rem; }
+.insights-language div { display: flex; justify-content: space-between; gap: .6rem; }
+.insights-language meter { display: block; width: 100%; accent-color: #35614c; }
 
 @media (max-width: 56rem) {
   .workspace { grid-template-columns: 12rem minmax(0, 1fr); }
