@@ -97,3 +97,7 @@ D01–D12 remain **OPEN**. The authorized read-only GitHub proof exercised the s
 ## SG-05I-G11 qualification
 
 D01–D12 remain **OPEN**. D03, D08, D09 and D11 still require protected invocation, effective isolation and durable recovery observations from an approved environment. The two SG-R032 criteria remain partial for D06 supported-profile qualification. D12 still needs the reviewed joined corpus and design dry run. [G11 condition dispositions](../../codex-evidence/verify/SG-05I-G11.md#conditions)
+
+## SG-05I-G12 reconciliation
+
+D01–D12 remain **OPEN**. D02, D05 and D07 can advance through separately designated offline review. Their existing evidence still needs the corresponding independent oracle, frozen profile and reviewer dispositions. The remaining conditions need the specific evidence and decisions in the reconciliation, including the provider, runner, native Git and joined D12 tracks where applicable. [Condition-by-condition closure actions](../../codex-evidence/verify/SG-05I-G12.md#d01d12-condition-reconciliation)
