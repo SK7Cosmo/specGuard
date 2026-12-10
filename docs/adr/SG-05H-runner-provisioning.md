@@ -46,3 +46,7 @@ Prepare a canonical, nonempty resource inventory before allocation. Persist the 
 ## SG-05I-G11 environment qualification
 
 The inspected Windows host reported an active hypervisor, a disabled Windows Hypervisor Platform feature and one stopped Ubuntu WSL2 distro. The earlier paused QEMU/KVM observation covers feasibility. Current non-root KVM access, an approved base image and a launch-capable adapter still require evidence. The preferred proof environment is a dedicated native Linux/KVM host that meets the existing architecture and has sufficient measured headroom. Proof execution and any subsequent capability activation require separate approval. [Host matrix and approval packet](../../codex-evidence/implement/SG-05I-G11.md) · [Verification and open criteria](../../codex-evidence/verify/SG-05I-G11.md)
+
+## SG-05I-G12 production boundary
+
+Production adapter, guest agent and protected invoke-to-evidence integration remain open. Review the service and host resource authority, signed image and attachment mechanism, host/guest wire contract, effective enforcement and authoritative teardown inventory before implementing the proof-only launch path. The existing inert qualification does not supply physical attestation. [Decision inputs and offline test boundary](../../codex-evidence/implement/SG-05I-G12.md#production-runner-decision-boundary)

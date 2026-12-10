@@ -13,3 +13,5 @@ SG-04D remediation contracts are recorded in §17 of the system architecture and
 These are Design documents submitted for product-owner approval. Their presence does not close M3 conditions or authorize M4 implementation.
 
 The supplementary GitHub Insights view uses a dedicated metadata adapter and static Hosted Demo fixture. Its request and cache paths are independent of the audit store. [SG-GH-01 integration boundary](../adr/SG-GH-01-github-insights.md)
+
+The current BUILD inventory records the implemented local journey, the missing production runner and guest adapter boundary, the offline and external verification gaps, and the approved later P1/P2 sequence. [G12 implementation assessment](../../codex-evidence/implement/SG-05I-G12.md) · [Criterion-level inventory](../../codex-evidence/implement/SG-05I-G12-reconciliation.csv)
