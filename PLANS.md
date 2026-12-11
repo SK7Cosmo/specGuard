@@ -99,6 +99,8 @@ SG-04F0–F8 and SG-04G were proposals only. The SG-05 work packages retain the 
 | SG-05I-G10 | Phase 04 BUILD continuation of SG-05I, [connectivity implementation](codex-evidence/implement/SG-05I-G10.md) and [verification](codex-evidence/verify/SG-05I-G10.md). | The authorized GitHub proof completed two read-only batches. Controlled HTTPS stays at offline replay. Groq's one-request scope is conditional on the reviewed gates and zero provider cost. D01–D12 remain OPEN and SG-05J entry remains pending. |
 | SG-05I-G11 | Phase 04 BUILD, [runner qualification and proof handoff](codex-evidence/implement/SG-05I-G11.md) and [verification](codex-evidence/verify/SG-05I-G11.md). | Environment qualification is partial. Real runner proof awaits a designated Linux/KVM environment, approved guest image, reviewed adapter and independent observer. Supported-profile Git and D01–D12 remain open. |
 | SG-05I-G12 | Phase 04 BUILD, [completion assessment](codex-evidence/implement/SG-05I-G12.md), [full implementation inventory](codex-evidence/implement/SG-05I-G12-reconciliation.csv) and [verification and condition reconciliation](codex-evidence/verify/SG-05I-G12.md). | BUILD remains partial. Production runner and guest agent implementation are pending. Hosted publication and formal SG-05J entry are pending. A bounded offline P05 milestone is proposed for developer decision. |
+| SG-P05-T01 | Phase 05 TEST, [bounded integrated product testing](codex-evidence/test/SG-P05-T01.md). | Independent T02 review requested. [P06 backlog](codex-evidence/test/SG-P05-T01-findings.md) covers trace navigation and misleading loading copy. D01–D12 remain OPEN and SG-05J entry remains blocked. |
+| SG-P05-T02 | Phase 05 TEST, [independent review and final bounded disposition](codex-evidence/test/SG-P05-T02.md). | Bounded TEST complete and ready for developer review of a controlled component PR. T03 disposition consolidated here. Two confirmed findings are ready for [bounded P06 remediation](codex-evidence/test/SG-P05-T02-handoff.md#prioritized-p06-backlog) after designation. BUILD partial, D01–D12 OPEN and formal SG-05J entry blocked. |
 
 ## Consolidated remaining work
 
@@ -206,7 +208,17 @@ Use synthetic data and independent observers. Freeze the runtime, inputs, expect
 
 ## G12 lifecycle handoff
 
+### Final bounded P05 disposition
+
+T02 verified the T01 matrix and both browser findings on runtime commit `654d3434063db59679323947262f52ef6b6fbc44`. The bounded integrated TEST evidence is complete and ready for a controlled component PR. T02 includes the final disposition, so T03 is unnecessary. A designated P06 session can address criterion navigation and the misleading pending load state together with independent closure. D02, D05 and D07 are ready for separately designated offline review. Physical HTTPS/provider, production runner and trusted guest agent, supported-profile native Git and joined D12 proof remain outstanding. Formal SG-05J entry and public deployment require separate decisions. [Independent disposition](codex-evidence/test/SG-P05-T02.md) · [Gate review and P06 backlog](codex-evidence/test/SG-P05-T02-handoff.md)
+
+### T01 outcome and T02 handoff
+
+The authorized bounded test ran from the merged G12 and GitHub integration baseline. Use the [T01 evidence packet](codex-evidence/test/SG-P05-T01.md) for the exact candidate, environment, observed outcomes and remaining dependencies. T02 should check the case accounting, independently replay the two browser observations, and disposition findings against the pinned revision before P06 implementation. The [D02/D05/D07 offline packets](codex-evidence/test/SG-P05-T01-gate-packets.md) can move to separately designated review. The external HTTPS, runner, native Git and joined D12 tracks still govern formal SG-05J entry.
+
 ### Bounded P05 decision
+
+The following records the G12 proposal before T01 authorization.
 
 The protected deterministic/manual/import path and static Hosted Demo are ready for controlled integrated offline testing. The production runner path still needs BUILD work. The HTTPS, real-runner and supported-profile Git packets must be authorized and observed separately. Formal SG-05J requires the joined D12 design dry run, the reviewed applicable D01–D12 packets, a frozen candidate and platform, and a developer-designated reviewer independent of critical oracle authorship. All formal P0 results and scenarios are still pending. [G12 evidence and decisions](codex-evidence/implement/SG-05I-G12.md) · [SG-05J requirements](docs/design/SG-04R-implementation-roadmap.md#sessions)
 

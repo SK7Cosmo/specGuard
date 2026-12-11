@@ -71,6 +71,8 @@ task_mappings:
   SG-05I-G10: P04
   SG-05I-G11: P04
   SG-05I-G12: P04
+  SG-P05-T01: P05
+  SG-P05-T02: P05
   SG-05J: P05
   SG-05K: P08
   SG-05L: P04
