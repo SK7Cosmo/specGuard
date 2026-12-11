@@ -1,0 +1,31 @@
+# SG-P05-T01 offline gate review packets
+
+The [mandatory conditions register](../../docs/adr/SG-03D-m3-mandatory-conditions.md) governs the definitions, required evidence and activation restrictions. These packets prepare designated offline review. D02, D05, D07 and the other nine conditions remain **OPEN**. The candidate starting point is commit `654d3434063db59679323947262f52ef6b6fbc44`. The [scenario report](SG-P05-T01-scenarios.md) and [regression evidence](SG-P05-T01-regression.md) identify the specific rehearsals, commands and toolchain.
+
+## D02 Objective rule-generation observations
+
+- **Required evidence.** Independently authored expected case and outcome matrix for combined bounds, impossible field violations, conflicting or incomplete rules, positive and negative analyzer results, explicit failure conditions and reviewer confirmation. Retain exact rule, fixture, generated drafts, reasons for withholding outcomes, criterion revision and approval.
+- **Supporting evidence.** [SG-05D and SG-05E](../implement/SG-05E.md), [G4A protected fixture](../review/sg05i_g4a_checks.py), the [G8 frozen manifest](../implement/SG-05I-G8-fixture-oracles.json), the [rule suite](../../tests/test_adversarial_rules.py), and T01's MVP-05 API workflow. The preserved G4A rule check exercised combined bounds, impossible domains and diagnostic handling.
+- **Missing and approvals.** Developer designates exact input commits, rule/evidence bytes and independent reviewer. The reviewer signs the expected outcomes and evaluates applicable D06, D07, D08 and D11 dependencies and the D02 activation restriction.
+- **Proposed verification.** Before running, write out positive and near-miss analyzer locations and exact numeric values, classifications, transition outcomes and inapplicable cases. Stage the pins over authorized local ingress, record confirmed rules, compare the generated drafts as structured records, exercise conflicting and underspecified rules, edit/approve one draft, leave the other unapproved, and compare the reopened review records and export. Capture the original criterion revision and confirm that invalid and draft-only items do not supply verification.
+
+## D05 Imported-evidence relevance
+
+- **Required evidence.** Assert the same-baseline, foreign-baseline, unmapped, irrelevant and directly relevant evidence cases and document the attributed reviewer decision. A passing unrelated report remains inspectable while the criterion stays unresolved. Track binding to the criterion revision, baseline, indexed test, case, expected outcome, provenance and integrity.
+- **Supporting evidence.** [G4A original scenario oracles](../review/sg05i_g4a_checks.py), [G4C dual-origin and browser replay](../review/sg05i_g4c_checks.py), [G9F5 protected recovery](../review/SG-05I-G9F5.md), [Vault checks](../../tests/test_evidence_vault.py) and T01's MVP-01/04/05 results. The synthetic operator origin declarations are controlled inputs.
+- **Missing and approvals.** Developer approves the exact report corpus and acquisition receipts, designated evidence custody and an independent relevance reviewer. Review D06, D08 and D11 before disposition. A synthetic declaration cannot stand in for acquisition evidence in an approved operating profile.
+- **Proposed verification.** Freeze exact JUnit bytes, report digests, provenance and pinned test and assertion locations. Independently label each asserted behavior and expected verdict. Import matching, foreign, unproven, skipped, missing, unrelated and conflicting evidence over the protected profile. Record a reviewer rationale, reopen SQLite in a fresh process, compare the browser and exported verdict reasons, and replay the preserved artifact-integrity control in a disposable store. Verify review and export agree before requesting a decision.
+
+## D07 Two-stack index and analyzer feasibility
+
+- **Required evidence.** Equivalent pinned Python/FastAPI and React/Next.js fixtures with stable source locations, deterministic positive and negative observations, syntax-only indexing, and useful diagnostics in supported, mixed and unsupported scope.
+- **Supporting evidence.** [Static-analysis contract](../../docs/architecture/SG-05D-static-analysis.md), [static-analysis regressions](../../tests/test_static_analysis.py), [protected reference fixtures](../../tests/test_local_workflow_reference.py), and T01 MVP-01 and MVP-04. The paired fixtures include Next.js App and Pages Routers.
+- **Missing and approvals.** Developer designates supported stacks and approves parser/tool versions and D06 profile. Independent reviewer signs the fixture corpus and position oracles and inspects non-execution evidence and false-positive/negative limits.
+- **Proposed verification.** Pin both router variants, Python routes, React actions and named tests. Hand-label matching and near-miss IDs, stub/canned/handler signals and source spans, including moved lines and adjacent functioning examples. Run the syntax index without executing fixture code, check the preserved non-execution sentinel and stable locations over repeated scans, then compare UI and JSON diagnostics after reopening supported-only, mixed and unsupported-only pins. Document the covered syntax and unsupported behavior with the reviewer.
+
+## Dependencies outside these packets
+
+- **D12 and SG-05J.** A joined, pinned 53-criterion and five-scenario design dry run with independently reviewed oracles and completed applicable condition packets still requires designation and approval.
+- **HTTPS.** The independently observed two-receiver wire proof, exact sender/CA profile, and separate provider authorization remain outstanding. Live Groq stays disabled.
+- **Runner.** BUILD still needs the production adapter and trusted guest agent, an approved native Linux/KVM host and image, and independent execution, enforcement, teardown and recovery observations. Real execution stays disabled.
+- **Git.** Keep both SG-R032 rows partial until an approved supported profile produces independent native process, resolved-path and network observations. Existing WSL evidence and Windows functional checks remain relevant within their scopes. [G11 qualification](../verify/SG-05I-G11.md) · [G12 condition reconciliation](../verify/SG-05I-G12.md)
