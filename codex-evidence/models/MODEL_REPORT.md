@@ -9,10 +9,10 @@ Execution counts are record counts; they do not represent token usage, monetary 
 
 | Measure | Count |
 |---|---:|
-| Recorded executions | 100 |
-| Distinct tasks | 71 |
-| Records with session ID | 83 |
-| Distinct known platform sessions | 39 |
+| Recorded executions | 101 |
+| Distinct tasks | 72 |
+| Records with session ID | 84 |
+| Distinct known platform sessions | 40 |
 | Records missing session ID | 17 |
 | Retrospective records | 2 |
 
@@ -29,7 +29,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | Design | P03 | 8 | unavailable |
 | Build | P04 | 72 | unavailable |
 | Test | P05 | 2 | unavailable |
-| Debug & Improve | P06 | 7 | unavailable |
+| Debug & Improve | P06 | 8 | unavailable |
 | Deploy | P07 | 0 | unavailable |
 | Automate | P08 | 0 | unavailable |
 
@@ -42,7 +42,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | GPT-6.1 Sol | 1 |
 | GPT-6.2 Astra | 13 |
 | GPT-6.2 Sol | 58 |
-| gpt-6.2-sol | 6 |
+| gpt-6.2-sol | 7 |
 | Sol | 6 |
 | unavailable | 2 |
 
@@ -50,7 +50,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 
 | Value | Count |
 |---|---:|
-| High | 74 |
+| High | 75 |
 | Medium | 23 |
 | unavailable | 3 |
 
@@ -67,7 +67,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | planning | 1 |
 | remediation | 24 |
 | research | 1 |
-| review | 36 |
+| review | 37 |
 | specification | 1 |
 | testing | 4 |
 
@@ -76,7 +76,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | Value | Count |
 |---|---:|
 | agent | 1 |
-| default | 89 |
+| default | 90 |
 | plan | 4 |
 | unavailable | 6 |
 
@@ -85,7 +85,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | Value | Count |
 |---|---:|
 | blocked | 1 |
-| complete | 82 |
+| complete | 83 |
 | partial | 17 |
 
 ## Phase by model
@@ -97,7 +97,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | design | 0 | 5 | 0 | 0 | 3 | 0 | 0 | 0 |
 | build | 1 | 3 | 1 | 13 | 48 | 0 | 5 | 1 |
 | test | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
-| debug_improve | 0 | 0 | 0 | 0 | 0 | 6 | 1 | 0 |
+| debug_improve | 0 | 0 | 0 | 0 | 0 | 7 | 1 | 0 |
 | deploy | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | automate | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -110,22 +110,22 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | design | 8 | 0 | 0 |
 | build | 51 | 19 | 2 |
 | test | 2 | 0 | 0 |
-| debug_improve | 6 | 1 | 0 |
+| debug_improve | 7 | 1 | 0 |
 | deploy | 0 | 0 | 0 |
 | automate | 0 | 0 | 0 |
 
 ## Escalations
 
-Known escalation values: 92; escalated: 67; unavailable: 8.
+Known escalation values: 93; escalated: 68; unavailable: 8.
 
 ## Resource measurements
 
 | Measure | Available | Missing | Total |
 |---|---:|---:|---:|
-| duration_seconds | 0 | 100 | N/A |
-| input_tokens | 0 | 100 | N/A |
-| output_tokens | 0 | 100 | N/A |
-| resource_usage | 0 | 100 | N/A |
+| duration_seconds | 0 | 101 | N/A |
+| input_tokens | 0 | 101 | N/A |
+| output_tokens | 0 | 101 | N/A |
+| resource_usage | 0 | 101 | N/A |
 
 ## Timeline records
 
