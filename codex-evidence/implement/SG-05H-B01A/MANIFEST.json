@@ -1,0 +1,73 @@
+{
+  "approval_status": "pending_separate_independent_approval",
+  "author": {
+    "execution_turn_id": "01a269ac-1056-7f60-92bd-344da816c287",
+    "local_date": "2026-12-12",
+    "model": "gpt-6.2-sol",
+    "platform": "Codex desktop",
+    "reasoning_effort": "high",
+    "role": "Owner-designated independent oracle author",
+    "session_id": "01a269ac-0026-7f10-8419-84a0a57efb5b",
+    "timezone": "Asia/Calcutta"
+  },
+  "baseline": {
+    "branch": "codex/sg-05h-b01-fixture-codec",
+    "git_commit": "d34217c99489d3de6606865f98b79b8385c21107",
+    "git_tree": "288eb82d784daf4ef812e9bd186384a01c140021",
+    "merge_pull_request": 24,
+    "repo": "SK7Cosmo/SpecGuard"
+  },
+  "counts": {
+    "byte_objects": 2099,
+    "denial": 200,
+    "positive": 27
+  },
+  "files": {
+    "REVIEW.md": "2514247ab5d5e41d95dccf889315f3170f0224bde59da31745ed044bcf5ee88a",
+    "bytes.json": "97eb143f0f2d3675fb23b2e6fa7b0c80040b70a6c5323cfe4ec06a2542a28096",
+    "denials.json": "9cffbceb1a5ce085d521320bb8b52767ab6332ee5fc92921f1f3e5f01d6c7633",
+    "expected-results.json": "060ed3f1fbcfe2f95dfc1a71073849cf9d7926b3a28945b892531c6bfd8c70a6",
+    "positives.json": "0bad4f4a437b513c48d588815c65f3b2da000868436207bd3640712f956360a4",
+    "traceability.csv": "909eaf55a2175558dfc766e58effce2c3f8df0f4b628614f8a309e98e615f79d",
+    "verify_packet.py": "7a2d44ad7e512514741f34a4b627f3c685522164e6ae6b692a93ee9051fcd84a"
+  },
+  "inventory": "SHA256SUMS",
+  "lifecycle": {
+    "activity_type": "specification",
+    "execution_mode": "default",
+    "lifecycle_phase": "build",
+    "phase_id": "P04",
+    "record_origin": "contemporaneous"
+  },
+  "packet_digest_definition": "SHA-256 of raw SHA256SUMS bytes",
+  "pinned_inputs": {
+    "R04C.1": {
+      "path": "docs/adr/SG-P06-R04C-runner-contract.md",
+      "sha256": "15b546b4b5be326d7d6c483b220f65963849615cf62b2a9a4f4f158e479a5aca"
+    },
+    "R04G.1": {
+      "path": "docs/adr/SG-P06-R04G-runner-contract.md",
+      "sha256": "8b6b0b32f3ada1d4e047c36c3a431e3000e2955432e8f26898b1d734ea522c5e"
+    },
+    "R04H": {
+      "path": "codex-evidence/debug-improve/SG-P06-R04H.md",
+      "sha256": "e9f85c60ebe17d86de258d1cd7ad73175e37b5aa5b2ba554bc789544776e8e76"
+    },
+    "R04I": {
+      "path": "codex-evidence/debug-improve/SG-P06-R04I.md",
+      "representation": "starting Git blob",
+      "sha256": "13995df4e19b4951f0cc81ef60d86c2dabb44c51803a7b584f9ec0189afb863f"
+    },
+    "R04J": {
+      "path": "codex-evidence/debug-improve/SG-P06-R04J.md",
+      "sha256": "ed71d4989b1c25f05795b442f77afa7799535deca2caf7b0350053f3007d0cc4"
+    },
+    "R04K": {
+      "path": "codex-evidence/debug-improve/SG-P06-R04K.md",
+      "sha256": "243adfe79c201ca38c57bb7eed613b7614aba39361ca3099bba7e60f30cf109e"
+    }
+  },
+  "revision": 1,
+  "scope": "Inert SG-05H-B01 v2 codec and synthetic source validation",
+  "task_id": "SG-05H-B01A"
+}

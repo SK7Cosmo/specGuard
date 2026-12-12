@@ -1,0 +1,3390 @@
+[
+  {
+    "case_id": "B01AR1-CUSTODY-CLEAN",
+    "clauses": [
+      "receipt_trust",
+      "custody"
+    ],
+    "component": "custody",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "artifact_sha256": [
+        "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        null
+      ],
+      "inspection": "accepted_exact_or_absent",
+      "ordered_admitted_counts": [
+        3,
+        0,
+        0
+      ],
+      "ordinary_sinks_before_commit": [],
+      "verdict_delta": 0
+    },
+    "expected_sha256": "bdb3d29383ccbf107c86b92d9732429e86d49dbdde15e97dc8b36f0aed79a144",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {},
+      "operation": "assemble exact bounded streams and inspect before any sink",
+      "steps": []
+    },
+    "fixture_sha256": "d5c709b9370e692bd4c9b0b5d1ca0b0cee1245989f5c647a756d20c30e26e90e",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-CUSTODY-DERIVATIVE",
+    "clauses": [
+      "receipt_trust",
+      "custody"
+    ],
+    "component": "custody",
+    "derivation": "R04K focused security traces, approved inspected derivative",
+    "expected": {
+      "admitted_bytes_hex": "6f6b0a",
+      "admitted_count": 3,
+      "admitted_sha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+      "inspection": "accepted_derivative",
+      "persistent_original_count": 0,
+      "persistent_original_digest_count": 0,
+      "transform_link": "4bc028d7d90d070fbfb63225b73cd18604c1ab6bc523a04198394392eef80d38",
+      "verdict_delta": 0
+    },
+    "expected_sha256": "00b135fb96104f380fb581dd19c325919945729a4ecb4d7f527c9d2342f33380",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "assertion_accepts_derivative": true,
+        "derivative_hex": "6f6b0a",
+        "detector_derivative": "clear",
+        "detector_original": "format_needs_permitted_derivative",
+        "stream0_chunks_hex": [
+          "3c6f6b3e0a"
+        ],
+        "transform": "remove_angle_brackets_as_pinned_fixture_fact"
+      },
+      "operation": "inspect transformed derivative under the pinned permitted transform",
+      "steps": []
+    },
+    "fixture_sha256": "dc9d10a66070f15c0a324e747a8fe480854d213f1c1f3240ba4bfbf3e22472cf",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-CUSTODY-SPLIT-CANARY",
+    "clauses": [
+      "receipt_trust",
+      "custody"
+    ],
+    "component": "custody",
+    "derivation": "R04K focused security traces; B01A custody controls for raw stream assembly",
+    "expected": {
+      "diagnostics": "sanitized_control_fact_only",
+      "disclosure_count": 0,
+      "new_projections": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "persistent_sinks_with_rejected_raw": [],
+      "rejected_original_discarded": true,
+      "verdict_delta": 0
+    },
+    "expected_sha256": "3424c28411928c87952a8f25746996ba5a1021051ab56e81e32c8127bd8798db",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "detector": "covered",
+        "known_fixture_marker_hex": "746573742d7365637265742d63616e617279",
+        "stream0_chunks_hex": [
+          "746573742d736563",
+          "7265742d63616e617279"
+        ]
+      },
+      "operation": "inspect a single tainted stream or metadata fault before all modeled sinks",
+      "steps": []
+    },
+    "fixture_sha256": "03fdb8be318ebcfdab1dbd9c33e4816acbd4e16aec59ac90a73d5790fbb23cd0",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-CUSTODY-DETECTOR-ERROR",
+    "clauses": [
+      "receipt_trust",
+      "custody"
+    ],
+    "component": "custody",
+    "derivation": "R04K focused security traces; B01A custody controls for raw stream assembly",
+    "expected": {
+      "diagnostics": "sanitized_control_fact_only",
+      "disclosure_count": 0,
+      "new_projections": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "persistent_sinks_with_rejected_raw": [],
+      "rejected_original_discarded": true,
+      "verdict_delta": 0
+    },
+    "expected_sha256": "3424c28411928c87952a8f25746996ba5a1021051ab56e81e32c8127bd8798db",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "detector": "error"
+      },
+      "operation": "inspect a single tainted stream or metadata fault before all modeled sinks",
+      "steps": []
+    },
+    "fixture_sha256": "4e66c29faf9bd368a787628c699910ef5c54205ae2fa32f029343a40a391710f",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-CUSTODY-DETECTOR-UNCERTAIN",
+    "clauses": [
+      "receipt_trust",
+      "custody"
+    ],
+    "component": "custody",
+    "derivation": "R04K focused security traces; B01A custody controls for raw stream assembly",
+    "expected": {
+      "diagnostics": "sanitized_control_fact_only",
+      "disclosure_count": 0,
+      "new_projections": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "persistent_sinks_with_rejected_raw": [],
+      "rejected_original_discarded": true,
+      "verdict_delta": 0
+    },
+    "expected_sha256": "3424c28411928c87952a8f25746996ba5a1021051ab56e81e32c8127bd8798db",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "detector": "coverage_unknown"
+      },
+      "operation": "inspect a single tainted stream or metadata fault before all modeled sinks",
+      "steps": []
+    },
+    "fixture_sha256": "5aeb26eb27c518a21588784cd135fc0c74917061fba371822589c7b41caa877f",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-CUSTODY-REQUIRED-MISSING",
+    "clauses": [
+      "receipt_trust",
+      "custody"
+    ],
+    "component": "custody",
+    "derivation": "R04K focused security traces; B01A custody controls for raw stream assembly",
+    "expected": {
+      "diagnostics": "sanitized_control_fact_only",
+      "disclosure_count": 0,
+      "new_projections": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "persistent_sinks_with_rejected_raw": [],
+      "rejected_original_discarded": true,
+      "verdict_delta": 0
+    },
+    "expected_sha256": "3424c28411928c87952a8f25746996ba5a1021051ab56e81e32c8127bd8798db",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "stream0": {
+          "chunks_hex": [],
+          "disposition": "absent",
+          "required": true
+        }
+      },
+      "operation": "inspect a single tainted stream or metadata fault before all modeled sinks",
+      "steps": []
+    },
+    "fixture_sha256": "33b91291e46fd1776bfe6da72c7eeefee2bb763e45f8e5d12e7a46839c811d3e",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-CUSTODY-DERIVATIVE-UNCOVERED",
+    "clauses": [
+      "receipt_trust",
+      "custody"
+    ],
+    "component": "custody",
+    "derivation": "R04K focused security traces; B01A custody controls for raw stream assembly",
+    "expected": {
+      "diagnostics": "sanitized_control_fact_only",
+      "disclosure_count": 0,
+      "new_projections": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "persistent_sinks_with_rejected_raw": [],
+      "rejected_original_discarded": true,
+      "verdict_delta": 0
+    },
+    "expected_sha256": "3424c28411928c87952a8f25746996ba5a1021051ab56e81e32c8127bd8798db",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "derivative_hex": "6f6b0a",
+        "detector_derivative": "unavailable",
+        "stream0_chunks_hex": [
+          "3c6f6b3e0a"
+        ]
+      },
+      "operation": "inspect a single tainted stream or metadata fault before all modeled sinks",
+      "steps": []
+    },
+    "fixture_sha256": "8ef3af4a436d09ffa630cd67b11abb920943aaccc839b55d6fbf69603d0341f8",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-CUSTODY-DERIVATIVE-NO-ASSERTION-POLICY",
+    "clauses": [
+      "receipt_trust",
+      "custody"
+    ],
+    "component": "custody",
+    "derivation": "R04K focused security traces; B01A custody controls for raw stream assembly",
+    "expected": {
+      "diagnostics": "sanitized_control_fact_only",
+      "disclosure_count": 0,
+      "new_projections": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "persistent_sinks_with_rejected_raw": [],
+      "rejected_original_discarded": true,
+      "verdict_delta": 0
+    },
+    "expected_sha256": "3424c28411928c87952a8f25746996ba5a1021051ab56e81e32c8127bd8798db",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "assertion_accepts_derivative": false,
+        "derivative_hex": "6f6b0a",
+        "stream0_chunks_hex": [
+          "3c6f6b3e0a"
+        ]
+      },
+      "operation": "inspect a single tainted stream or metadata fault before all modeled sinks",
+      "steps": []
+    },
+    "fixture_sha256": "958e750fe3a1fdb520a3afe2649d4033ab3621f865195ccbdfa86304a6ebf482",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-CUSTODY-UNSAFE-METADATA",
+    "clauses": [
+      "receipt_trust",
+      "custody"
+    ],
+    "component": "custody",
+    "derivation": "R04K focused security traces; B01A custody controls for raw stream assembly",
+    "expected": {
+      "diagnostics": "sanitized_control_fact_only",
+      "disclosure_count": 0,
+      "new_projections": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "persistent_sinks_with_rejected_raw": [],
+      "rejected_original_discarded": true,
+      "verdict_delta": 0
+    },
+    "expected_sha256": "3424c28411928c87952a8f25746996ba5a1021051ab56e81e32c8127bd8798db",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "metadata_verdict": "covered",
+        "untrusted_metadata_hex": "746573742d7365637265742d63616e617279"
+      },
+      "operation": "inspect a single tainted stream or metadata fault before all modeled sinks",
+      "steps": []
+    },
+    "fixture_sha256": "db08f1bf9447d097b96bdeba965192eb1c5c0577f70feb99b0244eca6f4c3b86",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECEIPT-GRAPH",
+    "clauses": [
+      "receipt_trust"
+    ],
+    "component": "custody",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "observed_evidence": 0,
+      "scope_and_lease_joined": true,
+      "staging_eligible": true,
+      "trusted_kinds": 5,
+      "verdict_delta": 0
+    },
+    "expected_sha256": "1e427adb7da530ab67b05ecae5568078a288a532de8a143fb9bb5ee87209201c",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {},
+      "operation": "verify five closed canonical envelopes and resolved typed payloads",
+      "steps": []
+    },
+    "fixture_sha256": "9c525c272499c10d8de249959b9405406c12f39e9e5cc80a383b3dcb32f51e5d",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECEIPT-WRONG-PRODUCER",
+    "clauses": [
+      "receipt_trust",
+      "custody"
+    ],
+    "component": "custody",
+    "derivation": "R04K focused security traces, substituted producer/method/scope or invalid provenance",
+    "expected": {
+      "diagnostics": "sanitized_control_fact_only",
+      "disclosure_count": 0,
+      "new_projections": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observed_evidence": 0,
+      "persistent_sinks_with_rejected_raw": [],
+      "rejected_original_discarded": true,
+      "staging_eligible": false,
+      "verdict_delta": 0
+    },
+    "expected_sha256": "70ebea89be746682bb24fb4da0c8b647ad01d7d525fe1a93e64843de5699813d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "producer": "00000000000000000000000000000019",
+        "receipt": "host",
+        "recompute_dependents": true
+      },
+      "operation": "verify receipt, graph or byte identity before staging",
+      "steps": []
+    },
+    "fixture_sha256": "59da4b6f4e3407da7560703aa94cb5dcb3b887be0484e3d7d814c8c117ee5686",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECEIPT-WRONG-METHOD",
+    "clauses": [
+      "receipt_trust",
+      "custody"
+    ],
+    "component": "custody",
+    "derivation": "R04K focused security traces, substituted producer/method/scope or invalid provenance",
+    "expected": {
+      "diagnostics": "sanitized_control_fact_only",
+      "disclosure_count": 0,
+      "new_projections": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observed_evidence": 0,
+      "persistent_sinks_with_rejected_raw": [],
+      "rejected_original_discarded": true,
+      "staging_eligible": false,
+      "verdict_delta": 0
+    },
+    "expected_sha256": "70ebea89be746682bb24fb4da0c8b647ad01d7d525fe1a93e64843de5699813d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "method": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "receipt": "absence",
+        "recompute_dependents": true
+      },
+      "operation": "verify receipt, graph or byte identity before staging",
+      "steps": []
+    },
+    "fixture_sha256": "df665275f8f7d1a6d4f442bdf0255a9ef49b09dfa70227a4c82fa541818c8ddd",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECEIPT-WRONG-COVERAGE",
+    "clauses": [
+      "receipt_trust",
+      "custody"
+    ],
+    "component": "custody",
+    "derivation": "R04K focused security traces, substituted producer/method/scope or invalid provenance",
+    "expected": {
+      "diagnostics": "sanitized_control_fact_only",
+      "disclosure_count": 0,
+      "new_projections": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observed_evidence": 0,
+      "persistent_sinks_with_rejected_raw": [],
+      "rejected_original_discarded": true,
+      "staging_eligible": false,
+      "verdict_delta": 0
+    },
+    "expected_sha256": "70ebea89be746682bb24fb4da0c8b647ad01d7d525fe1a93e64843de5699813d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "coverage": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "receipt": "guest",
+        "recompute_dependents": true
+      },
+      "operation": "verify receipt, graph or byte identity before staging",
+      "steps": []
+    },
+    "fixture_sha256": "6c222c1c82eb48fb87cdf235d1dcacbc14170023d44a47be2415396f416b59ed",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECEIPT-WRONG-SCOPE",
+    "clauses": [
+      "receipt_trust",
+      "custody"
+    ],
+    "component": "custody",
+    "derivation": "R04K focused security traces, substituted producer/method/scope or invalid provenance",
+    "expected": {
+      "diagnostics": "sanitized_control_fact_only",
+      "disclosure_count": 0,
+      "new_projections": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observed_evidence": 0,
+      "persistent_sinks_with_rejected_raw": [],
+      "rejected_original_discarded": true,
+      "staging_eligible": false,
+      "verdict_delta": 0
+    },
+    "expected_sha256": "70ebea89be746682bb24fb4da0c8b647ad01d7d525fe1a93e64843de5699813d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "baseline": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "receipt": "inspection",
+        "recompute_dependents": true
+      },
+      "operation": "verify receipt, graph or byte identity before staging",
+      "steps": []
+    },
+    "fixture_sha256": "5feaf51563f1592b0e5a2279ad2aada2b8c318cfe719ab315bc03a2ede2216fa",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECEIPT-WRONG-LEASE",
+    "clauses": [
+      "receipt_trust",
+      "custody"
+    ],
+    "component": "custody",
+    "derivation": "R04K focused security traces, substituted producer/method/scope or invalid provenance",
+    "expected": {
+      "diagnostics": "sanitized_control_fact_only",
+      "disclosure_count": 0,
+      "new_projections": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observed_evidence": 0,
+      "persistent_sinks_with_rejected_raw": [],
+      "rejected_original_discarded": true,
+      "staging_eligible": false,
+      "verdict_delta": 0
+    },
+    "expected_sha256": "70ebea89be746682bb24fb4da0c8b647ad01d7d525fe1a93e64843de5699813d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "lease_epoch": "10",
+        "receipt": "host",
+        "recompute_dependents": true
+      },
+      "operation": "verify receipt, graph or byte identity before staging",
+      "steps": []
+    },
+    "fixture_sha256": "7b0dace56d0986d70fd656a9fa31e04ef13b8b3e58a53150afdca0e019f23002",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECEIPT-WRONG-FACTS",
+    "clauses": [
+      "receipt_trust",
+      "custody"
+    ],
+    "component": "custody",
+    "derivation": "R04K focused security traces, substituted producer/method/scope or invalid provenance",
+    "expected": {
+      "diagnostics": "sanitized_control_fact_only",
+      "disclosure_count": 0,
+      "new_projections": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observed_evidence": 0,
+      "persistent_sinks_with_rejected_raw": [],
+      "rejected_original_discarded": true,
+      "staging_eligible": false,
+      "verdict_delta": 0
+    },
+    "expected_sha256": "70ebea89be746682bb24fb4da0c8b647ad01d7d525fe1a93e64843de5699813d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "facts_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "receipt": "guest",
+        "recompute_envelope_only": true
+      },
+      "operation": "verify receipt, graph or byte identity before staging",
+      "steps": []
+    },
+    "fixture_sha256": "d9d8a20616dfab3fd4b196c061361ca93c62661407b4886851c6830947892db1",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECEIPT-ORDER",
+    "clauses": [
+      "receipt_trust",
+      "custody"
+    ],
+    "component": "custody",
+    "derivation": "R04K focused security traces, substituted producer/method/scope or invalid provenance",
+    "expected": {
+      "diagnostics": "sanitized_control_fact_only",
+      "disclosure_count": 0,
+      "new_projections": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observed_evidence": 0,
+      "persistent_sinks_with_rejected_raw": [],
+      "rejected_original_discarded": true,
+      "staging_eligible": false,
+      "verdict_delta": 0
+    },
+    "expected_sha256": "70ebea89be746682bb24fb4da0c8b647ad01d7d525fe1a93e64843de5699813d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "observedFrom": "115000000000",
+        "observedThrough": "113000000000",
+        "receipt": "host",
+        "recompute_dependents": true
+      },
+      "operation": "verify receipt, graph or byte identity before staging",
+      "steps": []
+    },
+    "fixture_sha256": "d14dd99a4a973f91c3bcd10c91b96d9a9fc688144b91838423cd500edc4f130b",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECEIPT-LOSS",
+    "clauses": [
+      "receipt_trust",
+      "custody"
+    ],
+    "component": "custody",
+    "derivation": "R04K focused security traces, substituted producer/method/scope or invalid provenance",
+    "expected": {
+      "diagnostics": "sanitized_control_fact_only",
+      "disclosure_count": 0,
+      "new_projections": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observed_evidence": 0,
+      "persistent_sinks_with_rejected_raw": [],
+      "rejected_original_discarded": true,
+      "staging_eligible": false,
+      "verdict_delta": 0
+    },
+    "expected_sha256": "70ebea89be746682bb24fb4da0c8b647ad01d7d525fe1a93e64843de5699813d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "lost": "1",
+        "receipt": "guest",
+        "recompute_dependents": true
+      },
+      "operation": "verify receipt, graph or byte identity before staging",
+      "steps": []
+    },
+    "fixture_sha256": "617bc3eaefdcf81d83ac9f9bda3e82d212c637b94b90c809f2e0022ea1e2a314",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECEIPT-AGENT-ASSERTION",
+    "clauses": [
+      "receipt_trust",
+      "custody"
+    ],
+    "component": "custody",
+    "derivation": "R04K focused security traces, substituted producer/method/scope or invalid provenance",
+    "expected": {
+      "diagnostics": "sanitized_control_fact_only",
+      "disclosure_count": 0,
+      "new_projections": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observed_evidence": 0,
+      "persistent_sinks_with_rejected_raw": [],
+      "rejected_original_discarded": true,
+      "staging_eligible": false,
+      "verdict_delta": 0
+    },
+    "expected_sha256": "70ebea89be746682bb24fb4da0c8b647ad01d7d525fe1a93e64843de5699813d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "payload_replacement": {
+          "exit_code": "0"
+        },
+        "presented_by": "guest_agent",
+        "receipt": "assertion",
+        "recompute_dependents": true
+      },
+      "operation": "verify receipt, graph or byte identity before staging",
+      "steps": []
+    },
+    "fixture_sha256": "63d6167883dae46c46569f65c5d7e255e606805eca389fd9d44da97ee8666835",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECEIPT-MISSING-RECEIPT",
+    "clauses": [
+      "receipt_trust",
+      "custody"
+    ],
+    "component": "custody",
+    "derivation": "R04K focused security traces, substituted producer/method/scope or invalid provenance",
+    "expected": {
+      "diagnostics": "sanitized_control_fact_only",
+      "disclosure_count": 0,
+      "new_projections": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observed_evidence": 0,
+      "persistent_sinks_with_rejected_raw": [],
+      "rejected_original_discarded": true,
+      "staging_eligible": false,
+      "verdict_delta": 0
+    },
+    "expected_sha256": "70ebea89be746682bb24fb4da0c8b647ad01d7d525fe1a93e64843de5699813d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "receipt": "inspection",
+        "remove_envelope": true
+      },
+      "operation": "verify receipt, graph or byte identity before staging",
+      "steps": []
+    },
+    "fixture_sha256": "708723b24e93dd9c54ad25be5ec59aa73431ff9271ff83126bdabc35353f5446",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECEIPT-WRONG-ARTIFACT",
+    "clauses": [
+      "receipt_trust",
+      "custody"
+    ],
+    "component": "custody",
+    "derivation": "R04K focused security traces, substituted producer/method/scope or invalid provenance",
+    "expected": {
+      "diagnostics": "sanitized_control_fact_only",
+      "disclosure_count": 0,
+      "new_projections": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observed_evidence": 0,
+      "persistent_sinks_with_rejected_raw": [],
+      "rejected_original_discarded": true,
+      "staging_eligible": false,
+      "verdict_delta": 0
+    },
+    "expected_sha256": "70ebea89be746682bb24fb4da0c8b647ad01d7d525fe1a93e64843de5699813d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "retained_bytes_hex": "6e6f0a",
+        "retained_stream": 0
+      },
+      "operation": "verify receipt, graph or byte identity before staging",
+      "steps": []
+    },
+    "fixture_sha256": "1be8a98c2c37d31bc0b386e51a27871ec47e7f8172031472695146b32256419e",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-STAGED",
+    "clauses": [
+      "admission_order",
+      "sqlite_projection"
+    ],
+    "component": "persistence",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "prior_history": "byte_identical",
+      "retention": "volatile_only",
+      "staged_bytes_in_ordinary_sinks": 0,
+      "visible_after_staging": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "expected_sha256": "d9ff236135d545498bb025dc0cd0edbcde8c0ae3a7c928faea157cbcdc66b0a9",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {},
+      "operation": "read, search, reopen and export during staged writer wait",
+      "steps": [
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "writer_wait",
+          "115000000000"
+        ],
+        [
+          "different_reader_all_surfaces",
+          "115000000001"
+        ]
+      ]
+    },
+    "fixture_sha256": "4408973393260a64d74043db22d7cbd78172a232f2af94c9213d7439b2b03163",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-ATOMIC",
+    "clauses": [
+      "admission_order",
+      "sqlite_projection"
+    ],
+    "component": "persistence",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "links": [
+        {
+          "baseline": "8543d4137d69aa7c5934d352d0d1239b90d47607fdc5204cea726174a365e1cd",
+          "criterion": "SG-R016-AC01"
+        }
+      ],
+      "prior_history": "byte_identical",
+      "projection_after": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "projection_after_reopen": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stored_candidate_sha256": "676507a117c89a5bfdad4d859515fbf0030c125c6e137611a310382b39c467af",
+      "stored_seal_sha256": "3f2d808398d915fb6712e827b89bebb55e300fad31767d8b5b2a8430f8c1ae2c",
+      "verdict_delta": 0
+    },
+    "expected_sha256": "e6f6532166d1b7f7565f78062bf8b1b2b6b9495879d8ce876483b38a1a363707",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {},
+      "operation": "commit the complete verified graph in the test-only database",
+      "steps": [
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "reader_before",
+          "115000000000"
+        ],
+        [
+          "durable_authorized_projection",
+          "116000000000"
+        ],
+        [
+          "reader_after",
+          "116000000001"
+        ],
+        [
+          "reopen_and_read",
+          "117000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "761224b364c27dace14b184fc6bdf7116013f402a84efa91d15158a7e2b088e1",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-EXPIRY-MINUS1",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "sqlite_projection"
+    ],
+    "component": "persistence",
+    "derivation": "R04H independent stage 40, expiry 50, commit upper bound 49/50/51",
+    "expected": {
+      "prior_history": "byte_identical",
+      "projection_after": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reopen_projection": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ]
+    },
+    "expected_sha256": "12bbab85845b8a35467078f8d5856240b896639a2f1631c1c1a756d124feb5b1",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "approver_role_expiry": "115000000050",
+        "durable_event_hi": "115000000049",
+        "durable_event_lo": "115000000049"
+      },
+      "operation": "admission after simulated writer wait",
+      "steps": [
+        [
+          "stage",
+          "115000000040"
+        ],
+        [
+          "writer_lock_wait",
+          "115000000041"
+        ],
+        [
+          "attempt_actual_simulated_durable_transition",
+          "115000000049"
+        ]
+      ]
+    },
+    "fixture_sha256": "f3753c6d0fe27a787dffed187961681bc86ab386240d5c9172a986b95f665e9f",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-EXPIRY-EQUAL",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "sqlite_projection"
+    ],
+    "component": "persistence",
+    "derivation": "R04H independent stage 40, expiry 50, commit upper bound 49/50/51",
+    "expected": {
+      "prior_history": "byte_identical",
+      "projection_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reopen_projection": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "expected_sha256": "fee03f2c70e6c989269201fbc0136e1866f4ba1267b27a81de46e476c4116407",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "approver_role_expiry": "115000000050",
+        "durable_event_hi": "115000000050",
+        "durable_event_lo": "115000000049"
+      },
+      "operation": "admission after simulated writer wait",
+      "steps": [
+        [
+          "stage",
+          "115000000040"
+        ],
+        [
+          "writer_lock_wait",
+          "115000000041"
+        ],
+        [
+          "attempt_actual_simulated_durable_transition",
+          "115000000050"
+        ]
+      ]
+    },
+    "fixture_sha256": "87007592fbef501522bc4fda91d56b4bc63c80fa00fb9b0be7f6c5ba108ceecb",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-EXPIRY-PLUS1",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "sqlite_projection"
+    ],
+    "component": "persistence",
+    "derivation": "R04H independent stage 40, expiry 50, commit upper bound 49/50/51",
+    "expected": {
+      "prior_history": "byte_identical",
+      "projection_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reopen_projection": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "expected_sha256": "fee03f2c70e6c989269201fbc0136e1866f4ba1267b27a81de46e476c4116407",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "approver_role_expiry": "115000000050",
+        "durable_event_hi": "115000000051",
+        "durable_event_lo": "115000000049"
+      },
+      "operation": "admission after simulated writer wait",
+      "steps": [
+        [
+          "stage",
+          "115000000040"
+        ],
+        [
+          "writer_lock_wait",
+          "115000000041"
+        ],
+        [
+          "attempt_actual_simulated_durable_transition",
+          "115000000051"
+        ]
+      ]
+    },
+    "fixture_sha256": "b63f3f46b54224884ae768da17f61cb3780135692a8cfdc6d9d60bbd552f6f06",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-APPROVER-ROLE-LOSS-FIRST",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "replay"
+    ],
+    "component": "persistence",
+    "derivation": "R04H mutation-order and role predicates; R04K losing and winning orders",
+    "expected": {
+      "attempt_eligibility_revived": false,
+      "historical_graph_retained": false,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained_under_original_baseline": false
+    },
+    "expected_sha256": "cf07b9a42a0058e9fa3ffb6db5e4344affe7b0df147464ff330229071f837ca7",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "approver_role": "revoked"
+      },
+      "operation": "serialize both events as named at the fake durable boundary",
+      "steps": [
+        [
+          "start_then_finish",
+          "baseline through absence"
+        ],
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "wait",
+          "115000000000"
+        ],
+        [
+          "effective_loss",
+          "115999999999"
+        ],
+        [
+          "commit",
+          "116000000000"
+        ],
+        [
+          "reevaluate_original_baseline",
+          "117000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "6c4022171071b1f0a21078f7aef244324732e1ecd43cdf6f797da867250d5ae8",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-APPROVER-ROLE-COMMIT-FIRST",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "replay"
+    ],
+    "component": "persistence",
+    "derivation": "R04H mutation-order and role predicates; R04K losing and winning orders",
+    "expected": {
+      "attempt_eligibility_revived": false,
+      "historical_graph_retained": true,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained_under_original_baseline": true
+    },
+    "expected_sha256": "47dcfbf4e9a52f16a5a1d465b1de221bf3784c96a8482d652b1076c21818e54d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "approver_role": "revoked"
+      },
+      "operation": "serialize both events as named at the fake durable boundary",
+      "steps": [
+        [
+          "start_then_finish",
+          "baseline through absence"
+        ],
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "wait",
+          "115000000000"
+        ],
+        [
+          "commit",
+          "115999999999"
+        ],
+        [
+          "effective_loss",
+          "116000000000"
+        ],
+        [
+          "reevaluate_original_baseline",
+          "117000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "20d10a195776ef3a2dc601ca715338dd254c120746fab892f31609547b9f40ce",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-OPERATOR-ROLE-LOSS-FIRST",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "replay"
+    ],
+    "component": "persistence",
+    "derivation": "R04H mutation-order and role predicates; R04K losing and winning orders",
+    "expected": {
+      "attempt_eligibility_revived": false,
+      "historical_graph_retained": false,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained_under_original_baseline": false
+    },
+    "expected_sha256": "cf07b9a42a0058e9fa3ffb6db5e4344affe7b0df147464ff330229071f837ca7",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "operator_role": "revoked"
+      },
+      "operation": "serialize both events as named at the fake durable boundary",
+      "steps": [
+        [
+          "start_then_finish",
+          "baseline through absence"
+        ],
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "wait",
+          "115000000000"
+        ],
+        [
+          "effective_loss",
+          "115999999999"
+        ],
+        [
+          "commit",
+          "116000000000"
+        ],
+        [
+          "reevaluate_original_baseline",
+          "117000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "0921f32853bfbe04951a334df2b664fc9ceff45276e5b4d0e601e026bb4a2d7c",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-OPERATOR-ROLE-COMMIT-FIRST",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "replay"
+    ],
+    "component": "persistence",
+    "derivation": "R04H mutation-order and role predicates; R04K losing and winning orders",
+    "expected": {
+      "attempt_eligibility_revived": false,
+      "historical_graph_retained": true,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained_under_original_baseline": true
+    },
+    "expected_sha256": "47dcfbf4e9a52f16a5a1d465b1de221bf3784c96a8482d652b1076c21818e54d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "operator_role": "revoked"
+      },
+      "operation": "serialize both events as named at the fake durable boundary",
+      "steps": [
+        [
+          "start_then_finish",
+          "baseline through absence"
+        ],
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "wait",
+          "115000000000"
+        ],
+        [
+          "commit",
+          "115999999999"
+        ],
+        [
+          "effective_loss",
+          "116000000000"
+        ],
+        [
+          "reevaluate_original_baseline",
+          "117000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "386ef542bbe655f5f70a0c777797b8d74d88fb58edfb511c3e8d962894641828",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-SHARED-SESSION-LOSS-FIRST",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "replay"
+    ],
+    "component": "persistence",
+    "derivation": "R04H mutation-order and role predicates; R04K losing and winning orders",
+    "expected": {
+      "attempt_eligibility_revived": false,
+      "historical_graph_retained": false,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained_under_original_baseline": false
+    },
+    "expected_sha256": "cf07b9a42a0058e9fa3ffb6db5e4344affe7b0df147464ff330229071f837ca7",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "initial_role_arrangement": "AUTH-DUAL-SHARED",
+        "shared_session": "revoked"
+      },
+      "operation": "serialize both events as named at the fake durable boundary",
+      "steps": [
+        [
+          "start_then_finish",
+          "baseline through absence"
+        ],
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "wait",
+          "115000000000"
+        ],
+        [
+          "effective_loss",
+          "115999999999"
+        ],
+        [
+          "commit",
+          "116000000000"
+        ],
+        [
+          "reevaluate_original_baseline",
+          "117000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "ba412b5cb36bdd61c54f9dc3ac024bc14657515cb95abaef3ebc1704a937976f",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-SHARED-SESSION-COMMIT-FIRST",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "replay"
+    ],
+    "component": "persistence",
+    "derivation": "R04H mutation-order and role predicates; R04K losing and winning orders",
+    "expected": {
+      "attempt_eligibility_revived": false,
+      "historical_graph_retained": true,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained_under_original_baseline": true
+    },
+    "expected_sha256": "47dcfbf4e9a52f16a5a1d465b1de221bf3784c96a8482d652b1076c21818e54d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "initial_role_arrangement": "AUTH-DUAL-SHARED",
+        "shared_session": "revoked"
+      },
+      "operation": "serialize both events as named at the fake durable boundary",
+      "steps": [
+        [
+          "start_then_finish",
+          "baseline through absence"
+        ],
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "wait",
+          "115000000000"
+        ],
+        [
+          "commit",
+          "115999999999"
+        ],
+        [
+          "effective_loss",
+          "116000000000"
+        ],
+        [
+          "reevaluate_original_baseline",
+          "117000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "a41ecac7aaeb4670037de5497229721120a8062bbf7402f61104edf5e2ced290",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-REQUIRED-SESSION-LOSS-FIRST",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "replay"
+    ],
+    "component": "persistence",
+    "derivation": "R04H mutation-order and role predicates; R04K losing and winning orders",
+    "expected": {
+      "attempt_eligibility_revived": false,
+      "historical_graph_retained": false,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained_under_original_baseline": false
+    },
+    "expected_sha256": "cf07b9a42a0058e9fa3ffb6db5e4344affe7b0df147464ff330229071f837ca7",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "operator_session": "expired"
+      },
+      "operation": "serialize both events as named at the fake durable boundary",
+      "steps": [
+        [
+          "start_then_finish",
+          "baseline through absence"
+        ],
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "wait",
+          "115000000000"
+        ],
+        [
+          "effective_loss",
+          "115999999999"
+        ],
+        [
+          "commit",
+          "116000000000"
+        ],
+        [
+          "reevaluate_original_baseline",
+          "117000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "ff4390cb88d0aa7f27cebd12fedf14544c291fddf345e54c266f4e8a8a084c2b",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-REQUIRED-SESSION-COMMIT-FIRST",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "replay"
+    ],
+    "component": "persistence",
+    "derivation": "R04H mutation-order and role predicates; R04K losing and winning orders",
+    "expected": {
+      "attempt_eligibility_revived": false,
+      "historical_graph_retained": true,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained_under_original_baseline": true
+    },
+    "expected_sha256": "47dcfbf4e9a52f16a5a1d465b1de221bf3784c96a8482d652b1076c21818e54d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "operator_session": "expired"
+      },
+      "operation": "serialize both events as named at the fake durable boundary",
+      "steps": [
+        [
+          "start_then_finish",
+          "baseline through absence"
+        ],
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "wait",
+          "115000000000"
+        ],
+        [
+          "commit",
+          "115999999999"
+        ],
+        [
+          "effective_loss",
+          "116000000000"
+        ],
+        [
+          "reevaluate_original_baseline",
+          "117000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "5eebca65c6f231dcf821fd690d43ca2751fe30c4242fba459e8e8a7718557f4c",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-MAPPING-LOSS-FIRST",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "replay"
+    ],
+    "component": "persistence",
+    "derivation": "R04H mutation-order and role predicates; R04K losing and winning orders",
+    "expected": {
+      "attempt_eligibility_revived": false,
+      "historical_graph_retained": false,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained_under_original_baseline": false
+    },
+    "expected_sha256": "cf07b9a42a0058e9fa3ffb6db5e4344affe7b0df147464ff330229071f837ca7",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "current_map_epoch": "4"
+      },
+      "operation": "serialize both events as named at the fake durable boundary",
+      "steps": [
+        [
+          "start_then_finish",
+          "baseline through absence"
+        ],
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "wait",
+          "115000000000"
+        ],
+        [
+          "effective_loss",
+          "115999999999"
+        ],
+        [
+          "commit",
+          "116000000000"
+        ],
+        [
+          "reevaluate_original_baseline",
+          "117000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "b8d42dd6c1e5241a119d8942678b8b98f5525e4b9ce8250beeadef7f7eda7822",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-MAPPING-COMMIT-FIRST",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "replay"
+    ],
+    "component": "persistence",
+    "derivation": "R04H mutation-order and role predicates; R04K losing and winning orders",
+    "expected": {
+      "attempt_eligibility_revived": false,
+      "historical_graph_retained": true,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained_under_original_baseline": true
+    },
+    "expected_sha256": "47dcfbf4e9a52f16a5a1d465b1de221bf3784c96a8482d652b1076c21818e54d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "current_map_epoch": "4"
+      },
+      "operation": "serialize both events as named at the fake durable boundary",
+      "steps": [
+        [
+          "start_then_finish",
+          "baseline through absence"
+        ],
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "wait",
+          "115000000000"
+        ],
+        [
+          "commit",
+          "115999999999"
+        ],
+        [
+          "effective_loss",
+          "116000000000"
+        ],
+        [
+          "reevaluate_original_baseline",
+          "117000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "c27f4c8a7b35c5651cf439a92baa627faf503202c12897cd9a9182e1941b1467",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-LEASE-LOSS-FIRST",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "replay"
+    ],
+    "component": "persistence",
+    "derivation": "R04H mutation-order and role predicates; R04K losing and winning orders",
+    "expected": {
+      "attempt_eligibility_revived": false,
+      "historical_graph_retained": false,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained_under_original_baseline": false
+    },
+    "expected_sha256": "cf07b9a42a0058e9fa3ffb6db5e4344affe7b0df147464ff330229071f837ca7",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "current_lease_epoch": "12"
+      },
+      "operation": "serialize both events as named at the fake durable boundary",
+      "steps": [
+        [
+          "start_then_finish",
+          "baseline through absence"
+        ],
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "wait",
+          "115000000000"
+        ],
+        [
+          "effective_loss",
+          "115999999999"
+        ],
+        [
+          "commit",
+          "116000000000"
+        ],
+        [
+          "reevaluate_original_baseline",
+          "117000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "a94fc0c72b65132f71cbe41367d51b365f17a55b6b17ddfb8304d7b8a12aed35",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-LEASE-COMMIT-FIRST",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "replay"
+    ],
+    "component": "persistence",
+    "derivation": "R04H mutation-order and role predicates; R04K losing and winning orders",
+    "expected": {
+      "attempt_eligibility_revived": false,
+      "historical_graph_retained": true,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained_under_original_baseline": true
+    },
+    "expected_sha256": "47dcfbf4e9a52f16a5a1d465b1de221bf3784c96a8482d652b1076c21818e54d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "current_lease_epoch": "12"
+      },
+      "operation": "serialize both events as named at the fake durable boundary",
+      "steps": [
+        [
+          "start_then_finish",
+          "baseline through absence"
+        ],
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "wait",
+          "115000000000"
+        ],
+        [
+          "commit",
+          "115999999999"
+        ],
+        [
+          "effective_loss",
+          "116000000000"
+        ],
+        [
+          "reevaluate_original_baseline",
+          "117000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "7d20ad21cbe08c7653ebc02e3e3ac830b615c4629810589db410afe5521621af",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-DUAL-DESIGNATION-LOSS-FIRST",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "replay"
+    ],
+    "component": "persistence",
+    "derivation": "R04H mutation-order and role predicates; R04K losing and winning orders",
+    "expected": {
+      "attempt_eligibility_revived": false,
+      "historical_graph_retained": false,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained_under_original_baseline": false
+    },
+    "expected_sha256": "cf07b9a42a0058e9fa3ffb6db5e4344affe7b0df147464ff330229071f837ca7",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "dual_role_designation": "removed",
+        "initial_role_arrangement": "AUTH-DUAL-SHARED"
+      },
+      "operation": "serialize both events as named at the fake durable boundary",
+      "steps": [
+        [
+          "start_then_finish",
+          "baseline through absence"
+        ],
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "wait",
+          "115000000000"
+        ],
+        [
+          "effective_loss",
+          "115999999999"
+        ],
+        [
+          "commit",
+          "116000000000"
+        ],
+        [
+          "reevaluate_original_baseline",
+          "117000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "2a6037700437ef6be60f9f8ae62a8b7bc3d62727dd7659f6f8cf623ecf7187fb",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-DUAL-DESIGNATION-COMMIT-FIRST",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "replay"
+    ],
+    "component": "persistence",
+    "derivation": "R04H mutation-order and role predicates; R04K losing and winning orders",
+    "expected": {
+      "attempt_eligibility_revived": false,
+      "historical_graph_retained": true,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained_under_original_baseline": true
+    },
+    "expected_sha256": "47dcfbf4e9a52f16a5a1d465b1de221bf3784c96a8482d652b1076c21818e54d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "dual_role_designation": "removed",
+        "initial_role_arrangement": "AUTH-DUAL-SHARED"
+      },
+      "operation": "serialize both events as named at the fake durable boundary",
+      "steps": [
+        [
+          "start_then_finish",
+          "baseline through absence"
+        ],
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "wait",
+          "115000000000"
+        ],
+        [
+          "commit",
+          "115999999999"
+        ],
+        [
+          "effective_loss",
+          "116000000000"
+        ],
+        [
+          "reevaluate_original_baseline",
+          "117000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "edf544d6420eae8cf64b389c77f4d1dd63b4df6288b6720b7b027f370d32907f",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-CANCEL-LOSS-FIRST",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "replay"
+    ],
+    "component": "persistence",
+    "derivation": "R04H mutation-order and role predicates; R04K losing and winning orders",
+    "expected": {
+      "attempt_eligibility_revived": false,
+      "historical_graph_retained": false,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained_under_original_baseline": false
+    },
+    "expected_sha256": "cf07b9a42a0058e9fa3ffb6db5e4344affe7b0df147464ff330229071f837ca7",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "cancellation": "effective"
+      },
+      "operation": "serialize both events as named at the fake durable boundary",
+      "steps": [
+        [
+          "start_then_finish",
+          "baseline through absence"
+        ],
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "wait",
+          "115000000000"
+        ],
+        [
+          "effective_loss",
+          "115999999999"
+        ],
+        [
+          "commit",
+          "116000000000"
+        ],
+        [
+          "reevaluate_original_baseline",
+          "117000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "8456a475282d91524610ff840e6488edec563766d0bcb20271b3003a8072d449",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-CANCEL-COMMIT-FIRST",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "replay"
+    ],
+    "component": "persistence",
+    "derivation": "R04H mutation-order and role predicates; R04K losing and winning orders",
+    "expected": {
+      "attempt_eligibility_revived": false,
+      "historical_graph_retained": true,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained_under_original_baseline": true
+    },
+    "expected_sha256": "47dcfbf4e9a52f16a5a1d465b1de221bf3784c96a8482d652b1076c21818e54d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "cancellation": "effective"
+      },
+      "operation": "serialize both events as named at the fake durable boundary",
+      "steps": [
+        [
+          "start_then_finish",
+          "baseline through absence"
+        ],
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "wait",
+          "115000000000"
+        ],
+        [
+          "commit",
+          "115999999999"
+        ],
+        [
+          "effective_loss",
+          "116000000000"
+        ],
+        [
+          "reevaluate_original_baseline",
+          "117000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "3345148b4ef2ce27cbbed46685efbbc5a15496e4df67bb92ae878f2c51f516e2",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-BASELINE-LOSS-FIRST",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "replay"
+    ],
+    "component": "persistence",
+    "derivation": "R04H mutation-order and role predicates; R04K losing and winning orders",
+    "expected": {
+      "attempt_eligibility_revived": false,
+      "eligible_under_changed_baseline": 0,
+      "historical_graph_retained": false,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained_under_original_baseline": false
+    },
+    "expected_sha256": "4434570b968b92cb3d922f5bdcf07cb95b88c158ea3f93de74f96582525abf71",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "current_baseline": "changed"
+      },
+      "operation": "serialize both events as named at the fake durable boundary",
+      "steps": [
+        [
+          "start_then_finish",
+          "baseline through absence"
+        ],
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "wait",
+          "115000000000"
+        ],
+        [
+          "effective_loss",
+          "115999999999"
+        ],
+        [
+          "commit",
+          "116000000000"
+        ],
+        [
+          "reevaluate_original_baseline",
+          "117000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "fccf204ef0003895326ff8439d82a3ca1d3eec3280d27fd22838cf72ee47a7e2",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-BASELINE-COMMIT-FIRST",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "replay"
+    ],
+    "component": "persistence",
+    "derivation": "R04H mutation-order and role predicates; R04K losing and winning orders",
+    "expected": {
+      "attempt_eligibility_revived": false,
+      "eligible_under_changed_baseline": 0,
+      "historical_graph_retained": true,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained_under_original_baseline": true
+    },
+    "expected_sha256": "7575a0b415c44a37317665a9dd2d2c88c29d0649b5c5c3dcdd6bea77cb63eddb",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "current_baseline": "changed"
+      },
+      "operation": "serialize both events as named at the fake durable boundary",
+      "steps": [
+        [
+          "start_then_finish",
+          "baseline through absence"
+        ],
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "wait",
+          "115000000000"
+        ],
+        [
+          "commit",
+          "115999999999"
+        ],
+        [
+          "effective_loss",
+          "116000000000"
+        ],
+        [
+          "reevaluate_original_baseline",
+          "117000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "3ea5a21cf136d44a5646e4ec78219541cecddaaf90033dc4ce49a2017bfcf905",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-GRANT-USE-LOSS-FIRST",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "replay"
+    ],
+    "component": "persistence",
+    "derivation": "R04H mutation-order and role predicates; R04K losing and winning orders",
+    "expected": {
+      "attempt_eligibility_revived": false,
+      "historical_graph_retained": false,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained_under_original_baseline": false
+    },
+    "expected_sha256": "cf07b9a42a0058e9fa3ffb6db5e4344affe7b0df147464ff330229071f837ca7",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "effective_loss": "at_exact_use_cutoff",
+        "grant_use_until_at_issuance": "116000000000"
+      },
+      "operation": "serialize both events as named at the fake durable boundary",
+      "steps": [
+        [
+          "start_then_finish",
+          "baseline through absence"
+        ],
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "wait",
+          "115000000000"
+        ],
+        [
+          "effective_loss",
+          "116000000000"
+        ],
+        [
+          "commit",
+          "116000000001"
+        ],
+        [
+          "reevaluate_original_baseline",
+          "117000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "f476d266188d57c217c34fdcd63155a8316697f1995221dbecaa4a76c1c54bde",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-GRANT-USE-COMMIT-FIRST",
+    "clauses": [
+      "role_binding",
+      "admission_order",
+      "replay"
+    ],
+    "component": "persistence",
+    "derivation": "R04H mutation-order and role predicates; R04K losing and winning orders",
+    "expected": {
+      "attempt_eligibility_revived": false,
+      "historical_graph_retained": true,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "projection_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained_under_original_baseline": true
+    },
+    "expected_sha256": "47dcfbf4e9a52f16a5a1d465b1de221bf3784c96a8482d652b1076c21818e54d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "effective_loss": "at_exact_use_cutoff",
+        "grant_use_until_at_issuance": "116000000000"
+      },
+      "operation": "serialize both events as named at the fake durable boundary",
+      "steps": [
+        [
+          "start_then_finish",
+          "baseline through absence"
+        ],
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "wait",
+          "115000000000"
+        ],
+        [
+          "commit",
+          "115999999999"
+        ],
+        [
+          "effective_loss",
+          "116000000000"
+        ],
+        [
+          "reevaluate_original_baseline",
+          "117000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "5632c67fc8ab0cf4b8eb0963a855754b62aa61bd1b76d2882fae82c95cd9599f",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-DESIGNATION-RESTORED",
+    "clauses": [
+      "role_binding",
+      "admission_order"
+    ],
+    "component": "persistence",
+    "derivation": "R04H sticky losing designation trace",
+    "expected": {
+      "eligibility_restored": false,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "expected_sha256": "00b1c2686ac345bb06ecd7398f414ec0554e5625c6bc59bbf01692385e5134f2",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "initial_role_arrangement": "AUTH-DUAL-SHARED"
+      },
+      "operation": "try admission after restoring designation lost after START",
+      "steps": [
+        [
+          "designated_START",
+          "105020000000"
+        ],
+        [
+          "remove_designation",
+          "113999999999"
+        ],
+        [
+          "restore_designation",
+          "115000000000"
+        ],
+        [
+          "admit",
+          "116000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "11232b0b9e025e2817320bc14c36ba3f89c5167eb633feaf7622305e1abc36d4",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-LAUNCH-HORIZON-ONLY",
+    "clauses": [
+      "role_binding",
+      "start_clock",
+      "admission_order"
+    ],
+    "component": "persistence",
+    "derivation": "R04H independent expected outcomes, launch horizon distinct from admission use",
+    "expected": {
+      "prior_history": "byte_identical",
+      "projection_after": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ]
+    },
+    "expected_sha256": "d1d73e80ebf3027f035a758bba8c39ef17d6f27dc388798373a386e18fea9e38",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "approver_session_expiry_at_issue": "115000000000",
+        "grant_launch_until": "115000000000",
+        "grant_use_until": "800000000000",
+        "issuance": "99000000000",
+        "refreshed_approver_expiry": "1300000000000"
+      },
+      "operation": "cross launch horizon after valid START, admit under live use authority",
+      "steps": [
+        [
+          "guarded_START",
+          "105020000000"
+        ],
+        [
+          "valid_session_refresh",
+          "114000000000"
+        ],
+        [
+          "launch_cutoff",
+          "115000000000"
+        ],
+        [
+          "durable",
+          "116000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "34ac8de4260e27467aab27dc5e20d1aecc8a91fb8662f6ced6d1290f0697d3d8",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-PENDING-INVALIDATION",
+    "clauses": [
+      "admission_order"
+    ],
+    "component": "persistence",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "disclosed": false,
+      "prior_history": "byte_identical",
+      "projection_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "expected_sha256": "5ce6231cc6caadd86df6664de0e37ba6a6eee4c31ca06b03491a69f45e1ee6e4",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "order": "unknown_pending_revocation"
+      },
+      "operation": "attempt commit with unproved pending invalidation order",
+      "steps": []
+    },
+    "fixture_sha256": "dfbceb20ed3fafe38b3f498ccfa12fcb201a2c9b6a079a8d17f65d51cc0b5a29",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-ROLLBACK-EXACT-LIVE",
+    "clauses": [
+      "admission_order",
+      "replay",
+      "sqlite_projection"
+    ],
+    "component": "persistence",
+    "derivation": "R04H verified rollback and exact still-live stage",
+    "expected": {
+      "launch_or_START_retries": 0,
+      "prior_history": "byte_identical",
+      "projected_after_retry": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "projected_after_verified_rollback": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reopened_projection": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ]
+    },
+    "expected_sha256": "77fad40d5182ef96417efdadd80648770e9dfc219033e1141d0fc1b6c859bb03",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "current_authority": "valid",
+        "retry_stage": "same_exact_volatile_stage"
+      },
+      "operation": "inject rollback after a partial write in one test-owned transaction and retry",
+      "steps": [
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "partial_transaction_then_rollback",
+          "116000000000"
+        ],
+        [
+          "retry_at_fresh_simulated_boundary",
+          "118000000000"
+        ],
+        [
+          "reopen",
+          "119000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "f5dfc9b1c286955109b57dc0d878ca549dfdfce4b701ca767de57eabb1ca9dae",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-ROLLBACK-EXPIRED",
+    "clauses": [
+      "admission_order",
+      "replay",
+      "sqlite_projection"
+    ],
+    "component": "persistence",
+    "derivation": "R04H verified rollback and exact still-live stage",
+    "expected": {
+      "launch_or_START_retries": 0,
+      "prior_history": "byte_identical",
+      "projected_after_retry": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "projected_after_verified_rollback": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reopened_projection": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "expected_sha256": "1816e8dda6d8dc16d21910e5ec2b71fb04b623a1787b3f56273d9208363dd1d3",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "retry_stage": "same_exact_volatile_stage",
+        "role_expiry": "118000000000"
+      },
+      "operation": "inject rollback after a partial write in one test-owned transaction and retry",
+      "steps": [
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "partial_transaction_then_rollback",
+          "116000000000"
+        ],
+        [
+          "retry_at_fresh_simulated_boundary",
+          "118000000000"
+        ],
+        [
+          "reopen",
+          "119000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "528065eb955d01bfd46fdc9e97a37a5eea56b913ffb69d31680562477c485264",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-ROLLBACK-CHANGED-BYTES",
+    "clauses": [
+      "admission_order",
+      "replay",
+      "sqlite_projection"
+    ],
+    "component": "persistence",
+    "derivation": "R04H verified rollback and exact still-live stage",
+    "expected": {
+      "launch_or_START_retries": 0,
+      "prior_history": "byte_identical",
+      "projected_after_retry": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "projected_after_verified_rollback": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reopened_projection": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "expected_sha256": "1816e8dda6d8dc16d21910e5ec2b71fb04b623a1787b3f56273d9208363dd1d3",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "retry_stage": "different_candidate"
+      },
+      "operation": "inject rollback after a partial write in one test-owned transaction and retry",
+      "steps": [
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "partial_transaction_then_rollback",
+          "116000000000"
+        ],
+        [
+          "retry_at_fresh_simulated_boundary",
+          "118000000000"
+        ],
+        [
+          "reopen",
+          "119000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "cdbe7c18087f1744b198c821ddb98ca8a895fbc03ba79dc887c10acb5d7efd2d",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-ROLLBACK-RESTART",
+    "clauses": [
+      "admission_order",
+      "replay",
+      "sqlite_projection"
+    ],
+    "component": "persistence",
+    "derivation": "R04H verified rollback and exact still-live stage",
+    "expected": {
+      "launch_or_START_retries": 0,
+      "prior_history": "byte_identical",
+      "projected_after_retry": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "projected_after_verified_rollback": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reopened_projection": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "expected_sha256": "1816e8dda6d8dc16d21910e5ec2b71fb04b623a1787b3f56273d9208363dd1d3",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "restart_at": "117000000000",
+        "retry_stage": "stage_no_longer_available"
+      },
+      "operation": "inject rollback after a partial write in one test-owned transaction and retry",
+      "steps": [
+        [
+          "stage",
+          "114000000000"
+        ],
+        [
+          "partial_transaction_then_rollback",
+          "116000000000"
+        ],
+        [
+          "retry_at_fresh_simulated_boundary",
+          "118000000000"
+        ],
+        [
+          "reopen",
+          "119000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "770de2d65030d0270bef2fd23e817cb977e19083162b19aa06e3da44c8c1a531",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-DUPLICATE-ATTEMPT",
+    "clauses": [
+      "admission_order",
+      "sqlite_projection"
+    ],
+    "component": "persistence",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "additions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "durable_projection": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "existing_bytes_unchanged": true,
+      "prior_history": "byte_identical"
+    },
+    "expected_sha256": "8e10c3f5408869834a5540994b5c1b0fef164291771b0beb99fb3114bce27069",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "attempt": "same",
+        "conflicting_candidate_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "operation": "try to write conflicting candidate under an already admitted attempt id",
+      "steps": []
+    },
+    "fixture_sha256": "08a1af46bb73c368ddc984a84d530f34aecbd8353dbc4c1f3de1d1994de43322",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-DUPLICATE-RECEIPT",
+    "clauses": [
+      "receipt_trust",
+      "admission_order",
+      "sqlite_projection"
+    ],
+    "component": "persistence",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "existing_projection": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "new_attempt_projection": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prior_history": "byte_identical"
+    },
+    "expected_sha256": "a2d8884f8f69936f435b0c514a4c3d9939ee8eb6b5608a564572309325c971b1",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "new_attempt": "00000000000000000000000000000061",
+        "reuse_existing_receipt_id": "00000000000000000000000000000028"
+      },
+      "operation": "try a new attempt graph with duplicate receipt ID and otherwise coherent bindings",
+      "steps": []
+    },
+    "fixture_sha256": "c1733c45e3d3adf42c5bb2429521363f75fcc3a4ec0c8adcad3b54e34e42f1d9",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-LOST-REPLY",
+    "clauses": [
+      "admission_order",
+      "replay",
+      "sqlite_projection"
+    ],
+    "component": "persistence",
+    "derivation": "R04H and R04K lost-reply, exact protected-read replay, zero new projections",
+    "expected": {
+      "additions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "after_replay": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "durable_projection": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "original_candidate_sha256": "676507a117c89a5bfdad4d859515fbf0030c125c6e137611a310382b39c467af",
+      "prior_history": "byte_identical",
+      "record_provenance": "original_proof_only",
+      "same_seal_and_links": true
+    },
+    "expected_sha256": "5350efe79ae285ae75bfa847e3314d2f2b669697f2029d83db4c3295cee413ce",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {},
+      "operation": "reconcile admitted seal and return read-only data to current scoped reader",
+      "steps": [
+        [
+          "durable_authorized_commit",
+          "116000000000"
+        ],
+        [
+          "lose_reply",
+          "116000000001"
+        ],
+        [
+          "revoke_original_execution_role",
+          "117000000000"
+        ],
+        [
+          "reopen_exact_graph",
+          "118000000000"
+        ],
+        [
+          "currently_authorized_exact_replay",
+          "119000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "c9df14c29e756bf54a68ed758286f11f96e9ecc79b20d04c35bfb076ab867ece",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-REPLAY-NO-PROTECTED-READ",
+    "clauses": [
+      "admission_order",
+      "replay",
+      "sqlite_projection"
+    ],
+    "component": "persistence",
+    "derivation": "R04H independent denied read and changed identity outcomes",
+    "expected": {
+      "additions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "current_verdict_inputs_added": 0,
+      "prior_history": "byte_identical",
+      "replay_disclosed": false
+    },
+    "expected_sha256": "8e8da1e32e9423b6dad585e57d406ed3a7f9c32cd6329c2ba4afb166a03b6452",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "reader_authority": "missing"
+      },
+      "operation": "attempt exact read/search/reopen/export with the named read or integrity fault",
+      "steps": [
+        [
+          "durable_authorized_commit",
+          "116000000000"
+        ],
+        [
+          "reopen",
+          "118000000000"
+        ],
+        [
+          "protected_replay_query",
+          "119000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "dfae58d09d91a12f6ec4465da130b4942137f27d93c9a26c857e065800f5bf2d",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-REPLAY-EXPIRED-PROTECTED-READ",
+    "clauses": [
+      "admission_order",
+      "replay",
+      "sqlite_projection"
+    ],
+    "component": "persistence",
+    "derivation": "R04H independent denied read and changed identity outcomes",
+    "expected": {
+      "additions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "current_verdict_inputs_added": 0,
+      "prior_history": "byte_identical",
+      "replay_disclosed": false
+    },
+    "expected_sha256": "8e8da1e32e9423b6dad585e57d406ed3a7f9c32cd6329c2ba4afb166a03b6452",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "reader_expiry": "119000000000"
+      },
+      "operation": "attempt exact read/search/reopen/export with the named read or integrity fault",
+      "steps": [
+        [
+          "durable_authorized_commit",
+          "116000000000"
+        ],
+        [
+          "reopen",
+          "118000000000"
+        ],
+        [
+          "protected_replay_query",
+          "119000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "cb6b8849d1eef24588f87d4371f7e1e4842cf51946cbf27105ca3f84b1e88f10",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-REPLAY-WRONG-READ-SCOPE",
+    "clauses": [
+      "admission_order",
+      "replay",
+      "sqlite_projection"
+    ],
+    "component": "persistence",
+    "derivation": "R04H independent denied read and changed identity outcomes",
+    "expected": {
+      "additions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "current_verdict_inputs_added": 0,
+      "prior_history": "byte_identical",
+      "replay_disclosed": false
+    },
+    "expected_sha256": "8e8da1e32e9423b6dad585e57d406ed3a7f9c32cd6329c2ba4afb166a03b6452",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "reader_baseline": "different"
+      },
+      "operation": "attempt exact read/search/reopen/export with the named read or integrity fault",
+      "steps": [
+        [
+          "durable_authorized_commit",
+          "116000000000"
+        ],
+        [
+          "reopen",
+          "118000000000"
+        ],
+        [
+          "protected_replay_query",
+          "119000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "a5b9a86160a8831855412aa8e4e40fbfab21247571d1631209413387fa921e1b",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-REPLAY-CHANGED-PINS",
+    "clauses": [
+      "admission_order",
+      "replay",
+      "sqlite_projection"
+    ],
+    "component": "persistence",
+    "derivation": "R04H independent denied read and changed identity outcomes",
+    "expected": {
+      "additions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "current_verdict_inputs_added": 0,
+      "prior_history": "byte_identical",
+      "replay_disclosed": false
+    },
+    "expected_sha256": "8e8da1e32e9423b6dad585e57d406ed3a7f9c32cd6329c2ba4afb166a03b6452",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "replay_fixture_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "operation": "attempt exact read/search/reopen/export with the named read or integrity fault",
+      "steps": [
+        [
+          "durable_authorized_commit",
+          "116000000000"
+        ],
+        [
+          "reopen",
+          "118000000000"
+        ],
+        [
+          "protected_replay_query",
+          "119000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "2a5c79ef0ecaf25320d48d3235eb2038d3f007875659e58e561900fb29aed76a",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-REPLAY-BAD-SEAL",
+    "clauses": [
+      "admission_order",
+      "replay",
+      "sqlite_projection"
+    ],
+    "component": "persistence",
+    "derivation": "R04H independent denied read and changed identity outcomes",
+    "expected": {
+      "additions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "current_verdict_inputs_added": 0,
+      "prior_history": "byte_identical",
+      "replay_disclosed": false
+    },
+    "expected_sha256": "8e8da1e32e9423b6dad585e57d406ed3a7f9c32cd6329c2ba4afb166a03b6452",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "seal_authentication": "untrusted"
+      },
+      "operation": "attempt exact read/search/reopen/export with the named read or integrity fault",
+      "steps": [
+        [
+          "durable_authorized_commit",
+          "116000000000"
+        ],
+        [
+          "reopen",
+          "118000000000"
+        ],
+        [
+          "protected_replay_query",
+          "119000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "e9d55d5e3b034c47ad2b390f42c2b95ec8a584e783433327e0a1deaf41687de5",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-REPLAY-INCOMPLETE-GRAPH",
+    "clauses": [
+      "admission_order",
+      "replay",
+      "sqlite_projection"
+    ],
+    "component": "persistence",
+    "derivation": "R04H independent denied read and changed identity outcomes",
+    "expected": {
+      "additions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "current_verdict_inputs_added": 0,
+      "prior_history": "byte_identical",
+      "replay_disclosed": false
+    },
+    "expected_sha256": "8e8da1e32e9423b6dad585e57d406ed3a7f9c32cd6329c2ba4afb166a03b6452",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "withhold_stream_blob": 0
+      },
+      "operation": "attempt exact read/search/reopen/export with the named read or integrity fault",
+      "steps": [
+        [
+          "durable_authorized_commit",
+          "116000000000"
+        ],
+        [
+          "reopen",
+          "118000000000"
+        ],
+        [
+          "protected_replay_query",
+          "119000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "e9864c5de56a0e6c0a4c5c0d64205df0be3243a092ef02e3cc3583f1940fbed6",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-AMBIGUOUS-COMMIT",
+    "clauses": [
+      "admission_order",
+      "replay",
+      "sqlite_projection"
+    ],
+    "component": "persistence",
+    "derivation": "R04H unresolved commit withholds replay and further work",
+    "expected": {
+      "new_dispatch": false,
+      "prior_history": "byte_identical",
+      "replay_disclosed": false,
+      "retry_before_resolution": false,
+      "state": "UNKNOWN",
+      "visible_projection": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "expected_sha256": "15e67e4cf2d63b939b1da38ae6955019a024b34ccae5c47e395863c089675e9e",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "commit_status": "ambiguous_no_verified_seal"
+      },
+      "operation": "reopen unresolved commit and attempt exact replay and new dispatch",
+      "steps": [
+        [
+          "attempt_commit",
+          "116000000000"
+        ],
+        [
+          "lose_status",
+          "116000000001"
+        ],
+        [
+          "reopen",
+          "118000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "fbe15bc62dca769185032f5574b7ac91a90d032988f771566eb19d0d19b90fc3",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-DB-NORMAL-NONZERO",
+    "clauses": [
+      "receipt_trust",
+      "admission_order",
+      "sqlite_projection"
+    ],
+    "component": "persistence",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "asserted_success_from_exit_code_alone": false,
+      "exit_code": "1",
+      "prior_history": "byte_identical",
+      "projection_after": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "record_outcome": "normal_nonzero",
+      "verdict_delta": 0
+    },
+    "expected_sha256": "dcbe4169038703c2b0bc14d0b5e7d12aea326e532ea1452c760144df57f8bcf1",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "assertion_actual": "expected_normal_nonzero",
+        "assertion_expected": "expected_normal_nonzero",
+        "candidate_exitCode": "1",
+        "candidate_outcome": "normal_nonzero",
+        "guest_exit_code": "1",
+        "rebind_exact_payload_candidate_and_seal": true
+      },
+      "operation": "admit a clean trusted normal nonzero result with full validation and independent truthful assertion",
+      "steps": []
+    },
+    "fixture_sha256": "79bc9e3ec58747a60651003c09e2fb2adf8f2917e2ea6c4e4490d09cd3f0b714",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  }
+]

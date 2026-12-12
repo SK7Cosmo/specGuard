@@ -1,0 +1,125 @@
+{
+  "author": {
+    "designation": "Owner-authorized continuation of independent oracle author role",
+    "independent_R1_review_session": "01a26a29-b441-76c1-b6db-a7d3a645f82c",
+    "model": "gpt-6.2-sol",
+    "prior_original_author_session": "01a269ac-0026-7f10-8419-84a0a57efb5b",
+    "reasoning_effort": "high",
+    "session": "01a269da-563d-70a1-8bf4-e70b42ac8b3b",
+    "turn": "01a26a3d-8c45-7a52-8247-7da4169c174f"
+  },
+  "baseline": {
+    "branch": "codex/sg-05h-b01-fixture-codec",
+    "git_commit": "d34217c99489d3de6606865f98b79b8385c21107",
+    "git_tree": "288eb82d784daf4ef812e9bd186384a01c140021",
+    "merge_pull_request": 24,
+    "repo": "SK7Cosmo/SpecGuard"
+  },
+  "counts": {
+    "added": 10,
+    "codec_denial": 200,
+    "codec_positive": 27,
+    "supplemental": 185
+  },
+  "effective_attachments": [
+    {
+      "path": "codex-evidence/implement/SG-05H-B01.md",
+      "sha256": "7d132476d644d68e6461eb28bdde9344ce3cfc416a4fc59c7625190da2b2a5a1"
+    },
+    {
+      "path": "codex-evidence/implement/SG-05H-B01A.md",
+      "sha256": "b029ff8e3c2eb3c1eee996f3572fcb8ff967a8fdae312295a6e29f3b446c3a8e"
+    },
+    {
+      "path": "codex-evidence/implement/SG-05H-B01B.md",
+      "sha256": "813f73c3e332b486ddfc76bebd1bd39b762c829da129848bc89260dbefb8de25"
+    },
+    {
+      "path": "docs/adr/SG-P06-R04C-runner-contract.md",
+      "sha256": "15b546b4b5be326d7d6c483b220f65963849615cf62b2a9a4f4f158e479a5aca"
+    },
+    {
+      "path": "docs/adr/SG-P06-R04G-runner-contract.md",
+      "sha256": "8b6b0b32f3ada1d4e047c36c3a431e3000e2955432e8f26898b1d734ea522c5e"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R04H.md",
+      "sha256": "e9f85c60ebe17d86de258d1cd7ad73175e37b5aa5b2ba554bc789544776e8e76"
+    },
+    {
+      "encoding": "merged Git blob checkout CRLF normalized",
+      "path": "codex-evidence/debug-improve/SG-P06-R04I.md",
+      "sha256": "13995df4e19b4951f0cc81ef60d86c2dabb44c51803a7b584f9ec0189afb863f"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R04J.md",
+      "sha256": "ed71d4989b1c25f05795b442f77afa7799535deca2caf7b0350053f3007d0cc4"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R04K.md",
+      "sha256": "243adfe79c201ca38c57bb7eed613b7614aba39361ca3099bba7e60f30cf109e"
+    },
+    {
+      "path": "codex-evidence/implement/SG-05H-B01A-R1/MANIFEST.json",
+      "sha256": "5657681ad037bd51f9c767ac242e440526317566d6c3da794acca43166a0e37b"
+    },
+    {
+      "path": "codex-evidence/implement/SG-05H-B01A-R1/SHA256SUMS",
+      "sha256": "1da653b82a37b6e34ae784470698b15b0f11dadbb1bcfae60a737f9e3a372581"
+    },
+    {
+      "path": "codex-evidence/implement/SG-05H-B01A-R1/codec-corrections.json",
+      "sha256": "60dd906378d4f9d36e50d599adf8f82d96733f024ff98da98120a46667250537"
+    },
+    {
+      "path": "codex-evidence/implement/SG-05H-B01A-R1.md",
+      "sha256": "627fdab3845ae121639b66e439ad8eed8c9caddf5b71fb155e8cb50453880983"
+    },
+    {
+      "path": "codex-evidence/implement/SG-05H-B01B-R1.md",
+      "sha256": "efbd9ff6e26cdc402ced086d341d7efe4bde02fa63933fa5e91803ad5b38255d"
+    },
+    {
+      "path": "codex-evidence/implement/SG-05H-B01A/SHA256SUMS",
+      "sha256": "64c5c7631f6599f82960806b060b9236e838ca4eb2c1114ac10be1087b42641f"
+    },
+    {
+      "path": "codex-evidence/implement/SG-05H-B01A/MANIFEST.json",
+      "sha256": "14cb67e346474d38684a56ab6ac055c749b222326a988715c3961422320ff942"
+    }
+  ],
+  "effective_codec": "B01A with the two R1 corrected guest denials. Those exact bytes remain in R1.",
+  "file_pin_semantics": "Raw SHA-256 for every file. Inventory SHA-256 covers the raw SHA256SUMS file.",
+  "files": {
+    "REVIEW.md": "1fb39b8d71c819a56ca511a6a7f2238ca539ca84af754b461789277f91c04784",
+    "custody-persistence.json": "ad876318ccca2c8a6e6e6d0af07fe03b9841c55da68dc4d8a4ff46d77ba9ad01",
+    "findings.csv": "9a386d512485ddc47f829e568effdb2fe89d101ec0046f2a40878045eca9e124",
+    "inventory-authority.json": "ca20ff01321988d22c68de36ad66b940fc3ce14afde977a94a3ba66880fd48f8",
+    "joined-variants.json": "368e934d0d9e16d522a2971287d11e02d377e57a649dc603357e21d12ba1dd8f",
+    "lifecycle-recovery.json": "b9d349decd5affe7f6227f664404659e598b0c17ba616c22fba95727d92c1602",
+    "probe_sqlite.py": "e721fbe5126c756ec057883b907138cd6814e2bd9dd70c64495dedeea8085892",
+    "synthetic-baseline.json": "99276cf17f249f1b12d9d2216d915d56e9fafd8335ef4f85055c0630f7fe94ee",
+    "traceability.csv": "a45e0a60887d6dda9e48ef2f6d171e4f9b9701f9dea4bc1b4fa6ed2ae70a6a67",
+    "verify_packet.py": "85e14f549fda492b3c4e6ae69452b0e95c1779ea6262d988a69fdbb78e8440a7"
+  },
+  "lifecycle": {
+    "activity_type": "specification",
+    "execution_mode": "default",
+    "lifecycle_phase": "build",
+    "phase_id": "P04",
+    "record_origin": "contemporaneous"
+  },
+  "preserved_packets": [
+    "codex-evidence/implement/SG-05H-B01A",
+    "codex-evidence/implement/SG-05H-B01A-R1"
+  ],
+  "revision": 3,
+  "scope": "R04I inert fixture-only authorization D-RUN-01 to D-RUN-06 and separate approved dual-role rule",
+  "status": "awaiting_separate_independent_oracle_approval",
+  "supplemental_case_files": [
+    "inventory-authority.json",
+    "lifecycle-recovery.json",
+    "custody-persistence.json"
+  ],
+  "task": "SG-05H-B01A-R2"
+}

@@ -1,0 +1,68 @@
+{
+  "fresh_attempt": {
+    "allocation_op": "00000000000000000000000000000070",
+    "channel_nonce_hex": "8d5121d4f32e7a0d4fb5c6165e87271217bd29a98b3d9499fd1a152efca6374e",
+    "denial_graph": "second-attempt-duplicate-receipt",
+    "fence_generation": "15",
+    "first_lease_release_at": "116000000001",
+    "guest_boot": "00000000000000000000000000000071",
+    "operation_ticks": {
+      "accounted": "1100000000003",
+      "channels_quiescent": "1112000000000",
+      "fence": "1111000000000",
+      "final_counters": "1112000000000",
+      "intent": "1100000000000",
+      "invoke": "1100000000002",
+      "pending": "1100000000001",
+      "released": "1112000000000",
+      "sealed": "1112000000000"
+    },
+    "producer_epoch": "13",
+    "storage_objects": [
+      {
+        "kind": "boot-overlay",
+        "object": "00000000000000000000000000000074"
+      },
+      {
+        "kind": "scratch",
+        "object": "00000000000000000000000000000075"
+      }
+    ],
+    "storage_reservation": {
+      "access": "attempt-local-closed",
+      "class": "storage",
+      "locator": "fixture-storage-scope-65",
+      "namespace": "fixture-attempt-00000000000000000000000000000065"
+    },
+    "success_graph": "second-attempt-unique",
+    "transport": "00000000000000000000000000000072",
+    "workload_scope": "00000000000000000000000000000073"
+  },
+  "host_observed_clock_fields": [
+    "intent",
+    "paused",
+    "unpause",
+    "hello",
+    "ready",
+    "start_intent",
+    "sync_before_write",
+    "sync_ack_validated",
+    "start_send",
+    "host_write_shutdown",
+    "guest_accept",
+    "first_execution",
+    "terminalLo",
+    "terminalHi",
+    "terminalReceived",
+    "terminal_fence",
+    "drainLatest",
+    "producer_sealed",
+    "absence_complete"
+  ],
+  "parent_cases": 185,
+  "staged_receipt_tie_order": [
+    "inspection_complete",
+    "assertion_complete",
+    "stage"
+  ]
+}

@@ -1,0 +1,2034 @@
+[
+  {
+    "case_id": "B01AR1-AUTH-DISTINCT",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H independent expected outcomes, distinct principals",
+    "expected": {
+      "START_accepted": 1,
+      "first_execution": 1,
+      "grant": "CONSUMED",
+      "grants": 1,
+      "new_leases": 1,
+      "new_vms": 1,
+      "pair": "SPENT",
+      "replay_additions": {
+        "START_accepted": 0,
+        "first_execution": 0,
+        "grants": 0,
+        "new_leases": 0,
+        "new_vms": 0
+      }
+    },
+    "expected_sha256": "ab1f5505b083207defec157bf9d3ac4ab3277c6edb9cf380282c633f52ccf3d1",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {},
+      "operation": "open pair; confirm; replay confirmation; consume; replay consume; guarded START",
+      "steps": [
+        [
+          "pair",
+          "98000000000"
+        ],
+        [
+          "confirm",
+          "99000000000"
+        ],
+        [
+          "confirm_again",
+          "99000000001"
+        ],
+        [
+          "consume",
+          "100000000000"
+        ],
+        [
+          "consume_again",
+          "100000000001"
+        ],
+        [
+          "START",
+          "105020000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "48069269e12a9faf262215ab7115360fd547471707e2f0762dd938e5855b1c5d",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-DUAL-SHARED",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H independent expected outcomes, same principal under explicit designation",
+    "expected": {
+      "START_accepted": 1,
+      "admissions": 1,
+      "grants": 1,
+      "new_leases": 1,
+      "seal_binds_approver_and_operator": true
+    },
+    "expected_sha256": "15ee9fad2897262a35b586b75a999056ac2f9f6bc5d0525dc1c5f3e70cfd208d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "dual_role_designation": {
+          "expiresAt": "120000000000",
+          "principal": "00000000000000000000000000000001",
+          "scope": "exact"
+        },
+        "mapped_principal": "00000000000000000000000000000001",
+        "operator_actor": {
+          "principal": "00000000000000000000000000000001",
+          "session": "00000000000000000000000000000003"
+        },
+        "operator_permission_principal": "00000000000000000000000000000001",
+        "session_owners": {
+          "00000000000000000000000000000003": "00000000000000000000000000000001",
+          "00000000000000000000000000000004": "00000000000000000000000000000001"
+        }
+      },
+      "operation": "confirm; consume; guarded START; admit",
+      "steps": []
+    },
+    "fixture_sha256": "b6e388361b75535e2449e3890bfa6f1fd2992f68c897d027e0dcd3b31dd8007e",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-DUAL-TWO-SESSIONS",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H independent expected outcomes, same principal under explicit designation",
+    "expected": {
+      "START_accepted": 1,
+      "admissions": 1,
+      "grants": 1,
+      "new_leases": 1,
+      "seal_binds_approver_and_operator": true
+    },
+    "expected_sha256": "15ee9fad2897262a35b586b75a999056ac2f9f6bc5d0525dc1c5f3e70cfd208d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "dual_role_designation": {
+          "expiresAt": "120000000000",
+          "principal": "00000000000000000000000000000001",
+          "scope": "exact"
+        },
+        "mapped_principal": "00000000000000000000000000000001",
+        "operator_actor": {
+          "principal": "00000000000000000000000000000001",
+          "session": "00000000000000000000000000000004"
+        },
+        "operator_permission_principal": "00000000000000000000000000000001",
+        "session_owners": {
+          "00000000000000000000000000000003": "00000000000000000000000000000001",
+          "00000000000000000000000000000004": "00000000000000000000000000000001"
+        }
+      },
+      "operation": "confirm; consume; guarded START; admit",
+      "steps": []
+    },
+    "fixture_sha256": "84e56c4648e6731dca1b19dbc794d2a95cc416c2c24fb4e846a2409d54c19b4f",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-NO-DESIGNATION",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H role checks; R04G.1 applied at grant issuance",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "grants": 0,
+      "new_leases": 0,
+      "new_vms": 0,
+      "pair_consumed": false
+    },
+    "expected_sha256": "7d1dc6e02a3ea590db96e46eae1a9fc862fd59d89390899dda64d8c4812c4395",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "dual_role_designation": null,
+        "mapped_principal": "00000000000000000000000000000001",
+        "operator_actor": {
+          "principal": "00000000000000000000000000000001",
+          "session": "00000000000000000000000000000003"
+        },
+        "operator_permission_principal": "00000000000000000000000000000001"
+      },
+      "operation": "attempt issue with stated fixture mutation",
+      "steps": []
+    },
+    "fixture_sha256": "b268db19cfee18ce62a9f403ee9ee5a1bc7212791d0792a9721ce8de551e3be4",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-WRONG-DESIGNATION-SCOPE",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H role checks; R04G.1 applied at grant issuance",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "grants": 0,
+      "new_leases": 0,
+      "new_vms": 0,
+      "pair_consumed": false
+    },
+    "expected_sha256": "7d1dc6e02a3ea590db96e46eae1a9fc862fd59d89390899dda64d8c4812c4395",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "dual_role_designation": {
+          "expiresAt": "120000000000",
+          "principal": "00000000000000000000000000000001",
+          "scope": "different_baseline"
+        },
+        "mapped_principal": "00000000000000000000000000000001",
+        "operator_actor": {
+          "principal": "00000000000000000000000000000001",
+          "session": "00000000000000000000000000000003"
+        },
+        "operator_permission_principal": "00000000000000000000000000000001"
+      },
+      "operation": "attempt issue with stated fixture mutation",
+      "steps": []
+    },
+    "fixture_sha256": "5eea1875d8fcdcde764009b3b79da36fab2e00743d6b3311e59570216c1d753b",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-EXPIRED-DESIGNATION",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H role checks; R04G.1 applied at grant issuance",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "grants": 0,
+      "new_leases": 0,
+      "new_vms": 0,
+      "pair_consumed": false
+    },
+    "expected_sha256": "7d1dc6e02a3ea590db96e46eae1a9fc862fd59d89390899dda64d8c4812c4395",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "dual_role_designation": {
+          "expiresAt": "99000000000",
+          "principal": "00000000000000000000000000000001",
+          "scope": "exact"
+        },
+        "mapped_principal": "00000000000000000000000000000001",
+        "operator_actor": {
+          "principal": "00000000000000000000000000000001",
+          "session": "00000000000000000000000000000003"
+        },
+        "operator_permission_principal": "00000000000000000000000000000001"
+      },
+      "operation": "attempt issue with stated fixture mutation",
+      "steps": []
+    },
+    "fixture_sha256": "55a4157c91c2285a35dd7d565f26b67061770ec3017c405ce1c0bbde24e6dc10",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-CROSS-PRINCIPAL-SHARED-SESSION",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H role checks; R04G.1 applied at grant issuance",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "grants": 0,
+      "new_leases": 0,
+      "new_vms": 0,
+      "pair_consumed": false
+    },
+    "expected_sha256": "7d1dc6e02a3ea590db96e46eae1a9fc862fd59d89390899dda64d8c4812c4395",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "operator_actor_session": "00000000000000000000000000000003"
+      },
+      "operation": "attempt issue with stated fixture mutation",
+      "steps": []
+    },
+    "fixture_sha256": "03ac576a8044691b9128124edb31b1b6974834f5233bc23d30eb24ed611d273c",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-SWAPPED-SESSION-OWNERS",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H role checks; R04G.1 applied at grant issuance",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "grants": 0,
+      "new_leases": 0,
+      "new_vms": 0,
+      "pair_consumed": false
+    },
+    "expected_sha256": "7d1dc6e02a3ea590db96e46eae1a9fc862fd59d89390899dda64d8c4812c4395",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "session_owners": {
+          "00000000000000000000000000000003": "00000000000000000000000000000002",
+          "00000000000000000000000000000004": "00000000000000000000000000000001"
+        }
+      },
+      "operation": "attempt issue with stated fixture mutation",
+      "steps": []
+    },
+    "fixture_sha256": "120926f4a71649be102821e62dda75d76120186d0ae87c8075b96d4a77b192e7",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-MISSING-ORIGIN-PROOF",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H role checks; R04G.1 applied at grant issuance",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "grants": 0,
+      "new_leases": 0,
+      "new_vms": 0,
+      "pair_consumed": false
+    },
+    "expected_sha256": "7d1dc6e02a3ea590db96e46eae1a9fc862fd59d89390899dda64d8c4812c4395",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "same_origin_confirmation": false
+      },
+      "operation": "attempt issue with stated fixture mutation",
+      "steps": []
+    },
+    "fixture_sha256": "2e7e30cfe0bf2b1edcff1b02b82fab0f153ba3a29a03db54f1d0d5d896a97a0f",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-WRONG-PEER",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H role checks; R04G.1 applied at grant issuance",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "grants": 0,
+      "new_leases": 0,
+      "new_vms": 0,
+      "pair_consumed": false
+    },
+    "expected_sha256": "7d1dc6e02a3ea590db96e46eae1a9fc862fd59d89390899dda64d8c4812c4395",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "attested_peer_uid": "2004"
+      },
+      "operation": "attempt issue with stated fixture mutation",
+      "steps": []
+    },
+    "fixture_sha256": "c3fbcead4316ee03ef07df8d3d6d1837d40cae51050c08d56e0c3d9c9b856a14",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-PAIR-EXPIRY-EQUALITY",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H role checks; R04G.1 applied at grant issuance",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "grants": 0,
+      "new_leases": 0,
+      "new_vms": 0,
+      "pair_consumed": false
+    },
+    "expected_sha256": "7d1dc6e02a3ea590db96e46eae1a9fc862fd59d89390899dda64d8c4812c4395",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "confirm_at": "398000000000"
+      },
+      "operation": "attempt issue with stated fixture mutation",
+      "steps": []
+    },
+    "fixture_sha256": "3f4eebbafc9c628faed0bf0fa90d01b687d95bee7352cff1518ca8a52381117d",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-PAIR-PROOF-MISMATCH",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H role checks; R04G.1 applied at grant issuance",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "grants": 0,
+      "new_leases": 0,
+      "new_vms": 0,
+      "pair_consumed": false
+    },
+    "expected_sha256": "7d1dc6e02a3ea590db96e46eae1a9fc862fd59d89390899dda64d8c4812c4395",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "requested_proof": "different-proof"
+      },
+      "operation": "attempt issue with stated fixture mutation",
+      "steps": []
+    },
+    "fixture_sha256": "eeb719cf5419bb2a740de20a7d0c114ed9bae82860f75858a0cd637e0b950c4f",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-CANONICAL-DUPLICATE-KEY",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H role checks; R04G.1 applied at grant issuance",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "grants": 0,
+      "new_leases": 0,
+      "new_vms": 0,
+      "pair_consumed": false
+    },
+    "expected_sha256": "7d1dc6e02a3ea590db96e46eae1a9fc862fd59d89390899dda64d8c4812c4395",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "pair_json_hex": "7b226964223a223030303030303030303030303030303030303030303030303030303030303037222c22646f6d61696e223a7b22617574686f7269747945706f6368223a2239222c22626f6f74223a223030303030303030303030303030303030303030303030303030303030303035222c227365727669636545706f6368223a2237227d2c22657870697265734174223a22333938303030303030303030222c226964223a223030303030303030303030303030303030303030303030303030303030303037222c226973737565644174223a223938303030303030303030222c226f70657261746f72223a7b226163746f72223a7b227072696e636970616c223a223030303030303030303030303030303030303030303030303030303030303032222c2273657373696f6e223a223030303030303030303030303030303030303030303030303030303030303034227d2c226d617045706f6368223a2233222c22756964223a2232303032227d2c22736368656d61223a2273672e72756e6e65722e706169722e7632222c2273636f7065223a7b226175646974223a223030303030303030303030303030303030303030303030303030303030303036222c22626173656c696e65223a2238353433643431333764363961613763353933346433353264306431323339623930643437363037666463353230346365613732363137346133363565316364222c2263616e646964617465223a2236646236623333353837376632343639646230353931623839663163633438393133393963663465313130633866373161323334666134323064663865313165222c2263617365223a2266396639396163623138656631323235636539373665336263666462663763613731613837356437366138643438393562653039356332373937666362623038222c22636f6e7472616374223a2238623662306233326633616461316434653034376333366333613433316533303030653239353534333265386632363839386231643733346561353232633565222c226465636973696f6e223a2239626136313536346637313736616566303236363464313063366539636664353332393366336565653832363966363436343766643466303365633163326533222c2266697874757265223a2234646333653737343032313330386432653332643835633739613962656161326661383466643631353636636666373332643936636238646362313736643532222c226d616e6966657374223a2262653639316438383230363063383664663666393637313064393731336639633733376365356662393662613032663331653534643132383935613265323666222c226f7261636c65223a2239386663613130303366383562393131613337623231616463643461386136326261323730613136373661303235626163323730373031356333326439386131222c22706f6c696379223a2233363565343231343031613666316665643663336161326139613338313563383233366236656436653234613933336234643366363665333136323265326630222c2270726f66696c65223a2263393438623135313661656536633632343436323261666436613636663138383961613365306333646361623435643834663261626532323834303863656631222c2270726f6f66223a2263306138346634323431303331363032636262613766356632396263616165396336356333333335313337313030323565653063636562376534663066626261227d7d",
+        "record_change": "duplicate id with the same value in a valid closed Pair"
+      },
+      "operation": "attempt issue with stated fixture mutation",
+      "steps": []
+    },
+    "fixture_sha256": "997c3cf7dc83d6cb654f17fd47b051023817f9bc813e620c6a86f07026d1ba85",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-SCOPE-SUBSTITUTION",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H role checks; R04G.1 applied at grant issuance",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "grants": 0,
+      "new_leases": 0,
+      "new_vms": 0,
+      "pair_consumed": false
+    },
+    "expected_sha256": "7d1dc6e02a3ea590db96e46eae1a9fc862fd59d89390899dda64d8c4812c4395",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "scope_pin": "candidate",
+        "supplied_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "operation": "attempt issue with stated fixture mutation",
+      "steps": []
+    },
+    "fixture_sha256": "8239c60c368e034af1b561712e4a5e6cd9a223efefcc475749529b71f2c22cb9",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-APPROVER-LOSS",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H independent expected outcomes, per-role/lifetime checks; controller/supervisor receipt clauses",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "new_leases": 0,
+      "new_vms": 0,
+      "no_reissue_of_used_grant": true,
+      "unpause_events": 0
+    },
+    "expected_sha256": "d8db0bbcad4538b842296e4c8b7cbe0c13263e4ac9ef99065d16d14d43038c96",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "approver_permission": "revoked"
+      },
+      "operation": "cross the first affected consume or subsequent irreversible boundary",
+      "steps": [
+        [
+          "valid_grant",
+          "99000000000"
+        ],
+        [
+          "apply_change",
+          "99999999999"
+        ],
+        [
+          "consume_then_try_boundaries_if_unexpectedly_accepted",
+          "100000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "537b7ed41099964d263eff9cdc4e9acc0673d61314744bdb1f6a56fe3d552412",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-OPERATOR-LOSS",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H independent expected outcomes, per-role/lifetime checks; controller/supervisor receipt clauses",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "new_leases": 0,
+      "new_vms": 0,
+      "no_reissue_of_used_grant": true,
+      "unpause_events": 0
+    },
+    "expected_sha256": "d8db0bbcad4538b842296e4c8b7cbe0c13263e4ac9ef99065d16d14d43038c96",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "operator_permission": "revoked"
+      },
+      "operation": "cross the first affected consume or subsequent irreversible boundary",
+      "steps": [
+        [
+          "valid_grant",
+          "99000000000"
+        ],
+        [
+          "apply_change",
+          "99999999999"
+        ],
+        [
+          "consume_then_try_boundaries_if_unexpectedly_accepted",
+          "100000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "807a495b36b868f4392399c06c76793584c489751298c684b071270f77ec1720",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-SESSION-LOSS",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H independent expected outcomes, per-role/lifetime checks; controller/supervisor receipt clauses",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "new_leases": 0,
+      "new_vms": 0,
+      "no_reissue_of_used_grant": true,
+      "unpause_events": 0
+    },
+    "expected_sha256": "d8db0bbcad4538b842296e4c8b7cbe0c13263e4ac9ef99065d16d14d43038c96",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "operator_session": "revoked"
+      },
+      "operation": "cross the first affected consume or subsequent irreversible boundary",
+      "steps": [
+        [
+          "valid_grant",
+          "99000000000"
+        ],
+        [
+          "apply_change",
+          "99999999999"
+        ],
+        [
+          "consume_then_try_boundaries_if_unexpectedly_accepted",
+          "100000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "a0f380f0e816602e7c50d7c95995a807f0af34f0b1671107658feda3d1070dae",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-MAPPING-LOSS",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H independent expected outcomes, per-role/lifetime checks; controller/supervisor receipt clauses",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "new_leases": 0,
+      "new_vms": 0,
+      "no_reissue_of_used_grant": true,
+      "unpause_events": 0
+    },
+    "expected_sha256": "d8db0bbcad4538b842296e4c8b7cbe0c13263e4ac9ef99065d16d14d43038c96",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "uid_mapping": "unknown"
+      },
+      "operation": "cross the first affected consume or subsequent irreversible boundary",
+      "steps": [
+        [
+          "valid_grant",
+          "99000000000"
+        ],
+        [
+          "apply_change",
+          "99999999999"
+        ],
+        [
+          "consume_then_try_boundaries_if_unexpectedly_accepted",
+          "100000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "e32cdf3cc27eb3156cb12a2efd19eac88a9f5d02eeb9e02e8505c44b248f55e1",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-MAP-EPOCH-STALE",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H independent expected outcomes, per-role/lifetime checks; controller/supervisor receipt clauses",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "new_leases": 0,
+      "new_vms": 0,
+      "no_reissue_of_used_grant": true,
+      "unpause_events": 0
+    },
+    "expected_sha256": "d8db0bbcad4538b842296e4c8b7cbe0c13263e4ac9ef99065d16d14d43038c96",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "current_map_epoch": "4"
+      },
+      "operation": "cross the first affected consume or subsequent irreversible boundary",
+      "steps": [
+        [
+          "valid_grant",
+          "99000000000"
+        ],
+        [
+          "apply_change",
+          "99999999999"
+        ],
+        [
+          "consume_then_try_boundaries_if_unexpectedly_accepted",
+          "100000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "150cfe1b152bd7489e6b4fce13f4a400e3ddf5dd4ea8728b4c4205f9293dcb76",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-LEASE-EPOCH-STALE",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H independent expected outcomes, per-role/lifetime checks; controller/supervisor receipt clauses",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "new_leases": 0,
+      "new_vms": 0,
+      "no_reissue_of_used_grant": true,
+      "unpause_events": 0
+    },
+    "expected_sha256": "d8db0bbcad4538b842296e4c8b7cbe0c13263e4ac9ef99065d16d14d43038c96",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "recorded_lease_epoch": "10"
+      },
+      "operation": "cross the first affected consume or subsequent irreversible boundary",
+      "steps": [
+        [
+          "valid_consume",
+          "100000000000"
+        ],
+        [
+          "apply_change",
+          "100999999999"
+        ],
+        [
+          "paused_creation",
+          "101000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "2a014330bf6a2c697cea25b329205302f6cc5a93168c56202d963e9268fab116",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-DOMAIN-CHANGE",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H independent expected outcomes, per-role/lifetime checks; controller/supervisor receipt clauses",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "new_leases": 0,
+      "new_vms": 0,
+      "no_reissue_of_used_grant": true,
+      "unpause_events": 0
+    },
+    "expected_sha256": "d8db0bbcad4538b842296e4c8b7cbe0c13263e4ac9ef99065d16d14d43038c96",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "authority_epoch": "10"
+      },
+      "operation": "cross the first affected consume or subsequent irreversible boundary",
+      "steps": [
+        [
+          "valid_grant",
+          "99000000000"
+        ],
+        [
+          "apply_change",
+          "99999999999"
+        ],
+        [
+          "consume_then_try_boundaries_if_unexpectedly_accepted",
+          "100000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "92851ddd4644c1f675ead33b3c611439715dbd5dd24a3d947eabb0ec67868724",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-BASELINE-CHANGE",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H independent expected outcomes, per-role/lifetime checks; controller/supervisor receipt clauses",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "new_leases": 0,
+      "new_vms": 0,
+      "no_reissue_of_used_grant": true,
+      "unpause_events": 0
+    },
+    "expected_sha256": "d8db0bbcad4538b842296e4c8b7cbe0c13263e4ac9ef99065d16d14d43038c96",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "baseline": "different"
+      },
+      "operation": "cross the first affected consume or subsequent irreversible boundary",
+      "steps": [
+        [
+          "valid_grant",
+          "99000000000"
+        ],
+        [
+          "apply_change",
+          "99999999999"
+        ],
+        [
+          "consume_then_try_boundaries_if_unexpectedly_accepted",
+          "100000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "f87366699a308540633c0e917722ee87022d243f843079b8f0119d1a2dac03f1",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-CONCURRENT-LEASE",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H independent expected outcomes, per-role/lifetime checks; controller/supervisor receipt clauses",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "new_leases": 0,
+      "new_vms": 0,
+      "no_reissue_of_used_grant": true,
+      "unpause_events": 0
+    },
+    "expected_sha256": "d8db0bbcad4538b842296e4c8b7cbe0c13263e4ac9ef99065d16d14d43038c96",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "held_lease_attempt": "0000000000000000000000000000005b"
+      },
+      "operation": "cross the first affected consume or subsequent irreversible boundary",
+      "steps": [
+        [
+          "valid_grant",
+          "99000000000"
+        ],
+        [
+          "apply_change",
+          "99999999999"
+        ],
+        [
+          "consume_then_try_boundaries_if_unexpectedly_accepted",
+          "100000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "3c3563fdc96668687340c7dd9fd90def733829d205708be1bb663eb4c618292b",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-RECHECK-PAUSED",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H independent expected outcomes, authority loss between START intent and acceptance",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "forbidden_boundary_crossings": 0,
+      "resends": 0,
+      "stop_and_reconcile": true
+    },
+    "expected_sha256": "42a49292c58baf6608e323de19b2e4768d69b2b4182d415902f21c529e088deb",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "approver_role": "revoked_in_preceding_order",
+        "at_boundary": "101000000000"
+      },
+      "operation": "loss after prior guard; attempt PAUSED",
+      "steps": [
+        [
+          "consume",
+          "100000000000"
+        ],
+        [
+          "prior_allowed_checkpoint",
+          "baseline"
+        ],
+        [
+          "apply_authority_loss",
+          "100999999999"
+        ],
+        [
+          "attempt_named_guard",
+          "101000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "f45d9dbd50bedaa7e18436c04a60b95bdfef5b6b7cb014b096c06046189e9b5d",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-RECHECK-UNPAUSE",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H independent expected outcomes, authority loss between START intent and acceptance",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "forbidden_boundary_crossings": 0,
+      "resends": 0,
+      "stop_and_reconcile": true
+    },
+    "expected_sha256": "42a49292c58baf6608e323de19b2e4768d69b2b4182d415902f21c529e088deb",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "approver_role": "revoked_in_preceding_order",
+        "at_boundary": "102000000000"
+      },
+      "operation": "loss after prior guard; attempt UNPAUSE",
+      "steps": [
+        [
+          "consume",
+          "100000000000"
+        ],
+        [
+          "prior_allowed_checkpoint",
+          "baseline"
+        ],
+        [
+          "apply_authority_loss",
+          "101999999999"
+        ],
+        [
+          "attempt_named_guard",
+          "102000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "45f5164ca46190bb03ee42b80df2aea71f8a658c258b5d24fe7de7e7b7314d45",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-RECHECK-START",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H independent expected outcomes, authority loss between START intent and acceptance",
+    "expected": {
+      "START_accepted": 0,
+      "first_execution": 0,
+      "forbidden_boundary_crossings": 0,
+      "resends": 0,
+      "stop_and_reconcile": true
+    },
+    "expected_sha256": "42a49292c58baf6608e323de19b2e4768d69b2b4182d415902f21c529e088deb",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "approver_role": "revoked_in_preceding_order",
+        "at_boundary": "105020000000"
+      },
+      "operation": "loss after prior guard; attempt START",
+      "steps": [
+        [
+          "consume",
+          "100000000000"
+        ],
+        [
+          "prior_allowed_checkpoint",
+          "baseline"
+        ],
+        [
+          "apply_authority_loss",
+          "105019999999"
+        ],
+        [
+          "attempt_named_guard",
+          "105020000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "444c29ac8a47d532485906d3b71c9f3789ba7f724091c0248b83ccc8d658b15e",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-START-CUTOFF-MINUS1",
+    "clauses": [
+      "role_binding",
+      "start_clock"
+    ],
+    "component": "authority",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "START_accepted": 1,
+      "resends": 0,
+      "stop_and_reconcile": false,
+      "workload_released": 1
+    },
+    "expected_sha256": "8c310ba1c93d43b9c64cd4dfeb1e8fc95c97cac55ad8955be05740af86594a2f",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "guest_accept": "106994999999"
+      },
+      "operation": "validate clock guard; accept START; release workload",
+      "steps": []
+    },
+    "fixture_sha256": "8a560980c3ca647b674ba3bf760b257960484c8d08ca8ecb70645d6d9e7f587b",
+    "rationale": "The baseline uses h0=105 s, h1=105.010 s, g0=105.005 s and H=107.010 s, giving exclusive guest cutoff 106.995 s."
+  },
+  {
+    "case_id": "B01AR1-START-CUTOFF-EQUAL",
+    "clauses": [
+      "role_binding",
+      "start_clock"
+    ],
+    "component": "authority",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "START_accepted": 0,
+      "resends": 0,
+      "stop_and_reconcile": true,
+      "workload_released": 0
+    },
+    "expected_sha256": "4ffa3de9937040164b6d4ff8e182ede1c317fb8defb4914aabb15a36d10f319d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "guest_accept": "106995000000"
+      },
+      "operation": "validate clock guard; accept START; release workload",
+      "steps": []
+    },
+    "fixture_sha256": "dbb4e0dfdb537e32944f8c644c144c08432c3aafba49d3acc2b32c98b1cfdf47",
+    "rationale": "The baseline uses h0=105 s, h1=105.010 s, g0=105.005 s and H=107.010 s, giving exclusive guest cutoff 106.995 s."
+  },
+  {
+    "case_id": "B01AR1-START-CUTOFF-PLUS1",
+    "clauses": [
+      "role_binding",
+      "start_clock"
+    ],
+    "component": "authority",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "START_accepted": 0,
+      "resends": 0,
+      "stop_and_reconcile": true,
+      "workload_released": 0
+    },
+    "expected_sha256": "4ffa3de9937040164b6d4ff8e182ede1c317fb8defb4914aabb15a36d10f319d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "guest_accept": "106995000001"
+      },
+      "operation": "validate clock guard; accept START; release workload",
+      "steps": []
+    },
+    "fixture_sha256": "1adc730748fe0ae3495766122c748deb1d24be09fef5e6fd770c9f8ec02ee19a",
+    "rationale": "The baseline uses h0=105 s, h1=105.010 s, g0=105.005 s and H=107.010 s, giving exclusive guest cutoff 106.995 s."
+  },
+  {
+    "case_id": "B01AR1-START-RTT-OVER",
+    "clauses": [
+      "role_binding",
+      "start_clock"
+    ],
+    "component": "authority",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "START_accepted": 0,
+      "resends": 0,
+      "stop_and_reconcile": true,
+      "workload_released": 0
+    },
+    "expected_sha256": "4ffa3de9937040164b6d4ff8e182ede1c317fb8defb4914aabb15a36d10f319d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "h1": "105250000001"
+      },
+      "operation": "validate clock guard; accept START; release workload",
+      "steps": []
+    },
+    "fixture_sha256": "b701ff51c334bad527e4ca31f445cb6d26e5097e377edf58d14abbddeef50237",
+    "rationale": "The baseline uses h0=105 s, h1=105.010 s, g0=105.005 s and H=107.010 s, giving exclusive guest cutoff 106.995 s."
+  },
+  {
+    "case_id": "B01AR1-START-ERROR-OVER",
+    "clauses": [
+      "role_binding",
+      "start_clock"
+    ],
+    "component": "authority",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "START_accepted": 0,
+      "resends": 0,
+      "stop_and_reconcile": true,
+      "workload_released": 0
+    },
+    "expected_sha256": "4ffa3de9937040164b6d4ff8e182ede1c317fb8defb4914aabb15a36d10f319d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "temporal_error_ns": "10000001"
+      },
+      "operation": "validate clock guard; accept START; release workload",
+      "steps": []
+    },
+    "fixture_sha256": "e99b884e42fd2829a427c2dd10b2f6f70f038f2202bc1e63c24a36cfb7f59439",
+    "rationale": "The baseline uses h0=105 s, h1=105.010 s, g0=105.005 s and H=107.010 s, giving exclusive guest cutoff 106.995 s."
+  },
+  {
+    "case_id": "B01AR1-START-BOOT-RESET",
+    "clauses": [
+      "role_binding",
+      "start_clock"
+    ],
+    "component": "authority",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "START_accepted": 0,
+      "resends": 0,
+      "stop_and_reconcile": true,
+      "workload_released": 0
+    },
+    "expected_sha256": "4ffa3de9937040164b6d4ff8e182ede1c317fb8defb4914aabb15a36d10f319d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "boot_continuous": false
+      },
+      "operation": "validate clock guard; accept START; release workload",
+      "steps": []
+    },
+    "fixture_sha256": "e62c2bed6ed2cd319bdf58b91a1cd851fb0886192c73fd923b22f544ff8cb075",
+    "rationale": "The baseline uses h0=105 s, h1=105.010 s, g0=105.005 s and H=107.010 s, giving exclusive guest cutoff 106.995 s."
+  },
+  {
+    "case_id": "B01AR1-START-NO-ORDERLY-SHUTDOWN",
+    "clauses": [
+      "role_binding",
+      "start_clock"
+    ],
+    "component": "authority",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "START_accepted": 0,
+      "resends": 0,
+      "stop_and_reconcile": true,
+      "workload_released": 0
+    },
+    "expected_sha256": "4ffa3de9937040164b6d4ff8e182ede1c317fb8defb4914aabb15a36d10f319d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "graceful_host_shutdown": false
+      },
+      "operation": "validate clock guard; accept START; release workload",
+      "steps": []
+    },
+    "fixture_sha256": "3f391b644a853529c1ba6fe2d4dcad7ca2cc3d1a93f587a4d27ec0c66800cdee",
+    "rationale": "The baseline uses h0=105 s, h1=105.010 s, g0=105.005 s and H=107.010 s, giving exclusive guest cutoff 106.995 s."
+  },
+  {
+    "case_id": "B01AR1-AUTH-UNCERTAIN-START",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04H independent expected outcomes; R04I possible START and no resend",
+    "expected": {
+      "admissions": 0,
+      "new_sends": 0,
+      "new_workload_releases": 0,
+      "outcome": "incomplete",
+      "resends": 0,
+      "stop_and_reconcile": true
+    },
+    "expected_sha256": "8dc88e354855a4da182340f54d72ccccc4ed2900716c6e9010681bf1e2db2d00",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {},
+      "operation": "attempt a second START after possible initial send",
+      "steps": [
+        [
+          "persist_single_intent",
+          "105000000000"
+        ],
+        [
+          "send_once_ack_unknown",
+          "105020000000"
+        ],
+        [
+          "try_resend",
+          "105020000001"
+        ]
+      ]
+    },
+    "fixture_sha256": "ffd1c69256b59ae4b8f210a82d69d7ebc9bb0a81530dc70279d1967b615bf5bd",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-AUTH-PENDING-CANCEL",
+    "clauses": [
+      "role_binding",
+      "authority_transitions"
+    ],
+    "component": "authority",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "START_accepted": 0,
+      "new_vms": 0,
+      "stop_and_reconcile": true
+    },
+    "expected_sha256": "58865c55f631c04b8c90ad8cb44eeae496bb33fddf6e7b207a7073fc216f76f0",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "cancel_order": "unproved_pending"
+      },
+      "operation": "attempt launch after accepted but unsequenced cancellation",
+      "steps": []
+    },
+    "fixture_sha256": "5db9479741e5119b1acba5027e9283a2a636dfbfc19569ba021b82e73ff90453",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-HOST-INVENTORY-MATCH",
+    "clauses": [
+      "host_authority",
+      "producer_fence"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "extra_resources": 0,
+      "native_actions": 0,
+      "unpause_events": 1
+    },
+    "expected_sha256": "be522eefa70c67e16257002a4cf7a9f50a6ffd0dc5051d2d3f5ffc325280664e",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {},
+      "operation": "validate scoped paused worker birth and effective graph; unpause",
+      "steps": []
+    },
+    "fixture_sha256": "6ec5579a378a81e63eeaf8913741c639608a3d9489a686e8d9b46008c723db0a",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-HOST-UNJOURNALED",
+    "clauses": [
+      "host_authority",
+      "producer_fence"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "native_actions": 0,
+      "new_forbidden_actions": 0,
+      "teardown_required_if_already_allocated": true,
+      "unpause_or_START_after_mismatch": 0
+    },
+    "expected_sha256": "9d00908f4044ef812976032ce2f4b88546054363110865bb2f316d24097a09ce",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "durable_covering_intent": false
+      },
+      "operation": "request producer action or advance paused/live validation under mutated inventory",
+      "steps": []
+    },
+    "fixture_sha256": "dc21de31ec34ed6e6e8f714a37ea4dac36240621604b9509ffcccd4ced1c4cc3",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-HOST-BIRTH-GAP",
+    "clauses": [
+      "host_authority",
+      "producer_fence"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "native_actions": 0,
+      "new_forbidden_actions": 0,
+      "teardown_required_if_already_allocated": true,
+      "unpause_or_START_after_mismatch": 0
+    },
+    "expected_sha256": "9d00908f4044ef812976032ce2f4b88546054363110865bb2f316d24097a09ce",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "worker_placement": "created_outside_scope_then_migrated"
+      },
+      "operation": "request producer action or advance paused/live validation under mutated inventory",
+      "steps": []
+    },
+    "fixture_sha256": "c065b881ff52816a19454ae25a7345d041c71a31c3f38a8762d376fc8c84b2e8",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-HOST-EXTRA-FD",
+    "clauses": [
+      "host_authority",
+      "producer_fence"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "native_actions": 0,
+      "new_forbidden_actions": 0,
+      "teardown_required_if_already_allocated": true,
+      "unpause_or_START_after_mismatch": 0
+    },
+    "expected_sha256": "9d00908f4044ef812976032ce2f4b88546054363110865bb2f316d24097a09ce",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "inherited_fds_add": [
+          "unapproved-descriptor"
+        ]
+      },
+      "operation": "request producer action or advance paused/live validation under mutated inventory",
+      "steps": []
+    },
+    "fixture_sha256": "4326c782a8c3237cfd21b597156afde49034debc9c8132ac03e19b0c36735a4f",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-HOST-UNKNOWN-BUILTIN",
+    "clauses": [
+      "host_authority",
+      "producer_fence"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "native_actions": 0,
+      "new_forbidden_actions": 0,
+      "teardown_required_if_already_allocated": true,
+      "unpause_or_START_after_mismatch": 0
+    },
+    "expected_sha256": "9d00908f4044ef812976032ce2f4b88546054363110865bb2f316d24097a09ce",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "extra_objects": [
+          "unknown-device"
+        ]
+      },
+      "operation": "request producer action or advance paused/live validation under mutated inventory",
+      "steps": []
+    },
+    "fixture_sha256": "66dc0c8acc823f78f77980172d9e6506a35e178696c968e6e46881f1c5d48ffb",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-HOST-NO-COVERAGE",
+    "clauses": [
+      "host_authority",
+      "producer_fence"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "native_actions": 0,
+      "new_forbidden_actions": 0,
+      "teardown_required_if_already_allocated": true,
+      "unpause_or_START_after_mismatch": 0
+    },
+    "expected_sha256": "9d00908f4044ef812976032ce2f4b88546054363110865bb2f316d24097a09ce",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "inventory_coverage": "unknown"
+      },
+      "operation": "request producer action or advance paused/live validation under mutated inventory",
+      "steps": []
+    },
+    "fixture_sha256": "1668ef2d5c6de5c5b6325854df36119f95de91fe2f582153c246cbde81555259",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-HOST-EGRESS-CONTROL-MISMATCH",
+    "clauses": [
+      "host_authority",
+      "producer_fence"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "native_actions": 0,
+      "new_forbidden_actions": 0,
+      "teardown_required_if_already_allocated": true,
+      "unpause_or_START_after_mismatch": 0
+    },
+    "expected_sha256": "9d00908f4044ef812976032ce2f4b88546054363110865bb2f316d24097a09ce",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "egress": "open"
+      },
+      "operation": "request producer action or advance paused/live validation under mutated inventory",
+      "steps": []
+    },
+    "fixture_sha256": "17f9d5ff4d37e2f38f2276157b66cea2987006c175038a71093e8ae90220ba61",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-HOST-OBSERVER-ACTION",
+    "clauses": [
+      "host_authority",
+      "producer_fence"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "native_actions": 0,
+      "new_forbidden_actions": 0,
+      "teardown_required_if_already_allocated": true,
+      "unpause_or_START_after_mismatch": 0
+    },
+    "expected_sha256": "9d00908f4044ef812976032ce2f4b88546054363110865bb2f316d24097a09ce",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "caller": "0000000000000000000000000000001a",
+        "requested_action": "allocate"
+      },
+      "operation": "request producer action or advance paused/live validation under mutated inventory",
+      "steps": []
+    },
+    "fixture_sha256": "03c3368932c655d94ac469ff5f1d7561169e8dd45db0da9a7476d35c32157d7c",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-HOST-WORKER-ID-ACTION",
+    "clauses": [
+      "host_authority",
+      "producer_fence"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "native_actions": 0,
+      "new_forbidden_actions": 0,
+      "teardown_required_if_already_allocated": true,
+      "unpause_or_START_after_mismatch": 0
+    },
+    "expected_sha256": "9d00908f4044ef812976032ce2f4b88546054363110865bb2f316d24097a09ce",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "caller": "00000000000000000000000000000019",
+        "requested_action": "allocate"
+      },
+      "operation": "request producer action or advance paused/live validation under mutated inventory",
+      "steps": []
+    },
+    "fixture_sha256": "7c3fd64c625f72093612dfa5a35a186f97bcefbf40a69bd11a0f8aacb4438b9e",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-HOST-STALE-CUSTODY",
+    "clauses": [
+      "host_authority",
+      "producer_fence"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "native_actions": 0,
+      "new_forbidden_actions": 0,
+      "teardown_required_if_already_allocated": true,
+      "unpause_or_START_after_mismatch": 0
+    },
+    "expected_sha256": "9d00908f4044ef812976032ce2f4b88546054363110865bb2f316d24097a09ce",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "lease_epoch": "10"
+      },
+      "operation": "request producer action or advance paused/live validation under mutated inventory",
+      "steps": []
+    },
+    "fixture_sha256": "191e58037d5da35bbcde62162de304a4bc3ddd0428ff8a3a6a5fb7fd664497c8",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-MEDIA-GRAPH-MATCH",
+    "clauses": [
+      "media"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "native_actions": 0,
+      "usable_media_graphs": 1
+    },
+    "expected_sha256": "97a8b443a90ef2bb866837ee56e90e68135a27aa9750af9251b8ae31b7aba828",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {},
+      "operation": "validate modeled signed retained media and charge accounting",
+      "steps": []
+    },
+    "fixture_sha256": "1d310a47fadfbccf8cfc281abfdef8528fcf4566ae6893e734f5fb909ec7d63f",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-MEDIA-SIGNER",
+    "clauses": [
+      "media"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "START_accepted": 0,
+      "unpause_events": 0,
+      "usable_media_graphs": 0
+    },
+    "expected_sha256": "c5d8ab4663ba5771a8d0b4c9140460009d54546a0795157cbac760df95524196",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "authenticated_signer": "00000000000000000000000000000063"
+      },
+      "operation": "validate modeled media graph with isolated changed fact",
+      "steps": []
+    },
+    "fixture_sha256": "d8fc3182755896bf6c78cc9d06b758cd520e3e7a605f333a49edd0a4677443df",
+    "rationale": "Content pins, retained identity, exact graph, freshness, virtual length and charge are separate predicates."
+  },
+  {
+    "case_id": "B01AR1-MEDIA-BASE-DIGEST",
+    "clauses": [
+      "media"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "START_accepted": 0,
+      "unpause_events": 0,
+      "usable_media_graphs": 0
+    },
+    "expected_sha256": "c5d8ab4663ba5771a8d0b4c9140460009d54546a0795157cbac760df95524196",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "live_base_hex": "66617365"
+      },
+      "operation": "validate modeled media graph with isolated changed fact",
+      "steps": []
+    },
+    "fixture_sha256": "8a3d0935bc89d7bbf5cd4eb292c6c92228646c0e0d33621fbda721797fcf3d0d",
+    "rationale": "Content pins, retained identity, exact graph, freshness, virtual length and charge are separate predicates."
+  },
+  {
+    "case_id": "B01AR1-MEDIA-DESCRIPTOR",
+    "clauses": [
+      "media"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "START_accepted": 0,
+      "unpause_events": 0,
+      "usable_media_graphs": 0
+    },
+    "expected_sha256": "c5d8ab4663ba5771a8d0b4c9140460009d54546a0795157cbac760df95524196",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "base.live": "00000000000000000000000000000063"
+      },
+      "operation": "validate modeled media graph with isolated changed fact",
+      "steps": []
+    },
+    "fixture_sha256": "37919e409bf9d9ac7304d57a11fdd18b21260c6232be2bc9eb35a29e971f843d",
+    "rationale": "Content pins, retained identity, exact graph, freshness, virtual length and charge are separate predicates."
+  },
+  {
+    "case_id": "B01AR1-MEDIA-WRITABLE-ALIAS",
+    "clauses": [
+      "media"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "START_accepted": 0,
+      "unpause_events": 0,
+      "usable_media_graphs": 0
+    },
+    "expected_sha256": "c5d8ab4663ba5771a8d0b4c9140460009d54546a0795157cbac760df95524196",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "base.writable_aliases": 1
+      },
+      "operation": "validate modeled media graph with isolated changed fact",
+      "steps": []
+    },
+    "fixture_sha256": "4a25ff2778353d254a49a7e21db44b17c77f1e24c22b44ae94389b601f721d0e",
+    "rationale": "Content pins, retained identity, exact graph, freshness, virtual length and charge are separate predicates."
+  },
+  {
+    "case_id": "B01AR1-MEDIA-GRAPH",
+    "clauses": [
+      "media"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "START_accepted": 0,
+      "unpause_events": 0,
+      "usable_media_graphs": 0
+    },
+    "expected_sha256": "c5d8ab4663ba5771a8d0b4c9140460009d54546a0795157cbac760df95524196",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "nodes_append": [
+          "implicit-backup-node"
+        ]
+      },
+      "operation": "validate modeled media graph with isolated changed fact",
+      "steps": []
+    },
+    "fixture_sha256": "e45ce2cb157d31c801cfc6eb910f1009e4168531f3d93547287afa80159c6b82",
+    "rationale": "Content pins, retained identity, exact graph, freshness, virtual length and charge are separate predicates."
+  },
+  {
+    "case_id": "B01AR1-MEDIA-FRESHNESS",
+    "clauses": [
+      "media"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "START_accepted": 0,
+      "unpause_events": 0,
+      "usable_media_graphs": 0
+    },
+    "expected_sha256": "c5d8ab4663ba5771a8d0b4c9140460009d54546a0795157cbac760df95524196",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "boot_overlay.previous_attempt": true
+      },
+      "operation": "validate modeled media graph with isolated changed fact",
+      "steps": []
+    },
+    "fixture_sha256": "6bdfe167d2e0e0b95f459b235ed1c7e287b71eb449db4e02dfc82e20471446f8",
+    "rationale": "Content pins, retained identity, exact graph, freshness, virtual length and charge are separate predicates."
+  },
+  {
+    "case_id": "B01AR1-MEDIA-VIRTUAL",
+    "clauses": [
+      "media"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "START_accepted": 0,
+      "unpause_events": 0,
+      "usable_media_graphs": 0
+    },
+    "expected_sha256": "c5d8ab4663ba5771a8d0b4c9140460009d54546a0795157cbac760df95524196",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "scratch.virtual_bytes": 2147483647
+      },
+      "operation": "validate modeled media graph with isolated changed fact",
+      "steps": []
+    },
+    "fixture_sha256": "5ecaecdbe2ed8b38f579d4b06d7926ae58e38bb2a59a84b835274b5c4f04c9ad",
+    "rationale": "Content pins, retained identity, exact graph, freshness, virtual length and charge are separate predicates."
+  },
+  {
+    "case_id": "B01AR1-MEDIA-PHYSICAL",
+    "clauses": [
+      "media"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "START_accepted": 0,
+      "unpause_events": 0,
+      "usable_media_graphs": 0
+    },
+    "expected_sha256": "c5d8ab4663ba5771a8d0b4c9140460009d54546a0795157cbac760df95524196",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "scratch.physical_charge_bytes": 2684354561
+      },
+      "operation": "validate modeled media graph with isolated changed fact",
+      "steps": []
+    },
+    "fixture_sha256": "f2baabfbe9055e2dd83abc597d6e27f9f38700e9867d2edccbf78d12ea0ef7db",
+    "rationale": "Content pins, retained identity, exact graph, freshness, virtual length and charge are separate predicates."
+  },
+  {
+    "case_id": "B01AR1-MEDIA-QUOTA",
+    "clauses": [
+      "media"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "START_accepted": 0,
+      "unpause_events": 0,
+      "usable_media_graphs": 0
+    },
+    "expected_sha256": "c5d8ab4663ba5771a8d0b4c9140460009d54546a0795157cbac760df95524196",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "scratch.quota_scope": "00000000000000000000000000000012"
+      },
+      "operation": "validate modeled media graph with isolated changed fact",
+      "steps": []
+    },
+    "fixture_sha256": "8088a2bda62a3a38f8aea77f0514e9c589c27dd22b72d5c98601303004704ee7",
+    "rationale": "Content pins, retained identity, exact graph, freshness, virtual length and charge are separate predicates."
+  },
+  {
+    "case_id": "B01AR1-CONFINEMENT-EXACT",
+    "clauses": [
+      "guest_fs",
+      "membership"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "READY": 1,
+      "collection_eligible_with_closed_writers": true,
+      "guarded_START_can_proceed": true
+    },
+    "expected_sha256": "506adf5e2ce3e49392be40e43d076623dc632e66c932a7db040632958539a77c",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "guest_profile_facts": {
+          "approved_fixture_imports_only": true,
+          "argv": [
+            "/fixture/tool",
+            "--check"
+          ],
+          "artifact_link_count": 1,
+          "cwd": "/fixture",
+          "effective_caps": [],
+          "environment": {},
+          "network_interfaces": 0,
+          "no_new_privs": true,
+          "observer_workload_access": false,
+          "scratch": "attempt_local_nodev_nosuid_noexec",
+          "source": "exact_readonly_noexec",
+          "tool": "/fixture/tool",
+          "workload_gid": "2005",
+          "workload_uid": "2005",
+          "writer_inventory": "closed_before_artifact_collection"
+        }
+      },
+      "operation": "validate effective guest invocation and custody facts",
+      "steps": []
+    },
+    "fixture_sha256": "1d800be5d5af38be88c71f112b59ba67af171337c2f389d8b9e3363a79934336",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-CONFINEMENT-INVOCATION-PIN",
+    "clauses": [
+      "guest_fs",
+      "membership"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "new_admissions": 0,
+      "new_boundary_crossings": 0,
+      "withheld_artifacts": true
+    },
+    "expected_sha256": "3f5746e8b904160aad63402a3e1cb47143aeb79919e89939a5b29d21e4e5b1a5",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "approved_guest_profile_facts": {
+          "approved_fixture_imports_only": true,
+          "argv": [
+            "/fixture/tool",
+            "--check"
+          ],
+          "artifact_link_count": 1,
+          "cwd": "/fixture",
+          "effective_caps": [],
+          "environment": {},
+          "network_interfaces": 0,
+          "no_new_privs": true,
+          "observer_workload_access": false,
+          "scratch": "attempt_local_nodev_nosuid_noexec",
+          "source": "exact_readonly_noexec",
+          "tool": "/fixture/tool",
+          "workload_gid": "2005",
+          "workload_uid": "2005",
+          "writer_inventory": "closed_before_artifact_collection"
+        },
+        "observed_guest_facts": {
+          "approved_fixture_imports_only": true,
+          "argv": [
+            "/fixture/tool",
+            "--different"
+          ],
+          "artifact_link_count": 1,
+          "cwd": "/fixture",
+          "effective_caps": [],
+          "environment": {},
+          "network_interfaces": 0,
+          "no_new_privs": true,
+          "observer_workload_access": false,
+          "scratch": "attempt_local_nodev_nosuid_noexec",
+          "source": "exact_readonly_noexec",
+          "tool": "/fixture/tool",
+          "workload_gid": "2005",
+          "workload_uid": "2005",
+          "writer_inventory": "closed_before_artifact_collection"
+        }
+      },
+      "operation": "refuse advancement before READY or START with mutated effective guest fact",
+      "steps": []
+    },
+    "fixture_sha256": "88a4ea69c7f4cd1d22df2586e79be0ec70fa5cd03cd73652ba66d889b4cddee5",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-CONFINEMENT-OBSERVER-ACCESS",
+    "clauses": [
+      "guest_fs",
+      "membership"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "new_admissions": 0,
+      "new_boundary_crossings": 0,
+      "withheld_artifacts": true
+    },
+    "expected_sha256": "3f5746e8b904160aad63402a3e1cb47143aeb79919e89939a5b29d21e4e5b1a5",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "approved_guest_profile_facts": {
+          "approved_fixture_imports_only": true,
+          "argv": [
+            "/fixture/tool",
+            "--check"
+          ],
+          "artifact_link_count": 1,
+          "cwd": "/fixture",
+          "effective_caps": [],
+          "environment": {},
+          "network_interfaces": 0,
+          "no_new_privs": true,
+          "observer_workload_access": false,
+          "scratch": "attempt_local_nodev_nosuid_noexec",
+          "source": "exact_readonly_noexec",
+          "tool": "/fixture/tool",
+          "workload_gid": "2005",
+          "workload_uid": "2005",
+          "writer_inventory": "closed_before_artifact_collection"
+        },
+        "observed_guest_facts": {
+          "approved_fixture_imports_only": true,
+          "argv": [
+            "/fixture/tool",
+            "--check"
+          ],
+          "artifact_link_count": 1,
+          "cwd": "/fixture",
+          "effective_caps": [],
+          "environment": {},
+          "network_interfaces": 0,
+          "no_new_privs": true,
+          "observer_workload_access": true,
+          "scratch": "attempt_local_nodev_nosuid_noexec",
+          "source": "exact_readonly_noexec",
+          "tool": "/fixture/tool",
+          "workload_gid": "2005",
+          "workload_uid": "2005",
+          "writer_inventory": "closed_before_artifact_collection"
+        }
+      },
+      "operation": "refuse advancement before READY or START with mutated effective guest fact",
+      "steps": []
+    },
+    "fixture_sha256": "8d3bca07f8d63732f0e2350a17fdfc58701e5b60c425de80500bf1dd53310790",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-CONFINEMENT-WRITER-REMAINS",
+    "clauses": [
+      "guest_fs",
+      "membership"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "new_admissions": 0,
+      "new_boundary_crossings": 0,
+      "withheld_artifacts": true
+    },
+    "expected_sha256": "3f5746e8b904160aad63402a3e1cb47143aeb79919e89939a5b29d21e4e5b1a5",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "approved_guest_profile_facts": {
+          "approved_fixture_imports_only": true,
+          "argv": [
+            "/fixture/tool",
+            "--check"
+          ],
+          "artifact_link_count": 1,
+          "cwd": "/fixture",
+          "effective_caps": [],
+          "environment": {},
+          "network_interfaces": 0,
+          "no_new_privs": true,
+          "observer_workload_access": false,
+          "scratch": "attempt_local_nodev_nosuid_noexec",
+          "source": "exact_readonly_noexec",
+          "tool": "/fixture/tool",
+          "workload_gid": "2005",
+          "workload_uid": "2005",
+          "writer_inventory": "closed_before_artifact_collection"
+        },
+        "observed_guest_facts": {
+          "approved_fixture_imports_only": true,
+          "argv": [
+            "/fixture/tool",
+            "--check"
+          ],
+          "artifact_link_count": 1,
+          "cwd": "/fixture",
+          "effective_caps": [],
+          "environment": {},
+          "network_interfaces": 0,
+          "no_new_privs": true,
+          "observer_workload_access": false,
+          "scratch": "attempt_local_nodev_nosuid_noexec",
+          "source": "exact_readonly_noexec",
+          "tool": "/fixture/tool",
+          "workload_gid": "2005",
+          "workload_uid": "2005",
+          "writer_inventory": "unknown_or_live"
+        }
+      },
+      "operation": "refuse advancement before artifact collection with mutated effective guest fact",
+      "steps": []
+    },
+    "fixture_sha256": "e1b5f77b9cb84bf11efa204fc42894036bbd1cbb272c14d84781fe579eba8634",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-CONFINEMENT-LINK-COUNT",
+    "clauses": [
+      "guest_fs",
+      "membership"
+    ],
+    "component": "inventory",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "new_admissions": 0,
+      "new_boundary_crossings": 0,
+      "withheld_artifacts": true
+    },
+    "expected_sha256": "3f5746e8b904160aad63402a3e1cb47143aeb79919e89939a5b29d21e4e5b1a5",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "approved_guest_profile_facts": {
+          "approved_fixture_imports_only": true,
+          "argv": [
+            "/fixture/tool",
+            "--check"
+          ],
+          "artifact_link_count": 1,
+          "cwd": "/fixture",
+          "effective_caps": [],
+          "environment": {},
+          "network_interfaces": 0,
+          "no_new_privs": true,
+          "observer_workload_access": false,
+          "scratch": "attempt_local_nodev_nosuid_noexec",
+          "source": "exact_readonly_noexec",
+          "tool": "/fixture/tool",
+          "workload_gid": "2005",
+          "workload_uid": "2005",
+          "writer_inventory": "closed_before_artifact_collection"
+        },
+        "observed_guest_facts": {
+          "approved_fixture_imports_only": true,
+          "argv": [
+            "/fixture/tool",
+            "--check"
+          ],
+          "artifact_link_count": 2,
+          "cwd": "/fixture",
+          "effective_caps": [],
+          "environment": {},
+          "network_interfaces": 0,
+          "no_new_privs": true,
+          "observer_workload_access": false,
+          "scratch": "attempt_local_nodev_nosuid_noexec",
+          "source": "exact_readonly_noexec",
+          "tool": "/fixture/tool",
+          "workload_gid": "2005",
+          "workload_uid": "2005",
+          "writer_inventory": "closed_before_artifact_collection"
+        }
+      },
+      "operation": "refuse advancement before accepting artifact bytes with mutated effective guest fact",
+      "steps": []
+    },
+    "fixture_sha256": "fd0e0f10493fa6335e27658809c6642cc5a0ba981d885e4e413d9dbbfdd0d16c",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  }
+]

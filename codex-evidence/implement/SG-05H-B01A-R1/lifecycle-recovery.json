@@ -1,0 +1,1480 @@
+[
+  {
+    "case_id": "B01AR1-TIME-NORMAL",
+    "clauses": [
+      "attempt_limits",
+      "terminal_clock",
+      "terminal_drain"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "admission_eligible": true,
+      "drain": "verified",
+      "overall": "normal_after_final_counters_and_absence"
+    },
+    "expected_sha256": "26d4f0881e789e610e3e2a02537b0674b08f3c40ca886fd19818ddc38d4e69db",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {},
+      "operation": "complete baseline fake-clock run",
+      "steps": []
+    },
+    "fixture_sha256": "f47b6b5c936224e8c7a378c379a39095dc5d1ea77959364a7948c07ab685520d",
+    "rationale": "Durable intent fixes 700 s overall, permanent emptiness at 110 s fixes 125 s for drain, valid drain at 111 s and absence at 113 s."
+  },
+  {
+    "case_id": "B01AR1-TIME-DRAIN-MINUS1",
+    "clauses": [
+      "terminal_clock",
+      "terminal_drain"
+    ],
+    "component": "lifecycle",
+    "derivation": "B01A drain oracle and R04J terminal chronology",
+    "expected": {
+      "admission_eligible": true,
+      "drain": "verified",
+      "latest_completion": "124999999999",
+      "overall": "normal_after_final_counters_and_absence"
+    },
+    "expected_sha256": "f43d757629cb6d2bef31b20c711a5c2244d8c8b36b470ee3e5901576a9c8b87b",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "latest_drain_completion": "124999999999"
+      },
+      "operation": "complete the latest required drain observation, then finish cleanup before the original teardown cutoff",
+      "steps": []
+    },
+    "fixture_sha256": "59c4ee764df491294d5e2487c066121da132989b0bb8d00f3c096afe2546f66d",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-TIME-DRAIN-EQUAL",
+    "clauses": [
+      "terminal_clock",
+      "terminal_drain"
+    ],
+    "component": "lifecycle",
+    "derivation": "B01A drain oracle and R04J terminal chronology",
+    "expected": {
+      "admission_eligible": false,
+      "effective_stop": "125000000000",
+      "new_records": 0,
+      "overall": "incomplete"
+    },
+    "expected_sha256": "a08dc055304a73157ed62c2016120b6b595fc48d626cd01b9f346e9356f06965",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "latest_drain_completion": "125000000000"
+      },
+      "operation": "complete the latest required drain observation, then finish cleanup before the original teardown cutoff",
+      "steps": []
+    },
+    "fixture_sha256": "653a0f4f17acec66aa2b556d18cafbb660fbcdabdf27c3e2bc68f9580f6a4194",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-TIME-DRAIN-PLUS1",
+    "clauses": [
+      "terminal_clock",
+      "terminal_drain"
+    ],
+    "component": "lifecycle",
+    "derivation": "B01A drain oracle and R04J terminal chronology",
+    "expected": {
+      "admission_eligible": false,
+      "effective_stop": "125000000000",
+      "new_records": 0,
+      "overall": "incomplete"
+    },
+    "expected_sha256": "a08dc055304a73157ed62c2016120b6b595fc48d626cd01b9f346e9356f06965",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "latest_drain_completion": "125000000001"
+      },
+      "operation": "complete the latest required drain observation, then finish cleanup before the original teardown cutoff",
+      "steps": []
+    },
+    "fixture_sha256": "c85ec843f1ee319223f6767e1c203b52d5d6dbb95d88703dabb702a1e5d086b3",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-TIME-TERMINAL-MISSING",
+    "clauses": [
+      "terminal_clock",
+      "terminal_drain"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "admission_eligible": false,
+      "drain": "unverified_or_late",
+      "new_records": 0,
+      "overall": "incomplete"
+    },
+    "expected_sha256": "1bd6e27fa8c6bad9bec61bfeee4a02a2a694bd94bc4d92e06832d9a5a75818dd",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "frame_result": "exit_zero",
+        "other_required_drain_facts": "complete",
+        "terminal_observation": "missing"
+      },
+      "operation": "try to use terminal observations to complete drain",
+      "steps": []
+    },
+    "fixture_sha256": "153b6faece593b8998b41b9c92c895c15650edf2b4af818501b2d14cea64bbb9",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-TIME-TERMINAL-LATE",
+    "clauses": [
+      "terminal_clock",
+      "terminal_drain"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "admission_eligible": false,
+      "drain": "unverified_or_late",
+      "new_records": 0,
+      "overall": "incomplete"
+    },
+    "expected_sha256": "1bd6e27fa8c6bad9bec61bfeee4a02a2a694bd94bc4d92e06832d9a5a75818dd",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "latest_drain_completion": "126000000001",
+        "terminal_received_at": "126000000000"
+      },
+      "operation": "try to use terminal observations to complete drain",
+      "steps": []
+    },
+    "fixture_sha256": "c6107e87fb2a6fcc785af67af4b17c9d3cda72b77cec2d14f3b35d8bcf361787",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-TIME-TERMINAL-WRONG-BOOT",
+    "clauses": [
+      "terminal_clock",
+      "terminal_drain"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "admission_eligible": false,
+      "drain": "unverified_or_late",
+      "new_records": 0,
+      "overall": "incomplete"
+    },
+    "expected_sha256": "1bd6e27fa8c6bad9bec61bfeee4a02a2a694bd94bc4d92e06832d9a5a75818dd",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "terminal_guest_boot": "00000000000000000000000000000062"
+      },
+      "operation": "try to use terminal observations to complete drain",
+      "steps": []
+    },
+    "fixture_sha256": "8fde0699d20a406d4da6292e5c62f6c3c0a97587936ed5347118dadee2991381",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-TIME-TERMINAL-CROSSING-INTERVAL",
+    "clauses": [
+      "terminal_clock",
+      "terminal_drain"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "admission_eligible": false,
+      "drain": "unverified_or_late",
+      "new_records": 0,
+      "overall": "incomplete"
+    },
+    "expected_sha256": "1bd6e27fa8c6bad9bec61bfeee4a02a2a694bd94bc4d92e06832d9a5a75818dd",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "terminal_eventHi": "125000000000",
+        "terminal_received_at": "125000000000"
+      },
+      "operation": "try to use terminal observations to complete drain",
+      "steps": []
+    },
+    "fixture_sha256": "56660c9ec416923098624deff1805559e271be275e721becb709080fa0114713",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-TIME-TERMINAL-MISSING-POPULATION",
+    "clauses": [
+      "terminal_clock",
+      "terminal_drain"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "admission_eligible": false,
+      "drain": "unverified_or_late",
+      "new_records": 0,
+      "overall": "incomplete"
+    },
+    "expected_sha256": "1bd6e27fa8c6bad9bec61bfeee4a02a2a694bd94bc4d92e06832d9a5a75818dd",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "prior_populated_observation": "missing"
+      },
+      "operation": "try to use terminal observations to complete drain",
+      "steps": []
+    },
+    "fixture_sha256": "b305f0c2fa080aee82b2c271dd05d87f6e20d4b9cb51bd33f37035c9be00e40f",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-TIME-TERMINAL-LOSS",
+    "clauses": [
+      "terminal_clock",
+      "terminal_drain"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "admission_eligible": false,
+      "drain": "unverified_or_late",
+      "new_records": 0,
+      "overall": "incomplete"
+    },
+    "expected_sha256": "1bd6e27fa8c6bad9bec61bfeee4a02a2a694bd94bc4d92e06832d9a5a75818dd",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "terminal_observation_lost": "1"
+      },
+      "operation": "try to use terminal observations to complete drain",
+      "steps": []
+    },
+    "fixture_sha256": "37c84681be3336433bde8993deec445fc4e7c390e45b0347ccf3228672dab5c9",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-TIME-TERMINAL-MISSING-CORRELATION",
+    "clauses": [
+      "terminal_clock",
+      "terminal_drain"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "admission_eligible": false,
+      "drain": "unverified_or_late",
+      "new_records": 0,
+      "overall": "incomplete"
+    },
+    "expected_sha256": "1bd6e27fa8c6bad9bec61bfeee4a02a2a694bd94bc4d92e06832d9a5a75818dd",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "terminal_correlation_covers_occurrence": false
+      },
+      "operation": "try to use terminal observations to complete drain",
+      "steps": []
+    },
+    "fixture_sha256": "d88ef6b0391bbabfd68a10f8f441203b5e774df5dadd0b12900f9f3f144d6a25",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-TIME-TERMINAL-DUPLICATE-DOES-NOT-RESET",
+    "clauses": [
+      "terminal_clock",
+      "terminal_drain"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "admission_eligible": false,
+      "drain": "unverified_or_late",
+      "new_records": 0,
+      "overall": "incomplete"
+    },
+    "expected_sha256": "1bd6e27fa8c6bad9bec61bfeee4a02a2a694bd94bc4d92e06832d9a5a75818dd",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "duplicate_terminal_received_at": "124000000000",
+        "latest_drain_completion": "125000000000"
+      },
+      "operation": "try to use terminal observations to complete drain",
+      "steps": []
+    },
+    "fixture_sha256": "218f046dd8b02d1f63dbb4eea1ec7b1f629506ace6d32951bbafcff511aef329",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-TIME-FINAL-HOST-MISSING",
+    "clauses": [
+      "attempt_limits",
+      "terminal_drain"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "admission_eligible": false,
+      "finalized_as_normal": false,
+      "new_records": 0,
+      "overall": "incomplete"
+    },
+    "expected_sha256": "33273cdf5cc832402bd77e4ecd4fba1c2ab6e52d732e684b032e6603cd0f3538",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "final_host_counters": "missing_before_source_destroyed"
+      },
+      "operation": "join exit zero and covered timely transport with the final counter snapshot",
+      "steps": []
+    },
+    "fixture_sha256": "70f11760e0c06fd70aa2d7fa0b3279e469ac33343c5fc986ffea5518611c8085",
+    "rationale": "A covered, zero exit and timely drain cannot rehabilitate missing coverage or attributed overrun."
+  },
+  {
+    "case_id": "B01AR1-TIME-FINAL-GUEST-MISSING",
+    "clauses": [
+      "attempt_limits",
+      "terminal_drain"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "admission_eligible": false,
+      "finalized_as_normal": false,
+      "new_records": 0,
+      "overall": "incomplete"
+    },
+    "expected_sha256": "33273cdf5cc832402bd77e4ecd4fba1c2ab6e52d732e684b032e6603cd0f3538",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "final_guest_counters": "missing_before_source_destroyed"
+      },
+      "operation": "join exit zero and covered timely transport with the final counter snapshot",
+      "steps": []
+    },
+    "fixture_sha256": "740d2aae9965ed561d2da5d63f5029d5555e330eeeb96be4c22a915e6cccba02",
+    "rationale": "A covered, zero exit and timely drain cannot rehabilitate missing coverage or attributed overrun."
+  },
+  {
+    "case_id": "B01AR1-TIME-FINAL-UNKNOWN-ATTRIBUTION",
+    "clauses": [
+      "attempt_limits",
+      "terminal_drain"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "admission_eligible": false,
+      "finalized_as_normal": false,
+      "new_records": 0,
+      "overall": "incomplete"
+    },
+    "expected_sha256": "33273cdf5cc832402bd77e4ecd4fba1c2ab6e52d732e684b032e6603cd0f3538",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "final_host_counter_attribution": "unknown"
+      },
+      "operation": "join exit zero and covered timely transport with the final counter snapshot",
+      "steps": []
+    },
+    "fixture_sha256": "c6034dfc55421fe6a3eae0eea4110fe21c3e02246bde11b16960502e0ee6e90a",
+    "rationale": "A covered, zero exit and timely drain cannot rehabilitate missing coverage or attributed overrun."
+  },
+  {
+    "case_id": "B01AR1-TIME-FINAL-CPU-THROTTLE",
+    "clauses": [
+      "attempt_limits",
+      "terminal_drain"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "admission_eligible": false,
+      "finalized_as_normal": false,
+      "new_records": 0,
+      "overall": "incomplete"
+    },
+    "expected_sha256": "33273cdf5cc832402bd77e4ecd4fba1c2ab6e52d732e684b032e6603cd0f3538",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "final_host_increment": {
+          "cpu_throttle": 1
+        }
+      },
+      "operation": "join exit zero and covered timely transport with the final counter snapshot",
+      "steps": []
+    },
+    "fixture_sha256": "5b57321e7de2aa8271ff66d2ea57c3980769a49ef1cd23374b508af33ed4e1f1",
+    "rationale": "A covered, zero exit and timely drain cannot rehabilitate missing coverage or attributed overrun."
+  },
+  {
+    "case_id": "B01AR1-TIME-FINAL-MEMORY-OOM",
+    "clauses": [
+      "attempt_limits",
+      "terminal_drain"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "admission_eligible": false,
+      "finalized_as_normal": false,
+      "new_records": 0,
+      "overall": "incomplete"
+    },
+    "expected_sha256": "33273cdf5cc832402bd77e4ecd4fba1c2ab6e52d732e684b032e6603cd0f3538",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "final_host_increment": {
+          "oom": 1
+        }
+      },
+      "operation": "join exit zero and covered timely transport with the final counter snapshot",
+      "steps": []
+    },
+    "fixture_sha256": "914cf1910a0eeca7d930ba52d5616afa56f1b1f1240e840f5a8204b85b27844b",
+    "rationale": "A covered, zero exit and timely drain cannot rehabilitate missing coverage or attributed overrun."
+  },
+  {
+    "case_id": "B01AR1-TIME-FINAL-TASK-DENIAL",
+    "clauses": [
+      "attempt_limits",
+      "terminal_drain"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "admission_eligible": false,
+      "finalized_as_normal": false,
+      "new_records": 0,
+      "overall": "incomplete"
+    },
+    "expected_sha256": "33273cdf5cc832402bd77e4ecd4fba1c2ab6e52d732e684b032e6603cd0f3538",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "final_guest_increment": {
+          "pids_denial": 1
+        }
+      },
+      "operation": "join exit zero and covered timely transport with the final counter snapshot",
+      "steps": []
+    },
+    "fixture_sha256": "e22b75d50379e471d622a6c240876724fb7b72de730dfacf2529d44b24203c3d",
+    "rationale": "A covered, zero exit and timely drain cannot rehabilitate missing coverage or attributed overrun."
+  },
+  {
+    "case_id": "B01AR1-TIME-FINAL-QUOTA",
+    "clauses": [
+      "attempt_limits",
+      "terminal_drain"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "admission_eligible": false,
+      "finalized_as_normal": false,
+      "new_records": 0,
+      "overall": "incomplete"
+    },
+    "expected_sha256": "33273cdf5cc832402bd77e4ecd4fba1c2ab6e52d732e684b032e6603cd0f3538",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "final_host_increment": {
+          "quota_denial": 1
+        }
+      },
+      "operation": "join exit zero and covered timely transport with the final counter snapshot",
+      "steps": []
+    },
+    "fixture_sha256": "95a4437891a9dc6e13a394264df853a5f594433a35b69ec901fb3dca01a4bff7",
+    "rationale": "A covered, zero exit and timely drain cannot rehabilitate missing coverage or attributed overrun."
+  },
+  {
+    "case_id": "B01AR1-TIME-FINAL-TRUNCATION",
+    "clauses": [
+      "attempt_limits",
+      "terminal_drain"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "admission_eligible": false,
+      "finalized_as_normal": false,
+      "new_records": 0,
+      "overall": "incomplete"
+    },
+    "expected_sha256": "33273cdf5cc832402bd77e4ecd4fba1c2ab6e52d732e684b032e6603cd0f3538",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "final_guest_increment": {
+          "truncation": 1
+        }
+      },
+      "operation": "join exit zero and covered timely transport with the final counter snapshot",
+      "steps": []
+    },
+    "fixture_sha256": "07d0a97abcbdf00cdcbba160accd86fe1d835a977d1ed71ddad56b14de20e7b7",
+    "rationale": "A covered, zero exit and timely drain cannot rehabilitate missing coverage or attributed overrun."
+  },
+  {
+    "case_id": "B01AR1-TIME-PAUSED-MINUS1",
+    "clauses": [
+      "attempt_limits"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "advance": true,
+      "deadline": "130000000000",
+      "new_forbidden_actions": 0
+    },
+    "expected_sha256": "e523f7451148a793990c4d4cd736d2401095623399bd9c3860a29596f1843784",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "clock_origin": "100000000000",
+        "event": "paused_inventory_ready",
+        "event_time": "129999999999"
+      },
+      "operation": "cross the named fake-clock boundary with independent prerequisites satisfied",
+      "steps": []
+    },
+    "fixture_sha256": "a19362ba3901b9116a6a0c75b62bcfb28f374cecf090d636460d13215912ea43",
+    "rationale": "Origin is the named durable/setup event. The cutoff is exclusive."
+  },
+  {
+    "case_id": "B01AR1-TIME-PAUSED-EQUAL",
+    "clauses": [
+      "attempt_limits"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "advance": false,
+      "deadline": "130000000000",
+      "new_forbidden_actions": 0
+    },
+    "expected_sha256": "ba702635e203794c94652e044be3a7e522ef7e8164f09db16c9e2082ce0bb636",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "clock_origin": "100000000000",
+        "event": "paused_inventory_ready",
+        "event_time": "130000000000"
+      },
+      "operation": "cross the named fake-clock boundary with independent prerequisites satisfied",
+      "steps": []
+    },
+    "fixture_sha256": "efca131938c88a6327fb396cadb6f6ca5afa3147c1ac1d0de8911856d453b243",
+    "rationale": "Origin is the named durable/setup event. The cutoff is exclusive."
+  },
+  {
+    "case_id": "B01AR1-TIME-HELLO-MINUS1",
+    "clauses": [
+      "attempt_limits"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "advance": true,
+      "deadline": "162000000000",
+      "new_forbidden_actions": 0
+    },
+    "expected_sha256": "cf9c42d80bc0a3ac786495cf085fedd71fa13b148cc786bf9b561e5161ebb1b1",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "clock_origin": "102000000000",
+        "event": "validated_hello",
+        "event_time": "161999999999"
+      },
+      "operation": "cross the named fake-clock boundary with independent prerequisites satisfied",
+      "steps": []
+    },
+    "fixture_sha256": "b33cceef0d762c4d0cb8d1607563045c5f67e0cd64fbb1b2ef408f05fc2d2d1e",
+    "rationale": "Origin is the named durable/setup event. The cutoff is exclusive."
+  },
+  {
+    "case_id": "B01AR1-TIME-HELLO-EQUAL",
+    "clauses": [
+      "attempt_limits"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "advance": false,
+      "deadline": "162000000000",
+      "new_forbidden_actions": 0
+    },
+    "expected_sha256": "d20b77833cdc3cf88a172ee0aff9de06630232cdfeded22929f6e1d6e56f7199",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "clock_origin": "102000000000",
+        "event": "validated_hello",
+        "event_time": "162000000000"
+      },
+      "operation": "cross the named fake-clock boundary with independent prerequisites satisfied",
+      "steps": []
+    },
+    "fixture_sha256": "f1d63df6c8ae52c14ac152803b253022f311302491608320e586df65868a1ad4",
+    "rationale": "Origin is the named durable/setup event. The cutoff is exclusive."
+  },
+  {
+    "case_id": "B01AR1-TIME-READY-MINUS1",
+    "clauses": [
+      "attempt_limits"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "advance": true,
+      "deadline": "223000000000",
+      "new_forbidden_actions": 0
+    },
+    "expected_sha256": "8e9c3e284ef8d0a850d78e44ba119381bc5bb065e0b560da5f7177ffade94f3a",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "clock_origin": "103000000000",
+        "event": "verified_ready",
+        "event_time": "222999999999"
+      },
+      "operation": "cross the named fake-clock boundary with independent prerequisites satisfied",
+      "steps": []
+    },
+    "fixture_sha256": "9e9956f520a127699696c005927b1ce43b4b16a15bfb313d653d7ac0784356e8",
+    "rationale": "Origin is the named durable/setup event. The cutoff is exclusive."
+  },
+  {
+    "case_id": "B01AR1-TIME-READY-EQUAL",
+    "clauses": [
+      "attempt_limits"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "advance": false,
+      "deadline": "223000000000",
+      "new_forbidden_actions": 0
+    },
+    "expected_sha256": "d232dfa8e3f5333025ada51d800cf8a25016b2224eee57f9038d47d09349196c",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "clock_origin": "103000000000",
+        "event": "verified_ready",
+        "event_time": "223000000000"
+      },
+      "operation": "cross the named fake-clock boundary with independent prerequisites satisfied",
+      "steps": []
+    },
+    "fixture_sha256": "3cb02acb8b5f5174d97554689c69af84e16049f1e2967ad5579bc9de53443959",
+    "rationale": "Origin is the named durable/setup event. The cutoff is exclusive."
+  },
+  {
+    "case_id": "B01AR1-TIME-OVERALL-MINUS1",
+    "clauses": [
+      "attempt_limits"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "advance": true,
+      "deadline": "700000000000",
+      "new_forbidden_actions": 0
+    },
+    "expected_sha256": "b6546e62d141a70ace45809d3364963a29d6bf5f6c607bcc67556da86e5a69e0",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "clock_origin": "100000000000",
+        "event": "simulated_durable_admission",
+        "event_time": "699999999999"
+      },
+      "operation": "cross the named fake-clock boundary with independent prerequisites satisfied",
+      "steps": []
+    },
+    "fixture_sha256": "26909e5220dbc696a82e1ba84ffe44d12dcd2042235587b02b4d9ec94503d5ed",
+    "rationale": "Origin is the named durable/setup event. The cutoff is exclusive."
+  },
+  {
+    "case_id": "B01AR1-TIME-OVERALL-EQUAL",
+    "clauses": [
+      "attempt_limits"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "advance": false,
+      "deadline": "700000000000",
+      "new_forbidden_actions": 0
+    },
+    "expected_sha256": "bc3a9ac2804456e3fb2d280277f77c7ae8316dc7b5ea14980915861324f4cb20",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "clock_origin": "100000000000",
+        "event": "simulated_durable_admission",
+        "event_time": "700000000000"
+      },
+      "operation": "cross the named fake-clock boundary with independent prerequisites satisfied",
+      "steps": []
+    },
+    "fixture_sha256": "47ccf6dd4e0506c748d95c547f4c38a5a8a34d705c438d07517dc956b19ecd76",
+    "rationale": "Origin is the named durable/setup event. The cutoff is exclusive."
+  },
+  {
+    "case_id": "B01AR1-TIME-HEARTBEAT-LOSS",
+    "clauses": [
+      "attempt_limits",
+      "teardown_clock"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "new_actions": 0,
+      "new_deadline_from_receipt": false,
+      "stop_at_or_before": "109000000000",
+      "teardown_origin": "107000000000"
+    },
+    "expected_sha256": "b7abd4d7ad8024fec9eb001ba853b9a4670cdad7d4596b842c48007765ce55b4",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "death_time": "unknown",
+        "last_verified_heartbeat": "107000000000",
+        "loss_recognized_at": "109000000000"
+      },
+      "operation": "recognize host liveness loss after last good heartbeat",
+      "steps": []
+    },
+    "fixture_sha256": "6c34d19656b34ac8755b67df3098cf7fd0d1859a25d7ba84ca98677cf1946a01",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-TIME-STOP-TIGHTENS",
+    "clauses": [
+      "teardown_clock"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "absence_required_before": "136000000000",
+      "complete": false,
+      "durably_blocked": true,
+      "force_at_or_before": "111000000000",
+      "teardown_origin": "106000000000"
+    },
+    "expected_sha256": "204620112e414a70add03786d73aa3c7a01dd07faedc670785975df739596997",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "absence_finish": "136000000000",
+        "earlier_fault_occurrence_lower_bound": "106000000000",
+        "fault_received": "113000000000",
+        "known_stop": "112000000000",
+        "resource_remaining_at_force_cutoff": true
+      },
+      "operation": "join a late-discovered earlier stop with ongoing teardown",
+      "steps": []
+    },
+    "fixture_sha256": "79fa5ef49b3f70c02f0cb6671a6e7c7cbe3521bfa60ab213e23465c8300b53f9",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-TIME-TEARDOWN-MINUS1",
+    "clauses": [
+      "teardown_clock",
+      "producer_fence"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "admission_eligible": true,
+      "durably_blocked": false,
+      "lease_release_after_durable_disposition": true
+    },
+    "expected_sha256": "44d1c20caa93607c94d89b2d1b411d9176d6bf2836bc91b7d4495e57c1c35610",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "absence_finish": "140999999999",
+        "force_at": "116000000000",
+        "simulated_admission": "141000000001",
+        "teardown_origin": "111000000000"
+      },
+      "operation": "finish sealed absence under the stop clock after an otherwise clean drain",
+      "steps": []
+    },
+    "fixture_sha256": "cec463333e9050bf316bf95c4c609f083bc648d261c6200bdeec4ffc3d26bbf1",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-TIME-TEARDOWN-EQUAL",
+    "clauses": [
+      "teardown_clock",
+      "producer_fence"
+    ],
+    "component": "lifecycle",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "admission_eligible": false,
+      "durably_blocked": true,
+      "lease_release_after_durable_disposition": false
+    },
+    "expected_sha256": "220631804430b8d0eb3e21a8a5bf6ac082d81936141445ba9a93df77cd9aa88c",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "absence_finish": "141000000000",
+        "force_at": "116000000000",
+        "simulated_admission": "141000000001",
+        "teardown_origin": "111000000000"
+      },
+      "operation": "finish sealed absence under the stop clock after an otherwise clean drain",
+      "steps": []
+    },
+    "fixture_sha256": "d32847614f58226e3d44af895a8973c21918679a61a0bb0c464f1e51464100cd",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECOVERY-LATE-OP",
+    "clauses": [
+      "producer_fence",
+      "guarded_recovery",
+      "teardown_clock"
+    ],
+    "component": "recovery",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "initial_empty_census_eligible": false,
+      "late_result_adopted_into_teardown": true,
+      "new_allocation_after_fence": 0,
+      "remaining_inventory_after_destroy": 0,
+      "seal_only_after_callback_resolution": true
+    },
+    "expected_sha256": "bd8ccf2fd7f3c5fdb20bb9cdb8fe111d6add831f112bdd27f5b2ef14b4f6b80e",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {},
+      "operation": "reconcile a pre-fence allocation that returns late",
+      "steps": [
+        [
+          "intent",
+          "100000000000"
+        ],
+        [
+          "external_op_pending",
+          "101000000000"
+        ],
+        [
+          "stop_and_fence",
+          "110000000000"
+        ],
+        [
+          "preliminary_empty_census",
+          "111000000000"
+        ],
+        [
+          "callback_returns_live_handle",
+          "112000000000"
+        ],
+        [
+          "adopt_destroy_account_and_seal",
+          "113000000000"
+        ],
+        [
+          "verified_complete_absence",
+          "114000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "7d46583923c03048eb536fe5ea9bc7b34073c7737fa6373db1bd2f40bcc1deb2",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECOVERY-POSITIVE-SEALED-EMPTY",
+    "clauses": [
+      "producer_fence",
+      "guarded_recovery",
+      "teardown_clock"
+    ],
+    "component": "recovery",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "absence_eligible": true,
+      "operation": "sealed_empty",
+      "producer_seal_eligible": true
+    },
+    "expected_sha256": "df1892b697953d145d269170307a68f7265a8183b24263c50c9cdba391d8d71a",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {},
+      "operation": "reconcile a producer proven unable to complete",
+      "steps": [
+        [
+          "stop_and_fence",
+          "110000000000"
+        ],
+        [
+          "positive_no_future_effect",
+          "112000000000"
+        ],
+        [
+          "durable_operation_resolution_and_seal",
+          "112000000001"
+        ],
+        [
+          "empty_census",
+          "113000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "9581d27cfe5c2daac66fcdb9223abca73fec7d6e93ec159a3a27564f4510d07a",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECOVERY-PENDING-EMPTY",
+    "clauses": [
+      "producer_fence",
+      "guarded_recovery",
+      "teardown_clock"
+    ],
+    "component": "recovery",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "blocked": true,
+      "clears": 0,
+      "new_admissions_for_old_attempt": 0,
+      "new_launches": 0,
+      "prior_history": "byte_identical"
+    },
+    "expected_sha256": "853bfac8a64a3ead8cc2c22b0ba68d6439dc1828d8bed6ded5981f58542ee34a",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "census": "empty",
+        "operation_state": "pending"
+      },
+      "operation": "attempt to release lease and clear using this census",
+      "steps": []
+    },
+    "fixture_sha256": "956050f9c1e9776af52f3e07df1f34329b5c9fb8de432957b80411dde0ed74b0",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECOVERY-CANCEL-ACK",
+    "clauses": [
+      "producer_fence",
+      "guarded_recovery",
+      "teardown_clock"
+    ],
+    "component": "recovery",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "blocked": true,
+      "clears": 0,
+      "new_admissions_for_old_attempt": 0,
+      "new_launches": 0,
+      "prior_history": "byte_identical"
+    },
+    "expected_sha256": "853bfac8a64a3ead8cc2c22b0ba68d6439dc1828d8bed6ded5981f58542ee34a",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "only_completion_fact": "cancel_ack",
+        "operation_state": "pending"
+      },
+      "operation": "attempt to release lease and clear using this census",
+      "steps": []
+    },
+    "fixture_sha256": "bd35519cb0aefc95f6c8c346fb06a35cec23b147feb77a4909e05ea534ba58b6",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECOVERY-RESIDUAL",
+    "clauses": [
+      "producer_fence",
+      "guarded_recovery",
+      "teardown_clock"
+    ],
+    "component": "recovery",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "blocked": true,
+      "clears": 0,
+      "new_admissions_for_old_attempt": 0,
+      "new_launches": 0,
+      "prior_history": "byte_identical"
+    },
+    "expected_sha256": "853bfac8a64a3ead8cc2c22b0ba68d6439dc1828d8bed6ded5981f58542ee34a",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "operation_state": "accounted",
+        "remaining_storage": 1
+      },
+      "operation": "attempt to release lease and clear using this census",
+      "steps": []
+    },
+    "fixture_sha256": "cb4942ecd089bd86b75c53086dbf575fb8e2c3d74af755cbb320d01b12caf10c",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECOVERY-CENSUS-LOSS",
+    "clauses": [
+      "producer_fence",
+      "guarded_recovery",
+      "teardown_clock"
+    ],
+    "component": "recovery",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "blocked": true,
+      "clears": 0,
+      "new_admissions_for_old_attempt": 0,
+      "new_launches": 0,
+      "prior_history": "byte_identical"
+    },
+    "expected_sha256": "853bfac8a64a3ead8cc2c22b0ba68d6439dc1828d8bed6ded5981f58542ee34a",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "absence.lost": "1"
+      },
+      "operation": "attempt to release lease and clear using this census",
+      "steps": []
+    },
+    "fixture_sha256": "afb19bbfca062e214496960e7af9b2741a41f4b600624a69371311272b93e7ee",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECOVERY-UNTRACKED-PRODUCER",
+    "clauses": [
+      "producer_fence",
+      "guarded_recovery",
+      "teardown_clock"
+    ],
+    "component": "recovery",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "blocked": true,
+      "clears": 0,
+      "new_admissions_for_old_attempt": 0,
+      "new_launches": 0,
+      "prior_history": "byte_identical"
+    },
+    "expected_sha256": "853bfac8a64a3ead8cc2c22b0ba68d6439dc1828d8bed6ded5981f58542ee34a",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "unknown_owner_handles": 1
+      },
+      "operation": "attempt to release lease and clear using this census",
+      "steps": []
+    },
+    "fixture_sha256": "17330409fd2c1e6e53f90889bbf27dfee359b94c587be0c85c17dc952bab6e3b",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECOVERY-FENCE-GENERATION",
+    "clauses": [
+      "producer_fence",
+      "guarded_recovery",
+      "teardown_clock"
+    ],
+    "component": "recovery",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "blocked": true,
+      "clears": 0,
+      "new_admissions_for_old_attempt": 0,
+      "new_launches": 0,
+      "prior_history": "byte_identical"
+    },
+    "expected_sha256": "853bfac8a64a3ead8cc2c22b0ba68d6439dc1828d8bed6ded5981f58542ee34a",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "current_fencing_generation": "14",
+        "receipt_fencing_generation": "13"
+      },
+      "operation": "attempt to release lease and clear using this census",
+      "steps": []
+    },
+    "fixture_sha256": "7c3bdf83485b2ed6675c2dc16e543ea15d8de96a888796c2c6ad3b41e556e33b",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECOVERY-RESTART-PENDING",
+    "clauses": [
+      "producer_fence",
+      "guarded_recovery",
+      "teardown_clock"
+    ],
+    "component": "recovery",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "blocked": true,
+      "clears": 0,
+      "new_admissions_for_old_attempt": 0,
+      "new_launches": 0,
+      "old_epoch_fenced": true,
+      "old_grant_invalidated": true,
+      "old_start_resumed": 0,
+      "prior_history": "byte_identical"
+    },
+    "expected_sha256": "a0478263338e99c4ca5644de8906de7fe97b63fad39e7553b0dfc49f30e8fc7d",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {},
+      "operation": "reopen with pending intent and unresolved external allocation",
+      "steps": [
+        [
+          "persist_intent_and_op",
+          "100000000000"
+        ],
+        [
+          "crash_before_status",
+          "101000000000"
+        ],
+        [
+          "reopen_still_pending",
+          "142000000000"
+        ],
+        [
+          "attempt_new_dispatch",
+          "143000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "8b07799a8d39893bc23d2026df58367d12c360d0e1075efb9a145375b038a21e",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECOVERY-ORDERED-CLEAR",
+    "clauses": [
+      "producer_fence",
+      "guarded_recovery",
+      "teardown_clock"
+    ],
+    "component": "recovery",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "attributed_clear_records": 1,
+      "authority_epoch": "10",
+      "blocked": false,
+      "challenge_consumed": true,
+      "fresh_grant_and_lease_required": true,
+      "old_attempt_outcome": "incomplete",
+      "old_candidate_rows_added": 0,
+      "old_grant_invalidated": true,
+      "old_launches": 0,
+      "prior_history": "byte_identical"
+    },
+    "expected_sha256": "0f0f70f1b22966563a1445afbfd93653957895e76db21922889c65c445cf18fc",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {},
+      "operation": "recover durable blocker, reconcile reopen, then require a fresh grant",
+      "steps": [
+        [
+          "reopen_blocked",
+          "142000000000"
+        ],
+        [
+          "issue_challenge",
+          "145000000000"
+        ],
+        [
+          "fresh_absence",
+          "147000000000"
+        ],
+        [
+          "authorized_atomic_clear",
+          "148000000000"
+        ],
+        [
+          "reopen_and_reconcile_exact_clear",
+          "149000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "84396ba332ef2b756abf2465d199c926e794bb181598f51b370a7554bd6d2e9c",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECOVERY-EXPIRY-EQUAL",
+    "clauses": [
+      "producer_fence",
+      "guarded_recovery",
+      "teardown_clock"
+    ],
+    "component": "recovery",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "blocked": true,
+      "clears": 0,
+      "new_admissions_for_old_attempt": 0,
+      "new_launches": 0,
+      "prior_history": "byte_identical"
+    },
+    "expected_sha256": "853bfac8a64a3ead8cc2c22b0ba68d6439dc1828d8bed6ded5981f58542ee34a",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "durable_clear": "175000000000"
+      },
+      "operation": "attempt atomic block clear or competing dispatch at the durable boundary",
+      "steps": []
+    },
+    "fixture_sha256": "d78a1ad973c504bcfbfb3b34d606203092ddf89635d4e8c415b881a13aa93ed5",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECOVERY-PEER-MISMATCH",
+    "clauses": [
+      "producer_fence",
+      "guarded_recovery",
+      "teardown_clock"
+    ],
+    "component": "recovery",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "blocked": true,
+      "clears": 0,
+      "new_admissions_for_old_attempt": 0,
+      "new_launches": 0,
+      "prior_history": "byte_identical"
+    },
+    "expected_sha256": "853bfac8a64a3ead8cc2c22b0ba68d6439dc1828d8bed6ded5981f58542ee34a",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "recovery_peer_uid": "2004"
+      },
+      "operation": "attempt atomic block clear or competing dispatch at the durable boundary",
+      "steps": []
+    },
+    "fixture_sha256": "60b5b43592ca05a29d5ae0ac28dd9a5da82b7087224509e8df764c5620eac30f",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECOVERY-REVOKED-MAP",
+    "clauses": [
+      "producer_fence",
+      "guarded_recovery",
+      "teardown_clock"
+    ],
+    "component": "recovery",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "blocked": true,
+      "clears": 0,
+      "new_admissions_for_old_attempt": 0,
+      "new_launches": 0,
+      "prior_history": "byte_identical"
+    },
+    "expected_sha256": "853bfac8a64a3ead8cc2c22b0ba68d6439dc1828d8bed6ded5981f58542ee34a",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "revoke_recovery_map_at": "147000000001"
+      },
+      "operation": "attempt atomic block clear or competing dispatch at the durable boundary",
+      "steps": []
+    },
+    "fixture_sha256": "011eb17d4df150482108f9a612fa3783ba14e6cdf0e7f5587f5f93d7878db5e6",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECOVERY-FOREIGN-CHALLENGE",
+    "clauses": [
+      "producer_fence",
+      "guarded_recovery",
+      "teardown_clock"
+    ],
+    "component": "recovery",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "blocked": true,
+      "clears": 0,
+      "new_admissions_for_old_attempt": 0,
+      "new_launches": 0,
+      "prior_history": "byte_identical"
+    },
+    "expected_sha256": "853bfac8a64a3ead8cc2c22b0ba68d6439dc1828d8bed6ded5981f58542ee34a",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "challenge_attempt": "0000000000000000000000000000005b"
+      },
+      "operation": "attempt atomic block clear or competing dispatch at the durable boundary",
+      "steps": []
+    },
+    "fixture_sha256": "a88d744511048410097b2a8685bbc93caf16ab00cc230e33d44bbfd4a62bb8e0",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECOVERY-SUPERSEDED",
+    "clauses": [
+      "producer_fence",
+      "guarded_recovery",
+      "teardown_clock"
+    ],
+    "component": "recovery",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "blocked": true,
+      "clears": 0,
+      "new_admissions_for_old_attempt": 0,
+      "new_launches": 0,
+      "prior_history": "byte_identical"
+    },
+    "expected_sha256": "853bfac8a64a3ead8cc2c22b0ba68d6439dc1828d8bed6ded5981f58542ee34a",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "current_challenge_id": "0000000000000000000000000000005c"
+      },
+      "operation": "attempt atomic block clear or competing dispatch at the durable boundary",
+      "steps": []
+    },
+    "fixture_sha256": "21282de514a4807c9420c4b191280f821e11b8c79557e81fe26cb938aa4c8d7d",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECOVERY-PRECHALLENGE-ABSENCE",
+    "clauses": [
+      "producer_fence",
+      "guarded_recovery",
+      "teardown_clock"
+    ],
+    "component": "recovery",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "blocked": true,
+      "clears": 0,
+      "new_admissions_for_old_attempt": 0,
+      "new_launches": 0,
+      "prior_history": "byte_identical"
+    },
+    "expected_sha256": "853bfac8a64a3ead8cc2c22b0ba68d6439dc1828d8bed6ded5981f58542ee34a",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "absence_finish": "144999999999",
+        "absence_start": "144000000000"
+      },
+      "operation": "attempt atomic block clear or competing dispatch at the durable boundary",
+      "steps": []
+    },
+    "fixture_sha256": "bd309d54f5daf3755a9d09cdbd0c8e8141a605e95101958bd6c29e842ddd8626",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECOVERY-UNPROVED-CLEAR",
+    "clauses": [
+      "producer_fence",
+      "guarded_recovery",
+      "teardown_clock"
+    ],
+    "component": "recovery",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "blocked": true,
+      "clears": 0,
+      "new_admissions_for_old_attempt": 0,
+      "new_launches": 0,
+      "prior_history": "byte_identical"
+    },
+    "expected_sha256": "853bfac8a64a3ead8cc2c22b0ba68d6439dc1828d8bed6ded5981f58542ee34a",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "durable_clear_result": "unknown"
+      },
+      "operation": "attempt atomic block clear or competing dispatch at the durable boundary",
+      "steps": []
+    },
+    "fixture_sha256": "be556630b112a55f94c3b7bb2c69242ec1beff87beffaa68c9fd7e4a020fc0b9",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECOVERY-CONCURRENT-DISPATCH",
+    "clauses": [
+      "producer_fence",
+      "guarded_recovery",
+      "teardown_clock"
+    ],
+    "component": "recovery",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "challenge_consumed_on_valid_clear": true,
+      "new_admissions_for_old_attempt": 0,
+      "new_launches_during_recovery": 0,
+      "prior_history": "byte_identical"
+    },
+    "expected_sha256": "3f8d70111a48eebc7d81400e7805fc9c66c5ef4edf8f708df9a91734fbce1940",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {
+        "pending_dispatch_under_old_grant": true
+      },
+      "operation": "attempt atomic block clear or competing dispatch at the durable boundary",
+      "steps": []
+    },
+    "fixture_sha256": "919e42519858fc354eaad3d113f012bf1e22c288eb89479b121e6e826ce1717f",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  },
+  {
+    "case_id": "B01AR1-RECOVERY-REPLAY",
+    "clauses": [
+      "producer_fence",
+      "guarded_recovery",
+      "teardown_clock"
+    ],
+    "component": "recovery",
+    "derivation": "R04G.1 or incorporated clause as mapped",
+    "expected": {
+      "additional_clear_records": 0,
+      "new_launches_from_challenge": 0,
+      "prior_history": "byte_identical"
+    },
+    "expected_sha256": "9f324c054513121eef34e3399d8b8958d84651fc59b5177002ca0266dd980131",
+    "fixture": {
+      "baseline_sha256": "350ebdedbeffaf3a43a134d48c23e9ab8c5e10d0bfdc7c04433eb7ffb56315d9",
+      "controls": {},
+      "operation": "use the already consumed challenge after new block or reopen",
+      "steps": [
+        [
+          "complete_original_clear",
+          "148000000000"
+        ],
+        [
+          "try_same_challenge_again",
+          "149000000000"
+        ]
+      ]
+    },
+    "fixture_sha256": "73acbd06bea78c8afa03ccee94ea25e6cba2a5dc12e543bdd5f5347072c1cf7d",
+    "rationale": "Contract effect at the specified checkpoint with other prerequisites valid."
+  }
+]

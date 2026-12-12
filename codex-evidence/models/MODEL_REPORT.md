@@ -9,10 +9,10 @@ Execution counts are record counts; they do not represent token usage, monetary 
 
 | Measure | Count |
 |---|---:|
-| Recorded executions | 112 |
-| Distinct tasks | 83 |
-| Records with session ID | 95 |
-| Distinct known platform sessions | 51 |
+| Recorded executions | 121 |
+| Distinct tasks | 92 |
+| Records with session ID | 104 |
+| Distinct known platform sessions | 57 |
 | Records missing session ID | 17 |
 | Retrospective records | 2 |
 
@@ -27,7 +27,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | Understand | P01 | 3 | unavailable |
 | Plan | P02 | 8 | unavailable |
 | Design | P03 | 8 | unavailable |
-| Build | P04 | 72 | unavailable |
+| Build | P04 | 81 | unavailable |
 | Test | P05 | 2 | unavailable |
 | Debug & Improve | P06 | 19 | unavailable |
 | Deploy | P07 | 0 | unavailable |
@@ -42,7 +42,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | GPT-6.1 Sol | 1 |
 | GPT-6.2 Astra | 13 |
 | GPT-6.2 Sol | 58 |
-| gpt-6.2-sol | 18 |
+| gpt-6.2-sol | 27 |
 | Sol | 6 |
 | unavailable | 2 |
 
@@ -51,7 +51,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | Value | Count |
 |---|---:|
 | High | 79 |
-| high | 4 |
+| high | 13 |
 | Medium | 23 |
 | medium | 1 |
 | unavailable | 3 |
@@ -63,7 +63,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 |---|---:|
 | architecture | 10 |
 | automation | 1 |
-| documentation | 1 |
+| documentation | 2 |
 | feasibility | 3 |
 | implementation | 16 |
 | initialization | 1 |
@@ -71,8 +71,8 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | planning | 1 |
 | remediation | 27 |
 | research | 1 |
-| review | 43 |
-| specification | 1 |
+| review | 47 |
+| specification | 5 |
 | testing | 4 |
 
 ## Execution mode distribution
@@ -80,7 +80,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | Value | Count |
 |---|---:|
 | agent | 1 |
-| default | 101 |
+| default | 110 |
 | plan | 4 |
 | unavailable | 6 |
 
@@ -88,8 +88,8 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 
 | Value | Count |
 |---|---:|
-| blocked | 1 |
-| complete | 94 |
+| blocked | 2 |
+| complete | 102 |
 | partial | 17 |
 
 ## Phase by model
@@ -99,7 +99,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | understand | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | plan | 0 | 2 | 0 | 0 | 5 | 0 | 0 | 1 |
 | design | 0 | 5 | 0 | 0 | 3 | 0 | 0 | 0 |
-| build | 1 | 3 | 1 | 13 | 48 | 0 | 5 | 1 |
+| build | 1 | 3 | 1 | 13 | 48 | 9 | 5 | 1 |
 | test | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | debug_improve | 0 | 0 | 0 | 0 | 0 | 18 | 1 | 0 |
 | deploy | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -107,29 +107,29 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 
 ## Phase by reasoning effort
 
-| Phase | high | High | Medium | medium | unavailable | xhigh |
+| Phase | High | high | medium | Medium | unavailable | xhigh |
 |---|---:|---:|---:|---:|---:|---:|
-| understand | 0 | 1 | 2 | 0 | 0 | 0 |
-| plan | 0 | 6 | 1 | 0 | 1 | 0 |
-| design | 0 | 8 | 0 | 0 | 0 | 0 |
-| build | 0 | 51 | 19 | 0 | 2 | 0 |
-| test | 0 | 2 | 0 | 0 | 0 | 0 |
-| debug_improve | 4 | 11 | 1 | 1 | 0 | 2 |
+| understand | 1 | 0 | 0 | 2 | 0 | 0 |
+| plan | 6 | 0 | 0 | 1 | 1 | 0 |
+| design | 8 | 0 | 0 | 0 | 0 | 0 |
+| build | 51 | 9 | 0 | 19 | 2 | 0 |
+| test | 2 | 0 | 0 | 0 | 0 | 0 |
+| debug_improve | 11 | 4 | 1 | 1 | 0 | 2 |
 | deploy | 0 | 0 | 0 | 0 | 0 | 0 |
 | automate | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Escalations
 
-Known escalation values: 104; escalated: 69; unavailable: 8.
+Known escalation values: 113; escalated: 70; unavailable: 8.
 
 ## Resource measurements
 
 | Measure | Available | Missing | Total |
 |---|---:|---:|---:|
-| duration_seconds | 0 | 112 | N/A |
-| input_tokens | 0 | 112 | N/A |
-| output_tokens | 0 | 112 | N/A |
-| resource_usage | 0 | 112 | N/A |
+| duration_seconds | 0 | 121 | N/A |
+| input_tokens | 0 | 121 | N/A |
+| output_tokens | 0 | 121 | N/A |
+| resource_usage | 0 | 121 | N/A |
 
 ## Timeline records
 

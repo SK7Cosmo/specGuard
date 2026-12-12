@@ -1,0 +1,120 @@
+{
+  "author": {
+    "execution_turn_id": "01a269da-70d4-7630-ab9c-c5662e9610f5",
+    "local_date": "2026-12-12",
+    "model": "gpt-6.2-sol",
+    "original_designated_session": "01a269ac-0026-7f10-8419-84a0a57efb5b",
+    "original_designation_turn": "01a269ac-1056-7f60-92bd-344da816c287",
+    "platform": "Codex desktop",
+    "reasoning_effort": "high",
+    "role": "Owner-renewed B01A independent oracle author role",
+    "session_id": "01a269da-563d-70a1-8bf4-e70b42ac8b3b",
+    "timezone": "Asia/Calcutta"
+  },
+  "baseline": {
+    "branch": "codex/sg-05h-b01-fixture-codec",
+    "git_commit": "d34217c99489d3de6606865f98b79b8385c21107",
+    "git_tree": "288eb82d784daf4ef812e9bd186384a01c140021",
+    "merge_pull_request": 24,
+    "repo": "SK7Cosmo/SpecGuard"
+  },
+  "counts": {
+    "effective_codec_denial": 200,
+    "effective_codec_positive": 27,
+    "revised_denial": 2,
+    "supplemental_by_component": {
+      "authority": 35,
+      "custody": 21,
+      "inventory": 25,
+      "lifecycle": 32,
+      "persistence": 43,
+      "recovery": 19
+    }
+  },
+  "decisions": [
+    "D-RUN-01",
+    "D-RUN-02",
+    "D-RUN-03",
+    "D-RUN-04",
+    "D-RUN-05",
+    "D-RUN-06",
+    "separate dual-role rule under existing R04I authorization"
+  ],
+  "external_pins": {
+    "B01": {
+      "path": "codex-evidence/implement/SG-05H-B01.md",
+      "sha256": "7d132476d644d68e6461eb28bdde9344ce3cfc416a4fc59c7625190da2b2a5a1"
+    },
+    "B01A": {
+      "path": "codex-evidence/implement/SG-05H-B01A.md",
+      "sha256": "b029ff8e3c2eb3c1eee996f3572fcb8ff967a8fdae312295a6e29f3b446c3a8e"
+    },
+    "B01B": {
+      "path": "codex-evidence/implement/SG-05H-B01B.md",
+      "sha256": "813f73c3e332b486ddfc76bebd1bd39b762c829da129848bc89260dbefb8de25"
+    },
+    "R04C.1": {
+      "path": "docs/adr/SG-P06-R04C-runner-contract.md",
+      "sha256": "15b546b4b5be326d7d6c483b220f65963849615cf62b2a9a4f4f158e479a5aca"
+    },
+    "R04G.1": {
+      "path": "docs/adr/SG-P06-R04G-runner-contract.md",
+      "sha256": "8b6b0b32f3ada1d4e047c36c3a431e3000e2955432e8f26898b1d734ea522c5e"
+    },
+    "R04H": {
+      "path": "codex-evidence/debug-improve/SG-P06-R04H.md",
+      "sha256": "e9f85c60ebe17d86de258d1cd7ad73175e37b5aa5b2ba554bc789544776e8e76"
+    },
+    "R04I": {
+      "path": "codex-evidence/debug-improve/SG-P06-R04I.md",
+      "representation": "Git blob, checkout CRLF normalized",
+      "sha256": "13995df4e19b4951f0cc81ef60d86c2dabb44c51803a7b584f9ec0189afb863f"
+    },
+    "R04J": {
+      "path": "codex-evidence/debug-improve/SG-P06-R04J.md",
+      "sha256": "ed71d4989b1c25f05795b442f77afa7799535deca2caf7b0350053f3007d0cc4"
+    },
+    "R04K": {
+      "path": "codex-evidence/debug-improve/SG-P06-R04K.md",
+      "sha256": "243adfe79c201ca38c57bb7eed613b7614aba39361ca3099bba7e60f30cf109e"
+    }
+  },
+  "files": {
+    "REVIEW.md": "bc007ac335c89db8346d28ffd738f7886b9b18725cfdbaaf54974257c0ed5b24",
+    "codec-corrections.json": "60dd906378d4f9d36e50d599adf8f82d96733f024ff98da98120a46667250537",
+    "custody-persistence.json": "3802413c30a563d40ecab32d924597552c859812bc75d822ad5ed9c557523e01",
+    "inventory-authority.json": "c860d93ad66a2a832756b832a51178a5d3c514cf88d487af272d0beb1123f5a7",
+    "lifecycle-recovery.json": "1d0a1f635b6401a66ef3977713f09dbf1deb9dfb9b08385cd63c26737334cf2e",
+    "probe_sqlite.py": "47077b9694a62ea90a238ffeedb6e6abfdf04a652be1a7617d884abdedcad86a",
+    "synthetic-baseline.json": "8642a7b77452b2df246ebd4574fb9a4f2cb61bea369d0b76bed5318db8f90901",
+    "traceability.csv": "5ac2b3cbd4e79c01710339676b9006b99a4df71c7eda214a4677c83a8b1ea013",
+    "verify_packet.py": "0ca5b03342825bbad207cc166108a9a0beb2d9c8b1cd83c92b397c34feb2b2a0"
+  },
+  "lifecycle": {
+    "activity_type": "specification",
+    "execution_mode": "default",
+    "lifecycle_phase": "build",
+    "phase_id": "P04",
+    "record_origin": "contemporaneous"
+  },
+  "packet_digest_definition": "SHA-256 of raw SHA256SUMS bytes, including SHA-256 of MANIFEST.json",
+  "packet_revision": 2,
+  "parent": {
+    "inventory_sha256": "64c5c7631f6599f82960806b060b9236e838ca4eb2c1114ac10be1087b42641f",
+    "manifest_sha256": "14cb67e346474d38684a56ab6ac055c749b222326a988715c3961422320ff942",
+    "overlay_rule": "carry forward all except named denials, substitute their two R1 cases",
+    "path": "codex-evidence/implement/SG-05H-B01A",
+    "superseded_denial_ids": [
+      "B01A-D-ENTRY-WRONG-GIT-OID",
+      "B01A-D-PATH-CASEFOLD-DIRECTORY"
+    ]
+  },
+  "scope": "R04I inert v2 codec, synthetic validation, fake-clock lifecycle and recovery, isolated test-owned SQLite",
+  "status": "pending_separate_independent_approval",
+  "supplemental_case_files": [
+    "inventory-authority.json",
+    "lifecycle-recovery.json",
+    "custody-persistence.json"
+  ],
+  "task_id": "SG-05H-B01A-R1"
+}

@@ -15,3 +15,17 @@
 # Preserve the independent recovery probes' original mixed line endings.
 /codex-evidence/implement/sg05i_g9f4_reproductions/review_api_reopen.py -text
 /codex-evidence/implement/sg05i_g9f4_reproductions/review_recovery.py -text
+
+# Preserve the raw bytes in the frozen SG-05H-B01A oracle packet.
+/codex-evidence/implement/SG-05H-B01A/** text eol=lf
+/codex-evidence/implement/SG-05H-B01A-R1/** text eol=lf
+/codex-evidence/implement/SG-05H-B01.md text eol=lf
+/codex-evidence/implement/SG-05H-B01A.md text eol=lf
+/codex-evidence/implement/SG-05H-B01B.md text eol=lf
+/codex-evidence/implement/SG-05H-B01A-R1.md text eol=lf
+/codex-evidence/implement/SG-05H-B01B-R1.md text eol=lf
+/codex-evidence/implement/SG-05H-B01A-R2/** text eol=lf
+/codex-evidence/implement/SG-05H-B01A-R2.md text eol=lf
+/codex-evidence/implement/SG-05H-B01B-R2.md text eol=lf
+/codex-evidence/implement/SG-05H-B01B-R2-audit.py text eol=lf
+/codex-evidence/implement/SG-05H-B01A-R3/** text eol=lf

@@ -50,6 +50,24 @@ SG-P06-R04J returned a favorable independent platform disposition on R04G.1 for 
 
 SG-P06-R04K returned a favorable independent security disposition on R04G.1 for D-RUN-01–06 and separately for the dual-role rule at the frozen digest. BUILD must supply independent oracles and pin effective attachments before fixture evidence reliance. Native enforcement and physical qualification remain pending. [Security receipt](debug-improve/SG-P06-R04K.md) · [Entry conditions](debug-improve/SG-P06-R04K.md#entry-conditions-and-handoff)
 
+SG-05H-B01 verified the merged baseline and fixture-only authorization. Codec implementation and candidate checks are blocked at the independent oracle boundary. [BUILD preflight and resumption conditions](implement/SG-05H-B01.md)
+
+SG-05H-B01A froze 27 positive and 200 denial codec oracles against R04G.1 and the incorporated R04C.1 clauses. The frozen author handoff is preserved. [Author checkpoint and packet digests](implement/SG-05H-B01A.md) · [Reviewer instructions](implement/SG-05H-B01A/REVIEW.md#required-separate-approval)
+
+SG-05H-B01B verified the frozen bindings and held approval on the guest Git OID and implicit-directory alias denials. B01 can resume after the two controls are corrected, refrozen and independently approved. [Independent hold receipt and consolidated BUILD handoff](implement/SG-05H-B01B.md)
+
+SG-05H-B01A-R1 froze the two guest-boundary corrections and 175 supplemental synthetic inventory, authority, lifecycle, recovery, custody and test-owned SQLite cases. Author verification passed. The complete packet awaits a separate scoped oracle approval. [Checkpoint and digests](implement/SG-05H-B01A-R1.md) · [Reviewer handoff](implement/SG-05H-B01A-R1/REVIEW.md)
+
+SG-05H-B01B-R1 independently verified the frozen packet bindings and both guest corrections. Supplemental input and coverage findings block approval and keep the B01 hold in effect. [Attributable disposition, exact pins and remaining Option C budget](implement/SG-05H-B01B-R1.md)
+
+SG-05H-B01A-R2 froze the seven-finding correction with both original codec packets preserved, 185 supplemental cases and bound graph variants. Author validation passed, and the B01B hold remains pending independent disposition. [Checkpoint and exact pins](implement/SG-05H-B01A-R2.md) · [Reviewer handoff](implement/SG-05H-B01A-R2/REVIEW.md)
+
+SG-05H-B01B-R2 verified the frozen pins, both corrected guest denials, both Git READY controls, 185 supplemental pairs and 30 joined graphs. The host receipt chronology and repeated producer custody in the fresh-attempt uniqueness pair keep B01 on hold for owner reassessment. [Consolidated disposition and BUILD obligations](implement/SG-05H-B01B-R2.md) · [Independent audit](implement/SG-05H-B01B-R2-audit.py)
+
+SG-05H-B01A-R3 refroze the two targeted corrections as an overlay over R2 with zero new cases. Author verification and the SQLite boundary checks passed. The B01B hold remains pending independent approval. [Checkpoint and exact pins](implement/SG-05H-B01A-R3.md) · [Reviewer handoff](implement/SG-05H-B01A-R3/REVIEW.md)
+
+SG-05H-B01B-R3 independently closed the R2 host chronology and fresh-attempt custody findings, approved the exact effective oracle packet, and lifted the B01B hold for inert BUILD. The next session starts consolidated implementation, followed by independent candidate-evidence review. [Approval and direct BUILD handoff](implement/SG-05H-B01B-R3.md) · [Independent audit](implement/SG-05H-B01B-R3-audit.py)
+
 ## Model tracking
 
 The [SG-05D static analysis review](review/SG-05D.md) records seven reproduced findings at `e038d2d`, the separate GPT-6.2 Astra review execution, and the decision to require remediation before merge. The [review oracles](review/sg05d_cases.py) use disposable pinned fixtures.
