@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 1,
+      "reason": "Git-tree assertion used a different historical fixture. No validated samples were recorded.",
+      "receipt": {
+        "schema_version": 1,
+        "benchmark_baseline": "92bc4b44fa7b791538c1041ba9872a756ef61dee",
+        "git_and_analysis": [],
+        "intake": [],
+        "reopen_listener_start_ms": [],
+        "evidence_reopen": [],
+        "report_export": [],
+        "hosted": [],
+        "outcome": "incomplete",
+        "environment": {
+          "os": "Windows-11-10.0.26300-SP0",
+          "logical_processors_visible": 12,
+          "python": "3.12.7",
+          "openssl": "OpenSSL 3.0.15 3 Sep 2024",
+          "sqlite": "3.45.3",
+          "git": "git version 2.53.0.windows.2",
+          "node": "v26.3.0",
+          "packages": {
+            "playwright": "1.65.2",
+            "fastapi": "0.139.0",
+            "httpx": "0.28.1",
+            "uvicorn": "0.49.0",
+            "PyYAML": "6.0.3",
+            "next": "16.4.6",
+            "react": "19.3.1",
+            "typescript": "5.9.3",
+            "@babel/parser": "7.29.15"
+          },
+          "lock_sha256": {
+            "uv.lock": "ea94755157a3d9379e6e8a6ef965176458063f331db967fe26200fe2d80055aa",
+            "frontend/package-lock.json": "3208861f9edc84cc8772d59beb078af439086b4d3330c248f310a6105e673b17",
+            "specguard/_static/package-lock.json": "fb02b44348af2eefd40d0734eb5326278509f90c21af34d828f6cd6bc7431b78"
+          }
+        },
+        "fixture": {
+          "catalog_sha256": "9d399e0068278a02404707a3de040cc9f18d73479f3421ea7e52544efc21a877",
+          "catalog_bytes": 34742,
+          "requirements": 54,
+          "criteria": 68,
+          "report_bytes": 97,
+          "report_sha256": "2eb19b00a52541ab32e851857dc52da9bc633844ce54fd003b9e904952f51ebe",
+          "languages": [
+            "Python",
+            "JavaScript/JSX"
+          ],
+          "git_commit": "aa89ef3e454913dfdc6650ff9383987daffa9947"
+        }
+      }
+    },
+    {
+      "attempt": 2,
+      "exit_code": 1,
+      "reason": "Current revision defaulted to an implicit current pin. The harness incorrectly required an explicit pin for this unmeasured control.",
+      "receipt": {
+        "schema_version": 1,
+        "benchmark_baseline": "92bc4b44fa7b791538c1041ba9872a756ef61dee",
+        "git_and_analysis": [
+          {
+            "trial": 1,
+            "git_pin_ms": 182.14,
+            "syntax_analysis_ms": 728.629
+          },
+          {
+            "trial": 2,
+            "git_pin_ms": 184.11,
+            "syntax_analysis_ms": 429.435
+          },
+          {
+            "trial": 3,
+            "git_pin_ms": 111.127,
+            "syntax_analysis_ms": 445.496
+          },
+          {
+            "trial": 4,
+            "git_pin_ms": 118.355,
+            "syntax_analysis_ms": 403.309
+          },
+          {
+            "trial": 5,
+            "git_pin_ms": 210.208,
+            "syntax_analysis_ms": 385.047
+          },
+          {
+            "trial": 6,
+            "git_pin_ms": 130.37,
+            "syntax_analysis_ms": 331.841
+          },
+          {
+            "trial": 7,
+            "git_pin_ms": 118.153,
+            "syntax_analysis_ms": 345.531
+          }
+        ],
+        "intake": [
+          {
+            "trial": 1,
+            "listener_start_ms": 1420.692,
+            "elapsed_ms": 726.751
+          },
+          {
+            "trial": 2,
+            "listener_start_ms": 1401.483,
+            "elapsed_ms": 589.996
+          },
+          {
+            "trial": 3,
+            "listener_start_ms": 1661.647,
+            "elapsed_ms": 751.261
+          },
+          {
+            "trial": 4,
+            "listener_start_ms": 1408.727,
+            "elapsed_ms": 557.113
+          },
+          {
+            "trial": 5,
+            "listener_start_ms": 1409.824,
+            "elapsed_ms": 495.933
+          },
+          {
+            "trial": 6,
+            "listener_start_ms": 1217.231,
+            "elapsed_ms": 637.187
+          },
+          {
+            "trial": 7,
+            "listener_start_ms": 1354.695,
+            "elapsed_ms": 549.531
+          }
+        ],
+        "reopen_listener_start_ms": [
+          1384.376
+        ],
+        "evidence_reopen": [],
+        "report_export": [],
+        "hosted": [],
+        "outcome": "incomplete",
+        "environment": {
+          "os": "Windows-11-10.0.26300-SP0",
+          "logical_processors_visible": 12,
+          "python": "3.12.7",
+          "openssl": "OpenSSL 3.0.15 3 Sep 2024",
+          "sqlite": "3.45.3",
+          "git": "git version 2.53.0.windows.2",
+          "node": "v26.3.0",
+          "packages": {
+            "playwright": "1.65.2",
+            "fastapi": "0.139.0",
+            "httpx": "0.28.1",
+            "uvicorn": "0.49.0",
+            "PyYAML": "6.0.3",
+            "next": "16.4.6",
+            "react": "19.3.1",
+            "typescript": "5.9.3",
+            "@babel/parser": "7.29.15"
+          },
+          "lock_sha256": {
+            "uv.lock": "ea94755157a3d9379e6e8a6ef965176458063f331db967fe26200fe2d80055aa",
+            "frontend/package-lock.json": "3208861f9edc84cc8772d59beb078af439086b4d3330c248f310a6105e673b17",
+            "specguard/_static/package-lock.json": "fb02b44348af2eefd40d0734eb5326278509f90c21af34d828f6cd6bc7431b78"
+          },
+          "chromium": "159.0.8154.6"
+        },
+        "fixture": {
+          "catalog_sha256": "9d399e0068278a02404707a3de040cc9f18d73479f3421ea7e52544efc21a877",
+          "catalog_bytes": 34742,
+          "requirements": 54,
+          "criteria": 68,
+          "report_bytes": 97,
+          "report_sha256": "2eb19b00a52541ab32e851857dc52da9bc633844ce54fd003b9e904952f51ebe",
+          "languages": [
+            "Python",
+            "JavaScript/JSX"
+          ],
+          "git_commit": "d7304452318449290736852a0dea76f05604c755",
+          "git_tree": "b27cc93be9fc5053715cdf00d4af022401a0bfe6",
+          "git_tracked_files": {
+            "service.py": 146,
+            "test_example.py": 52,
+            "pages/index.jsx": 87
+          },
+          "git_blob_bytes": 285,
+          "artifacts": 8,
+          "trace_candidates": 0,
+          "findings": 1,
+          "scope_notices": 0,
+          "unmatched_references": 0,
+          "analysis_coverage": "supported",
+          "analyzer_version": "sg-05d-v3"
+        },
+        "browser_launch_ms": 355.452
+      }
+    },
+    {
+      "attempt": 3,
+      "exit_code": 1,
+      "reason": "The reopen oracle incorrectly compared the normalized JUnit artifact digest to the uploaded XML digest.",
+      "receipt": {
+        "schema_version": 1,
+        "benchmark_baseline": "92bc4b44fa7b791538c1041ba9872a756ef61dee",
+        "git_and_analysis": [
+          {
+            "trial": 1,
+            "git_pin_ms": 179.681,
+            "syntax_analysis_ms": 417.627
+          },
+          {
+            "trial": 2,
+            "git_pin_ms": 87.175,
+            "syntax_analysis_ms": 329.72
+          },
+          {
+            "trial": 3,
+            "git_pin_ms": 131.549,
+            "syntax_analysis_ms": 389.871
+          },
+          {
+            "trial": 4,
+            "git_pin_ms": 149.619,
+            "syntax_analysis_ms": 409.485
+          },
+          {
+            "trial": 5,
+            "git_pin_ms": 121.336,
+            "syntax_analysis_ms": 397.386
+          },
+          {
+            "trial": 6,
+            "git_pin_ms": 176.643,
+            "syntax_analysis_ms": 471.403
+          },
+          {
+            "trial": 7,
+            "git_pin_ms": 155.506,
+            "syntax_analysis_ms": 380.127
+          }
+        ],
+        "intake": [
+          {
+            "trial": 1,
+            "listener_start_ms": 1670.042,
+            "elapsed_ms": 658.226
+          },
+          {
+            "trial": 2,
+            "listener_start_ms": 1410.077,
+            "elapsed_ms": 639.184
+          },
+          {
+            "trial": 3,
+            "listener_start_ms": 1311.256,
+            "elapsed_ms": 587.241
+          },
+          {
+            "trial": 4,
+            "listener_start_ms": 1334.203,
+            "elapsed_ms": 513.553
+          },
+          {
+            "trial": 5,
+            "listener_start_ms": 1588.236,
+            "elapsed_ms": 1020.35
+          },
+          {
+            "trial": 6,
+            "listener_start_ms": 1696.58,
+            "elapsed_ms": 824.352
+          },
+          {
+            "trial": 7,
+            "listener_start_ms": 1704.709,
+            "elapsed_ms": 886.305
+          }
+        ],
+        "reopen_listener_start_ms": [
+          1676.616
+        ],
+        "evidence_reopen": [],
+        "report_export": [],
+        "hosted": [],
+        "outcome": "incomplete",
+        "environment": {
+          "os": "Windows-11-10.0.26300-SP0",
+          "logical_processors_visible": 12,
+          "python": "3.12.7",
+          "openssl": "OpenSSL 3.0.15 3 Sep 2024",
+          "sqlite": "3.45.3",
+          "git": "git version 2.53.0.windows.2",
+          "node": "v26.3.0",
+          "packages": {
+            "playwright": "1.65.2",
+            "fastapi": "0.139.0",
+            "httpx": "0.28.1",
+            "uvicorn": "0.49.0",
+            "PyYAML": "6.0.3",
+            "next": "16.4.6",
+            "react": "19.3.1",
+            "typescript": "5.9.3",
+            "@babel/parser": "7.29.15"
+          },
+          "lock_sha256": {
+            "uv.lock": "ea94755157a3d9379e6e8a6ef965176458063f331db967fe26200fe2d80055aa",
+            "frontend/package-lock.json": "3208861f9edc84cc8772d59beb078af439086b4d3330c248f310a6105e673b17",
+            "specguard/_static/package-lock.json": "fb02b44348af2eefd40d0734eb5326278509f90c21af34d828f6cd6bc7431b78"
+          },
+          "chromium": "159.0.8154.6"
+        },
+        "fixture": {
+          "catalog_sha256": "9d399e0068278a02404707a3de040cc9f18d73479f3421ea7e52544efc21a877",
+          "catalog_bytes": 34742,
+          "requirements": 54,
+          "criteria": 68,
+          "report_bytes": 97,
+          "report_sha256": "2eb19b00a52541ab32e851857dc52da9bc633844ce54fd003b9e904952f51ebe",
+          "languages": [
+            "Python",
+            "JavaScript/JSX"
+          ],
+          "git_commit": "c5a2ae7c0b973d6ef6655be0f0c47fd57a9f2550",
+          "git_tree": "b27cc93be9fc5053715cdf00d4af022401a0bfe6",
+          "git_tracked_files": {
+            "service.py": 146,
+            "test_example.py": 52,
+            "pages/index.jsx": 87
+          },
+          "git_blob_bytes": 285,
+          "artifacts": 8,
+          "trace_candidates": 0,
+          "findings": 1,
+          "scope_notices": 0,
+          "unmatched_references": 0,
+          "analysis_coverage": "supported",
+          "analyzer_version": "sg-05d-v3"
+        },
+        "browser_launch_ms": 313.13
+      }
+    }
+  ]
+}
