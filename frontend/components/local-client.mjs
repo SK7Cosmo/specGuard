@@ -47,5 +47,6 @@ export default async function localClient(operation, payload) {
 
 export async function hasLocalWorkflow() {
   const response = await fetch(workflowPath, { cache: "no-store", credentials: "same-origin" });
+  if (!response.ok && response.status !== 403) throw new Error("Could not check local workflow availability.");
   return response.ok;
 }

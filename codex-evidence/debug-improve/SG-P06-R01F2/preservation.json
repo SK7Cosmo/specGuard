@@ -1,0 +1,184 @@
+{
+  "baseline": "56ee0a8b6d974aad4031322b5bd07865a714b638",
+  "branch": "fix/sg-p06-r01-integrated-ux",
+  "historical_manifest": "build/sg-p06-r01f1/state/historical-sha256.json",
+  "historical_files": [
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R01.md",
+      "pre_f1_sha256": "878e1f08633f82d2752428010b4087bd8f5183423a4f2b0c1efee0f68ea45509",
+      "f2_sha256": "878e1f08633f82d2752428010b4087bd8f5183423a4f2b0c1efee0f68ea45509"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R01R1.md",
+      "pre_f1_sha256": "8cfabc2f1a7d2e3adec4b3b81c9a3bd77fc84898f9bc444188ad91d1760a325e",
+      "f2_sha256": "8cfabc2f1a7d2e3adec4b3b81c9a3bd77fc84898f9bc444188ad91d1760a325e"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R01/after/browser.json",
+      "pre_f1_sha256": "4fe40bc89f0e7bff6a03d37c789aee8152f78b1a822f9d344ac83c19983e484d",
+      "f2_sha256": "4fe40bc89f0e7bff6a03d37c789aee8152f78b1a822f9d344ac83c19983e484d"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R01/after/desktop-keyboard.png",
+      "pre_f1_sha256": "8e076ecea4cdc2b9961f7fc8bee02d6fcd1f4299974a011888029cb83aea7aaa",
+      "f2_sha256": "8e076ecea4cdc2b9961f7fc8bee02d6fcd1f4299974a011888029cb83aea7aaa"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R01/after/failure.png",
+      "pre_f1_sha256": "314f6b2082b554564069f59ccc794ba7d47ace909dde0ca7f3dc49d7c4a39978",
+      "f2_sha256": "314f6b2082b554564069f59ccc794ba7d47ace909dde0ca7f3dc49d7c4a39978"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R01/after/mobile.png",
+      "pre_f1_sha256": "71a4ab5fee7cfe3ec16dfa9ab65fcec7dee6b0f33421a20ca032a907e2afdea9",
+      "f2_sha256": "71a4ab5fee7cfe3ec16dfa9ab65fcec7dee6b0f33421a20ca032a907e2afdea9"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R01/after/pending.png",
+      "pre_f1_sha256": "ff20d130fa2d65515a2e885625e1072b280b8b6ea26265284bbb03b31de50031",
+      "f2_sha256": "ff20d130fa2d65515a2e885625e1072b280b8b6ea26265284bbb03b31de50031"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R01/after/recovery.png",
+      "pre_f1_sha256": "a8e0ce47bc2342e36eabf4a448f5ba80f16208cbaa922aad015880c9d0090619",
+      "f2_sha256": "a8e0ce47bc2342e36eabf4a448f5ba80f16208cbaa922aad015880c9d0090619"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R01/after/success.png",
+      "pre_f1_sha256": "a8e0ce47bc2342e36eabf4a448f5ba80f16208cbaa922aad015880c9d0090619",
+      "f2_sha256": "a8e0ce47bc2342e36eabf4a448f5ba80f16208cbaa922aad015880c9d0090619"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R01/before/browser.json",
+      "pre_f1_sha256": "5c4e2c30636aae0cb177a16e118af2a9a9e8dcc06a81000923a34c23f2c3339e",
+      "f2_sha256": "5c4e2c30636aae0cb177a16e118af2a9a9e8dcc06a81000923a34c23f2c3339e"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R01/before/desktop-keyboard.png",
+      "pre_f1_sha256": "fa0fd8c3989e3c06a8a42c1f3da9ff4c6d2a507e0175c5814beb231502521457",
+      "f2_sha256": "fa0fd8c3989e3c06a8a42c1f3da9ff4c6d2a507e0175c5814beb231502521457"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R01/before/failure.png",
+      "pre_f1_sha256": "9c6ff0f47e69a1dae970a9eef53503a7e713e81e764791fbd0a8428fec8cc592",
+      "f2_sha256": "9c6ff0f47e69a1dae970a9eef53503a7e713e81e764791fbd0a8428fec8cc592"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R01/before/mobile.png",
+      "pre_f1_sha256": "8ab922c863a6eb84cd38bc459d81d97c4c2fd5fe32f7a61655ae12375fe88203",
+      "f2_sha256": "8ab922c863a6eb84cd38bc459d81d97c4c2fd5fe32f7a61655ae12375fe88203"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R01/before/original-t02.json",
+      "pre_f1_sha256": "953de57a7cb446f0e7b526ac2937307d6182793c872ac019f4910603cf8b1728",
+      "f2_sha256": "953de57a7cb446f0e7b526ac2937307d6182793c872ac019f4910603cf8b1728"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R01/before/pending.png",
+      "pre_f1_sha256": "5f27400885e6188aa5d4a643fa52b5e42ae4f5c8525c7403d23fc301e3096cb2",
+      "f2_sha256": "5f27400885e6188aa5d4a643fa52b5e42ae4f5c8525c7403d23fc301e3096cb2"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R01/before/recovery.png",
+      "pre_f1_sha256": "a8e0ce47bc2342e36eabf4a448f5ba80f16208cbaa922aad015880c9d0090619",
+      "f2_sha256": "a8e0ce47bc2342e36eabf4a448f5ba80f16208cbaa922aad015880c9d0090619"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R01/before/success.png",
+      "pre_f1_sha256": "a8e0ce47bc2342e36eabf4a448f5ba80f16208cbaa922aad015880c9d0090619",
+      "f2_sha256": "a8e0ce47bc2342e36eabf4a448f5ba80f16208cbaa922aad015880c9d0090619"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R01R1/baseline-browser.json",
+      "pre_f1_sha256": "9363490a3352a2595bbe7820b176a18c058637dd6ba5243c1310a8574337e6fc",
+      "f2_sha256": "9363490a3352a2595bbe7820b176a18c058637dd6ba5243c1310a8574337e6fc"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R01R1/candidate-browser.json",
+      "pre_f1_sha256": "843504d72a4c9ed08ff87454a35c00575b11f2901b5289bc8cf7b3b301060463",
+      "f2_sha256": "843504d72a4c9ed08ff87454a35c00575b11f2901b5289bc8cf7b3b301060463"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R01R1/replay-20261212.json",
+      "pre_f1_sha256": "5d70922bbbfc090755bf7b9005ed29d48a3a16b6e6ba9d1da2b3e6005af9339c",
+      "f2_sha256": "5d70922bbbfc090755bf7b9005ed29d48a3a16b6e6ba9d1da2b3e6005af9339c"
+    },
+    {
+      "path": "codex-evidence/debug-improve/SG-P06-R01R1/runtime-sha256.json",
+      "pre_f1_sha256": "2b3acab5cd54b986598f58f56f040e2fcd83266c5e35170836601f132ecd0e6e",
+      "f2_sha256": "2b3acab5cd54b986598f58f56f040e2fcd83266c5e35170836601f132ecd0e6e"
+    },
+    {
+      "path": "codex-evidence/debug-improve/sg_p06_r01_browser.py",
+      "pre_f1_sha256": "a8b2b4c0b7c0deffdef269b643744f451ae5a55ab57b4142c86be555b8059f45",
+      "f2_sha256": "a8b2b4c0b7c0deffdef269b643744f451ae5a55ab57b4142c86be555b8059f45"
+    },
+    {
+      "path": "codex-evidence/debug-improve/sg_p06_r01r1_browser.py",
+      "pre_f1_sha256": "1dfc4e21bd527729bb681416a0d981f728bdf1f6a5489783fbec41464d80a8fd",
+      "f2_sha256": "1dfc4e21bd527729bb681416a0d981f728bdf1f6a5489783fbec41464d80a8fd"
+    }
+  ],
+  "runtime_comparison": [
+    {
+      "path": "frontend/components/Elements.jsx",
+      "prior_r01_sha256": "1a681e52b307686f793f42cb2ec42b735eefa30afc58c3849c30cc8d86165a75",
+      "candidate_sha256": "1a681e52b307686f793f42cb2ec42b735eefa30afc58c3849c30cc8d86165a75"
+    },
+    {
+      "path": "frontend/components/LocalSession.jsx",
+      "prior_r01_sha256": "8cc4d21c0094d9ce2dd6786230bdc826af951df5de5030e51f7a984c6e5fa5cd",
+      "candidate_sha256": "8cc4d21c0094d9ce2dd6786230bdc826af951df5de5030e51f7a984c6e5fa5cd"
+    },
+    {
+      "path": "frontend/components/Workspace.jsx",
+      "prior_r01_sha256": "27c7700c80530ef8c2af9aa32a8e4d3e380ce2a028c62e86c5528fc8e5a715a3",
+      "candidate_sha256": "68e73e683076d0447accfa00be6f67581d6a9b20d890c445e987095ba4e5107a"
+    },
+    {
+      "path": "frontend/components/local-client.mjs",
+      "prior_r01_sha256": "8658dc2b8050ecbb54ef99b7b9bc3f749aadece298a19e65a6134df8e880fe4f",
+      "candidate_sha256": "8658dc2b8050ecbb54ef99b7b9bc3f749aadece298a19e65a6134df8e880fe4f"
+    },
+    {
+      "path": "frontend/styles.css",
+      "prior_r01_sha256": "a3bb38c0beb6e572c87932b5119b3f462ad41a154f11fc358ad84605fdd8ed90",
+      "candidate_sha256": "a3bb38c0beb6e572c87932b5119b3f462ad41a154f11fc358ad84605fdd8ed90"
+    }
+  ],
+  "prior_export_comparison": {
+    "copied_from": "build/sg-p06-r01f1/state/r01-local-export",
+    "matched_export": "build/sg-p06-r01r1-01a267eb/source/frontend/out",
+    "files": {
+      "_next/static/chunks/494.441baae20092cd33.js": "efc82f611771f7a4ad2dbf097fe3675fb6950edfa430b2e6748fa30fecc97911",
+      "_next/static/chunks/763.361bd0be0cf1ba1f.js": "afe80f26cf140c3fe18e2257278e597400ee1bc682cb7c32f9a443567be65728",
+      "_next/static/chunks/framework-0cfde7341fc339f2.js": "4d599c0aa59541d6faaf549f469a6e1e9a3a86dcc788ae325550e4401806172a",
+      "_next/static/chunks/main-c9f32d02eabecfb0.js": "f00fb1323c6ac88c0ce19fff9fd72786246bd21fd5a06468f36c6ca67e84790c",
+      "_next/static/chunks/pages/_app-db925fbe61fe45c6.js": "432702f59a8163df577d931d3197dbcb2e87037545a608173468a76d2f1341d8",
+      "_next/static/chunks/pages/_error-24de5516728053db.js": "34780ff8473a2a482f7c4b4130dd669fb5f9bb64bb199b6affa21f1b808f05c8",
+      "_next/static/chunks/pages/index-64bad107fd823441.js": "10f885759f96ee5fc62e70bd2f9f75237b31d6348d189c7908c0c6435d2eb520",
+      "_next/static/chunks/polyfills-42372ed130431b0a.js": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+      "_next/static/chunks/webpack-b82f8413a40df1e2.js": "34ae0efe26444f854d08e9af16b14ae4b2dc91d25c1931ac1419fe8209a542a8",
+      "_next/static/css/97c9427469880bfb.css": "00e6a3d858451275c0621812f55e5d3c2eb041e692532b7778846776912fd78b",
+      "_next/static/wZegs4CLVbKB0PDt3U0GM/_buildManifest.js": "4c9cc2a6b0a9f019920448e1e65e8ffadbab72a640ab36920ed149463f669646",
+      "_next/static/wZegs4CLVbKB0PDt3U0GM/_ssgManifest.js": "6f5b4aa00d2f8d6aed9935b471806bf7acef464d0c1d390260e5fe27f800c67e",
+      "404.html": "2ab55afc18fa290dfbe033deed9aecb8eb423cc61a118757fb0bf98f85965394",
+      "analytics/model-metrics.json": "992667f5d9ba981c19e30cf27c0442755b81b8cae0be5b89e05189978f0d31ba",
+      "index.html": "2579f2c1bf03b2957745be63e4738f9c507949a67744f96639852bf97f490cc3"
+    }
+  },
+  "matching_fresh_replays": {
+    "loopback-original-prior.json": {
+      "matched_evidence": "SG-P06-R01F1/original-before.json",
+      "sha256": "e4d5511f4559e4a6a32dd3fa84fa63340080fd38f665822c5e01e25425860cff"
+    },
+    "loopback-original-candidate.json": {
+      "matched_evidence": "SG-P06-R01F1/independent-after.json",
+      "sha256": "ce4622dd241917d4ff9f82e3cd946de5962e821b93eb35cca19bc6f32650298a"
+    },
+    "loopback-navigation-candidate/browser.json": {
+      "matched_evidence": "SG-P06-R01/after/browser.json",
+      "sha256": "4fe40bc89f0e7bff6a03d37c789aee8152f78b1a822f9d344ac83c19983e484d"
+    }
+  }
+}

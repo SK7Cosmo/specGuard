@@ -1,0 +1,27 @@
+[
+  {
+    "path": "frontend/components/Elements.jsx",
+    "sha256": "1a681e52b307686f793f42cb2ec42b735eefa30afc58c3849c30cc8d86165a75",
+    "historical_and_independent_source_match": true
+  },
+  {
+    "path": "frontend/components/LocalSession.jsx",
+    "sha256": "8cc4d21c0094d9ce2dd6786230bdc826af951df5de5030e51f7a984c6e5fa5cd",
+    "historical_and_independent_source_match": true
+  },
+  {
+    "path": "frontend/components/Workspace.jsx",
+    "sha256": "27c7700c80530ef8c2af9aa32a8e4d3e380ce2a028c62e86c5528fc8e5a715a3",
+    "historical_and_independent_source_match": true
+  },
+  {
+    "path": "frontend/components/local-client.mjs",
+    "sha256": "8658dc2b8050ecbb54ef99b7b9bc3f749aadece298a19e65a6134df8e880fe4f",
+    "historical_and_independent_source_match": true
+  },
+  {
+    "path": "frontend/styles.css",
+    "sha256": "a3bb38c0beb6e572c87932b5119b3f462ad41a154f11fc358ad84605fdd8ed90",
+    "historical_and_independent_source_match": true
+  }
+]

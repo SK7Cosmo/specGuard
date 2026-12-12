@@ -2,22 +2,37 @@ import { useCallback, useRef, useState } from "react";
 import { hasLocalWorkflow } from "./local-client.mjs";
 
 const sessionPath = "/api/v1/session";
+const messages = {
+  active: "Session active.",
+  workflow: "Session active.",
+  denied: "Session request denied.",
+  ended: "Session ended.",
+  unavailable: "Local service unavailable.",
+};
+
+async function resolveAccess(response) {
+  if (!response.ok) return response.status === 403 ? "denied" : "unavailable";
+  if (await hasLocalWorkflow()) return "workflow";
+  // A workflow-discovery 403 also covers a session-only profile.
+  const session = await fetch(sessionPath, { cache: "no-store" });
+  return session.ok ? "active" : session.status === 403 ? "denied" : "unavailable";
+}
 
 export default function LocalSession({ children }) {
-  const [active, setActive] = useState(false);
-  const [message, setMessage] = useState("");
+  const [state, setState] = useState("signed-out");
   const [busy, setBusy] = useState(true);
   const [grant, setGrant] = useState(0);
   const input = useRef(null);
   const generation = useRef(0);
   const submitting = useRef(false);
+  const active = state === "active" || state === "workflow";
+  const message = messages[state] ?? "";
 
   const isCurrent = useCallback((ticket) => ticket !== 0 && ticket === generation.current, []);
   const deny = useCallback(() => {
     generation.current += 1;
     setGrant(0);
-    setActive(false);
-    setMessage("Session request denied.");
+    setState("denied");
     setBusy(false);
   }, []);
 
@@ -29,15 +44,13 @@ export default function LocalSession({ children }) {
     try {
       const response = await fetch(sessionPath, { cache: "no-store" });
       if (!isCurrent(ticket)) return;
-      const workflow = response.ok && await hasLocalWorkflow();
+      const access = await resolveAccess(response);
       if (!isCurrent(ticket)) return;
-      setActive(response.ok);
-      setGrant(workflow ? ticket : 0);
-      setMessage(response.ok ? "Session active." : "");
+      setState((previous) => access === "denied" && ["signed-out", "ended"].includes(previous) ? previous : access);
+      setGrant(access === "workflow" ? ticket : 0);
     } catch {
       if (!isCurrent(ticket)) return;
-      setActive(false);
-      setMessage("Local service unavailable.");
+      setState("unavailable");
     } finally {
       if (isCurrent(ticket)) setBusy(false);
     }
@@ -54,17 +67,15 @@ export default function LocalSession({ children }) {
     if (input.current) input.current.value = "";
     try {
       const response = await fetch(sessionPath, { method: active ? "DELETE" : "POST", headers });
-      const authorized = response.ok && !active;
-      const workflow = authorized && await hasLocalWorkflow();
-      setActive(authorized);
-      setGrant(workflow ? ticket : 0);
-      setMessage(!response.ok ? "Session request denied." : active ? "Session ended." : "Session active.");
+      const access = response.ok && active ? "ended" : await resolveAccess(response);
+      if (!isCurrent(ticket)) return;
+      setState(access);
+      setGrant(access === "workflow" ? ticket : 0);
     } catch {
-      setActive(false);
-      setMessage("Local service unavailable.");
+      if (isCurrent(ticket)) setState("unavailable");
     } finally {
       submitting.current = false;
-      setBusy(false);
+      if (isCurrent(ticket)) setBusy(false);
     }
   }
 
@@ -81,5 +92,5 @@ export default function LocalSession({ children }) {
         <p role="status">{message}</p>
       </section>
   );
-  return children({ grant, busy, message, isCurrent, check, deny, panel });
+  return children({ state, grant, busy, message, isCurrent, check, deny, panel });
 }

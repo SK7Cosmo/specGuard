@@ -74,6 +74,10 @@ task_mappings:
   SG-P05-T01: P05
   SG-P05-T02: P05
   SG-05J: P05
+  SG-P06-R01: P06
+  SG-P06-R01R1: P06  # Independent review and repeat verification of R01.
+  SG-P06-R01F1: P06
+  SG-P06-R01F2: P06
   SG-05K: P08
   SG-05L: P04
   SG-05M: P04

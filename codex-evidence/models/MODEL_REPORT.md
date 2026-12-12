@@ -9,10 +9,10 @@ Execution counts are record counts; they do not represent token usage, monetary 
 
 | Measure | Count |
 |---|---:|
-| Recorded executions | 93 |
-| Distinct tasks | 65 |
-| Records with session ID | 76 |
-| Distinct known platform sessions | 32 |
+| Recorded executions | 98 |
+| Distinct tasks | 69 |
+| Records with session ID | 81 |
+| Distinct known platform sessions | 37 |
 | Records missing session ID | 17 |
 | Retrospective records | 2 |
 
@@ -29,7 +29,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | Design | P03 | 8 | unavailable |
 | Build | P04 | 72 | unavailable |
 | Test | P05 | 2 | unavailable |
-| Debug & Improve | P06 | 0 | unavailable |
+| Debug & Improve | P06 | 5 | unavailable |
 | Deploy | P07 | 0 | unavailable |
 | Automate | P08 | 0 | unavailable |
 
@@ -42,14 +42,15 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | GPT-6.1 Sol | 1 |
 | GPT-6.2 Astra | 13 |
 | GPT-6.2 Sol | 58 |
-| Sol | 5 |
+| gpt-6.2-sol | 4 |
+| Sol | 6 |
 | unavailable | 2 |
 
 ## Reasoning effort distribution
 
 | Value | Count |
 |---|---:|
-| High | 68 |
+| High | 73 |
 | Medium | 22 |
 | unavailable | 3 |
 
@@ -64,9 +65,9 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | initialization | 1 |
 | metadata_maintenance | 3 |
 | planning | 1 |
-| remediation | 21 |
+| remediation | 23 |
 | research | 1 |
-| review | 33 |
+| review | 36 |
 | specification | 1 |
 | testing | 3 |
 
@@ -75,7 +76,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | Value | Count |
 |---|---:|
 | agent | 1 |
-| default | 82 |
+| default | 87 |
 | plan | 4 |
 | unavailable | 6 |
 
@@ -84,21 +85,21 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | Value | Count |
 |---|---:|
 | blocked | 1 |
-| complete | 75 |
+| complete | 80 |
 | partial | 17 |
 
 ## Phase by model
 
-| Phase | Astra | GPT-6 Luna | GPT-6.1 Sol | GPT-6.2 Astra | GPT-6.2 Sol | Sol | unavailable |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| understand | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
-| plan | 0 | 2 | 0 | 0 | 5 | 0 | 1 |
-| design | 0 | 5 | 0 | 0 | 3 | 0 | 0 |
-| build | 1 | 3 | 1 | 13 | 48 | 5 | 1 |
-| test | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| debug_improve | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| deploy | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| automate | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Phase | Astra | GPT-6 Luna | GPT-6.1 Sol | GPT-6.2 Astra | GPT-6.2 Sol | gpt-6.2-sol | Sol | unavailable |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| understand | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plan | 0 | 2 | 0 | 0 | 5 | 0 | 0 | 1 |
+| design | 0 | 5 | 0 | 0 | 3 | 0 | 0 | 0 |
+| build | 1 | 3 | 1 | 13 | 48 | 0 | 5 | 1 |
+| test | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
+| debug_improve | 0 | 0 | 0 | 0 | 0 | 4 | 1 | 0 |
+| deploy | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| automate | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Phase by reasoning effort
 
@@ -109,22 +110,22 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | design | 8 | 0 | 0 |
 | build | 51 | 19 | 2 |
 | test | 2 | 0 | 0 |
-| debug_improve | 0 | 0 | 0 |
+| debug_improve | 5 | 0 | 0 |
 | deploy | 0 | 0 | 0 |
 | automate | 0 | 0 | 0 |
 
 ## Escalations
 
-Known escalation values: 85; escalated: 61; unavailable: 8.
+Known escalation values: 90; escalated: 66; unavailable: 8.
 
 ## Resource measurements
 
 | Measure | Available | Missing | Total |
 |---|---:|---:|---:|
-| duration_seconds | 0 | 93 | N/A |
-| input_tokens | 0 | 93 | N/A |
-| output_tokens | 0 | 93 | N/A |
-| resource_usage | 0 | 93 | N/A |
+| duration_seconds | 0 | 98 | N/A |
+| input_tokens | 0 | 98 | N/A |
+| output_tokens | 0 | 98 | N/A |
+| resource_usage | 0 | 98 | N/A |
 
 ## Timeline records
 

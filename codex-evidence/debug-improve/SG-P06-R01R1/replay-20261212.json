@@ -1,0 +1,123 @@
+{
+  "task_id": "SG-P06-R01R1",
+  "execution_id": "SG-P06-R01R1-20261212-02",
+  "baseline": "56ee0a8b6d974aad4031322b5bd07865a714b638",
+  "candidate_runtime": {
+    "frontend/components/Elements.jsx": "1a681e52b307686f793f42cb2ec42b735eefa30afc58c3849c30cc8d86165a75",
+    "frontend/components/LocalSession.jsx": "8cc4d21c0094d9ce2dd6786230bdc826af951df5de5030e51f7a984c6e5fa5cd",
+    "frontend/components/Workspace.jsx": "27c7700c80530ef8c2af9aa32a8e4d3e380ce2a028c62e86c5528fc8e5a715a3",
+    "frontend/components/local-client.mjs": "8658dc2b8050ecbb54ef99b7b9bc3f749aadece298a19e65a6134df8e880fe4f",
+    "frontend/styles.css": "a3bb38c0beb6e572c87932b5119b3f462ad41a154f11fc358ad84605fdd8ed90"
+  },
+  "loopback_exit_codes": {
+    "t02-original": 0,
+    "r01-baseline": 1,
+    "independent-baseline": 1,
+    "r01-candidate": 0,
+    "independent-candidate": 1,
+    "targeted": 0
+  },
+  "historical_receipt_comparison": {
+    "t02_original": "equal after omitting the disposable fixture commit",
+    "r01_baseline_sha256": "5c4e2c30636aae0cb177a16e118af2a9a9e8dcc06a81000923a34c23f2c3339e",
+    "r01_candidate_sha256": "4fe40bc89f0e7bff6a03d37c789aee8152f78b1a822f9d344ac83c19983e484d",
+    "independent_baseline": "matches the standalone late-denial replay",
+    "independent_candidate": "equal after newline normalization",
+    "independent_candidate_fresh_sha256": "e073177a78cb50283aed71d56bc3a084ffc049ec0bfacc42832cbb1b9fbb8262"
+  },
+  "independent_baseline": {
+    "chromium": "159.0.8154.6",
+    "fixture_tree": "e5ac3453532a82cd06479a2712c82e2ccead00e6",
+    "catalog_sha256": "9d399e0068278a02404707a3de040cc9f18d73479f3421ea7e52544efc21a877",
+    "external_browser_requests": 0,
+    "page_errors": 0,
+    "ordering": {
+      "superseded_same_grant_403_removes_audit": false,
+      "superseded_same_grant_403_displayed_denial": false,
+      "backend_remained_denied": true,
+      "refresh_cleared_remaining_audit": true
+    }
+  },
+  "independent_candidate": {
+    "chromium": "159.0.8154.6",
+    "fixture_tree": "e5ac3453532a82cd06479a2712c82e2ccead00e6",
+    "catalog_sha256": "9d399e0068278a02404707a3de040cc9f18d73479f3421ea7e52544efc21a877",
+    "external_browser_requests": 0,
+    "page_errors": 0,
+    "navigation": {
+      "desktop": {
+        "top": 390,
+        "bottom": 409,
+        "viewport": [
+          1280,
+          800
+        ],
+        "unobscured": true,
+        "outline": true,
+        "tag": "H3"
+      },
+      "reverse": {
+        "top": 387,
+        "bottom": 413,
+        "viewport": [
+          1280,
+          800
+        ],
+        "unobscured": true,
+        "outline": true,
+        "tag": "SUMMARY"
+      },
+      "mobile": {
+        "top": 412,
+        "bottom": 431,
+        "viewport": [
+          390,
+          844
+        ],
+        "unobscured": true,
+        "outline": true,
+        "tag": "H3"
+      },
+      "keyboard_continuation": true,
+      "repeat_same_and_different_targets": true,
+      "location_history_reload_and_bookmark": true,
+      "disclosure_focus_and_scroll_retained": true,
+      "same_fragment_rehydration_did_not_refocus_or_rescroll": true,
+      "user_tab_superseded_intent": true
+    },
+    "recovery": {
+      "pending_200_failure_refresh": true,
+      "invalid_and_missing_selection": true,
+      "discovery_503_recovery": true,
+      "equal_export_criterion_count": 68
+    },
+    "ordering": {
+      "older_200_after_newer_200_no_stale_pin": true,
+      "historical_target_read_only": true,
+      "active_403_removes_audit": true,
+      "older_200_after_active_403_no_render": true,
+      "superseded_same_grant_403_removes_audit": false,
+      "superseded_same_grant_403_displayed_denial": false,
+      "backend_remained_denied": true,
+      "refresh_cleared_remaining_audit": true
+    }
+  },
+  "targeted_tests": {
+    "passed": 11,
+    "skipped": 0,
+    "seconds": 38.162,
+    "methods": [
+      "test_expiry_and_invalid_requests_at_http_ingress (test_local_ingress.IngressTests.test_expiry_and_invalid_requests_at_http_ingress) ... ok",
+      "test_real_listener_session_and_shutdown (test_local_ingress.IngressTests.test_real_listener_session_and_shutdown) ... ok",
+      "test_staged_components_remain_disabled_with_valid_local_proof (test_local_ingress.IngressTests.test_staged_components_remain_disabled_with_valid_local_proof) ... ok",
+      "test_browser_bootstrap_and_revoke (test_local_ingress.BrowserTests.test_browser_bootstrap_and_revoke) ... ok",
+      "test_local_browser_session_with_real_loopback_application (test_workspace_browser.WorkspaceBrowserTests.test_local_browser_session_with_real_loopback_application) ... ok",
+      "test_explicit_baseline_bookmarks_fail_closed_and_recover_deliberately (test_workspace_browser.WorkspaceBrowserTests.test_explicit_baseline_bookmarks_fail_closed_and_recover_deliberately) ... ok",
+      "test_clarification_revision_history_and_delayed_selection (test_workspace_browser.WorkspaceBrowserTests.test_clarification_revision_history_and_delayed_selection) ... ok",
+      "test_protected_browser_intake_revision_report_export_and_restart (test_local_workflow_browser.LocalWorkflowBrowserTests.test_protected_browser_intake_revision_report_export_and_restart) ... ok",
+      "test_hosted_navigation_has_no_protected_requests_or_controls (test_g8_offline.HostedExportTests.test_hosted_navigation_has_no_protected_requests_or_controls) ... ok",
+      "test_hosted_static_desktop_tablet_mobile_and_keyboard (test_workspace_browser.WorkspaceBrowserTests.test_hosted_static_desktop_tablet_mobile_and_keyboard) ... ok",
+      "test_hosted_fixture_is_responsive_and_uses_only_exported_resources (test_github_insights_browser.GitHubInsightsBrowserTests.test_hosted_fixture_is_responsive_and_uses_only_exported_resources) ... ok"
+    ]
+  }
+}
