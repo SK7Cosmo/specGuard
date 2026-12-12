@@ -28,6 +28,28 @@ SG-P06-R02F1 verifies the corrected replay setup for the PR #22 P2 finding. [Rep
 
 SG-P06-R03 reconciles and replays the D02, D05 and D07 packets on the merged PR #22 baseline. All three remain OPEN with partial evidence. [Review and focused results](debug-improve/SG-P06-R03.md) · [Gate-specific owner and reviewer decisions](debug-improve/SG-P06-R03-gate-decisions.md)
 
+SG-P06-R04A records the runner approval search and submits the consolidated contract for owner and independent platform/security review. [Evidence and handoff](debug-improve/SG-P06-R04A.md) · [Proposed contract and qualification procedure](../docs/adr/SG-P06-R04A-runner-contract.md)
+
+SG-P06-R04B independently reviewed the proposed contract and requires revision before an inert implementation approval. The review records the owner decision matrix and separate physical qualification obligations. [Review and approval boundary](debug-improve/SG-P06-R04B.md)
+
+SG-P06-R04C proposes dispositions for all 11 findings and freezes R04C.1 for focused independent re-review. Owner and technical approvals and native qualification are pending. [Frozen contract](../docs/adr/SG-P06-R04C-runner-contract.md) · [Remediation, owner decisions and handoff](debug-improve/SG-P06-R04C.md)
+
+SG-P06-R04D independently verified R04C.1 and requires revision before fixture-only approval. Four findings closed at the contract level. Six still affect fixture implementation and one still affects physical qualification. [Dispositions, counterexamples and owner decision matrix](debug-improve/SG-P06-R04D.md)
+
+SG-P06-R04E freezes R04E.1 with proposed source, timing, authority, admission and recovery corrections and an expanded physical observation plan. Independent re-review and digest-bound fixture-only approval are pending. [Frozen successor](../docs/adr/SG-P06-R04E-runner-contract.md) · [Evidence and decision package](debug-improve/SG-P06-R04E.md)
+
+SG-P06-R04F independently re-reviewed R04E.1. The historical counterexamples have determinate outcomes. R04F-01 requires a revision to settle the explicitly designated shared-session case through admission before fixture-only approval. Physical qualification remains outstanding. [Review and held decision package](debug-improve/SG-P06-R04F.md) · [Independent checks](debug-improve/sg_p06_r04f_checks.py)
+
+SG-P06-R04G freezes R04G.1 with a single proposed role-binding predicate for grant issuance, START and durable admission and exact replay under protected-read authority. R04G handed the freeze to R04H for independent review before explicit digest-bound fixture approval. [Frozen successor](../docs/adr/SG-P06-R04G-runner-contract.md) · [Evidence and approval package](debug-improve/SG-P06-R04G.md) · [Focused checks](debug-improve/sg_p06_r04g_checks.py)
+
+SG-P06-R04H independently closed R04F-01 at the contract level and found R04G.1 ready for explicit fixture-only approval. Owner and designated platform/security dispositions, native enforcement and physical qualification remain pending. [Review and digest-bound owner package](debug-improve/SG-P06-R04H.md) · [Static verification](debug-improve/sg_p06_r04h_checks.py)
+
+SG-P06-R04I is complete with FIXTURE-ONLY IMPLEMENTATION AUTHORIZED against R04G.1. The checkpoint verifies the seven owner approvals, both independent technical receipts, and the applicable pins. It distinguishes satisfied SG-05H BUILD entry from the fixture evidence obligations. [Approval checkpoint](debug-improve/SG-P06-R04I.md) · [Bounded handoff](debug-improve/SG-P06-R04I.md#implementation-boundary-and-handoff)
+
+SG-P06-R04J returned a favorable independent platform disposition on R04G.1 for D-RUN-01–06 and a separate favorable disposition on the dual-role rule, both at the frozen digest and within the inert fixture scope. Native enforcement and physical qualification remain pending. [Platform receipt](debug-improve/SG-P06-R04J.md)
+
+SG-P06-R04K returned a favorable independent security disposition on R04G.1 for D-RUN-01–06 and separately for the dual-role rule at the frozen digest. BUILD must supply independent oracles and pin effective attachments before fixture evidence reliance. Native enforcement and physical qualification remain pending. [Security receipt](debug-improve/SG-P06-R04K.md) · [Entry conditions](debug-improve/SG-P06-R04K.md#entry-conditions-and-handoff)
+
 ## Model tracking
 
 The [SG-05D static analysis review](review/SG-05D.md) records seven reproduced findings at `e038d2d`, the separate GPT-6.2 Astra review execution, and the decision to require remediation before merge. The [review oracles](review/sg05d_cases.py) use disposable pinned fixtures.
