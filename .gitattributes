@@ -1,4 +1,12 @@
 # The handoff verifier and independent review pin these exact LF bytes.
+/docs/adr/SG-P06-R04A-runner-contract.md text eol=lf
+/docs/adr/SG-P06-R04C-runner-contract.md text eol=lf
+/docs/adr/SG-P06-R04E-runner-contract.md text eol=lf
+/docs/adr/SG-P06-R04G-runner-contract.md text eol=lf
+/codex-evidence/debug-improve/SG-P06-R04[A-H].md text eol=lf
+/codex-evidence/debug-improve/SG-P06-R04J.md text eol=lf
+/codex-evidence/debug-improve/SG-P06-R04K.md text eol=lf
+/codex-evidence/debug-improve/sg_p06_r04[c-h]_checks.py text eol=lf
 /codex-evidence/implement/SG-05I-G8F-handoff-contract.json text eol=lf
 /codex-evidence/review/SG-05I-G8R.md text eol=lf
 /codex-evidence/review/sg05i_g8r_checks.py text eol=lf
