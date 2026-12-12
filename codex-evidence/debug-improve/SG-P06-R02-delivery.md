@@ -1,0 +1,26 @@
+# SG-P06-R02 remaining delivery critical path
+
+P04 BUILD remains partial. P05 bounded TEST is complete. D01–D12 are OPEN, formal SG-05J entry and acceptance are blocked, and production deployment is pending. Use the December 20 challenge deadline to order the submission work. Product progression remains tied to approved evidence and owner decisions. [Canonical remaining work](../../PLANS.md#consolidated-remaining-work) · [G12 implementation inventory](../implement/SG-05I-G12-reconciliation.csv) · [G12 verification](../verify/SG-05I-G12.md)
+
+## Mandatory product work
+
+| Priority | Outstanding work | Required outcome |
+| --- | --- | --- |
+| 1 | Designate offline D02, D05 and D07 review | Freeze the candidate, profile, fixtures and independent oracles. Review typed-case results, imported-evidence relevance and two-stack syntax analysis. Retain the other applicable offline joins for D01, D04, D06, D08 and D11, including storage, restart and sink evidence. |
+| 1 | Obtain the supported-profile native Git proof | Observe successful and refused process, filesystem and network controls on the designated Windows Git/Python profile with authorized ETW or an equivalent independent observer. Run both SG-R032 cases. Repeat on native Linux if it is designated as a supported platform. |
+| 1 | Authorize and execute the controlled HTTPS/provider lane | Obtain the frozen Windows sender, receiver pair, CA, egress controls and independent wire observer for G10. Capture the exact approved bytes, send order, refusal and fallback behavior. A live Groq request remains conditional on the separately reviewed gates, explicit scope and confirmed zero cost. Seven criteria and MVP-02 depend on this lane. |
+| 1 | Implement the production runner adapter and trusted guest agent, then qualify native Linux/KVM | Pin the host, guest and invocation. Independently observe containment, limits, teardown, no host fallback, durable blocking on uncertain cleanup and verified recovery. Six criteria and MVP-03 depend on this lane. |
+| 2 | Join D12 and obtain the separate SG-05J entry decision | Independently dry-run the 53 P0 criteria across 39 requirements and all five original scenarios on the frozen candidate. Join the applicable D01–D11 packets and preserve unobserved outcomes. A designated independent reviewer then executes formal SG-05J and the owner decides MVP acceptance. |
+| 3 | Complete roadmap regression and delivery requirements | SG-05K requires approved, least-privilege CI and reproducible, revision-bound deterministic/browser evidence, with isolated execution for untrusted code. Validate SG-05N packaging in a fresh environment and scope claims to reviewed behavior. |
+| 4 | Deliver P1 then P2 | SG-05L covers Visual Reality Check, Specification Drift Radar, Release Confidence Index, and Verification Intelligence Console, with all 12 acceptance criteria after MVP and regression readiness. SG-05M covers the proposal-only Surgical Repair Engine and its three criteria after SG-05L, with the existing no-mutation boundary. |
+
+[P05 offline reviews](../test/SG-P05-T02-handoff.md#offline-gate-packets) · [Native Git obligations](../../PLANS.md#2-security-qualification-and-mandatory-gate-closure) · [G10 HTTPS protocol](../../docs/design/SG-05I-G5-https-verification.md) · [G11 host and proof](../implement/SG-05I-G11.md#developer-decision) · [SG-05J through SG-05N](../../docs/design/SG-04R-implementation-roadmap.md#sessions)
+
+## December 20 challenge sequence
+
+1. Review the bounded R02 evidence and freeze the demonstration revision. Run through the synthetic Local Engineering journey from intake and trace navigation to historical reopen and export. Prepare a local recording and reproducible commands. Include representative measured timings, the actual lifecycle disposition and explicit limits on provider, runner and acceptance claims.
+2. Begin designated offline reviews and native Git, HTTPS and runner preparation as resources become available. Advance each lane using approved prerequisites so time spent waiting for one does not block the others.
+3. If separately authorized, publish an exact-commit **Hosted Demo** preview from the static export. Verify served routes, resource bytes, security headers, requests, mobile/keyboard flow and protected exclusions on Vercel before any separate production promotion. Use the local recording for submission if preview authorization or hosted verification is pending. Record the revision and deployment identity beside any approved URL. [P07 deployment boundary](../../PLANS.md#prospective-p05p08-execution)
+4. Prepare the submission assets and evidence index before December 20. Prioritize the reviewed local workflow and scoped static preview. Report P1/P2, external proof and formal MVP acceptance at their actual status on the submission date.
+
+For optional challenge enhancements, demonstrate a separately authorized GitHub Actions workflow for the static export guard and model-ledger checks if its runner permissions are approved. A reusable verification skill could package the frozen commands and evidence contract. After a stable hosted preview exists, consider a scheduled synthetic availability and protected-route exclusion check with failure alerts. These ideas require separate scope and provide no substitute for roadmap acceptance or revision-bound CI evidence.

@@ -105,6 +105,7 @@ SG-04F0–F8 and SG-04G were proposals only. The SG-05 work packages retain the 
 | SG-P06-R01R1 | Phase 06 DEBUG & IMPROVE, [independent UX remediation closure](codex-evidence/debug-improve/SG-P06-R01R1.md). | T01-01 independently closed. T01-02 partially remediated. R01R1-01 keeps the controlled component PR on hold pending a bounded fix and independent replay. |
 | SG-P06-R01F1 | Phase 06 DEBUG & IMPROVE, [session lifecycle remediation](codex-evidence/debug-improve/SG-P06-R01F1.md). | R01R1-01 and T01-02 are remediated pending SG-P06-R01F2 independent review. T01-01 remains independently closed. The controlled component PR remains on hold. |
 | SG-P06-R01F2 | Phase 06 DEBUG & IMPROVE, [independent remediation closure](codex-evidence/debug-improve/SG-P06-R01F2.md). | T01-01 closure retained. T01-02 and R01R1-01 independently closed. The combined R01 candidate is ready for a controlled component PR. Broader P06 verification and representative-workload measurements remain open. |
+| SG-P06-R02 | Phase 06 DEBUG & IMPROVE, [broader verification and performance baseline](codex-evidence/debug-improve/SG-P06-R02.md) on merged PR #21. | Bounded regression and measurements complete. Ready for controlled evidence-only PR review. [Remaining delivery work](codex-evidence/debug-improve/SG-P06-R02-delivery.md). |
 
 ## Consolidated remaining work
 
@@ -239,6 +240,8 @@ The December 12 repeat review reproduced R01R1-01 on the pinned baseline and the
 SG-P06-R01F1 passed both same-grant 200/403 response orders and the prior-grant denial control after reauthorization. SG-P06-R01F2 can independently replay the pinned candidate and record the disposition of R01R1-01 and T01-02. [Implementation and handoff](codex-evidence/debug-improve/SG-P06-R01F1.md)
 
 SG-P06-R01F2 independently reproduced R01R1-01 on the preserved R01 export and passed all three response-order scenarios on F1. The review closed R01R1-01 and T01-02 and retained T01-01 closure. The combined R01 candidate is ready for a controlled component PR. P06 remains in progress with broader verification and representative-workload measurements for intake/index, evidence reopen/export and demo load still due. P04 BUILD remains partial, P05 bounded TEST is complete, D01–D12 remain OPEN, formal SG-05J entry and acceptance are blocked, and production deployment remains pending. [Independent closure](codex-evidence/debug-improve/SG-P06-R01F2.md)
+
+PR #21 merged R01 at `92bc4b44fa7b791538c1041ba9872a756ef61dee`. SG-P06-R02 recorded the broader regression and synthetic performance baseline on that revision. The [R02 evidence](codex-evidence/debug-improve/SG-P06-R02.md) and [updated handoff](codex-evidence/test/SG-P05-T02-handoff.md#sg-p06-r02-outcome-and-p06-handoff) carry forward the current dispositions and external proof obligations. P06 remains in progress.
 
 | Phase | Entry | Deliverables and execution | Exit and evidence |
 | --- | --- | --- | --- |
