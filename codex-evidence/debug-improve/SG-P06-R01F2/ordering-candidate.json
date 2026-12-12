@@ -1,0 +1,91 @@
+{
+  "success_then_denial": {
+    "chromium": "159.0.8154.6",
+    "fixture_tree": "e5ac3453532a82cd06479a2712c82e2ccead00e6",
+    "catalog_sha256": "9d399e0068278a02404707a3de040cc9f18d73479f3421ea7e52544efc21a877",
+    "external_browser_requests": 0,
+    "page_errors": 0,
+    "delivery_order": [
+      200,
+      403
+    ],
+    "interim": {
+      "status": "Workspace refreshed.",
+      "baseline": "09f4ad448f8f6704e52db64fbec536a663e0eccfb27297b38657101c17d8b7db",
+      "audit_nodes": 69,
+      "profile_unavailable": false,
+      "selected": "09f4ad448f8f6704e52db64fbec536a663e0eccfb27297b38657101c17d8b7db"
+    },
+    "final": {
+      "status": "Session request denied.",
+      "baseline": null,
+      "audit_nodes": 0,
+      "profile_unavailable": false,
+      "selected": "09f4ad448f8f6704e52db64fbec536a663e0eccfb27297b38657101c17d8b7db"
+    },
+    "checks": {
+      "denial_withdrew_visible_audit": true
+    },
+    "session_probe_after_observation": 403
+  },
+  "denial_then_success": {
+    "chromium": "159.0.8154.6",
+    "fixture_tree": "e5ac3453532a82cd06479a2712c82e2ccead00e6",
+    "catalog_sha256": "9d399e0068278a02404707a3de040cc9f18d73479f3421ea7e52544efc21a877",
+    "external_browser_requests": 0,
+    "page_errors": 0,
+    "delivery_order": [
+      403,
+      200
+    ],
+    "interim": {
+      "status": "Session request denied.",
+      "baseline": null,
+      "audit_nodes": 0,
+      "profile_unavailable": false,
+      "selected": "3fa762a194a69b887d6feaead1c3ad62c1e00f39d8b5055742e068be28fb2066"
+    },
+    "final": {
+      "status": "Session request denied.",
+      "baseline": null,
+      "audit_nodes": 0,
+      "profile_unavailable": false,
+      "selected": "3fa762a194a69b887d6feaead1c3ad62c1e00f39d8b5055742e068be28fb2066"
+    },
+    "checks": {
+      "denial_before_success": true,
+      "no_audit_dom_insertions_after_denial": true,
+      "denial_survived_buffered_success": true
+    },
+    "session_probe_after_observation": 403
+  },
+  "prior_grant_denial": {
+    "chromium": "159.0.8154.6",
+    "fixture_tree": "e5ac3453532a82cd06479a2712c82e2ccead00e6",
+    "catalog_sha256": "9d399e0068278a02404707a3de040cc9f18d73479f3421ea7e52544efc21a877",
+    "external_browser_requests": 0,
+    "page_errors": 0,
+    "exchange_status": 204,
+    "delivery_order": [
+      403,
+      200
+    ],
+    "before_delayed_denial": {
+      "status": "Workspace refreshed.",
+      "baseline": "4ef74b9a4e028f543212c1ab6608680e27e77979c7326ff4f42437ff98bbbb0e",
+      "audit_nodes": 69,
+      "profile_unavailable": false,
+      "selected": "4ef74b9a4e028f543212c1ab6608680e27e77979c7326ff4f42437ff98bbbb0e"
+    },
+    "after_delayed_denial": {
+      "status": "Workspace refreshed.",
+      "baseline": "4ef74b9a4e028f543212c1ab6608680e27e77979c7326ff4f42437ff98bbbb0e",
+      "audit_nodes": 69,
+      "profile_unavailable": false,
+      "selected": "4ef74b9a4e028f543212c1ab6608680e27e77979c7326ff4f42437ff98bbbb0e"
+    },
+    "checks": {
+      "prior_denial_preserved_reauthorized_audit": true
+    }
+  }
+}

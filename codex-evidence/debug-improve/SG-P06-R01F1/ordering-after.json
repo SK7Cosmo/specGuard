@@ -1,0 +1,24 @@
+{
+  "denial_then_success": {
+    "chromium": "159.0.8154.6",
+    "fixture_tree": "e5ac3453532a82cd06479a2712c82e2ccead00e6",
+    "catalog_sha256": "9d399e0068278a02404707a3de040cc9f18d73479f3421ea7e52544efc21a877",
+    "external_browser_requests": 0,
+    "page_errors": 0,
+    "ordering": {
+      "superseded_same_grant_403_displayed_denial_before_200": true,
+      "buffered_newer_200_did_not_render_audit": true,
+      "denial_persisted_after_buffered_200": true
+    }
+  },
+  "prior_grant": {
+    "chromium": "159.0.8154.6",
+    "fixture_tree": "e5ac3453532a82cd06479a2712c82e2ccead00e6",
+    "catalog_sha256": "9d399e0068278a02404707a3de040cc9f18d73479f3421ea7e52544efc21a877",
+    "external_browser_requests": 0,
+    "page_errors": 0,
+    "ordering": {
+      "prior_grant_403_preserved_reauthorized_audit_and_refresh": true
+    }
+  }
+}

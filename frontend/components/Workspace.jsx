@@ -190,12 +190,12 @@ function Requirements({ data, detail, busy, stage, model, act, readOnly, readSou
       <h2>Requirement DNA</h2>
       {data.requirements.map((requirement) => <details className="record" key={requirement.id}
         open={detail === requirement.id || requirement.criteria.some((item) => item.id === detail) || undefined}>
-        <summary><code>{requirement.id}</code> <span>{requirement.feature || `${requirement.criteria.length} acceptance criteria`}</span></summary>
+        <summary data-record-target={requirement.id}><code>{requirement.id}</code> <span>{requirement.feature || `${requirement.criteria.length} acceptance criteria`}</span></summary>
         <p className="source-text">{requirement.description ?? (requirement.source ? "Read the description in the source span." : "Description withheld")}</p>
         <p className="muted">Specification line {requirement.location.line} · bytes {requirement.location.start_byte}–{requirement.location.end_byte}</p>
         <SourceSpan item={requirement} title="Accepted requirement source" {...{ readSource, busy }} />
         {requirement.criteria.map((criterion) => <article className="subrecord" key={criterion.id}>
-          <div className="row-title"><h3><code>{criterion.id}</code></h3><Badge value={model.verdicts.get(criterion.id)?.verdict} /></div>
+          <div className="row-title"><h3 data-record-target={criterion.id} tabIndex={-1}><code>{criterion.id}</code></h3><Badge value={model.verdicts.get(criterion.id)?.verdict} /></div>
           <p className="source-text">{criterion.expected ?? (criterion.source ? "Read the full expectation in the source span." : "Expectation withheld")}</p>
           <p className="muted">Revision {model.verdicts.get(criterion.id)?.criterion.revision} · line {criterion.location.line} · bytes {criterion.location.start_byte}–{criterion.location.end_byte}</p>
           <SourceSpan item={criterion} title="Accepted source span" {...{ readSource, busy }} />
@@ -369,7 +369,7 @@ function ReportResults({ report, reviews, detail, model, busy, act }) {
       <summary>{result.identity_withheld ? "Test identity withheld" : `${result.classname} · ${result.name}`}
         <Badge value={`test ${result.outcome}`} /></summary>
       {(reviews.get(result.id) ?? []).map((review) => <article className="subrecord" key={review.id}>
-        <p><Ref id={review.review.criterion.object_id} /> · <Badge value={review.current_exclusion ?? "admissible observation"} /></p>
+        <p data-record-target={review.id} tabIndex={-1}><Ref id={review.review.criterion.object_id} /> · <Badge value={review.current_exclusion ?? "admissible observation"} /></p>
         <p>{review.review.reviewer} · {review.review.rationale}</p>
         <p>{review.review.observation} · {label(review.review.relevance)} · {label(review.review.observed)}</p>
         <Location span={review.assertion_span} />
@@ -459,7 +459,7 @@ function Verdicts({ data, detail, model }) {
       {item.criterion_ids.map((id) => {
         const verdict = model.verdicts.get(id);
         return <details className="subrecord" key={id} open={id === detail || undefined}>
-          <summary><code>{id}</code> <Badge value={verdict.verdict} /></summary>
+          <summary data-record-target={id}><code>{id}</code> <Badge value={verdict.verdict} /></summary>
           <p className="source-text">{verdict.expected}</p>
           <ul>{verdict.reason_codes.map((reason) => <li key={reason}>{label(reason)}</li>)}</ul>
           {verdict.scope_notice_ids.map((notice) => {
@@ -527,10 +527,12 @@ function deriveModel(data) {
 
 export default function Workspace({ profile, client: configuredClient, extras, session, LocalAIPanel, GitHubPanel }) {
   const [hash, setHash] = useState("");
+  const [recordIntent, setRecordIntent] = useState(null);
   const [snapshot, setSnapshot] = useState(null);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [failure, setFailure] = useState(null);
+  const main = useRef(null);
   const pending = useRef(null);
   const sequence = useRef(0);
   const published = useRef(null);
@@ -552,6 +554,19 @@ export default function Workspace({ profile, client: configuredClient, extras, s
   const audit = data?.audit;
   const baseline = audit?.baseline.id ?? null;
   const historical = audit && baseline !== data.current;
+  let viewState = "ready";
+  if (invalidSelection) viewState = "invalid";
+  else if (session?.busy || (client && !data && !error)) viewState = "loading";
+  else if (!client) viewState = !session || session.state === "active" ? "profile-disabled" : session.state;
+  else if (!data) viewState = "failed";
+  const loading = viewState === "loading" || (client && busy && !invalidSelection);
+  const badge = audit ? historical ? "historical baseline" : "staged baseline" : data ? "awaiting intake"
+    : viewState === "profile-disabled" ? "audit unavailable" : null;
+
+  function openRecord(href) {
+    setRecordIntent({ href });
+    if (window.location.hash !== href) window.location.hash = href;
+  }
 
   function selectInLocation(selection, keepPrevious = false) {
     const current = window.location.hash;
@@ -595,11 +610,12 @@ export default function Workspace({ profile, client: configuredClient, extras, s
           !["preview_ai", "consent_ai"].includes(payload.operation_name)) setStatus("Existing decision retained.");
       if (operation === "report" && result.version === payload.version) setStatus("Report already imported.");
     } catch (failure) {
+      // A denial applies to the current grant even if the selection was superseded.
+      if (failure.sessionDenied && session && permitted()) {
+        session.deny();
+        return;
+      }
       if (isCurrent()) {
-        if (failure.sessionDenied && session) {
-          session.deny();
-          return;
-        }
         if (failure.view?.audit?.baseline.id === selection) publish(failure.view, selection);
         const message = operation === "view" && selection
           ? `Could not open baseline ${selection}. ${failure.message}`
@@ -632,6 +648,7 @@ export default function Workspace({ profile, client: configuredClient, extras, s
           (nextStage === "capabilities" && activeBaseline(next) !== activeBaseline(previous))) {
         checkSession?.();
       }
+      if (previous !== next) setRecordIntent((intent) => intent?.href === next ? intent : null);
       previous = next;
       setHash(next);
     }
@@ -673,6 +690,26 @@ export default function Workspace({ profile, client: configuredClient, extras, s
     }
   }, [client, requested, grant]);
 
+  useEffect(() => {
+    if (!recordIntent || recordIntent.href !== hash || hash !== window.location.hash) return;
+    if (!data || (session && !session.isCurrent(grant))) {
+      if (viewState !== "loading") setRecordIntent(null);
+      return;
+    }
+    setRecordIntent(null);
+    const target = main.current.querySelector(`[data-record-target="${CSS.escape(detail)}"]`);
+    if (!target) return;
+    // Reopen the resolved record if it was manually collapsed at the same URL.
+    for (let parent = target.parentElement; parent !== main.current; parent = parent.parentElement) {
+      if (parent instanceof HTMLDetailsElement) parent.open = true;
+    }
+    target.focus({ preventScroll: true });
+    const { top, bottom } = target.getBoundingClientRect();
+    if (top < 8 || bottom > window.innerHeight - 8) {
+      target.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+    }
+  }, [recordIntent, hash, data, detail, grant, session, viewState]);
+
   function act(operation, arguments_) {
     if (!historical && baseline === activeBaseline(window.location.hash)) {
       return run("apply", {
@@ -684,21 +721,24 @@ export default function Workspace({ profile, client: configuredClient, extras, s
   const props = { data, model, detail, act, busy: busy || historical };
   let content;
   if (insights) content = <GitHubPanel session={session} />;
-  else if (stageId === "overview") content = <Overview data={data} />;
-  else if (stageId === "capabilities") content = <Capabilities {...props} LocalAIPanel={LocalAIPanel} readOnly={historical}
+  else if (stageId === "overview") content = (data || viewState === "profile-disabled") && <Overview data={data} />;
+  else if (stageId === "capabilities") content = viewState !== "loading" && <Capabilities {...props} LocalAIPanel={LocalAIPanel} readOnly={historical}
     dispatch={(previewId) => {
       if (!historical && baseline === activeBaseline(window.location.hash)) {
         run("ai-dispatch", { baseline, version: data.version, preview_id: previewId }, "AI result recorded.");
       }
     }} />;
-  else if (stageId === "requirements") content = <Requirements key={baseline ?? "intake"} {...props} busy={busy}
+  else if (stageId === "requirements") content = (data || viewState === "profile-disabled") && <Requirements key={baseline ?? "intake"} {...props} busy={busy}
     readOnly={historical} stage={(form) => {
       if (!historical && baseline === activeBaseline(window.location.hash)) {
         run("stage", { form, version: data.version, baseline }, data.local_workflow && baseline ? "Revision proposal submitted." : "Baseline staged.");
       }
     }}
     readSource={(object, offset, received) => run("source", { baseline, object, offset }, "", received)} />;
-  else if (!audit) content = <Empty>{data ? "Stage a synthetic baseline in Requirements to open this view." : "Audit records are unavailable in this profile."}</Empty>;
+  else if (!audit) {
+    if (data) content = <Empty>Stage a synthetic baseline in Requirements to open this view.</Empty>;
+    else if (viewState === "profile-disabled") content = <Empty>Audit records are unavailable in this profile.</Empty>;
+  }
   else if (stageId === "traceability") content = <Traceability {...props} />;
   else if (stageId === "cases") content = <Cases {...props} />;
   else if (stageId === "evidence") content = <Evidence key={baseline} {...props} importReport={(form) => {
@@ -725,7 +765,8 @@ export default function Workspace({ profile, client: configuredClient, extras, s
     baseline: baseline ?? requested ?? null,
     localWorkflow,
     invalidQuery: invalidSelection ? baselineQuery(hash) : "",
-  }}><div className="workspace">
+    openRecord,
+  }}><div className="workspace" onFocusCapture={() => setRecordIntent(null)}>
     <a className="skip" href="#workspace-content" onClick={(event) => {
       event.preventDefault();
       document.getElementById("workspace-content").focus();
@@ -737,10 +778,10 @@ export default function Workspace({ profile, client: configuredClient, extras, s
       )}{githubEnabled && <StageLink stage="github-insights" aria-current={insights ? "page" : undefined}>GitHub Insights</StageLink>}</nav>
       <p className="profile"><span className="profile-dot" aria-hidden="true" />{profile}</p>
     </aside>
-    <main id="workspace-content" tabIndex={-1}>
+    <main ref={main} id="workspace-content" tabIndex={-1}>
       <header className="page-header">
         <div className="row-title"><p className="eyebrow">{!insights && audit ? data.audit_id : profile}</p>
-          {!insights && <Badge value={audit ? historical ? "historical baseline" : "staged baseline" : data ? "awaiting intake" : "audit unavailable"} />}</div>
+          {!insights && badge && <Badge value={badge} />}</div>
         <h1>{insights ? "GitHub Insights" : stages.find(([key]) => key === stageId)[1]}</h1>
         <p>{stageDescriptions[stageId]}</p>
         {!insights && audit && <dl className="baseline facts">
@@ -750,10 +791,12 @@ export default function Workspace({ profile, client: configuredClient, extras, s
         </dl>}
       </header>
       {!insights && (client || session) && <div className="workspace-status">
-        <p role="status">{busy || session?.busy ? "Loading workspace…" : client ? status : stageId !== "overview" && session.message}</p>
+        <p role="status">{loading ? "Loading workspace…" : client ? status : stageId !== "overview" && session.message}</p>
         {error && <p role="alert">{error}</p>}
-        <button className="secondary" disabled={busy || session?.busy || invalidSelection}
+        <button className="secondary" disabled={loading || invalidSelection}
           onClick={checkSession ?? (() => refresh())}>Refresh workspace</button>
+        {session && stageId !== "overview" && ["signed-out", "ended", "denied"].includes(viewState) &&
+          <StageLink stage="overview">Start a local session</StageLink>}
         {error && requested !== null && !data && <button className="secondary" onClick={() => selectInLocation(null, true)}>Open current baseline</button>}
       </div>}
       {!insights && historical && <Empty>This baseline is open for inspection and export. Open the current baseline to record changes.</Empty>}

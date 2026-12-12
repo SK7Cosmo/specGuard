@@ -4,8 +4,13 @@ import { label, statusTone, workspaceHref } from "./workflow.mjs";
 export const SelectedBaseline = createContext({ baseline: null });
 
 export function StageLink({ stage, detail, ...props }) {
-  const { baseline, invalidQuery } = useContext(SelectedBaseline);
-  return <a {...props} href={workspaceHref(stage, detail, baseline, invalidQuery)} />;
+  const { baseline, invalidQuery, openRecord } = useContext(SelectedBaseline);
+  const href = workspaceHref(stage, detail, baseline, invalidQuery);
+  return <a {...props} href={href} onClick={detail && openRecord ? (event) => {
+    if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    openRecord(href);
+  } : undefined} />;
 }
 
 export function Badge({ value }) {

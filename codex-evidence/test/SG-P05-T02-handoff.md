@@ -29,3 +29,25 @@ One bounded P06 implementation session can resolve both findings after the devel
 - **Invariants and independent closure.** Keep all existing authority checks and grant/baseline freshness guards. A held result from a revoked session or older selection must never republish protected content. Failure and retry preserve durable audit contents and exports. Independently replay each transition with controlled response ordering, compare reopened/exported identities, and recheck Hosted Demo assets and requests.
 
 The existing external proof and implementation prerequisites remain on the BUILD and formal-acceptance tracks above. P1 and P2 retain their approved sequence. This backlog covers the two confirmed TEST findings.
+
+## SG-P06-R01R1 independent handoff
+
+The designated SG-P06-R01 worktree starts at the merged P05 component, `56ee0a8b6d974aad4031322b5bd07865a714b638`. Both findings are remediated pending independent review. Review the final candidate diff and replay the focused driver from the corrected revision and the original T02 driver from the baseline. Compare the sanitized screenshots and receipts against the [closure conditions](../debug-improve/SG-P06-R01.md#independent-closure-conditions). Record a separate finding disposition after replay. BUILD stays partial, bounded P05 TEST stays complete, D01–D12 stay OPEN, formal SG-05J entry stays blocked and production deployment remains pending.
+
+## SG-P06-R01R1 outcome and next review
+
+T01-01 is independently closed at component scope. T01-02 is partially remediated. The controlled component PR is on hold for R01R1-01. The next bounded implementation should handle an authorization rejection for the current grant even when the originating selection has been superseded. Its independent review should replay both 200/403 orderings and confirm that an old grant's rejection cannot invalidate a subsequently authorized grant. [Independent report](../debug-improve/SG-P06-R01R1.md) · [Findings register](SG-P05-T01-findings.md#sg-p06-r01r1-independent-disposition)
+
+P06 remains open. D02, D05 and D07 are ready for separately designated offline review. Native Git, controlled HTTPS/provider and real runner qualification, the joined D12 dry run, formal SG-05J entry and production deployment retain their existing prerequisites.
+
+The December 12 repeat review confirmed the hold. The focused follow-up should preserve selection freshness for normal results and clear the currently displayed grant on a protected 403 belonging to that grant. The acceptance replay should confirm both response orders and verify that a 403 from a prior grant leaves a newer grant active. [Repeat verification](../debug-improve/SG-P06-R01R1.md#december-12-repeat-verification)
+
+## SG-P06-R01F2 independent closure handoff
+
+SG-P06-R01F1 remediated R01R1-01 and the remaining T01-02 behavior pending independent review. Pin the workspace diff over the reviewed R01 candidate, replay the original finding before and after the fix, and verify both same-grant response orders and a delayed prior-grant 403 after reauthorization. Confirm that no buffered result restores a denied audit and that Refresh under the new grant returns the selected audit. Use the existing navigation, loading, historical revision and recovery controls, and recheck the static Hosted Demo boundary. Record a separate finding disposition before reconsidering the controlled component PR. [Implementation report and replay commands](../debug-improve/SG-P06-R01F1.md)
+
+## SG-P06-R01F2 outcome and P06 handoff
+
+T01-02 and R01R1-01 are independently closed at the controlled component boundary. T01-01 retains its independent closure. The combined R01 candidate is ready for developer review in a controlled component PR. [Independent closure](../debug-improve/SG-P06-R01F2.md) · [Findings register](SG-P05-T01-findings.md#sg-p06-r01f2-independent-closure)
+
+P06 remains in progress. Broader verification and representative synthetic workload measurements for intake/index, evidence reopen/export and demo load remain due. D02, D05 and D07 await designated offline review. Supported-profile native Git, controlled HTTPS/provider proof, production runner and trusted guest-agent work, real runner proof and the joined D12 dry run retain their existing prerequisites. P04 BUILD remains partial, P05 bounded TEST is complete, D01–D12 remain OPEN, formal SG-05J entry and acceptance are blocked, and production deployment is pending. [Remaining work](../../PLANS.md#consolidated-remaining-work)

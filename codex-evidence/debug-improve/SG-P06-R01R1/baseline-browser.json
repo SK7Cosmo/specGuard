@@ -1,0 +1,140 @@
+{
+  "chromium": "159.0.8154.6",
+  "fixture_tree": "e5ac3453532a82cd06479a2712c82e2ccead00e6",
+  "catalog_sha256": "9d399e0068278a02404707a3de040cc9f18d73479f3421ea7e52544efc21a877",
+  "external_browser_requests": 0,
+  "page_errors": 0,
+  "ordering": {
+    "superseded_same_grant_403_removes_audit": false,
+    "superseded_same_grant_403_displayed_denial": false,
+    "backend_remained_denied": true,
+    "refresh_cleared_remaining_audit": true
+  },
+  "original_t02_replay": {
+    "chromium": "159.0.8154.6",
+    "fixture_tree": "e5ac3453532a82cd06479a2712c82e2ccead00e6",
+    "catalog_sha256": "9d399e0068278a02404707a3de040cc9f18d73479f3421ea7e52544efc21a877",
+    "external_browser_requests": 0,
+    "page_errors": 0,
+    "navigation": {
+      "verdict_to_criterion_keyboard": {
+        "top": 3757,
+        "bottom": 3776,
+        "viewport": [
+          1280,
+          800
+        ],
+        "scroll": 0,
+        "visible_in_viewport": false,
+        "focused_in_record": false,
+        "active_tag": "BODY"
+      },
+      "criterion_to_verdict_pointer": {
+        "top": 5910,
+        "bottom": 5936,
+        "viewport": [
+          1280,
+          800
+        ],
+        "scroll": 0,
+        "visible_in_viewport": false,
+        "focused_in_record": false,
+        "active_tag": "BODY"
+      },
+      "trace_to_criterion_mobile": {
+        "top": 4811,
+        "bottom": 4830,
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": 0,
+        "visible_in_viewport": false,
+        "focused_in_record": false,
+        "active_tag": "BODY"
+      },
+      "selected_criterion": "SG-R039-AC02",
+      "history_and_reload": "correct selected record and pin retained"
+    },
+    "states": {
+      "authorized_unstaged": "intake prompt, no unavailable message",
+      "pending": [
+        "Loading workspace…",
+        "audit unavailable",
+        "Audit records are unavailable in this profile."
+      ],
+      "authorized_success": "200; criterion verdicts; staged baseline",
+      "transport_failure": "intercepted transport failure; no data; failure alert and generic unavailable copy; refresh recovered",
+      "revoked": "real 403 after session revocation; denial message and generic unavailable copy; no protected data",
+      "github_default": "disabled"
+    }
+  },
+  "r01_red_driver_replay": {
+    "chromium": "159.0.8154.6",
+    "catalog_sha256": "9d399e0068278a02404707a3de040cc9f18d73479f3421ea7e52544efc21a877",
+    "external_browser_requests": 0,
+    "page_errors": 0,
+    "keyboard": {
+      "top": 3757,
+      "bottom": 3776,
+      "viewport": [
+        1280,
+        800
+      ],
+      "scroll": 0,
+      "visible_in_viewport": false,
+      "focused_in_record": false,
+      "active_tag": "BODY",
+      "fully_visible_and_unobscured": false,
+      "exact_focus": false,
+      "visible_focus_outline": false
+    },
+    "pointer_reverse": {
+      "top": 5910,
+      "bottom": 5936,
+      "viewport": [
+        1280,
+        800
+      ],
+      "scroll": 0,
+      "visible_in_viewport": false,
+      "focused_in_record": false,
+      "active_tag": "BODY",
+      "fully_visible_and_unobscured": false,
+      "exact_focus": false,
+      "visible_focus_outline": false
+    },
+    "mobile_reduced_motion": {
+      "top": 4811,
+      "bottom": 4830,
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 0,
+      "visible_in_viewport": false,
+      "focused_in_record": false,
+      "active_tag": "BODY",
+      "fully_visible_and_unobscured": false,
+      "exact_focus": false,
+      "visible_focus_outline": false
+    },
+    "tab_continues_within_record": false,
+    "history_and_reload": "exact target and baseline retained",
+    "pending": {
+      "status": "Loading workspace…",
+      "profile_unavailable": true,
+      "badge": [
+        "audit unavailable"
+      ],
+      "verdicts_visible": false
+    },
+    "completion": "HTTP 200; verdicts visible; same baseline after retry",
+    "failure": "transport alert; data cleared; refresh recovered",
+    "github_default": "disabled",
+    "failures": [
+      "T01-01: explicit navigation needs visible, exact focus and a usable Tab sequence",
+      "T01-02: held authorized read must present loading alone"
+    ]
+  }
+}
