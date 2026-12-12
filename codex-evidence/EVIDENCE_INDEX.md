@@ -26,6 +26,8 @@ SG-P06-R02 verified the merged R01 component and recorded the synthetic performa
 
 SG-P06-R02F1 verifies the corrected replay setup for the PR #22 P2 finding. [Replay verification addendum](debug-improve/SG-P06-R02F1.md)
 
+SG-P06-R03 reconciles and replays the D02, D05 and D07 packets on the merged PR #22 baseline. All three remain OPEN with partial evidence. [Review and focused results](debug-improve/SG-P06-R03.md) · [Gate-specific owner and reviewer decisions](debug-improve/SG-P06-R03-gate-decisions.md)
+
 ## Model tracking
 
 The [SG-05D static analysis review](review/SG-05D.md) records seven reproduced findings at `e038d2d`, the separate GPT-6.2 Astra review execution, and the decision to require remediation before merge. The [review oracles](review/sg05d_cases.py) use disposable pinned fixtures.
