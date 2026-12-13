@@ -84,6 +84,8 @@ SG-05H-B02F2-R closes B02-04 on the exact harness-only candidate. Both collectio
 
 SG-05H-B02F2-META normalizes the development reporting projection and dashboard filters while preserving historical ledger rows and the approved fixture candidate. [Metadata evidence and verification](implement/SG-05H-B02F2-META.md) · [Controlled PR handoff](implement/SG-05H-B02F2-META-pr-handoff.md)
 
+SG-05H-PR-R1 rejects START ticks earlier than validated SYNC in both inert fixture paths. Focused replay bounds the correction and preserves the publication evidence. [PR review remediation](implement/SG-05H-PR-R1.md)
+
 ## Model tracking
 
 The [SG-05D static analysis review](review/SG-05D.md) records seven reproduced findings at `e038d2d`, the separate GPT-6.2 Astra review execution, and the decision to require remediation before merge. The [review oracles](review/sg05d_cases.py) use disposable pinned fixtures.

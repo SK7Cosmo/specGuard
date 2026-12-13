@@ -228,7 +228,7 @@ class FixtureAttempt:
         self.source = None
         self.unpaused_at = None
         self.state = "idle"
-        self.cutoff = None
+        self._g0 = self.cutoff = None
         self.possible_sends = self.accepted_starts = self.first_executions = 0
         self.start_intents = self.paused_allocations = self.unpauses = 0
         self.media_graphs = self.collections = 0
@@ -366,6 +366,7 @@ class FixtureAttempt:
                 if designation is not None:
                     expiries.append(uint(designation["expiresAt"]))
                 self.cutoff = guest_cutoff(h0, h1, g0, min(expiries), a.deadline)
+                self._g0 = g0
             except ProtocolDenied:
                 self.state = "stopped"
                 a.fence(at)
@@ -376,7 +377,8 @@ class FixtureAttempt:
     def accept(self, at, *, guest_tick, shutdown, ordered):
         a = self.authority
         with a.lock:
-            if self.state != "possible_start" or shutdown is not True or ordered is not True or not 0 <= guest_tick < self.cutoff:
+            if (self.state != "possible_start" or shutdown is not True or ordered is not True
+                    or not self._g0 <= guest_tick < self.cutoff):
                 self.state = "stopped"
                 a.fence(at)
                 raise ProtocolDenied("start-guard")

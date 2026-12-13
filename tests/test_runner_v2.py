@@ -222,6 +222,41 @@ class CodecOracles(unittest.TestCase):
             self.assertEqual(frame.kind, expected["kind_decimal"])
             self.assertEqual(frame.sequence, expected["sequence"])
 
+    def test_start_acceptance_is_bound_to_validated_sync_tick(self):
+        fixture = self.cases["B01A-P-SHA1-TRANSCRIPT"]
+        context = fixture["fixture_context"]
+        events = fixture["events"]
+        shutdown = next(i for i, event in enumerate(events)
+                        if event.get("synthetic_event") == "host_attested_graceful_write_shutdown_after_drain")
+        started = self.materialize(events[shutdown + 1]["raw_bytes_sha256"])
+        self.assertEqual(started[5], FrameKind.STARTED)
+        g0 = 2_000_000_000
+        cutoff = int.from_bytes(self.materialize(events[shutdown - 1]["raw_bytes_sha256"])[HEADER.size:], "big")
+        valid_tick = context["model_start"]["accept_guest_ns"]
+        self.assertLess(g0, valid_tick)
+        self.assertLess(valid_tick, cutoff)
+
+        for tick, accepted in ((0, False), (g0 - 1, False), (g0, True), (valid_tick, True), (cutoff, False)):
+            with self.subTest(tick=tick):
+                protocol = self.protocol(context, fixture)
+                protocol.clock = replace(protocol.clock, accepted_guest_tick=tick)
+                frames = self.deliver(protocol, context, events[:shutdown])
+                self.assertEqual(next(frame.body[1] for frame in frames if frame.kind == FrameKind.SYNC_ACK), g0)
+                matching_started = started[:HEADER.size] + tick.to_bytes(8, "big")
+                if accepted:
+                    self.synthetic_event(protocol, context, events[shutdown]["synthetic_event"])
+                    frames = list(protocol.feed("agent", matching_started))
+                    self.assertEqual([frame.kind for frame in frames], [FrameKind.STARTED])
+                else:
+                    with self.assertRaisesRegex(ProtocolDenied, "^start-shutdown$"):
+                        self.synthetic_event(protocol, context, events[shutdown]["synthetic_event"])
+                    with self.assertRaisesRegex(ProtocolDenied, "^channel-closed$"):
+                        list(protocol.feed("agent", matching_started))
+                    self.assertTrue(protocol.rejected_data_discarded)
+                self.assertEqual(protocol.effects["accepted_starts"], int(accepted))
+                self.assertEqual(protocol.effects["admission_count"], 0)
+                self.assertEqual(protocol.effects["production_evidence_rows"], 0)
+
     def test_effective_codec_population(self):
         for case, fixture in (self.cases | self.denials).items():
             if case in SUPERSEDED:

@@ -82,7 +82,8 @@ class FixtureProtocol:
         self._source = None
         self._published = None
         self._source_digest = None
-        self._h0 = self._cutoff = None
+        self._h0 = self._g0 = self._cutoff = None
+        self._synced_clock = None
         self._capture_closed = False
         self._streams = {}
         self._last_stream = -1
@@ -185,13 +186,14 @@ class FixtureProtocol:
                 require(h0 == self._h0 and clock is not None and clock.same_boot_no_reset is True
                         and clock.correlation_proved is True, "sync-ack")
                 self._cutoff = guest_cutoff(h0, clock.host_ack, g0, clock.earliest_live_expiry, clock.attempt_deadline)
+                self._g0, self._synced_clock = g0, clock
                 self._stage = "start"
             case "start", FrameKind.START:
                 require(body == (self._cutoff,), "start-cutoff")
                 self._counts["start_frames_sent"] += 1
                 self._stage = "shutdown"
             case "started", FrameKind.STARTED:
-                require(body == (self.clock.accepted_guest_tick,), "started-tick")
+                require(body == (self._synced_clock.accepted_guest_tick,), "started-tick")
                 self._stage = "output"
             case "shutdown", _:
                 raise ProtocolDenied("start-trailing")
@@ -217,7 +219,8 @@ class FixtureProtocol:
     def host_shutdown(self, *, graceful, input_drained, authorized):
         try:
             require(self._stage == "shutdown" and graceful is True and input_drained is True and authorized is True
-                    and not self._readers["host"].pending and 0 <= self.clock.accepted_guest_tick < self._cutoff,
+                    and not self._readers["host"].pending
+                    and self._g0 <= self._synced_clock.accepted_guest_tick < self._cutoff,
                     "start-shutdown")
             self._readers["host"].finish()
             self._counts["accepted_starts"] += 1

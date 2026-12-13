@@ -697,6 +697,34 @@ class FixtureOracles(unittest.TestCase):
         return {"new_admissions": store.projection(attempt)[0], "new_boundary_crossings": run.collections,
                 "withheld_artifacts": not run.collections}
 
+    def test_pre_sync_start_denial_preserves_durable_evidence(self):
+        graph = self.graphs["base"]
+        times = {key: int(value) for key, value in graph["time"].items()}
+        inventory = self.shared["profile"]["inventory"]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "fixture.db"
+            with self.fixture_store(path) as store:
+                store.seed_history(self.prior)
+                _, attempt = self.consumed(store, graph)
+                attempt.paused(times["paused"], self.shared, self.shared["media"])
+                attempt.unpause(times["unpause"], inventory, inventory)
+                protocol, transcript = self.source_transcript(graph)
+                attempt.receive_source(times["ready"], protocol, transcript, self.shared["invocation"],
+                                       self.guest_profile, self.guest_profile, hello_at=times["hello"])
+                attempt.start_intent(times["start_intent"])
+                g0 = times["guest_validated_sync"]
+                attempt.send(times["start_send"], h0=times["sync_before_write"], h1=times["sync_ack_validated"],
+                             g0=g0, same_boot=True, error=0)
+                before = store.evidence_snapshot()
+                with self.assertRaisesRegex(ProtocolDenied, "^start-guard$"):
+                    attempt.accept(times["guest_accept"], guest_tick=g0 - 1, shutdown=True, ordered=True)
+                self.assertEqual(attempt.state, "stopped")
+                self.assertEqual((attempt.accepted_starts, attempt.first_executions), (0, 0))
+                self.assertIsNone(store.staged(attempt.lease["attempt"]))
+                self.assertEqual(store.evidence_snapshot(), before)
+            with self.fixture_store(path, reopen=True) as reopened:
+                self.assertEqual(reopened.evidence_snapshot(), before)
+
     @staticmethod
     def finish_launch(run, time):
         run.send(time["start_send"], h0=time["sync_before_write"], h1=time["sync_ack_validated"],
