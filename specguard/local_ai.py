@@ -8,7 +8,12 @@ from uuid import uuid4
 from .ai import AIConfig, Approval, ControlledAI, Preview, Result
 from .ai_payload import Selection, digest
 from .groq import ENDPOINT, MODEL, _credential, _GroqWire, mock_groq_exchange
-from .local_workflow_records import MAX_AI_RECORDS
+from .local_workflow_records import (
+    FIXTURE_TRANSPORT,
+    GATED_TRANSPORT,
+    LIVE_TRANSPORT,
+    MAX_AI_RECORDS,
+)
 from .workspace import WorkspaceError, _reviewer
 
 
@@ -48,18 +53,39 @@ class Pending:
 class LocalAI:
     model = MODEL
 
-    def __init__(self, enabled, environment, handler):
-        if type(enabled) is not bool or (handler is not None and not enabled):
+    def __init__(self, enabled, environment, handler, *, live=False):
+        if (
+            type(enabled) is not bool
+            or type(live) is not bool
+            or ((live or handler is not None) and not enabled)
+            or (live and handler is not None)
+        ):
             raise ValueError("Invalid local AI profile")
+        if live:
+            from .groq_https import approved_groq_address, production_groq_exchange
+
+            address = approved_groq_address()
         self.enabled = enabled
         self.clock = time.monotonic
         self.pending = None
         self.in_flight = None
         self.wire = _GroqWire(
             _credential(environment) if enabled else None,
-            allow_keyless_preview=True,
+            allow_keyless_preview=not live,
         )
-        self.exchange = mock_groq_exchange(self.wire, handler) if handler else None
+        if live:
+            if self.wire.credential is None:
+                raise ValueError("Live Groq credential is unavailable")
+            self.transport = LIVE_TRANSPORT
+            self.exchange = production_groq_exchange(
+                self.wire, approved_address=address
+            )
+        elif handler is not None:
+            self.transport = FIXTURE_TRANSPORT
+            self.exchange = mock_groq_exchange(self.wire, handler)
+        else:
+            self.transport = GATED_TRANSPORT
+            self.exchange = None
 
     def clear(self):
         self.pending = None
@@ -96,6 +122,7 @@ class LocalAI:
                 state = pending.state
         return {
             "enabled": current,
+            "mode": self.transport if current else "disabled",
             "dispatch_available": current and self.exchange is not None,
             "state": state,
             "attempts": attempts,
@@ -198,7 +225,7 @@ class LocalAI:
                 "policy": preview.policy_version,
                 "secret_policy": preview.secret_policy_version,
                 "redacted_classes": preview.redacted_classes,
-                "transport": "httpx-mock" if self.exchange else "gated",
+                "transport": self.transport,
                 "send_outcome": "not-submitted",
                 "suggestions": [],
             }
