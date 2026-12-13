@@ -1,7 +1,6 @@
 import Head from "next/head";
 import Workspace from "../components/Workspace";
 import LocalSession from "../components/LocalSession";
-import LocalAI from "../components/LocalAI";
 import HostedAnalytics from "../components/HostedAnalytics";
 import HostedGitHubInsights from "../components/HostedGitHubInsights";
 import LocalGitHubInsights from "../components/LocalGitHubInsights";
@@ -10,6 +9,8 @@ import localClient from "../components/local-client.mjs";
 
 const HostedSample = process.env.NEXT_PUBLIC_SPECGUARD_PROFILE === "hosted"
   ? require("../components/HostedSample").default : null;
+const LocalAI = process.env.NEXT_PUBLIC_SPECGUARD_PROFILE === "hosted"
+  ? undefined : require("../components/LocalAI").default;
 
 export default function Index() {
   const hosted = process.env.NEXT_PUBLIC_SPECGUARD_PROFILE === "hosted";

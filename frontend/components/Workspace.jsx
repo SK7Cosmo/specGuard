@@ -83,7 +83,9 @@ function Capabilities({ data, model, busy, act, dispatch, readOnly, LocalAIPanel
     {hosted && <section className="panel"><div className="row-title"><h2>Saved sample walkthrough</h2><Badge value="available" /></div>
       <p>Inspect recorded specification, source, case, evidence and verdicts from the Hosted Demo sample.</p>
     </section>}
-    <div className="feature-grid">{disabledCapabilities.slice(data?.local_workflow ? 2 : 0).map(([name, gates, message]) =>
+    <div className="feature-grid">{disabledCapabilities.slice(data?.local_workflow ? 2 : 0)
+      .filter(([name]) => name !== "Live AI provider" || ai?.mode !== "groq-https")
+      .map(([name, gates, message]) =>
       <section className="panel" key={name}><div className="row-title"><h2>{name}</h2>
         <Badge value={name === "Live AI provider" ? "qualification pending" : "unavailable in this mode"} /></div>
         <p>{message}</p><p className="muted">Open conditions · {gates}</p></section>

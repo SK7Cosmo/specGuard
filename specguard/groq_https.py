@@ -20,6 +20,7 @@ from .ai_payload import MAX_CHUNKS, Rejected
 from .groq import _HOST, ENDPOINT, GroqExchange, _confidential_exchange
 
 _DISPATCH_APPROVED = False
+_APPROVED_GROQ_ADDRESS = None
 _NETWORK_VERSIONS = (
     ("anyio", "4.16.0"),
     ("httpcore", "1.0.9"),
@@ -305,6 +306,16 @@ class _PinnedHTTPS(httpx.AsyncBaseTransport):
             raise TimeoutError from None
         except h11.RemoteProtocolError:
             raise Rejected("invalid-response") from None
+
+
+def approved_groq_address():
+    """Resolve the source-pinned peer before any live credential lookup."""
+    if not _DISPATCH_APPROVED or _APPROVED_GROQ_ADDRESS is None:
+        raise ValueError("Live Groq dispatch is not authorized")
+    address = IPv4Address(_APPROVED_GROQ_ADDRESS)
+    if not address.is_global or address.is_multicast:
+        raise ValueError("Invalid approved Groq address")
+    return str(address)
 
 
 def production_groq_exchange(wire, *, approved_address):

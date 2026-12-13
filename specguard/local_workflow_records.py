@@ -20,6 +20,9 @@ LEGACY_GRAPH = 1
 AI_GRAPH = 2
 AI_SECTION = 1
 MAX_AI_RECORDS = 128
+GATED_TRANSPORT = "gated"
+FIXTURE_TRANSPORT = "httpx-mock"
+LIVE_TRANSPORT = "groq-https"
 
 _ATTEMPT_REQUIRED = {
     "id",
@@ -141,7 +144,8 @@ def validate_ai_records(attempts, audit_id, revisions):
             or attempt["version"] < 1
             or attempt["decision"] not in ("approve", "decline")
             or attempt["expiry_policy"] != "local-session"
-            or attempt["transport"] not in ("httpx-mock", "gated")
+            or attempt["transport"]
+            not in (GATED_TRANSPORT, FIXTURE_TRANSPORT, LIVE_TRANSPORT)
             or attempt["send_outcome"]
             not in ("not-submitted", "submitted-or-partial", "unknown")
             or not _CODE.fullmatch(attempt["status"])

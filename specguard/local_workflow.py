@@ -212,6 +212,7 @@ class LocalWorkflow:
         *,
         report_origins=None,
         ai_preview=False,
+        ai_live=False,
         ai_environment=None,
         groq_test_handler=None,
     ):
@@ -234,6 +235,12 @@ class LocalWorkflow:
         self.node = Path(node)
         if not self.node.is_absolute() or not self.node.is_file():
             raise ValueError("A trusted local Node path is required")
+        self.ai = LocalAI(
+            ai_preview,
+            ai_environment if ai_environment is not None else {},
+            groq_test_handler,
+            live=ai_live,
+        )
         self.snapshots = {}
         self.rejected_pins = {}
         total = 0
@@ -249,7 +256,6 @@ class LocalWorkflow:
                     raise ValueError("Local Git pins exceed the profile bound")
                 self.snapshots[commit] = snapshot
         self.report_origins = dict(report_origins or {})
-        self.ai = LocalAI(ai_preview, ai_environment or {}, groq_test_handler)
         if len(self.report_origins) > 256:
             raise ValueError("Too many origin records")
         for report_digest, origin in self.report_origins.items():
@@ -708,6 +714,7 @@ class LocalWorkflow:
                     "model": self.ai.model,
                     "policy": preview.policy_version,
                     "secret_policy": preview.secret_policy_version,
+                    "transport": self.ai.transport,
                     "send_outcome": "not-submitted",
                 }
                 if operator != approval.actor or any(

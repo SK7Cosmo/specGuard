@@ -802,6 +802,16 @@ class LocalWorkflowBrowserTests(unittest.TestCase):
                     panel = page.get_by_role(
                         "heading", name="AI trace assistance"
                     ).locator("xpath=ancestor::section")
+                    expect(
+                        panel.get_by_text(
+                            "Suggestions come from an in-process fixture.", exact=False
+                        )
+                    ).to_be_visible()
+                    expect(
+                        panel.get_by_role(
+                            "button", name="Send approved request to Groq"
+                        )
+                    ).to_have_count(0)
                     panel.get_by_label("Trace target").select_option("SG-R001-AC01")
                     excerpt = panel.get_by_label("Source excerpt")
                     excerpt.select_option(
@@ -823,6 +833,9 @@ class LocalWorkflowBrowserTests(unittest.TestCase):
                     panel.get_by_role("button", name="Get fixture suggestions").click()
                     expect(
                         panel.get_by_text("awaiting review", exact=True)
+                    ).to_be_visible()
+                    expect(
+                        panel.get_by_text("In-process fixture", exact=True)
                     ).to_be_visible()
                     self.assertEqual(captures, [body.encode("utf-8")])
                     expect(

@@ -7,16 +7,16 @@ import sys
 import unittest
 from contextlib import closing
 from types import SimpleNamespace
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, Mock, patch
 
 import httpcore
 import httpx
 from test_groq_tls_batch import queued_proactor
-from test_local_workflow import SPEC, LocalWorkflowHarness
+from test_local_workflow import GIT, NODE, SPEC, LocalWorkflowHarness
 
+from specguard.__main__ import load_synthetic_profile
 from specguard.app import create_app
 from specguard.groq import ENDPOINT, MODEL, GroqExchange
-from specguard.groq_https import _PinnedHTTPS
 from specguard.local_workflow import LocalWorkflow
 from specguard.local_workflow_records import decode, encode
 from specguard.session import MAX_SECONDS
@@ -123,6 +123,61 @@ class LocalAITests(LocalWorkflowHarness):
             key,
         )
 
+    async def test_launcher_live_opt_in_is_denied_before_credential_or_store_access(
+        self,
+    ):
+        profile = self.root / "profile.json"
+        values = {
+            "database": str(self.database),
+            "repository": str(self.root / "repo"),
+            "git": GIT,
+            "node": NODE,
+            "commits": [self.commit],
+            "ai_preview": True,
+            "ai_live": True,
+        }
+        environment = Mock()
+        profile.write_text(json.dumps(values), encoding="utf-8")
+        with (
+            patch("specguard.__main__.os", SimpleNamespace(environ=environment)),
+            patch("specguard.groq_https.production_groq_exchange") as factory,
+            self.assertRaisesRegex(ValueError, "not authorized"),
+        ):
+            load_synthetic_profile(profile)
+        environment.get.assert_not_called()
+        factory.assert_not_called()
+        self.assertFalse(self.database.exists())
+
+        profile.write_text(
+            json.dumps(
+                {
+                    key: value
+                    for key, value in values.items()
+                    if not key.startswith("ai_")
+                }
+            ),
+            encoding="utf-8",
+        )
+        with patch("specguard.__main__.os", SimpleNamespace(environ=environment)):
+            default = load_synthetic_profile(profile)
+        self.assertFalse(default.ai.enabled)
+        self.assertIsNone(default.ai.exchange)
+        environment.get.assert_not_called()
+
+        for override in (
+            {"ai_preview": False},
+            {"ai_live": 1},
+            {"ai_live_peer": "192.0.0.9"},
+        ):
+            with self.subTest(override=override):
+                profile.write_text(json.dumps(values | override), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "Invalid local"):
+                    load_synthetic_profile(profile)
+        with self.assertRaisesRegex(ValueError, "Invalid local AI profile"):
+            self.workflow(
+                ai_preview=True, ai_live=True, groq_test_handler=provider_reply
+            )
+
     @unittest.skipUnless(
         sys.platform == "win32"
         and sys.version_info[:3] == (3, 12, 7)
@@ -136,18 +191,26 @@ class LocalAITests(LocalWorkflowHarness):
 
     async def check_batch_authority(self, change):
         self.database = self.root / f"batch-{change}.db"
-        workflow = self.workflow(ai_preview=True, ai_environment={"GROQ_API_KEY": KEY})
-        workflow.ai.exchange = GroqExchange(
-            workflow.ai.wire, lambda check: _PinnedHTTPS("192.0.0.9", check)
-        )
+        with (
+            patch("specguard.groq_https._DISPATCH_APPROVED", True),
+            patch("specguard.groq_https._APPROVED_GROQ_ADDRESS", "192.0.0.9"),
+        ):
+            with self.assertRaisesRegex(ValueError, "credential is unavailable"):
+                self.workflow(ai_preview=True, ai_live=True, ai_environment={})
+            workflow = self.workflow(
+                ai_preview=True, ai_live=True, ai_environment={"GROQ_API_KEY": KEY}
+            )
         now = [100.0]
         with patch.object(self, "workflow", return_value=workflow):
             client, code = await self.open(clock=lambda: now[0])
         await self.bootstrap(client, code)
         stage = (await self.send(client, "stage", self.stage(), "stage")).json()
+        self.assertEqual(stage["ai"]["mode"], "groq-https")
+        self.assertTrue(stage["ai"]["dispatch_available"])
         approved = await self.consent(
             client, await self.prepare(client, stage), "approve"
         )
+        self.assertEqual(approved["ai"]["attempts"][-1]["transport"], "groq-https")
         transport, protocol, raw = queued_proactor()
         self.addCleanup(transport._write_fut.cancel)
         encoded = asyncio.Event()
@@ -230,6 +293,20 @@ class LocalAITests(LocalWorkflowHarness):
                 "submitted-or-partial",
             )
             self.assertEqual(transport._buffer, b"inert-request-batch")
+            for field in ("criteria", "reports", "links", "verdict_history"):
+                self.assertEqual(result.json()["audit"][field], stage["audit"][field])
+            reopened, code = await self.open(ai_preview=True)
+            await self.bootstrap(reopened, code)
+            view = (await self.send(reopened, "view", {"baseline": None})).json()
+            self.assertEqual(view["ai"]["mode"], "gated")
+            self.assertIsNone(view["ai"]["preview"])
+            self.assertEqual(view["ai"]["attempts"][-1]["transport"], "groq-https")
+            export = (await self.send(reopened, "export", {"baseline": None})).json()
+            activity = json.loads(export["export"])["ai_activity"][-1]
+            self.assertEqual(activity["authorization"], "historical")
+            self.assertEqual(activity["transport"], "groq-https")
+            self.assertEqual(activity["send_outcome"], "submitted-or-partial")
+            self.assertNotIn(KEY, export["export"])
         else:
             self.assertIn(result.status_code, (200, 403, 422))
             self.assertIsNone(transport._buffer)
@@ -271,6 +348,7 @@ class LocalAITests(LocalWorkflowHarness):
         await self.bootstrap(client, code)
         stage = (await self.send(client, "stage", self.stage(), "stage")).json()
         view = await self.prepare(client, stage)
+        self.assertEqual(view["ai"]["mode"], "httpx-mock")
         preview = view["ai"]["preview"]
         self.assertEqual(preview["endpoint"], ENDPOINT)
         self.assertEqual(json.loads(preview["payload"])["model"], MODEL)
@@ -301,6 +379,8 @@ class LocalAITests(LocalWorkflowHarness):
         await self.bootstrap(reopened, code)
         selection = {"baseline": stage["current"]}
         current = (await self.send(reopened, "view", selection)).json()
+        self.assertEqual(current["ai"]["mode"], "disabled")
+        self.assertEqual(current["ai"]["attempts"][-1]["transport"], "httpx-mock")
         self.assertIsNone(current["ai"]["preview"])
         self.assertEqual(current["ai"]["attempts"][-1]["suggestions"][0], suggestion)
         export = (await self.send(reopened, "export", selection)).json()["export"]
@@ -553,6 +633,7 @@ class LocalAITests(LocalWorkflowHarness):
         stage = (await self.send(client, "stage", self.stage(), "stage")).json()
         prepared = await self.prepare(client, stage)
         self.assertFalse(prepared["ai"]["dispatch_available"])
+        self.assertEqual(prepared["ai"]["mode"], "gated")
         denied = await self.apply(
             client,
             prepared,
@@ -588,6 +669,8 @@ class LocalAITests(LocalWorkflowHarness):
         approved = await self.consent(client, prepared, "approve")
         gated = (await self.dispatch(client, approved)).json()
         self.assertEqual(gated["ai"]["attempts"][-1]["status"], "transport-gated")
+        self.assertEqual(gated["ai"]["attempts"][-1]["transport"], "gated")
+        self.assertEqual(gated["ai"]["attempts"][-1]["send_outcome"], "not-submitted")
         self.assertEqual(gated["audit"]["criteria"], stage["audit"]["criteria"])
 
     async def test_sanitized_failures_and_no_redirect_retry(self):
