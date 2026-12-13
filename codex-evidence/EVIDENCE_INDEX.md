@@ -86,6 +86,8 @@ SG-05H-B02F2-META normalizes the development reporting projection and dashboard 
 
 SG-05H-PR-R1 rejects START ticks earlier than validated SYNC in both inert fixture paths. Focused replay bounds the correction and preserves the publication evidence. [PR review remediation](implement/SG-05H-PR-R1.md)
 
+SG-05H-PR-R2 invalidates current source readiness at terminal protocol denial and rechecks it at modeled launch boundaries. Frozen READY observations and the PR-R1 chronology guard are preserved. [PR review remediation](implement/SG-05H-PR-R2.md)
+
 ## Model tracking
 
 The [SG-05D static analysis review](review/SG-05D.md) records seven reproduced findings at `e038d2d`, the separate GPT-6.2 Astra review execution, and the decision to require remediation before merge. The [review oracles](review/sg05d_cases.py) use disposable pinned fixtures.

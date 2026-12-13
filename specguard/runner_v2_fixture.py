@@ -345,10 +345,13 @@ class FixtureAttempt:
                 raise
             self.source = protocol
 
+    def _require_ready_source(self):
+        require(self.source is not None and self.source.source_state == "ready", "ready-pin")
+
     def start_intent(self, at):
         with self.authority.lock:
-            require(self.source is not None and self.source.source_state == "ready", "ready-pin")
-            self.guarded("booted", "start_intent", at)
+            require(self.source is not None, "ready-pin")
+            self.guarded("booted", "start_intent", at, preflight=self._require_ready_source)
             self.start_intents += 1
 
     def send(self, at, *, h0, h1, g0, same_boot, error):
@@ -359,6 +362,7 @@ class FixtureAttempt:
                 require(same_boot is True and 0 <= error <= 10_000_000 and h0 <= h1 <= at, "start-clock")
                 a.custody_guard(self.grant, self.lease, self.intent)
                 a.guard(self.grant, self.lease, at, launch=True)
+                self._require_ready_source()
                 expiries = [uint(a.state["map"]["exclusive_expiry"]), uint(self.grant["launchUntil"])]
                 for actor, role in ((self.grant["operator"]["actor"], "operator"), (self.grant["approver"], "approver")):
                     expiries.extend((uint(a.session(actor, at)["expiry"]), uint(a.state["permissions"][role]["expiresAt"])))
@@ -382,11 +386,11 @@ class FixtureAttempt:
                 self.state = "stopped"
                 a.fence(at)
                 raise ProtocolDenied("start-guard")
-            self.guarded("possible_start", "accepted", at)
+            self.guarded("possible_start", "accepted", at, preflight=self._require_ready_source)
             self.accepted_starts += 1
 
     def execute(self, at):
-        self.guarded("accepted", "executed", at)
+        self.guarded("accepted", "executed", at, preflight=self._require_ready_source)
         self.first_executions += 1
 
     def collect(self, approved, observed):

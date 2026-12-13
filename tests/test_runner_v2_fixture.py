@@ -697,6 +697,70 @@ class FixtureOracles(unittest.TestCase):
         return {"new_admissions": store.projection(attempt)[0], "new_boundary_crossings": run.collections,
                 "withheld_artifacts": not run.collections}
 
+    def test_terminal_source_denial_fences_modeled_launch(self):
+        graph = self.graphs["base"]
+        times = {key: int(value) for key, value in graph["time"].items()}
+        inventory = self.shared["profile"]["inventory"]
+        cases = (
+            (0, "eof", "channel-eof"),
+            (0, "invalid-frame", "frame-preamble"),
+            (0, "early-shutdown", "start-shutdown"),
+            (1, "eof", "channel-eof"),
+            (2, "eof", "channel-eof"),
+            (3, "eof", "channel-eof"),
+            (4, "none", None),
+        )
+        for completed, denial, reason in cases:
+            with self.subTest(completed=completed, denial=denial), tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / "fixture.db"
+                with self.fixture_store(path) as store:
+                    store.seed_history(self.prior)
+                    _, attempt = self.consumed(store, graph)
+                    attempt.paused(times["paused"], self.shared, self.shared["media"])
+                    attempt.unpause(times["unpause"], inventory, inventory)
+                    protocol, transcript = self.source_transcript(graph)
+                    attempt.receive_source(times["ready"], protocol, transcript, self.shared["invocation"],
+                                           self.guest_profile, self.guest_profile, hello_at=times["hello"])
+                    self.assertEqual(protocol.source_state, "ready")
+                    actions = (
+                        lambda: attempt.start_intent(times["start_intent"]),
+                        lambda: attempt.send(times["start_send"], h0=times["sync_before_write"],
+                                             h1=times["sync_ack_validated"], g0=times["guest_validated_sync"],
+                                             same_boot=True, error=0),
+                        lambda: attempt.accept(times["guest_accept"], guest_tick=times["guest_accept"],
+                                               shutdown=True, ordered=True),
+                        lambda: attempt.execute(times["first_execution"]),
+                    )
+                    for action in actions[:completed]:
+                        action()
+                    before = store.evidence_snapshot()
+                    if reason:
+                        with self.assertRaisesRegex(ProtocolDenied, f"^{reason}$"):
+                            if denial == "eof":
+                                protocol.eof()
+                            elif denial == "invalid-frame":
+                                list(protocol.feed("host", bytes(HEADER.size)))
+                            else:
+                                protocol.host_shutdown(graceful=True, input_drained=True, authorized=True)
+                        self.assertTrue(protocol.rejected_data_discarded)
+                        with self.assertRaisesRegex(ProtocolDenied, "^ready-pin$"):
+                            actions[completed]()
+                        self.assertEqual(attempt.state, "stopped")
+                        self.assertEqual(protocol.source_state, "denied")
+                        for action in actions[completed:]:
+                            with self.assertRaises(ProtocolDenied):
+                                action()
+                        self.assertEqual(attempt.start_intents, int(completed >= 1))
+                        self.assertEqual(attempt.possible_sends, int(completed >= 2))
+                    self.assertEqual(protocol.effects["ready_frames"], 1)
+                    self.assertEqual(protocol.effects["accepted_ready_frames"], 1)
+                    self.assertEqual(attempt.accepted_starts, int(completed >= 3))
+                    self.assertEqual(attempt.first_executions, int(completed == 4))
+                    self.assertIsNone(store.staged(attempt.lease["attempt"]))
+                    self.assertEqual(store.evidence_snapshot(), before)
+                with self.fixture_store(path, reopen=True) as reopened:
+                    self.assertEqual(reopened.evidence_snapshot(), before)
+
     def test_pre_sync_start_denial_preserves_durable_evidence(self):
         graph = self.graphs["base"]
         times = {key: int(value) for key, value in graph["time"].items()}

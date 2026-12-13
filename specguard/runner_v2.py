@@ -109,7 +109,9 @@ class FixtureProtocol:
 
     @property
     def source_state(self):
-        return "ready" if self._counts["ready_frames"] else "unready"
+        if self._stage == "denied":
+            return "denied"
+        return "ready" if self._published is not None and self._counts["ready_frames"] else "unready"
 
     def _discard(self):
         self._stage = "denied"
