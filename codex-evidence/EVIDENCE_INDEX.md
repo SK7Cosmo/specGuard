@@ -209,3 +209,5 @@ SG-05A records developer-confirmed GPT-6.2 Astra / High and the observed session
 [SG-05I-G8R independent offline verification](review/SG-05I-G8R.md) records 40 criterion dispositions, three scenario rehearsals, the nine partial observations and six readiness decisions. Its [independent controls](review/sg05i_g8r_checks.py) cover store-admission ordering, handoff integrity, real upload limits, both router fixtures and concurrent durable retries. The controlled component PR is on hold.
 
 [SG-05I-G8C independent offline closure](review/SG-05I-G8C.md) records the two original closures, the remaining verifier finding, 35 observed and five partial offline criteria, three rehearsals and six readiness decisions. The [closure controls](review/sg05i_g8c_checks.py) exercise store admission, handoff changes and fresh protected observations. G8C-01 holds the controlled component PR.
+
+SG-05H-B02F2-META normalizes the development reporting projection and dashboard filters while preserving historical ledger rows and the approved fixture candidate. [Metadata evidence and verification](implement/SG-05H-B02F2-META.md)

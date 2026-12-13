@@ -102,11 +102,44 @@ class ModelReportTests(unittest.TestCase):
         self.assertEqual(metrics["resources"]["input_tokens"]["missing_count"], 1)
 
     def test_unrecognized_model_and_effort_are_retained_without_guessing(self):
-        record = row(model="Future Model X", reasoning_effort="extreme")
+        record = row(model=" Future Model X ", reasoning_effort=" Extreme ")
         validate_records([record], self.registry)
         metrics = build_metrics([record], self.registry)
-        self.assertEqual(metrics["model_distribution"], {"Future Model X": 1})
+        self.assertEqual(metrics["model_distribution"], {"future model x": 1})
         self.assertEqual(metrics["reasoning_effort_distribution"], {"extreme": 1})
+
+    def test_ingestion_normalizes_aliases_and_effort_without_rewriting_provenance(self):
+        from scripts.generate_model_report import normalize_model_metadata
+
+        records = [
+            row(model="  GPT-6.2 Sol\t", reasoning_effort=" High "),
+            row(execution_id="E2", model="GPT-6.2-SOL", reasoning_effort="high"),
+            row(execution_id="E3", model="GPT-6.2 Astra", reasoning_effort="MEDIUM"),
+            row(execution_id="E4", model=" Sol ", reasoning_effort=" medium "),
+            row(execution_id="E5", model="Astra", reasoning_effort="XHIGH"),
+            row(execution_id="E6", model="N/A", reasoning_effort=" "),
+        ]
+        path = self.csv_file(records)
+        original = path.read_bytes()
+        ingested, registry = read_ledger(path, self.registry_path)
+        self.assertEqual(ingested, [normalize_model_metadata(record) for record in records])
+        self.assertEqual(path.read_bytes(), original)
+        self.assertEqual([normalize_model_metadata(record) for record in ingested], ingested)
+        for raw, canonical in zip(records, ingested, strict=True):
+            self.assertEqual(raw | {field: canonical[field] for field in ("model", "reasoning_effort")}, canonical)
+
+        expected_models = {"gpt-6.2-sol": 2, "gpt-6.2-astra": 1, "sol": 1, "astra": 1, "unavailable": 1}
+        expected_efforts = {"high": 2, "medium": 2, "xhigh": 1, "unavailable": 1}
+        metrics = build_metrics(records, registry)
+        self.assertEqual(metrics, build_metrics(ingested, registry))
+        self.assertEqual(metrics["model_distribution"], expected_models)
+        self.assertEqual(metrics["reasoning_effort_distribution"], expected_efforts)
+        self.assertEqual(metrics["phase_by_model"]["build"], expected_models)
+        self.assertEqual(metrics["phase_by_reasoning_effort"]["build"], expected_efforts)
+        self.assertEqual(metrics["recorded_execution_count"], len(records))
+        for field, distribution in (("model", expected_models), ("reasoning_effort", expected_efforts)):
+            self.assertEqual({value: sum(entry[field] == value for entry in metrics["timeline"])
+                              for value in distribution}, distribution)
 
     def test_metadata_completeness_and_escalation_outcomes_are_structured(self):
         metrics = build_metrics([row(escalation="yes", escalation_outcome="approved")], self.registry)
