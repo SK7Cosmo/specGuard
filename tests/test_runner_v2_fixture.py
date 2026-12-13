@@ -25,6 +25,10 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKETS = ROOT / "codex-evidence/implement"
 R2 = PACKETS / "SG-05H-B01A-R2"
 R3 = PACKETS / "SG-05H-B01A-R3"
+COLLECTION_FIELDS = {
+    "CONFINEMENT-WRITER-REMAINS": "writer_inventory",
+    "CONFINEMENT-LINK-COUNT": "artifact_link_count",
+}
 
 
 def read(path):
@@ -600,6 +604,8 @@ class FixtureOracles(unittest.TestCase):
         invocation = controls.get("observed_invocation", self.shared["invocation"])
         guest = controls.get("approved_guest_profile_facts", controls.get("guest_profile_facts", self.guest_profile))
         effective_guest = controls.get("observed_guest_facts", guest)
+        collection_only = name in COLLECTION_FIELDS
+        setup_guest = guest if collection_only else effective_guest
         if "approved_invocation_sha256" in controls:
             self.assertEqual(graph["bind"]["invocation"], controls["approved_invocation_sha256"])
         protocol, transcript = self.source_transcript(graph)
@@ -608,8 +614,14 @@ class FixtureOracles(unittest.TestCase):
             run.paused(times["paused"], self.shared, media, caller=controls.get("caller"),
                        covering_intent=controls.get("durable_covering_intent", True))
             run.unpause(times["unpause"], approved, observed)
-            run.receive_source(times["ready"], protocol, transcript, invocation, guest, effective_guest, hello_at=times["hello"])
+            run.receive_source(times["ready"], protocol, transcript, invocation, guest, setup_guest, hello_at=times["hello"])
             run.start_intent(times["start_intent"])
+
+        if collection_only:
+            store.seed_history(self.prior)
+            cross_boundaries()
+            self.finish_launch(run, times)
+            return self.check_collection_denial(name, store, run, protocol, guest, effective_guest)
 
         decision = "permitted"
         try:
@@ -647,6 +659,42 @@ class FixtureOracles(unittest.TestCase):
                 "READY": counts["ready_frames"], "guarded_START_can_proceed": bool(run.start_intents),
                 "collection_eligible_with_closed_writers": bool(run.collections), "new_admissions": store.projection(run.lease["attempt"])[0],
                 "new_boundary_crossings": counts["new_publications"] + run.start_intents,
+                "withheld_artifacts": not run.collections}
+
+    def check_collection_denial(self, name, store, run, protocol, approved, observed):
+        field = COLLECTION_FIELDS[name]
+        self.assertEqual(approved, self.guest_profile)
+        self.assertNotEqual(observed[field], approved[field])
+        self.assertEqual(observed | {field: approved[field]}, approved)
+        setup = {
+            "allocations": run.paused_allocations, "unpauses": run.unpauses,
+            "publications": protocol.effects["new_publications"], "ready": protocol.effects["ready_frames"],
+            "start_intents": run.start_intents, "possible_sends": run.possible_sends,
+            "accepted_starts": run.accepted_starts, "first_executions": run.first_executions,
+        }
+        self.assertEqual(setup, dict.fromkeys(setup, 1))
+        state_at_collection = run.state
+        self.assertEqual(state_at_collection, "executed")
+        before = store.evidence_snapshot()
+        self.assertEqual(before, dict.fromkeys(before, ()) | {"history": (("prior", self.prior),)})
+
+        with self.assertRaisesRegex(ProtocolDenied, "^guest-confinement$") as denial:
+            run.collect(approved, observed)
+        self.assertIsNone(denial.exception.wire_reply)
+        self.assertEqual(run.collections, 0)
+        attempt = run.lease["attempt"]
+        self.assertIsNone(store.staged(attempt))
+        after = store.evidence_snapshot()
+        self.assertEqual(after, before)
+        with self.fixture_store(store.path, reopen=True) as reopened:
+            self.assertEqual(reopened.evidence_snapshot(), before)
+
+        trace("artifact-collection", case=name, field=field, approved=approved[field], observed=observed[field],
+              state_at_collection=state_at_collection, decision=str(denial.exception), collections=run.collections,
+              durable_additions={table: len(after[table]) - len(rows) for table, rows in before.items()},
+              prior_unchanged=True, reopen_unchanged=True, **setup)
+        # The frozen observation counts crossings at the named collection checkpoint.
+        return {"new_admissions": store.projection(attempt)[0], "new_boundary_crossings": run.collections,
                 "withheld_artifacts": not run.collections}
 
     @staticmethod
