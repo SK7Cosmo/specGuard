@@ -1,0 +1,15 @@
+test_combined_conflicts_use_the_emitted_setup_across_groups (test_adversarial_rules.AdversarialRulesTests.test_combined_conflicts_use_the_emitted_setup_across_groups) ... ok
+test_combined_field_violation_has_explicit_outcome_and_isolated_controls (test_adversarial_rules.AdversarialRulesTests.test_combined_field_violation_has_explicit_outcome_and_isolated_controls) ... ok
+test_contradictory_undeclared_and_nonexact_numeric_rules_emit_no_drafts (test_adversarial_rules.AdversarialRulesTests.test_contradictory_undeclared_and_nonexact_numeric_rules_emit_no_drafts) ... ok
+test_decimal_field_inputs_cannot_share_identity_with_string_inputs (test_adversarial_rules.AdversarialRulesTests.test_decimal_field_inputs_cannot_share_identity_with_string_inputs) ... ok
+test_original_numeric_boundaries_and_joint_bounds (test_adversarial_rules.AdversarialRulesTests.test_original_numeric_boundaries_and_joint_bounds) ... ok
+test_original_required_fields_and_impossible_isolated_violations (test_adversarial_rules.AdversarialRulesTests.test_original_required_fields_and_impossible_isolated_violations) ... ok
+test_original_workflows_and_documented_failure (test_adversarial_rules.AdversarialRulesTests.test_original_workflows_and_documented_failure) ... ok
+test_overlap_conflicts_withhold_outcomes_and_stale_rules_are_rejected (test_adversarial_rules.AdversarialRulesTests.test_overlap_conflicts_withhold_outcomes_and_stale_rules_are_rejected) ... ok
+test_review_and_test_reference_are_scoped_and_keep_exact_provenance (test_adversarial_rules.AdversarialRulesTests.test_review_and_test_reference_are_scoped_and_keep_exact_provenance) ... ok
+test_review_branches_have_distinct_and_repeatable_references (test_adversarial_rules.AdversarialRulesTests.test_review_branches_have_distinct_and_repeatable_references) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.601s
+
+OK

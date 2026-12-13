@@ -1,0 +1,8 @@
+test_capabilities_revalidates_pinned_revision_after_second_tab_approval (test_g6f_browser.G6FHydrationTests.test_capabilities_revalidates_pinned_revision_after_second_tab_approval) ... skipped 'approved browser, Git and Node required'
+test_discovery_transport_failures_clear_cache_and_recover_only_after_recheck (test_g6f_browser.G6FHydrationTests.test_discovery_transport_failures_clear_cache_and_recover_only_after_recheck) ... skipped 'approved browser, Git and Node required'
+test_late_discovery_cannot_restore_authority_after_expiry_navigation_or_reload (test_g6f_browser.G6FHydrationTests.test_late_discovery_cannot_restore_authority_after_expiry_navigation_or_reload) ... skipped 'approved browser, Git and Node required'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.034s
+
+OK (skipped=3)

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{f6ea2434-aac7-46ab-9a83-5c8be44379fd}\Temp\sg-b01-review-0bcf5b057aec44c99b579467cb081806\build\experiments\sg04r\validate_documents.py", line 174, in <module>
+    main()
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{f6ea2434-aac7-46ab-9a83-5c8be44379fd}\Temp\sg-b01-review-0bcf5b057aec44c99b579467cb081806\build\experiments\sg04r\validate_documents.py", line 120, in main
+    assert preserved_evidence == historical_result["preserved_historical_evidence_sha256"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

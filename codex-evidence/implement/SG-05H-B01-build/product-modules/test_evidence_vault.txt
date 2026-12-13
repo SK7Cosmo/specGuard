@@ -1,0 +1,22 @@
+test_forbidden_xml_before_parser_and_no_external_resolution (test_evidence_vault.JUnitTests.test_forbidden_xml_before_parser_and_no_external_resolution) ... ok
+test_junit_byte_depth_and_result_boundaries (test_evidence_vault.JUnitTests.test_junit_byte_depth_and_result_boundaries) ... ok
+test_original_four_outcomes_and_invalid_structures (test_evidence_vault.JUnitTests.test_original_four_outcomes_and_invalid_structures) ... ok
+test_scan_failure_is_closed_and_decoded_names_are_checked (test_evidence_vault.JUnitTests.test_scan_failure_is_closed_and_decoded_names_are_checked) ... ok
+test_approved_case_assertion_review_conflict_precedes_outcome (test_evidence_vault.VaultTests.test_approved_case_assertion_review_conflict_precedes_outcome) ... ok
+test_approved_case_conflict_is_scoped_and_rechecks_applicability (test_evidence_vault.VaultTests.test_approved_case_conflict_is_scoped_and_rechecks_applicability) ... ok
+test_clarification_and_tainted_or_mismatched_claims_cannot_override (test_evidence_vault.VaultTests.test_clarification_and_tainted_or_mismatched_claims_cannot_override) ... ok
+test_contradictory_review_of_the_same_assertion_does_not_promote (test_evidence_vault.VaultTests.test_contradictory_review_of_the_same_assertion_does_not_promote) ... ok
+test_exact_approved_case_revision_and_pass_skipped_missing (test_evidence_vault.VaultTests.test_exact_approved_case_revision_and_pass_skipped_missing) ... ok
+test_import_atomic_retry_interruption_redaction_and_idempotency (test_evidence_vault.VaultTests.test_import_atomic_retry_interruption_redaction_and_idempotency) ... ok
+test_integrity_freshness_and_preserved_historical_rationale (test_evidence_vault.VaultTests.test_integrity_freshness_and_preserved_historical_rationale) ... ok
+test_integrity_required_at_review_admission_and_publication (test_evidence_vault.VaultTests.test_integrity_required_at_review_admission_and_publication) ... ok
+test_mixed_scope_requires_notice_only_without_sufficient_evidence (test_evidence_vault.VaultTests.test_mixed_scope_requires_notice_only_without_sufficient_evidence) ... ok
+test_relevant_failure_unrelated_pass_unsupported_and_unverified (test_evidence_vault.VaultTests.test_relevant_failure_unrelated_pass_unsupported_and_unverified) ... ok
+test_simultaneous_retries_and_report_order_independence (test_evidence_vault.VaultTests.test_simultaneous_retries_and_report_order_independence) ... ok
+test_stable_conflict_and_coverage_agreement (test_evidence_vault.VaultTests.test_stable_conflict_and_coverage_agreement) ... ok
+test_unknown_and_mismatched_associations_and_test_only_trace (test_evidence_vault.VaultTests.test_unknown_and_mismatched_associations_and_test_only_trace) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 3.126s
+
+OK

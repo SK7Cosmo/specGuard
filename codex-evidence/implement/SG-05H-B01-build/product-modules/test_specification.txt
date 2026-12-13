@@ -1,0 +1,16 @@
+test_covered_classes_in_raw_and_derived_source_require_resubmission (test_specification.SpecificationTests.test_covered_classes_in_raw_and_derived_source_require_resubmission) ... ok
+test_inspection_failure_is_closed_at_either_stage (test_specification.SpecificationTests.test_inspection_failure_is_closed_at_either_stage) ... ok
+test_malformed_and_bounded_inputs_report_only_safe_diagnostics (test_specification.SpecificationTests.test_malformed_and_bounded_inputs_report_only_safe_diagnostics) ... ok
+test_markdown_code_spans_preserve_literal_comment_delimiters (test_specification.SpecificationTests.test_markdown_code_spans_preserve_literal_comment_delimiters) ... ok
+test_markdown_level_four_heading_is_part_of_the_criterion (test_specification.SpecificationTests.test_markdown_level_four_heading_is_part_of_the_criterion) ... ok
+test_markdown_literal_opener_does_not_hide_next_criterion (test_specification.SpecificationTests.test_markdown_literal_opener_does_not_hide_next_criterion) ... ok
+test_markdown_nested_headings_stop_at_criterion_and_requirement_boundaries (test_specification.SpecificationTests.test_markdown_nested_headings_stop_at_criterion_and_requirement_boundaries) ... ok
+test_markdown_uses_top_level_sections_and_exact_byte_locations (test_specification.SpecificationTests.test_markdown_uses_top_level_sections_and_exact_byte_locations) ... ok
+test_password_assignments_in_markdown_use_all_supported_line_endings (test_specification.SpecificationTests.test_password_assignments_in_markdown_use_all_supported_line_endings) ... ok
+test_references_are_inert_and_rejected_values_have_no_component_sinks (test_specification.SpecificationTests.test_references_are_inert_and_rejected_values_have_no_component_sinks) ... ok
+test_yaml_catalog_and_original_crlf_unicode_span (test_specification.SpecificationTests.test_yaml_catalog_and_original_crlf_unicode_span) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 4.113s
+
+OK

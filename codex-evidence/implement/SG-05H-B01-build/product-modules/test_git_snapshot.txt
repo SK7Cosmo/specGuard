@@ -1,0 +1,14 @@
+test_bad_revision_and_missing_or_malformed_objects_keep_old_snapshot (test_git_snapshot.SnapshotTests.test_bad_revision_and_missing_or_malformed_objects_keep_old_snapshot) ... ok
+test_blob_limit_does_not_capture_unbounded_stdout (test_git_snapshot.SnapshotTests.test_blob_limit_does_not_capture_unbounded_stdout) ... ok
+test_commit_and_blob_have_verified_object_types_and_content_digests (test_git_snapshot.SnapshotTests.test_commit_and_blob_have_verified_object_types_and_content_digests) ... ok
+test_git_config_does_not_follow_includes_or_load_remote_settings (test_git_snapshot.SnapshotTests.test_git_config_does_not_follow_includes_or_load_remote_settings) ... ok
+test_pack_and_baseline_use_commit_tree_bytes_and_scoped_revisions (test_git_snapshot.SnapshotTests.test_pack_and_baseline_use_commit_tree_bytes_and_scoped_revisions) ... ok
+test_pinned_bytes_and_identity_ignore_working_tree_and_ambient_git (test_git_snapshot.SnapshotTests.test_pinned_bytes_and_identity_ignore_working_tree_and_ambient_git) ... ok
+test_refuses_escape_symlink_and_submodule_with_no_external_reads (test_git_snapshot.SnapshotTests.test_refuses_escape_symlink_and_submodule_with_no_external_reads) ... ok
+test_rejects_alternates_and_malformed_repository_metadata (test_git_snapshot.SnapshotTests.test_rejects_alternates_and_malformed_repository_metadata) ... ok
+test_tree_entry_bounds_timeout_and_sha256_repositories (test_git_snapshot.SnapshotTests.test_tree_entry_bounds_timeout_and_sha256_repositories) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 9.349s
+
+OK

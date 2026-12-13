@@ -1,0 +1,6 @@
+test_authentic_handoff_survives_git_filters_and_still_rejects_changes (test_g8f3_checkout.EvidenceCheckoutTests.test_authentic_handoff_survives_git_filters_and_still_rejects_changes) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 14.115s
+
+OK

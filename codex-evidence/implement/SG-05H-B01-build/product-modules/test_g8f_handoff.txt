@@ -1,0 +1,9 @@
+test_rejects_case_and_reference_mutations (test_g8f_handoff.HandoffVerifierTests.test_rejects_case_and_reference_mutations) ... ok
+test_rejects_reversed_and_altered_scenario_expectations (test_g8f_handoff.HandoffVerifierTests.test_rejects_reversed_and_altered_scenario_expectations) ... ok
+test_verified_updates_require_intact_observation_receipt (test_g8f_handoff.HandoffVerifierTests.test_verified_updates_require_intact_observation_receipt) ... 58 unchanged case identities. Local observations {('criterion', 'observed'): 35, ('criterion', 'partial'): 5, ('scenario', 'observed'): 3}. External obligations {('local https', 'criterion'): 7, ('runner', 'criterion'): 6, ('local https', 'scenario'): 1, ('runner', 'scenario'): 1}.
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.651s
+
+OK

@@ -1,0 +1,4 @@
+3.12.7 3.45.3 OpenSSL 3.0.15 3 Sep 2024
+{'fastapi': '0.139.0', 'httpx': '0.28.1', 'playwright': '1.65.2', 'pyyaml': '6.0.3'}
+Chrome 158.0.8127.108
+Node v26.3.0

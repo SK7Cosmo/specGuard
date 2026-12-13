@@ -1,0 +1,20 @@
+E
+======================================================================
+ERROR: test_runner_v2_fixture (unittest.loader._FailedTest.test_runner_v2_fixture)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_runner_v2_fixture
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{a227912f-f698-421b-804d-cb2a19a62615}\Temp\specguard-b01-fixture-33f2c592f6a5420ebfaf174932a617c6\tests\test_runner_v2_fixture.py", line 9, in <module>
+    from specguard.runner_v2_fixture import FixtureAuthority, prepare_admission
+ModuleNotFoundError: No module named 'specguard.runner_v2_fixture'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

@@ -22,6 +22,18 @@ The active sequence begins with SG-05A, followed by SG-05C through SG-05N. SG-05
 
 [SG-05H-B01B-R3](../../codex-evidence/implement/SG-05H-B01B-R3.md#direct-handoff-to-consolidated-b01-build) approves the pinned effective packet, lifts the B01B hold and directs the next session to consolidated B01 fixture implementation. Independent candidate-evidence review follows. Native execution remains disabled and D01–D12 stay OPEN.
 
+The [consolidated SG-05H-B01 BUILD](../../codex-evidence/implement/SG-05H-B01-build.md) completed the V2 codec and inert D-RUN-01–06 fixture implementation and bound a candidate with 412 approved case observations. The [candidate handoff](../../codex-evidence/implement/SG-05H-B01-build/REVIEW.md) is ready for separate independent review. Native work and gate activation keep their separate approval requirements.
+
+[SG-05H-B02](../../codex-evidence/implement/SG-05H-B02.md) reproduced the pinned fixture outputs and blocked candidate approval and controlled component PR readiness on four mandatory findings. The carried product regression/browser gap remains open. The review ends at owner authorization for any follow-on work.
+
+[SG-05H-B02F](../../codex-evidence/implement/SG-05H-B02F.md) completed the authorized fixture remediation and submitted the revised candidate for targeted independent closure. The product regression and browser gap remains open. Native execution remains disabled and D01–D12 remain OPEN.
+
+[SG-05H-B02F-R](../../codex-evidence/implement/SG-05H-B02F-R.md) closed B02-01 through B02-03 and reproduced the pinned cases, READY graphs, runner regressions and eight negative controls. It held fixture approval and controlled disabled-component PR readiness on the two frozen B02-04 denials at collection.
+
+[SG-05H-B02F2](../../codex-evidence/implement/SG-05H-B02F2.md) moved the two frozen denials to collection after READY and modeled execution. The author verification withheld collection with zero durable additions and detected both predicate omissions. [Targeted handoff](../../codex-evidence/implement/SG-05H-B02F2/REVIEW.md)
+
+[SG-05H-B02F2-R](../../codex-evidence/implement/SG-05H-B02F2-R.md) independently closed B02-04 and approved the pinned inert fixture candidate and its evidence. The controlled disabled-component PR is technically ready for an owner decision. Exact-candidate product regression, both profile browser checks and Vercel verification remain open. Native execution stays disabled and D01–D12 remain OPEN. [Native readiness prerequisites](../../codex-evidence/implement/SG-05H-B02F2-R/NATIVE_READINESS.md)
+
 ## Progression rules
 
 - Start each task when its design contract and listed prerequisites are ready; record its own lifecycle phase, task/execution/session IDs, actual model metadata, and starting Git commit.

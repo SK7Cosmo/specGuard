@@ -1,0 +1,8 @@
+test_protected_ai_exact_preview_inert_suggestion_and_review (test_local_workflow_browser.LocalWorkflowBrowserTests.test_protected_ai_exact_preview_inert_suggestion_and_review) ... skipped 'approved browser, Git and Node are required'
+test_protected_browser_intake_revision_report_export_and_restart (test_local_workflow_browser.LocalWorkflowBrowserTests.test_protected_browser_intake_revision_report_export_and_restart) ... skipped 'approved browser, Git and Node are required'
+test_runner_controls_are_inert_in_authenticated_local_browser (test_local_workflow_browser.LocalWorkflowBrowserTests.test_runner_controls_are_inert_in_authenticated_local_browser) ... skipped 'approved browser, Git and Node are required'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK (skipped=3)

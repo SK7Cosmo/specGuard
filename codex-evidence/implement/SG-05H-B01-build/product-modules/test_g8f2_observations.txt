@@ -1,0 +1,10 @@
+test_rejects_changed_claims_with_unchanged_dispositions_and_replays (test_g8f2_observations.ObservationIntegrityTests.test_rejects_changed_claims_with_unchanged_dispositions_and_replays) ... ok
+test_reviewed_rewording_still_requires_original_evidence (test_g8f2_observations.ObservationIntegrityTests.test_reviewed_rewording_still_requires_original_evidence) ... 58 unchanged case identities. Local observations {('criterion', 'observed'): 35, ('criterion', 'partial'): 5, ('scenario', 'observed'): 3}. External obligations {('local https', 'criterion'): 7, ('runner', 'criterion'): 6, ('local https', 'scenario'): 1, ('runner', 'scenario'): 1}.
+58 unchanged case identities. Local observations {('criterion', 'observed'): 35, ('criterion', 'partial'): 5, ('scenario', 'observed'): 3}. External obligations {('local https', 'criterion'): 7, ('runner', 'criterion'): 6, ('local https', 'scenario'): 1, ('runner', 'scenario'): 1}.
+ok
+test_self_declared_receipt_and_contract_cannot_authorize_forged_observation (test_g8f2_observations.ObservationIntegrityTests.test_self_declared_receipt_and_contract_cannot_authorize_forged_observation) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.997s
+
+OK

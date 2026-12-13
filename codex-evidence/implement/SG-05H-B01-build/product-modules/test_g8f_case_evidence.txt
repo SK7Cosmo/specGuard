@@ -1,0 +1,35 @@
+test_approved_cases_join_results_and_verdicts_after_process_restart (test_g8f_case_evidence.ApprovedCaseEvidenceTests.test_approved_cases_join_results_and_verdicts_after_process_restart) ... Process SpawnProcess-1:
+ERROR
+
+======================================================================
+ERROR: test_approved_cases_join_results_and_verdicts_after_process_restart (test_g8f_case_evidence.ApprovedCaseEvidenceTests.test_approved_cases_join_results_and_verdicts_after_process_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\connection.py", line 317, in _recv_bytes
+    ov, err = _winapi.ReadFile(self._handle, bsize,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [WinError 109] The pipe has been ended
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<candidate-build>\tests\test_g8f_case_evidence.py", line 219, in test_approved_cases_join_results_and_verdicts_after_process_restart
+    _process(profile) as (origin, code),
+    ^^^^^^^^^^^^^^^^^
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "<candidate-build>\tests\test_local_workflow_browser.py", line 42, in _process
+    yield parent.recv()
+          ^^^^^^^^^^^^^
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\connection.py", line 337, in _recv_bytes
+    raise EOFError
+EOFError
+
+----------------------------------------------------------------------
+Ran 1 test in 23.683s
+
+FAILED (errors=1)

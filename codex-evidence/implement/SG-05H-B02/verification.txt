@@ -1,0 +1,90 @@
+SG-05H-B02 review command evidence
+Session 01a26afa-0e37-70b2-8068-2b9e159e25f7
+Execution 01a26afa-166b-75e3-8f14-cb5861a3f6f1
+December 12–13, 2026, Asia/Calcutta
+
+Candidate reconstruction and pin checks
+Disposable bare Git directory with read-only alternates to the opening checkout.
+git bundle verify / git bundle unbundle exits: 0.
+Bundle SHA-256: 2abde3feef01623ee54b3ba5afdc7229108758173a2db285ea8be12a2e13405b
+git show -s --format="%H %T %P":
+28933b6a718b1edb206543772557e9ee0134da35 184758f022756dab5df9b859cbd3e86356ecaa1b d34217c99489d3de6606865f98b79b8385c21107
+git archive --format=tar -o candidate.tar 28933b6a718b1edb206543772557e9ee0134da35:
+  First archive used system Git configuration (core.autocrlf=true), SHA-256 866038655f693a1c77fc326098c5cfb488c5d2cb2ada2f849c0ffac2435956a5. It was excluded before extraction.
+  Retry matched BUILD configuration: GIT_CONFIG_NOSYSTEM=1, GIT_CONFIG_GLOBAL=NUL.
+  Verified SHA-256 0ed9100497a679a3029b5b97edb24ddc205745f37499ac478d2091269124546a, then extracted with tarfile data filter.
+  Verified 72 archive, 81 BUILD inventory and 22 approval-receipt attachment digests.
+  Candidate runtime/test delta consists of the five runner_v2 modules and three fixture test/helper files. No other runtime module imports V2, including the routes or frontend. Dependency lock files are unchanged.
+
+Exact archive working directory, existing Python 3.12.7 and SQLite 3.45.3
+python -I -B codex-evidence/implement/SG-05H-B01A-R3/verify_overlay.py .
+SQLite 3.45.3: commit-first seal retained, receipt.id denial reached, no losing projection, matched fresh attempt admitted and stable reopen
+Verified R3 host receipts, durable event order and fresh custody across 30 graphs and 185 case bindings
+Inventory SHA-256 2175a4b2368e56e335d67841299e0aa6ce9d43016a356d59ac0c71e68faaf1dc
+Manifest SHA-256 4e4dc57cc5b14bba1ec6eaa5882ee170786c12ea2b9d42845fb262bc96005c23
+
+python -I -B codex-evidence/implement/SG-05H-B01B-R3-audit.py .
+Owner pins, five direct R3 parent pins, 16 transitive attachments and all four inventories verified.
+Independently resolved 30 graph pins and 185 case pairs. Verified preserved R2 failure observations.
+Independent SQLite primitive: exact seal on reopen, receipt.id denial, zero new projection, matched success.
+
+SG_B01_CASE_OBSERVATIONS set to a fresh scratch file.
+python -E -s -B -m unittest discover -s tests -p 'test_runner_v2*.py' -v
+test_bind_fragmentation_and_encoding (test_runner_v2.CodecOracles.test_bind_fragmentation_and_encoding) ... ok
+test_corrected_guest_denials_have_no_publication_ready_or_start (test_runner_v2.CodecOracles.test_corrected_guest_denials_have_no_publication_ready_or_start) ... ok
+test_effective_codec_population (test_runner_v2.CodecOracles.test_effective_codec_population) ... ok
+test_host_source_plan_matches_both_ready_controls (test_runner_v2.CodecOracles.test_host_source_plan_matches_both_ready_controls) ... ok
+test_reject_oversized_bind_before_body (test_runner_v2.CodecOracles.test_reject_oversized_bind_before_body) ... ok
+test_approver_loss_during_wait_at_simulated_durable_boundary (test_runner_v2_fixture.FixtureOracles.test_approver_loss_during_wait_at_simulated_durable_boundary) ... ok
+test_frozen_authority_and_guarded_start (test_runner_v2_fixture.FixtureOracles.test_frozen_authority_and_guarded_start) ... ok
+test_frozen_custody_and_receipts (test_runner_v2_fixture.FixtureOracles.test_frozen_custody_and_receipts) ... ok
+test_frozen_inventory_and_media (test_runner_v2_fixture.FixtureOracles.test_frozen_inventory_and_media) ... ok
+test_frozen_lifecycle (test_runner_v2_fixture.FixtureOracles.test_frozen_lifecycle) ... ok
+test_frozen_producer_and_recovery (test_runner_v2_fixture.FixtureOracles.test_frozen_producer_and_recovery) ... ok
+test_joined_source_through_ready (test_runner_v2_fixture.FixtureOracles.test_joined_source_through_ready) ... ok
+test_persistence_frozen_cases (test_runner_v2_fixture.FixtureOracles.test_persistence_frozen_cases) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 22.644s
+
+OK
+
+python -E -s -B -m unittest discover -s tests -p 'test_runner.py' -v
+test_vault_withholds_damaged_attempts_and_preserves_valid_history (test_runner.RunnerTests.test_vault_withholds_damaged_attempts_and_preserves_valid_history) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 28.985s
+
+OK
+
+python -I -B codex-evidence/implement/SG-05H-B02/verify_observations.py <extracted source> <fresh case-observations.jsonl> <BUILD candidate-cases.jsonl>
+The first verifier attempt compared full decoded body_fields where the named-field oracle specifies a subset. Restricting that comparison to the frozen named fields passed, with the same source and raw observations.
+412 distinct cases: 27 codec positives, 198 inherited denials, 2 corrected guest denials, 185 supplemental cases.
+Rerun and BUILD observation bytes match. SHA-256 332767bf5a569264d4f9d8c3c1e03ca65abf2e8ac6aca523bbf88274fb7d4f40
+B01AR1-D-GUEST-GIT-OID: after 5 accepted events, git_oid; publication/READY/START all zero.
+B01AR1-D-GUEST-DIRECTORY-CASEFOLD: after 6 accepted events, component_casefold; publication/READY/START all zero.
+Captured STREAM aggregate: 10485760 accepted, plus one denied at the isolated counter boundary.
+B01AR2-CUSTODY-ADMITTED-EQUAL: captured=12 admitted=10485760 staged=True
+B01AR2-CUSTODY-ADMITTED-PLUS1: captured=13 admitted=10485761 staged=False
+
+Regression environment preflight. Repository code was excluded from this probe.
+  TCP socket on 127.0.0.1 port 0: bind and listen passed.
+  socket.create_connection with 2 s timeout: PermissionError [WinError 10013].
+  Installed playwright.sync_api.sync_playwright() with a 10 s faulthandler watchdog: timed out before driver start, exit 1.
+  Trace: socket.accept -> socket._fallback_socketpair -> asyncio.proactor_events._make_self_pipe -> windows_events.new_event_loop -> playwright.sync_api.__enter__.
+  wsl.exe --list --quiet: Wsl/E_ACCESSDENIED.
+  Full product browser rerun was unavailable. Historical matrix retained 22 successful, 2 errored and 14 timed-out modules. Completed modules: 197 tests, 167 passed, 27 skipped, 3 errors. The README and browser prerequisites received no changes.
+
+Report generation and tests in a disposable reporting copy
+python -s -B -m scripts.generate_model_report
+python -s -B -m unittest discover -s tests -p 'test_generate_model_report.py' -v
+Generation exit: 0 (generator is silent). Validated 123 executions and one B02 row.
+test_versioned_public_json_is_safe_and_written_to_static_frontend_artifact (test_generate_model_report.ModelReportTests.test_versioned_public_json_is_safe_and_written_to_static_frontend_artifact) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.243s
+
+OK
+codex-evidence/models/MODEL_REPORT.md SHA-256 568c42c9d4cac2af09800b8a981bb0c4399761fec3a25ace60d28d1115f27a7f
+codex-evidence/models/MODEL_METRICS.json SHA-256 ee48c9a7fc0df746cab6bba1c40524213768aa72c6fcc1becd303383193b33c4
+frontend/public/analytics/model-metrics.json SHA-256 ee48c9a7fc0df746cab6bba1c40524213768aa72c6fcc1becd303383193b33c4

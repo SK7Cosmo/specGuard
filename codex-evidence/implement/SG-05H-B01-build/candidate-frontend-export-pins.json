@@ -1,0 +1,21 @@
+{
+  "candidate_commit": "28933b6a718b1edb206543772557e9ee0134da35",
+  "candidate_source_archive_sha256": "0ed9100497a679a3029b5b97edb24ddc205745f37499ac478d2091269124546a",
+  "exports": {
+    "local_engineering": {
+      "index.html": "ec450aa985ebedb9a26ba84f505393661ed8697060fa275565115e37f1bbcff8",
+      "404.html": "a61d2fd36a8ba7948a88b152f23aaae5eb8120156c57a1cc9c2835ae4e41f295",
+      "analytics/model-metrics.json": "7d86bd9b22e2a2c432438b9e44b7c6f7efc8bda52eb8e7298f9b43a5cc8ee958"
+    },
+    "hosted_demo": {
+      "index.html": "88a1050bdd9da9133ff61a23a546330f463db0d533159b7b308c9397b7fdefee",
+      "404.html": "0e6ee7f69ef1eb2b4d97b068a56306922f12d81ce7e817abc42fbcd8a184dac4",
+      "analytics/model-metrics.json": "7d86bd9b22e2a2c432438b9e44b7c6f7efc8bda52eb8e7298f9b43a5cc8ee958"
+    },
+    "controlled_fixture": {
+      "index.html": "2acd3bcce2565c354078010da75e13907955d8cdef221be62360d40034dc5015",
+      "404.html": "d0706bce7fb5debd154d3dfaade4e06f52e59a7592a5d235ff98c5c83128a956",
+      "analytics/model-metrics.json": "7d86bd9b22e2a2c432438b9e44b7c6f7efc8bda52eb8e7298f9b43a5cc8ee958"
+    }
+  }
+}

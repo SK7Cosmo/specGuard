@@ -1,0 +1,5 @@
+B02-01 {'admitted': True, 'consumed_grants': 0, 'has_custody': False, 'candidate_rows': [1, 1, 1, 3, 1, 1]}
+B02-02 staging without modeled detector: True
+B02-03 {'durably_blocked': True, 'pair_opened': True}
+B02-03 durable tables: ['admission', 'artifact', 'history', 'link', 'receipt', 'record', 'recovery_block', 'recovery_clear', 'seal', 'unresolved']
+B02-04 baseline evidence uses a staged store marker for ambiguous commit and does not call replay during writer wait (source inspection).

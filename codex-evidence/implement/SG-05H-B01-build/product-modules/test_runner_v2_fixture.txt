@@ -1,0 +1,13 @@
+test_approver_loss_during_wait_at_simulated_durable_boundary (test_runner_v2_fixture.FixtureOracles.test_approver_loss_during_wait_at_simulated_durable_boundary) ... ok
+test_frozen_authority_and_guarded_start (test_runner_v2_fixture.FixtureOracles.test_frozen_authority_and_guarded_start) ... ok
+test_frozen_custody_and_receipts (test_runner_v2_fixture.FixtureOracles.test_frozen_custody_and_receipts) ... ok
+test_frozen_inventory_and_media (test_runner_v2_fixture.FixtureOracles.test_frozen_inventory_and_media) ... ok
+test_frozen_lifecycle (test_runner_v2_fixture.FixtureOracles.test_frozen_lifecycle) ... ok
+test_frozen_producer_and_recovery (test_runner_v2_fixture.FixtureOracles.test_frozen_producer_and_recovery) ... ok
+test_joined_source_through_ready (test_runner_v2_fixture.FixtureOracles.test_joined_source_through_ready) ... ok
+test_persistence_frozen_cases (test_runner_v2_fixture.FixtureOracles.test_persistence_frozen_cases) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 19.308s
+
+OK

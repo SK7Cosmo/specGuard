@@ -1,0 +1,6 @@
+test_crashed_import_reopens_with_its_reason_and_retries_exactly_once (test_g9f_recovery.ReportRecoveryTests.test_crashed_import_reopens_with_its_reason_and_retries_exactly_once) ... skipped 'approved Chromium, Git and Node required'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK (skipped=1)

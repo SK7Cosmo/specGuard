@@ -1,0 +1,18 @@
+test_bind_fragmentation_and_encoding (test_runner_v2.CodecOracles.test_bind_fragmentation_and_encoding) ... ok
+test_corrected_guest_denials_have_no_publication_ready_or_start (test_runner_v2.CodecOracles.test_corrected_guest_denials_have_no_publication_ready_or_start) ... ok
+test_effective_codec_population (test_runner_v2.CodecOracles.test_effective_codec_population) ... ok
+test_host_source_plan_matches_both_ready_controls (test_runner_v2.CodecOracles.test_host_source_plan_matches_both_ready_controls) ... ok
+test_reject_oversized_bind_before_body (test_runner_v2.CodecOracles.test_reject_oversized_bind_before_body) ... ok
+test_approver_loss_during_wait_at_simulated_durable_boundary (test_runner_v2_fixture.FixtureOracles.test_approver_loss_during_wait_at_simulated_durable_boundary) ... ok
+test_frozen_authority_and_guarded_start (test_runner_v2_fixture.FixtureOracles.test_frozen_authority_and_guarded_start) ... ok
+test_frozen_custody_and_receipts (test_runner_v2_fixture.FixtureOracles.test_frozen_custody_and_receipts) ... ok
+test_frozen_inventory_and_media (test_runner_v2_fixture.FixtureOracles.test_frozen_inventory_and_media) ... ok
+test_frozen_lifecycle (test_runner_v2_fixture.FixtureOracles.test_frozen_lifecycle) ... ok
+test_frozen_producer_and_recovery (test_runner_v2_fixture.FixtureOracles.test_frozen_producer_and_recovery) ... ok
+test_joined_source_through_ready (test_runner_v2_fixture.FixtureOracles.test_joined_source_through_ready) ... ok
+test_persistence_frozen_cases (test_runner_v2_fixture.FixtureOracles.test_persistence_frozen_cases) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 8.708s
+
+OK

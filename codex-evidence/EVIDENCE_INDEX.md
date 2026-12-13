@@ -68,6 +68,22 @@ SG-05H-B01A-R3 refroze the two targeted corrections as an overlay over R2 with z
 
 SG-05H-B01B-R3 independently closed the R2 host chronology and fresh-attempt custody findings, approved the exact effective oracle packet, and lifted the B01B hold for inert BUILD. The next session starts consolidated implementation, followed by independent candidate-evidence review. [Approval and direct BUILD handoff](implement/SG-05H-B01B-R3.md) · [Independent audit](implement/SG-05H-B01B-R3-audit.py)
 
+SG-05H-B01 implemented the in-process Runner V2 codec and consolidated D-RUN-01–06 fixtures. The bound candidate passed 412 approved cases, with independent candidate-evidence review pending. [BUILD record](implement/SG-05H-B01-build.md) · [Candidate pins](implement/SG-05H-B01-build/candidate-pins.json) · [Expected and actual observations](implement/SG-05H-B01-build/candidate-cases.jsonl) · [Review handoff](implement/SG-05H-B01-build/REVIEW.md)
+
+For public release, 27 BUILD logs carry a neutral Windows profile placeholder. The original bytes are retained in local evidence custody. The historical inventory keeps the original digests. [Publication log manifest](implement/SG-05H-B01-build/publication-manifest.json)
+
+SG-05H-B02 independently verified the candidate identity and reproduced 412 observations, 30 joined READY graphs and 41 existing runner tests. Four mandatory implementation and harness findings block fixture approval and controlled component PR readiness. Full product regression and browser verification remain incomplete. [Candidate disposition and native readiness handoff](implement/SG-05H-B02.md) · [Verification log](implement/SG-05H-B02/verification.txt)
+
+SG-05H-B02F binds the four fixture corrections to a revised candidate and targeted independent closure handoff. Author verification covers all 412 frozen cases, 30 READY joins, 41 runner regressions and eight controls that detect omitted checks. The product and browser verification gap remains open. [Remediation record](implement/SG-05H-B02F.md) · [Independent handoff](implement/SG-05H-B02F/REVIEW.md) · [Attachment inventory](implement/SG-05H-B02F/SHA256SUMS)
+
+SG-05H-B02F-R independently reproduced the pinned results and closed B02-01 through B02-03. B02-04 remains open because the frozen writer and link-count denials stop before the collection-specific guard. Fixture approval and controlled disabled-component PR readiness are blocked. Native execution stays disabled and the product and browser gap remains open. [Independent disposition](implement/SG-05H-B02F-R.md) · [Review attachments](implement/SG-05H-B02F-R/README.md)
+
+SG-05H-B02F2 corrects the two B02-04 collection tests on a detached candidate. Both reach READY and execute before denial, preserve all durable evidence on reopen, and detect suppression of the applicable predicate. The 412 frozen observations and all other transition rows match B02F. Independent B02-04 closure is pending. [Task record](implement/SG-05H-B02F2.md) · [Review handoff](implement/SG-05H-B02F2/REVIEW.md) · [Attachment inventory](implement/SG-05H-B02F2/SHA256SUMS)
+
+SG-05H-B02F2-R closes B02-04 on the exact harness-only candidate. Both collection denials and their negative controls reproduced independently. B02-01 through B02-03 retain closure. Fixture correctness and evidence are approved, and the controlled disabled-component PR is technically ready for an owner decision. Product regression, browser and Vercel verification and native entry remain open. [Consolidated receipt](implement/SG-05H-B02F2-R.md) · [Native readiness handoff](implement/SG-05H-B02F2-R/NATIVE_READINESS.md) · [Attachment inventory](implement/SG-05H-B02F2-R/SHA256SUMS)
+
+SG-05H-B02F2-META normalizes the development reporting projection and dashboard filters while preserving historical ledger rows and the approved fixture candidate. [Metadata evidence and verification](implement/SG-05H-B02F2-META.md) · [Controlled PR handoff](implement/SG-05H-B02F2-META-pr-handoff.md)
+
 ## Model tracking
 
 The [SG-05D static analysis review](review/SG-05D.md) records seven reproduced findings at `e038d2d`, the separate GPT-6.2 Astra review execution, and the decision to require remediation before merge. The [review oracles](review/sg05d_cases.py) use disposable pinned fixtures.
@@ -209,5 +225,3 @@ SG-05A records developer-confirmed GPT-6.2 Astra / High and the observed session
 [SG-05I-G8R independent offline verification](review/SG-05I-G8R.md) records 40 criterion dispositions, three scenario rehearsals, the nine partial observations and six readiness decisions. Its [independent controls](review/sg05i_g8r_checks.py) cover store-admission ordering, handoff integrity, real upload limits, both router fixtures and concurrent durable retries. The controlled component PR is on hold.
 
 [SG-05I-G8C independent offline closure](review/SG-05I-G8C.md) records the two original closures, the remaining verifier finding, 35 observed and five partial offline criteria, three rehearsals and six readiness decisions. The [closure controls](review/sg05i_g8c_checks.py) exercise store admission, handoff changes and fresh protected observations. G8C-01 holds the controlled component PR.
-
-SG-05H-B02F2-META normalizes the development reporting projection and dashboard filters while preserving historical ledger rows and the approved fixture candidate. [Metadata evidence and verification](implement/SG-05H-B02F2-META.md)

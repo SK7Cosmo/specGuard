@@ -1,0 +1,10 @@
+test_bind_fragmentation_and_encoding (test_runner_v2.CodecOracles.test_bind_fragmentation_and_encoding) ... ok
+test_corrected_guest_denials_have_no_publication_ready_or_start (test_runner_v2.CodecOracles.test_corrected_guest_denials_have_no_publication_ready_or_start) ... ok
+test_effective_codec_population (test_runner_v2.CodecOracles.test_effective_codec_population) ... ok
+test_host_source_plan_matches_both_ready_controls (test_runner_v2.CodecOracles.test_host_source_plan_matches_both_ready_controls) ... ok
+test_reject_oversized_bind_before_body (test_runner_v2.CodecOracles.test_reject_oversized_bind_before_body) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.687s
+
+OK

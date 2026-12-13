@@ -1,0 +1,6 @@
+test_clarifications_manual_links_and_draft_choices_reopen (test_g8f_browser.ProtectedManualReviewTests.test_clarifications_manual_links_and_draft_choices_reopen) ... skipped 'approved browser, Git and Node required'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK (skipped=1)

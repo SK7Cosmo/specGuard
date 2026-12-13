@@ -1,0 +1,4 @@
+python -s -B -m scripts.generate_model_report exit 0 (PYTHONHASHSEED=0)
+codex-evidence/models/MODEL_REPORT.md 4f45cbd74cfc66ea6c389bb7864b1db65b5506e0f35433a8b962a5e7624f7d19
+codex-evidence/models/MODEL_METRICS.json 54f5cd051bdb1e9cc2ecff0da9ea10744b891558872c746f0ca1205287d61f3f
+frontend/public/analytics/model-metrics.json 54f5cd051bdb1e9cc2ecff0da9ea10744b891558872c746f0ca1205287d61f3f

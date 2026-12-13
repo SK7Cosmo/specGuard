@@ -1,0 +1,33 @@
+81 BUILD and 18 B02F attachments verified, including exact B02 review inputs.
+B02F inventory SHA-256 6ae35e417bb14bff637555f64ac9e677d1ebf8e54b2c234cd969cb5f126e192b
+Reviewed bundle SHA-256 2abde3feef01623ee54b3ba5afdc7229108758173a2db285ea8be12a2e13405b
+Revised bundle SHA-256 acbb3252ad5300f7e1abc0cbb30c42aa45776318ff368f851755e29438cce8fc
+Initialized empty Git repository in C:/SK7 Officials/SK7 Codebase/GitHub Sourced Projects/SpecGuard/build/sg-05h-b02f2-reconstruction/objects.git/
+C:/SK7 Officials/SK7 Codebase/GitHub Sourced Projects/SpecGuard/codex-evidence/implement/SG-05H-B01-build/candidate.bundle is okay
+The bundle contains this ref:
+28933b6a718b1edb206543772557e9ee0134da35 refs/heads/codex/sg-05h-b01-evidence-candidate
+The bundle requires this ref:
+d34217c99489d3de6606865f98b79b8385c21107 
+The bundle uses this hash algorithm: sha1
+28933b6a718b1edb206543772557e9ee0134da35 refs/heads/codex/sg-05h-b01-evidence-candidate
+baseline 28933b6a718b1edb206543772557e9ee0134da35 184758f022756dab5df9b859cbd3e86356ecaa1b d34217c99489d3de6606865f98b79b8385c21107
+baseline archive SHA-256 0ed9100497a679a3029b5b97edb24ddc205745f37499ac478d2091269124546a; 72 archive file hashes verified
+C:/SK7 Officials/SK7 Codebase/GitHub Sourced Projects/SpecGuard/codex-evidence/implement/SG-05H-B02F/candidate.bundle is okay
+The bundle contains this ref:
+da556bb0a5369b3e2e3a9dd64b52109488bd69a4 refs/heads/codex/sg-05h-b02f-evidence-candidate
+The bundle requires this ref:
+28933b6a718b1edb206543772557e9ee0134da35 
+The bundle uses this hash algorithm: sha1
+da556bb0a5369b3e2e3a9dd64b52109488bd69a4 refs/heads/codex/sg-05h-b02f-evidence-candidate
+candidate da556bb0a5369b3e2e3a9dd64b52109488bd69a4 bfa8f30959ac6ee391f4fba0a8036e94763038dc 28933b6a718b1edb206543772557e9ee0134da35
+candidate archive SHA-256 f93e02e2f98cb8308761364e46dcab4d7858528a5c87639ac80115ff91e05e8f; 72 archive file hashes verified
+Direct ancestry and exact four-file implementation delta verified: specguard/runner_v2_fixture.py, specguard/runner_v2_fixture_store.py, tests/runner_v2_test_support.py, tests/test_runner_v2_fixture.py
+C:/SK7 Officials/SK7 Codebase/GitHub Sourced Projects/SpecGuard/codex-evidence/implement/SG-05H-B02F2/candidate.bundle is okay
+The bundle contains this ref:
+a56d26db3f806a5f451b2d6a7663ecba2bb2c628 refs/heads/codex/sg-05h-b02f2-evidence-candidate
+The bundle requires this ref:
+da556bb0a5369b3e2e3a9dd64b52109488bd69a4 
+The bundle uses this hash algorithm: sha1
+a56d26db3f806a5f451b2d6a7663ecba2bb2c628 refs/heads/codex/sg-05h-b02f2-evidence-candidate
+Verified a56d26db3f806a5f451b2d6a7663ecba2bb2c628 76cedc65f83e24cc5d15944f828588f2008ea5ef da556bb0a5369b3e2e3a9dd64b52109488bd69a4; archive SHA-256 3989b384baf9ca4f983a136ffe9da44880bc97dfd429b77a7cddfe84aece9d01.
+Exact sole Git delta: tests/test_runner_v2_fixture.py; all 72 selected archive files verified.

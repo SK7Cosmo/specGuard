@@ -29,3 +29,20 @@
 /codex-evidence/implement/SG-05H-B01B-R2.md text eol=lf
 /codex-evidence/implement/SG-05H-B01B-R2-audit.py text eol=lf
 /codex-evidence/implement/SG-05H-B01A-R3/** text eol=lf
+
+# Preserve the exact candidate bundle and reviewed observation bytes.
+/codex-evidence/implement/SG-05H-B01-build/** -text
+/codex-evidence/implement/SG-05H-B01-build.md text eol=lf
+
+# Preserve detached candidate and verification attachment bytes.
+/codex-evidence/implement/SG-05H-B02F/** -text
+/codex-evidence/implement/SG-05H-B02F.md text eol=lf
+/codex-evidence/implement/SG-05H-B02F-R/** -text
+/codex-evidence/implement/SG-05H-B02F-R.md text eol=lf
+/codex-evidence/implement/SG-05H-B02F2/** -text
+/codex-evidence/implement/SG-05H-B02F2.md text eol=lf
+/codex-evidence/implement/SG-05H-B02F2-R/** -text
+/codex-evidence/implement/SG-05H-B02F2-R.md text eol=lf
+
+# Preserve independent B02 review attachment bytes.
+/codex-evidence/implement/SG-05H-B02/** -text
