@@ -20,6 +20,22 @@ The December 12 SG-P06-R01R1 repeat verification confirmed the trace closure and
 
 [SG-P06-R01F1](debug-improve/SG-P06-R01F1.md) records the session lifecycle remediation and handoff to independent review. Both same-grant response orders and a prior-grant denial control passed on the corrected candidate. [Focused driver](debug-improve/sg_p06_r01f1_browser.py) · [Browser receipts](debug-improve/SG-P06-R01F1/)
 
+[SG-SUB-01](debug-improve/SG-SUB-01.md) records the protected sample journey, audit summary and evaluator guidance. [Owner-approved static sample inventory](debug-improve/SG-SUB-01-public-sample-proposal.json)
+
+[SG-SUB-02](test/SG-SUB-02.md) independently verified the frozen submission candidate and recorded bounded corrections. [Candidate and static exports](test/SG-SUB-02-candidate.json)
+
+[SG-SUB-02A](debug-improve/SG-SUB-02A.md) records the bounded corrections, reproductions and independent closure handoff. [Corrected candidate and verification inventory](debug-improve/SG-SUB-02A-candidate.json)
+
+[SG-SUB-02B](test/SG-SUB-02B.md) verifies the corrected candidate, closes both required findings and records the profile walkthrough for controlled PR readiness.
+
+[SG-SUB-03A](debug-improve/SG-SUB-03A.md) records the owner walkthrough fixes, focused regressions and Local Engineering sample recovery.
+
+[SG-SUB-03B](debug-improve/SG-SUB-03B.md) records final walkthrough dispositions and verification of both Local Engineering entry paths.
+
+[SG-SUB-03-CLOSURE](debug-improve/SG-SUB-03-CLOSURE.md) records owner acceptance and the controlled Git publication scope.
+
+[SG-SUB-03B-R1](debug-improve/SG-SUB-03B-R1.md) records the PR #26 correction for unchanged field-rule resubmission.
+
 SG-P06-R01F2 independently closed T01-02 and R01R1-01, retained T01-01 closure and cleared the combined R01 candidate for a controlled component PR. P06 remains in progress. [Closure report](debug-improve/SG-P06-R01F2.md) · [Independent browser driver](debug-improve/sg_p06_r01f2_browser.py) · [R01 receipt](debug-improve/SG-P06-R01F2/ordering-prior.json) · [F1 receipt](debug-improve/SG-P06-R01F2/ordering-candidate.json) · [Preservation receipt](debug-improve/SG-P06-R01F2/preservation.json)
 
 SG-P06-R02 verified the merged R01 component and recorded the synthetic performance baseline. [Verification and performance report](debug-improve/SG-P06-R02.md) · [Protocol](../benchmarks/SG-P06-R02.md) · [Measurement driver](../benchmarks/sg_p06_r02.py) · [Regression method results](debug-improve/SG-P06-R02/regression.csv) · [Raw performance samples](debug-improve/SG-P06-R02/performance.json) · [Incomplete attempts](debug-improve/SG-P06-R02/measurement-attempts.json) · [Requirement mapping](debug-improve/SG-P06-R02-requirements.md) · [Remaining delivery work](debug-improve/SG-P06-R02-delivery.md)

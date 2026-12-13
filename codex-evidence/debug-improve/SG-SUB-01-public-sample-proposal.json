@@ -1,0 +1,105 @@
+{
+  "title": "Order export sample audit",
+  "provenance": "Recorded from a synthetic Local Engineering walkthrough with authored JUnit outcomes.",
+  "commit": "40ba8c18d9167b4b1bec4656aa80cc0afb20cbff",
+  "specification_digest": "e0ae57994b56cfe7e046dfbfc6104cd68573138573e88ebb0837ac1f3b2e7077",
+  "static_scope": "supported",
+  "requirements": [
+    {
+      "id": "SG-R001",
+      "description": "Required export field.",
+      "criterion": "SG-R001-AC01",
+      "expected": "The order export includes the records field.",
+      "source": "service.py:6–9"
+    },
+    {
+      "id": "SG-R002",
+      "description": "Export readiness.",
+      "criterion": "SG-R002-AC01",
+      "expected": "The order export includes the export_ready status.",
+      "source": "service.py:6–9"
+    },
+    {
+      "id": "SG-R024",
+      "description": "Discount boundary.",
+      "criterion": "SG-R024-AC01",
+      "expected": "Accept integer discounts up to and including 100. Reject integer discounts greater than 100.",
+      "source": "service.py:12–14"
+    }
+  ],
+  "excerpts": [
+    {
+      "source": "service.py:6–9",
+      "text": "@router.get(\"/orders/export\")\ndef export_orders():\n    # SG-R001-AC01, SG-R002-AC01\n    return {\"status\": \"export_ready\"}"
+    },
+    {
+      "source": "service.py:12–14",
+      "text": "def apply_discount(discount):\n    # SG-R024-AC01\n    return \"discount_accepted\" if discount <= 100 else \"discount_rejected\""
+    }
+  ],
+  "case": {
+    "criterion": "SG-R024-AC01",
+    "input": {"discount": 100},
+    "expected": "accept",
+    "test": "test_discount",
+    "source": "test_review.py:16",
+    "status": "no-result"
+  },
+  "report": {
+    "filename": "order-export-synthetic.xml",
+    "origin_status": "matched",
+    "results": [
+      {
+        "criterion": "SG-R001-AC01",
+        "test": "test_missing_records",
+        "source": "test_review.py:6",
+        "assertion": "assert \"records\" in response",
+        "outcome": "failed",
+        "observation": "The response omits the records field."
+      },
+      {
+        "criterion": "SG-R002-AC01",
+        "test": "test_export_ready",
+        "source": "test_review.py:11",
+        "assertion": "assert \"export_ready\" in values",
+        "outcome": "passed",
+        "observation": "The export_ready status appears in the response."
+      }
+    ]
+  },
+  "snapshots": [
+    {
+      "label": "Before import",
+      "reports": 0,
+      "supporting_observations": 0,
+      "verified_requirements": 0,
+      "criteria": [
+        ["SG-R001-AC01", "unresolved", "no-admissible-assertion"],
+        ["SG-R002-AC01", "unresolved", "no-admissible-assertion"],
+        ["SG-R024-AC01", "unresolved", "no-admissible-assertion"]
+      ]
+    },
+    {
+      "label": "Imported, awaiting review",
+      "reports": 1,
+      "supporting_observations": 0,
+      "verified_requirements": 0,
+      "criteria": [
+        ["SG-R001-AC01", "unresolved", "no-admissible-assertion"],
+        ["SG-R002-AC01", "unresolved", "no-admissible-assertion"],
+        ["SG-R024-AC01", "unresolved", "no-admissible-assertion"]
+      ]
+    },
+    {
+      "label": "After assertion review",
+      "reports": 1,
+      "supporting_observations": 2,
+      "verified_requirements": 1,
+      "criteria": [
+        ["SG-R001-AC01", "failed", "assertion-mismatch"],
+        ["SG-R002-AC01", "verified", "assertion-supports-expectation"],
+        ["SG-R024-AC01", "unresolved", "no-admissible-assertion"]
+      ]
+    }
+  ]
+}

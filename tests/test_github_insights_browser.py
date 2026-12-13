@@ -237,7 +237,7 @@ class GitHubInsightsBrowserTests(unittest.TestCase):
                 ).json()
                 self.assertEqual(after, before)
                 navigation(page, "Overview")
-                page.get_by_role("button", name="End session").click()
+                page.get_by_role("button", name="Sign out").click()
                 expect(page.get_by_text("Session ended.", exact=True)).to_be_visible()
                 navigation(page, "GitHub Insights")
                 expect(page.get_by_role("heading", name=REPO)).to_have_count(0)

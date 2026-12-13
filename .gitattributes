@@ -46,3 +46,7 @@
 
 # Preserve independent B02 review attachment bytes.
 /codex-evidence/implement/SG-05H-B02/** -text
+
+# The owner approved the exact LF bytes of this static sample projection.
+/codex-evidence/debug-improve/SG-SUB-01-public-sample-proposal.json text eol=lf
+/frontend/components/hosted-sample.json text eol=lf

@@ -5,6 +5,7 @@ from dataclasses import asdict, replace
 from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 
+from . import sample_audit
 from .adversarial_rules import (
     Bound,
     CombinedFieldViolation,
@@ -15,11 +16,12 @@ from .adversarial_rules import (
     Transition,
     WorkflowRule,
     generate_cases,
+    numeric_rule_key,
 )
 from .domain import RevisionRef
 from .junit import safe_text
 from .local_ai import ai_export
-from .local_workflow_records import UnavailablePin
+from .local_workflow_records import UnavailablePin, serialize
 from .workspace import ControlledWorkspace, WorkspaceError, _reviewer, _safe_projection
 
 
@@ -328,32 +330,58 @@ class LocalAuditWorkspace(ControlledWorkspace):
         scoped = row.context.baseline.criterion_ref(criterion)
         if type(criterion_revision) is not int or criterion_revision != scoped.revision:
             raise WorkspaceError("stale-rule", "Select the current criterion revision.")
-        if any(case.criterion == scoped for case in row.context.cases):
-            raise WorkspaceError(
-                "rules-reviewed",
-                "Use a new revision to change rules for an approved case.",
-            )
         review = _reviewer(reviewer, rationale)
         canonical = json.dumps(
             [baseline, criterion, kind, definition], ensure_ascii=True, sort_keys=True
         )
         identifier = sha256(canonical.encode("ascii")).hexdigest()
-        if any(item.revision.object_id == identifier for item in row.rules):
-            raise WorkspaceError(
-                "duplicate-rule", "This definition is already confirmed."
-            )
         try:
             parsed = _typed_rule(kind, definition)
         except (TypeError, ValueError, KeyError, InvalidOperation):
             raise WorkspaceError(
                 "rule-definition", "Supply a structured definition for this rule type."
             ) from None
+        accepted = row.context.baseline
+        if (
+            accepted.snapshot.commit == sample_audit.COMMIT
+            and accepted.specification.sha256 == sample_audit.SPECIFICATION_DIGEST
+            and isinstance(parsed, NumericRule)
+            and parsed.field == sample_audit.DISCOUNT_FIELD
+            and criterion != sample_audit.DISCOUNT_CRITERION
+        ):
+            raise WorkspaceError(
+                "rule-criterion-mismatch",
+                f"The sample discount rule belongs to {sample_audit.DISCOUNT_CRITERION}.",
+            )
         rule = ConfirmedRule(
             RevisionRef(scoped.audit_id, baseline, identifier, 1),
             scoped,
             parsed,
             **review,
         )
+        numeric_key = numeric_rule_key(rule)
+        # Compare parsed field definitions, including their optional defaults,
+        # without conflating values of different types (such as true and 1).
+        field_key = serialize(parsed) if isinstance(parsed, FieldRule) else None
+        if any(
+            item.criterion == scoped
+            and (
+                item.revision.object_id == identifier
+                or (numeric_key is not None and numeric_rule_key(item) == numeric_key)
+                or (
+                    field_key is not None
+                    and isinstance(item.definition, FieldRule)
+                    and serialize(item.definition) == field_key
+                )
+            )
+            for item in row.rules
+        ):
+            return
+        if any(case.criterion == scoped for case in row.context.cases):
+            raise WorkspaceError(
+                "rules-reviewed",
+                "Use a new revision to change rules for an approved case.",
+            )
         rules = (*row.rules, rule)
         generated = generate_cases(
             row.context.baseline, rules, analysis=row.context.analysis

@@ -10,15 +10,22 @@ from hashlib import sha256
 from pathlib import Path
 from unittest.mock import patch
 
-IMPLEMENT = Path(__file__).resolve().parents[1] / "codex-evidence/implement"
+from g8f_frozen_inputs import frozen_g8_checkout
+
 CONTRACT = "SG-05I-G8F-handoff-contract.json"
 RESULTS = "SG-05I-G8-case-results.csv"
 
 
 class ObservationIntegrityTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.implement = (
+            cls.enterClassContext(frozen_g8_checkout()) / "codex-evidence/implement"
+        )
+
     @contextmanager
     def handoff(self):
-        verify = runpy.run_path(str(IMPLEMENT / "sg05i_g8_verify.py"))[
+        verify = runpy.run_path(str(self.implement / "sg05i_g8_verify.py"))[
             "verify_manifest"
         ]
         files = [
@@ -32,7 +39,7 @@ class ObservationIntegrityTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as scratch:
             copy = Path(scratch)
             for name in files:
-                (copy / name).write_bytes((IMPLEMENT / name).read_bytes())
+                (copy / name).write_bytes((self.implement / name).read_bytes())
             with patch.dict(
                 verify.__globals__, IMPLEMENT=copy, REVIEW_CONTRACT=copy / CONTRACT
             ):

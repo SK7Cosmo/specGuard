@@ -8,16 +8,19 @@ import LocalGitHubInsights from "../components/LocalGitHubInsights";
 import controlledClient from "../components/controlled-client.mjs";
 import localClient from "../components/local-client.mjs";
 
+const HostedSample = process.env.NEXT_PUBLIC_SPECGUARD_PROFILE === "hosted"
+  ? require("../components/HostedSample").default : null;
+
 export default function Index() {
   const hosted = process.env.NEXT_PUBLIC_SPECGUARD_PROFILE === "hosted";
   const controlled = process.env.NEXT_PUBLIC_SPECGUARD_PROFILE === "controlled";
   const GitHubPanel = hosted ? HostedGitHubInsights : controlled ? undefined : LocalGitHubInsights;
   const profile = hosted ? "Hosted Demo" : controlled ? "Controlled synthetic workspace" : "Local Engineering";
   function workspace(session) {
-    return <Workspace profile={profile}
+    return <Workspace profile={profile} hosted={hosted}
       client={controlled ? controlledClient : hosted ? undefined : localClient}
       LocalAIPanel={session ? LocalAI : undefined} GitHubPanel={GitHubPanel} session={session}
-      extras={hosted ? <HostedAnalytics /> : null} />;
+      extras={hosted ? <><HostedSample /><HostedAnalytics /></> : null} />;
   }
   return <>
     <Head>

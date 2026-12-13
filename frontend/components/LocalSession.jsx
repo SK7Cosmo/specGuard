@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { hasLocalWorkflow } from "./local-client.mjs";
+import { workspaceHref } from "./workflow.mjs";
 
 const sessionPath = "/api/v1/session";
 const messages = {
@@ -71,6 +72,10 @@ export default function LocalSession({ children }) {
       if (!isCurrent(ticket)) return;
       setState(access);
       setGrant(access === "workflow" ? ticket : 0);
+      if (access === "ended") {
+        window.location.replace(workspaceHref("overview"));
+        document.getElementById("workspace-content")?.focus();
+      }
     } catch {
       if (isCurrent(ticket)) setState("unavailable");
     } finally {
@@ -82,15 +87,18 @@ export default function LocalSession({ children }) {
   const panel = (
       <section className="panel">
         <h2>Local session</h2>
-        <p>Start a session with the terminal code. Audit operations require the operator’s synthetic workflow profile.</p>
-        <form method="post" onSubmit={submit}>
-          {!active && <label>Terminal code
+        {active ? <p>Use Sign out in the sidebar to return to onboarding.</p> : <>
+          <p>Enter the one-time code printed by the Local Engineering process.</p>
+          <form method="post" onSubmit={submit}>
+            <label>Terminal code
             <input type="password" ref={input} autoComplete="off" spellCheck={false} required />
-          </label>}
-          <button disabled={busy}>{active ? "End session" : "Start session"}</button>
-        </form>
+            </label>
+            <button disabled={busy}>Start session</button>
+          </form>
+        </>}
         <p role="status">{message}</p>
       </section>
   );
-  return children({ state, grant, busy, message, isCurrent, check, deny, panel });
+  return children({ state, grant, busy, message, isCurrent, check, deny, panel,
+    signOut: active ? submit : undefined });
 }

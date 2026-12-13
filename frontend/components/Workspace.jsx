@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { PreparedSample, SpecificationGuide, VerdictGuide } from "./AuditGuidance";
 import { ActionForm, Badge, Empty, Field, Location, Ref, ReviewerFields, Select, SelectedBaseline, StageLink } from "./Elements";
 import { activeBaseline, activeDetail, activeStage, baselineQuery, label, mayReviewReport, stages, verdictCounts, workspaceHref } from "./workflow.mjs";
 
@@ -20,9 +21,44 @@ const disabledCapabilities = [
   ["Live AI provider", "D01, D04, D08, D10, D11", "A dispatch requires consent to the exact sanitized bytes and endpoint for the current audit. Provider dispatch is disabled."],
 ];
 
+const ActionFeedback = createContext(null);
+
+function Feedback({ target }) {
+  const notice = useContext(ActionFeedback);
+  const current = notice?.target === target ? notice : null;
+  return <div className="action-feedback">
+    <p role="status">{current?.error ? "" : current?.message}</p>
+    {current?.error && <p role="alert">{current.message}</p>}
+  </div>;
+}
+
+function Onboarding({ kind, sampleAvailable }) {
+  return <section className="panel" aria-labelledby="audit-entry">
+    <h2 id="audit-entry">Choose a local audit workspace</h2>
+    <div className="form-grid">
+      <div><h3>Explore sample audit</h3>
+        <p>The Order export sample includes a pinned repository, specification and authored JUnit report.</p>
+        {sampleAvailable ? <a href="#prepared-sample" onClick={(event) => {
+          event.preventDefault();
+          document.getElementById("prepared-sample")?.focus();
+        }}>Open Order export sample</a>
+          : kind === "prepared-sample" ? <StageLink stage="history">Find the original sample baseline in History &amp; export</StageLink>
+            : <p>Run <code>python -m scripts.prepare_sample_audit &lt;private-folder&gt;</code> to create its profile.</p>}
+      </div>
+      <div><h3>Audit your repository</h3>
+        <p>Use a local synthetic Git repository and a Markdown or YAML specification. Pin the commit and choose a separate SQLite database in an operator-owned profile.</p>
+        {kind === "custom" && <StageLink stage="requirements">Open specification intake</StageLink>}
+      </div>
+    </div>
+    <p>To change workspaces, sign out if connected, stop the terminal process, and start
+      {" "}<code>python -m specguard --synthetic-workflow &lt;profile.json&gt;</code> with the chosen profile.
+      Open its loopback URL and use the new terminal code. Reuse that profile’s database to reopen its saved audit.</p>
+  </section>;
+}
+
 function DisabledRunner({ runner }) {
   return <section className="panel" aria-labelledby="runner-title">
-    <div className="row-title"><h2 id="runner-title">Isolated runner</h2><Badge value="unavailable" /></div>
+    <div className="row-title"><h2 id="runner-title">Isolated runner</h2><Badge value="qualification pending" /></div>
     <p>Execution requires a single-use approval for the exact invocation, baseline, and isolation policy. Unverified cleanup blocks further attempts pending recovery.</p>
     <p id="runner-restrictions">Approvals, execution, and recovery are disabled pending review of {runner?.open_gates.join(", ") ?? "D03, D08, D09, D11"}.</p>
     {runner && <p>{runner.selection === "unstaged" ? "Stage a baseline to see its runner status."
@@ -36,7 +72,7 @@ function DisabledRunner({ runner }) {
   </section>;
 }
 
-function Capabilities({ data, model, busy, act, dispatch, readOnly, LocalAIPanel }) {
+function Capabilities({ data, model, busy, act, dispatch, readOnly, LocalAIPanel, hosted }) {
   const ai = data?.ai;
   const baseline = data?.audit?.baseline;
   const selection = baseline ? (data.current === baseline.id ? "current" : "historical") : "unstaged";
@@ -44,13 +80,20 @@ function Capabilities({ data, model, busy, act, dispatch, readOnly, LocalAIPanel
     && data.runner.selection === selection && data.runner.baseline === (baseline?.id ?? null)
     && data.runner.commit === (baseline?.commit ?? null) ? data.runner : null;
   return <>
+    {hosted && <section className="panel"><div className="row-title"><h2>Saved sample walkthrough</h2><Badge value="available" /></div>
+      <p>Inspect recorded specification, source, case, evidence and verdicts from the Hosted Demo sample.</p>
+    </section>}
     <div className="feature-grid">{disabledCapabilities.slice(data?.local_workflow ? 2 : 0).map(([name, gates, message]) =>
-      <section className="panel" key={name}><div className="row-title"><h2>{name}</h2><Badge value="unavailable" /></div>
+      <section className="panel" key={name}><div className="row-title"><h2>{name}</h2>
+        <Badge value={name === "Live AI provider" ? "qualification pending" : "unavailable in this mode"} /></div>
         <p>{message}</p><p className="muted">Open conditions · {gates}</p></section>
     )}<DisabledRunner runner={runner} /></div>
     {LocalAIPanel && ai && <LocalAIPanel {...{ ai, model, busy, act, dispatch, readOnly }} />}
-    {data?.local_workflow && !ai && <section className="panel"><h2>AI trace assistance</h2>
-      <p>AI preview is disabled in this Local Engineering profile.</p>
+    {data?.local_workflow && <section className="panel"><div className="row-title"><h2>Local audit</h2><Badge value="available" /></div>
+      <p>Stage a pinned synthetic specification, review mappings and cases, import JUnit evidence, and export the audit.</p>
+    </section>}
+    {data?.local_workflow && !ai && <section className="panel"><div className="row-title"><h2>AI trace assistance</h2><Badge value="configuration required" /></div>
+      <p>Set <code>"ai_preview": true</code> in the operator profile and restart to compose and inspect a consent preview.</p>
     </section>}
     {!data?.local_workflow && ai && <section className="panel">
       <div className="row-title"><h2>Synthetic consent preview</h2><Badge value={ai.state} /></div>
@@ -90,33 +133,55 @@ function Capabilities({ data, model, busy, act, dispatch, readOnly, LocalAIPanel
   </>;
 }
 
-function Overview({ data }) {
+function Overview({ data, busy, stageSample, exportAudit }) {
   const audit = data?.audit;
   const counts = verdictCounts(audit?.criteria ?? []);
+  const needsReview = audit?.criteria.filter((item) => item.verdict === "failed" || item.verdict === "unresolved");
   return <>
     {audit ? <>
-      <div className="metric-grid">
-        <div><strong>{audit.requirements.length}</strong><span>Requirements</span></div>
-        <div><strong>{audit.criteria.length}</strong><span>Criteria</span></div>
-        <div><strong>{audit.reports.length}</strong><span>Imported reports</span></div>
-      </div>
+      <section className="panel" aria-labelledby="audit-summary">
+        <h2 id="audit-summary">Audit summary</h2>
+        <div className="metric-grid">
+          <div><strong>{audit.requirements.length}</strong><span>Total requirements</span></div>
+          <div><strong>{audit.requirements.filter((item) => item.verified).length} of {audit.requirements.length}</strong><span>Requirements verified</span></div>
+          <div><strong>{audit.reports.length}</strong><span>Imported reports</span></div>
+          <div><strong>{audit.criteria.filter((item) => item.evidence_ids.length > 0).length}</strong><span>Criteria with supporting observations</span></div>
+        </div>
+        <h3>Criterion verdicts</h3>
+        <div className="actions">{Object.entries(counts).map(([status, count]) =>
+          <StageLink className="summary-link" stage="verdicts" key={status}><Badge value={status} /> <strong>{count}</strong></StageLink>
+        )}</div>
+        <VerdictGuide />
+        <h3>Failed and unresolved criteria</h3>
+        {needsReview.length ? <ul className="plain-list">{needsReview.map((item) => <li key={item.criterion.object_id}>
+          <Ref id={item.criterion.object_id} stage="verdicts" /> <Badge value={item.verdict} />
+          {" · "}{item.reason_codes.map(label).join(", ")}
+        </li>)}</ul> : <Empty>There are no failed or unresolved criteria.</Empty>}
+        <p>Review source mappings in Traceability and assertion evidence in Evidence Vault. The audit JSON contains the selected baseline, cases, reports, verdicts and their evidence references.</p>
+        <div className="actions">
+          <StageLink stage="traceability">Open Traceability</StageLink>
+          <StageLink stage="verdicts">Open Verdicts</StageLink>
+          <StageLink stage="evidence">Open Evidence Vault</StageLink>
+          <button type="button" onClick={exportAudit} disabled={busy}>Download audit JSON</button>
+        </div>
+      </section>
       <section className="panel">
-        <div className="row-title"><h2>Baseline and coverage</h2><Badge value={audit.coverage.status} /></div>
+        <div className="row-title"><h2>Baseline and static analysis scope</h2><Badge value={audit.coverage.status} /></div>
+        <p>Scope describes which source the syntax analyzer could inspect. See Traceability for coverage notices.</p>
         <dl className="facts">
           <Field name="Git tree"><code>{audit.baseline.tree}</code></Field>
           <Field name="Specification revision"><code>{data.specification.id}</code></Field>
           <Field name="Specification digest"><code>{audit.baseline.specification_digest}</code></Field>
         </dl>
         <p>{data.current === audit.baseline.id ? "Current synthetic workspace baseline." : "Historical synthetic baseline. Review controls are read-only."}</p>
-        <div className="actions">{Object.entries(counts).map(([status, count]) =>
-          <StageLink className="summary-link" stage="verdicts" key={status}><Badge value={status} /> <strong>{count}</strong></StageLink>
-        )}</div>
       </section>
-    </> : <section className="panel"><h2>Audit workspace</h2><Empty>{data
+    </> : !data?.sample_audit && <section className="panel"><h2>Audit workspace</h2><Empty>{data
       ? "No pinned baseline yet. Open Requirements to stage a specification against a fixture commit."
       : "Audit data is unavailable in this profile. Browse the stages and capability conditions."}</Empty>
-      <StageLink stage={data ? "requirements" : "capabilities"}>{data ? "Open specification intake" : "View capability conditions"}</StageLink>
+      {data?.workspace_kind !== "custom" && <StageLink stage={data ? "requirements" : "capabilities"}>
+        {data ? "Open specification intake" : "View capability conditions"}</StageLink>}
     </section>}
+    {data?.sample_audit && <PreparedSample sample={data.sample_audit} staged={Boolean(audit)} {...{ busy, stageSample }} />}
   </>;
 }
 
@@ -173,18 +238,27 @@ function RevisionProposals({ proposals, busy, act }) {
 }
 
 function Requirements({ data, detail, busy, stage, model, act, readOnly, readSource }) {
+  const baseline = data?.audit?.baseline;
+  const proposing = data?.local_workflow && data.current;
   return <>
-    {data && <section className="panel"><h2>Specification intake</h2>
-      <p>Select a pinned fixture revision and a Markdown or YAML v1 specification. A rejected submission preserves the current baseline.</p>
+    {baseline && <section className="panel"><h2>{readOnly ? "Specification for this historical baseline" : "Current staged specification"}</h2>
+      <p>{data.sample_audit ? "The Order export sample specification is already staged." : "The selected baseline has an accepted specification."} Browse its requirements below.</p>
+      <dl className="facts"><Field name="Specification revision"><code>{data.specification.id}</code></Field></dl>
+    </section>}
+    {data && (!readOnly || !data.local_workflow) && <section className="panel"><h2>{proposing ? "Propose a new specification revision" : "Specification intake"}</h2>
+      <p>{proposing ? "Upload a revised specification to propose a change. The staged baseline remains current until the proposal is approved."
+        : "Choose a pinned commit and upload a Markdown or YAML v1 specification to stage the first baseline."}</p>
       <ActionForm busy={busy || readOnly} onSubmit={stage}>
         <div className="form-grid">
-          <Select name="revision" title="Pinned Git commit" options={data.snapshots.map((commit) => [commit, commit])} />
+          <Select name="revision" title="Pinned Git commit" options={data.snapshots.map((commit) => [commit, commit])}
+            defaultValue={baseline?.commit} />
           <Select name="format" title="Specification format" options={[["markdown", "Markdown"], ["yaml-v1", "YAML v1"]]} />
         </div>
         <label>Specification file<input name="content" type="file" required accept=".md,.markdown,.yaml,.yml" /></label>
-        <button>{data.local_workflow && data.current ? "Propose revision" : "Stage baseline"}</button>
+        <button>{proposing ? "Propose revision" : "Stage baseline"}</button>
       </ActionForm>
     </section>}
+    <SpecificationGuide />
     {data?.local_workflow && <RevisionProposals proposals={data.revision_proposals} busy={busy || readOnly} act={act} />}
     {data?.requirements?.length ? <section className="panel">
       <h2>Requirement DNA</h2>
@@ -240,6 +314,7 @@ function Traceability({ data, model, busy, act }) {
       </ul></details>
     </section>
     <section className="panel"><h2>Trace links</h2>
+      {data.local_workflow && <p>Review each candidate against the pinned source before confirming. Recorded trace decisions are retained in the audit.</p>}
       {!audit.links.length && <Empty>No trace candidates or reviewed links.</Empty>}
       {audit.links.map((link) => <details className="record" key={link.id}>
         <summary><code>{link.target.object_id}</code> · {link.artifact.name ?? "Withheld"} <Badge value={link.state} /></summary>
@@ -247,12 +322,14 @@ function Traceability({ data, model, busy, act }) {
         <p>{label(link.origin)} · {label(link.provenance)} · {label(link.artifact.kind)}</p>
         {link.signal_span && <p>Reference at <Location span={link.signal_span} /></p>}
         {link.reviewer && <p>Reviewed by {link.reviewer} · {link.rationale}</p>}
+        {link.state === "confirmed" && data.local_workflow && <p>Confirmed mappings are read-only.</p>}
         {link.state === "candidate" && <ActionForm busy={busy} onSubmit={(form) => act("review_trace", {
           ...Object.fromEntries(form), link_id: link.id,
         })}><ReviewerFields /><div className="actions">
           <button name="decision" value="confirmed">Confirm link</button>
           <button className="secondary" name="decision" value="rejected">Reject link</button>
         </div></ActionForm>}
+        {data.local_workflow && <Feedback target={link.id} />}
       </details>)}
       <details><summary>Add a manual link</summary>
         <ActionForm busy={busy} onSubmit={(form) => act("manual_trace", Object.fromEntries(form))}>
@@ -260,6 +337,7 @@ function Traceability({ data, model, busy, act }) {
           <Select name="artifact_id" title="Indexed artifact" options={model.artifactOptions} />
           <ReviewerFields /><button>Save confirmed link</button>
         </ActionForm>
+        {data.local_workflow && <Feedback target="manual_trace" />}
       </details>
     </section>
     <section className="panel"><h2>Ghost findings</h2>
@@ -276,20 +354,94 @@ function Traceability({ data, model, busy, act }) {
   </>;
 }
 
+const ruleKinds = {
+  NumericRule: "numeric",
+  FieldRule: "field",
+  CombinedFieldViolation: "combined-field",
+  WorkflowRule: "workflow",
+  DocumentedFailure: "failure",
+};
+
+const criterionScope = (criterion) => `${criterion.object_id}:${criterion.revision}`;
+
+const ruleHelp = {
+  numeric: "Supply field, kind (integer or decimal), valid_outcome and violation_outcome. Each lower or upper bound uses value and inclusive. Decimal values use strings.",
+  field: "Supply field, kind, required, valid_example and valid_outcome. Add allowed values or declared outcomes for missing, wrong-type or out-of-domain inputs as applicable.",
+  "combined-field": "Supply violations as [field, violation] pairs (missing, wrong-type or out-of-domain) and the declared expected outcome.",
+  workflow: "Supply states and transitions. Each transition uses action, source, destination, allowed and expected.",
+  failure: "Supply condition, trigger and expected for a documented failure.",
+};
+
+function RuleForm({ data, busy, act }) {
+  const sample = data.sample_audit?.rule;
+  const criteria = data.audit.criteria.map(({ criterion }) => criterion);
+  const sampleCriterion = criteria.find((item) => item.object_id === sample?.criterion);
+  const [scope, setScope] = useState(sampleCriterion ? criterionScope(sampleCriterion) : "");
+  const [selections, setSelections] = useState({});
+  const [edits, setEdits] = useState({});
+  const scopedRules = data.rules.filter((rule) => criterionScope(rule.criterion) === scope);
+  const choices = scopedRules.map((rule, index) => ({
+    id: rule.revision.object_id,
+    title: [label(ruleKinds[rule.kind]), rule.definition.field, scopedRules.length > 1 ? `rule ${index + 1}` : null].filter(Boolean).join(" · "),
+    kind: ruleKinds[rule.kind],
+    definition: rule.definition,
+  }));
+  const sampleSelected = sampleCriterion && scope === criterionScope(sampleCriterion);
+  if (!choices.length && sampleSelected) {
+    choices.push({ ...sample, id: "sample", title: "Suggested sample rule" });
+  }
+  const selectedSource = selections[scope];
+  const sourceId = selectedSource === "manual" || choices.some(({ id }) => id === selectedSource)
+    ? selectedSource : choices[0]?.id ?? "manual";
+  const source = choices.find((item) => item.id === sourceId);
+  const key = `${scope}/${sourceId}`;
+  const edit = edits[key];
+  const ruleKind = edit?.kind ?? source?.kind;
+
+  return <ActionForm busy={busy} onSubmit={(form) => {
+    const { scoped, definition, ...fields } = Object.fromEntries(form);
+    const [criterion, revision] = scoped.split(":");
+    act("confirm_rule", { ...fields, criterion, criterion_revision: Number(revision), definition: structured(definition) });
+  }}>
+    <Select name="scoped" title="Criterion revision" options={criteria.map((item) =>
+      [criterionScope(item), `${item.object_id} · revision ${item.revision}`])}
+      defaultValue={scope} onChange={(event) => setScope(event.target.value)} />
+    {scope && <>
+      {!!choices.length && <label>Rule to load<select key={scope} value={sourceId}
+        onChange={(event) => {
+          const { value } = event.target;
+          setSelections((current) => ({ ...current, [scope]: value }));
+        }}>
+        {choices.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
+        <option value="manual">Author a rule manually</option>
+      </select></label>}
+      <p><strong><Ref id={scope.split(":")[0]} /></strong>{" · "}
+        {source?.id === "sample" ? "Predefined sample rule" : source ? "Existing confirmed rule" : "Manual rule required"}</p>
+      {sampleSelected && <p>Approve the boundary draft with discount 100 and link it to <code>{sample.test}</code>. The sample report has no discount result.</p>}
+      <div className="rule-fields" key={key} onChange={(event) => {
+        const { name, value } = event.target;
+        setEdits((current) => ({ ...current, [key]: { ...current[key], [name]: value } }));
+      }}>
+        <Select name="kind" title="Rule type" options={Object.values(ruleKinds).map((kind) => [kind, label(kind)])}
+          defaultValue={ruleKind} />
+        <p id="rule-format" className="muted">{ruleHelp[ruleKind] ?? "Select a rule type for its supported JSON fields."} Use one JSON object and the outcomes declared in the selected criterion.</p>
+        <label>Structured rule definition (JSON)<textarea name="definition" rows={12}
+          aria-describedby="rule-format" spellCheck={false} autoCapitalize="off" autoComplete="off"
+          defaultValue={edit?.definition ?? (source ? JSON.stringify(source.definition, null, 2) : "")}
+          required maxLength={4096} /></label>
+        <ReviewerFields rationale={edit?.rationale} />
+        <button>Confirm rule and generate drafts</button>
+      </div>
+    </>}
+    <Feedback target="confirm_rule" />
+  </ActionForm>;
+}
+
 function Cases({ data, model, busy, act }) {
   return <>
     <section className="panel"><h2>Confirmed typed rules</h2>
-      {data.local_workflow && <ActionForm busy={busy} onSubmit={(form) => {
-        const { scoped, definition, ...fields } = Object.fromEntries(form);
-        const [criterion, revision] = scoped.split(":");
-        act("confirm_rule", { ...fields, criterion, criterion_revision: Number(revision), definition: structured(definition) });
-      }}>
-        <Select name="scoped" title="Criterion revision" options={data.audit.criteria.map(({ criterion }) =>
-          [`${criterion.object_id}:${criterion.revision}`, `${criterion.object_id} · revision ${criterion.revision}`])} />
-        <Select name="kind" title="Rule type" options={["numeric", "field", "combined-field", "workflow", "failure"].map((kind) => [kind, label(kind)])} />
-        <label>Structured rule definition (JSON)<textarea name="definition" required maxLength={4096} /></label>
-        <ReviewerFields /><button>Confirm rule and generate drafts</button>
-      </ActionForm>}
+      <p>Confirm a rule from a declared criterion and its expected outcomes. SpecGuard generates deterministic case drafts from the rule. Review and approve them before linking to pinned tests.</p>
+      {data.local_workflow && <RuleForm {...{ data, busy, act }} />}
       {!data.rules.length && <Empty>No confirmed rule is available for this specification.</Empty>}
       {data.rules.map((rule) => <details className="record" key={rule.revision.object_id}>
         <summary>{rule.kind} · <code>{rule.criterion.object_id}</code></summary>
@@ -299,6 +451,7 @@ function Cases({ data, model, busy, act }) {
       {data.diagnostics.map((issue, index) => <p key={index}><Badge value={issue.code} /> {issue.condition}</p>)}
     </section>
     <section className="panel"><h2>Case review</h2>
+      {data.local_workflow && <Feedback target="case_decision" />}
       {!data.drafts.length && !data.audit.cases.length && <Empty>No applicable case with a declared expected outcome.</Empty>}
       {data.drafts.map((draft) => <details className="record" key={draft.revision.object_id}>
         <summary><code>{draft.criterion.object_id}</code> · {label(draft.condition)} <Badge value="draft" /></summary>
@@ -331,8 +484,8 @@ function Cases({ data, model, busy, act }) {
   </>;
 }
 
-function AssertionForm({ result, report, model, busy, act }) {
-  const [testId, setTestId] = useState("");
+function AssertionForm({ result, report, model, busy, act, suggested }) {
+  const [testId, setTestId] = useState(suggested ? model.tests.find((item) => item.name === suggested.test)?.id ?? "" : "");
   const test = model.tests.find((item) => item.id === testId);
   const assertions = test?.assertions ?? [];
   return <ActionForm busy={busy} onSubmit={(form) => {
@@ -340,25 +493,26 @@ function AssertionForm({ result, report, model, busy, act }) {
     act("review_assertion", { ...values, test_id: testId, line: Number(line),
       observed: observed || null, case_id: case_id || null, report_id: report.id, result_id: result.id });
   }}>
+    {suggested && <p>Suggested sample review. Check the pinned assertion and enter your rationale before recording it.</p>}
     <label>Indexed test<select value={testId} required onChange={(event) => setTestId(event.target.value)}>
       <option value="" disabled>Select…</option>
       {model.testOptions.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
     </select></label>
     {test && <><p><Location span={test.span} /></p>
       {assertions.map((site, index) => <pre key={index}>Line {site.line} · {site.statement ?? "Assertion withheld"}</pre>)}
-      <label>Assertion line<input type="number" name="line" min="1" required /></label></>}
-    <Select name="criterion_id" title="Criterion" options={model.criteriaOptions} />
+      <label>Assertion line<input key={testId} type="number" name="line" min="1" required defaultValue={test.name === suggested?.test ? suggested.line : undefined} /></label></>}
+    <Select name="criterion_id" title="Criterion" options={model.criteriaOptions} defaultValue={suggested?.criterion} />
     <Select name="case_id" title="Approved case" optional options={model.approvedOptions} />
     <div className="form-grid">
-      <Select name="relevance" title="Assertion relevance" options={["relevant", "irrelevant", "unverified"].map((item) => [item, label(item)])} />
-      <Select name="observed" title="Observed assertion outcome" optional options={[["passed", "Passed"], ["failed", "Failed"]]} />
+      <Select name="relevance" title="Assertion relevance" options={["relevant", "irrelevant", "unverified"].map((item) => [item, label(item)])} defaultValue={suggested && "relevant"} />
+      <Select name="observed" title="Observed assertion outcome" optional options={[["passed", "Passed"], ["failed", "Failed"]]} defaultValue={suggested?.outcome} />
     </div>
-    <label>Observation<input name="observation" required maxLength={400} /></label>
+    <label>Observation<input name="observation" defaultValue={suggested?.observation} required maxLength={400} /></label>
     <ReviewerFields /><button>Record assertion review</button>
   </ActionForm>;
 }
 
-function ReportResults({ report, reviews, detail, model, busy, act }) {
+function ReportResults({ report, reviews, detail, model, busy, act, suggestions }) {
   const size = 20;
   const activeIndex = detail ? report.results.findIndex((result) => (reviews.get(result.id) ?? []).some((review) => review.id === detail)) : -1;
   const [page, setPage] = useState(Math.max(0, Math.floor(activeIndex / size)));
@@ -374,7 +528,9 @@ function ReportResults({ report, reviews, detail, model, busy, act }) {
         <p>{review.review.observation} · {label(review.review.relevance)} · {label(review.review.observed)}</p>
         <Location span={review.assertion_span} />
       </article>)}
-      {mayReviewReport(report) && !result.identity_withheld && <AssertionForm {...{ result, report, model, busy, act }} />}
+      {mayReviewReport(report) && !result.identity_withheld && <AssertionForm {...{ result, report, model, busy, act }}
+        suggested={suggestions?.find((item) => item.test === result.name && item.outcome === result.outcome)} />}
+      {model.localWorkflow && <Feedback target={result.id} />}
     </details>)}
     {pages > 1 && <div className="actions">
       <button className="secondary" disabled={!page} onClick={() => setPage(page - 1)}>Previous results</button>
@@ -384,8 +540,16 @@ function ReportResults({ report, reviews, detail, model, busy, act }) {
   </>;
 }
 
-function Evidence({ data, detail, model, busy, act, importReport }) {
+function Evidence({ data, detail, model, busy, act, importReport, importSample, readOnly }) {
   const reviews = new Map();
+  const sample = data.sample_audit;
+  const isSample = (report) => sample && report.freshness === "current"
+    && report.source === sample.report_name
+    && report.artifact_digest === sample.report_artifact_digest
+    && report.origin_status === "matched"
+    && report.origin?.commit === sample.revision
+    && report.origin?.specification_digest === sample.specification_digest
+    && report.origin?.acquisition_reference === sample.acquisition_reference;
   const retryable = process.env.NEXT_PUBLIC_SPECGUARD_PROFILE === "local"
     ? (data.report_recovery ?? []).filter((attempt) => attempt.retry_available) : [];
   for (const review of data.audit.assessments) {
@@ -395,7 +559,11 @@ function Evidence({ data, detail, model, busy, act, importReport }) {
   }
   return <>
     <section className="panel"><h2>Import JUnit XML</h2>
-      <p>Reports up to 16 MiB are checked by the Evidence Vault. A passing test result requires assertion review before it can support a verdict.</p>
+      <p>Upload JUnit XML up to 16 MiB. Check the originating commit and specification, artifact integrity and the matching indexed test. Review the specific assertion for relevance and outcome before relying on it as evidence. An unproven or different-baseline origin can be inspected in the report and is excluded from verdict support.</p>
+      {data.local_workflow && <Feedback target="report" />}
+      {sample && !readOnly && !data.audit.reports.some(isSample) && <div className="actions">
+        <button type="button" className="secondary" disabled={busy} onClick={importSample}>Import authored sample JUnit</button>
+      </div>}
       <ActionForm busy={busy} onSubmit={importReport}>
         {process.env.NEXT_PUBLIC_SPECGUARD_PROFILE === "local" && retryable.length > 0 && <label>Report operation
           <select name="recovery" key={retryable.map((attempt) => attempt.reference).join(",")}
@@ -438,7 +606,7 @@ function Evidence({ data, detail, model, busy, act, importReport }) {
           <Field name="Artifact digest"><code>{report.artifact_digest}</code></Field>
           <Field name="Imported at">{report.acquired_at}</Field>
         </dl>
-        <ReportResults key={detail ?? "list"} {...{ report, reviews, detail, model, busy, act }} />
+        <ReportResults key={detail ?? "list"} {...{ report, reviews, detail, model, busy, act }} suggestions={isSample(report) ? sample.assertions : undefined} />
       </details>)}
     </section>
     <section className="panel"><h2>Import attempts</h2>
@@ -452,7 +620,7 @@ function Evidence({ data, detail, model, busy, act, importReport }) {
 
 function Verdicts({ data, detail, model }) {
   return <section className="panel"><h2>Criterion verdicts</h2>
-    <p>Verdicts and requirement verification are calculated by the Evidence Vault.</p>
+    <VerdictGuide />
     {data.audit.requirements.map((item) => <article className="record" key={item.requirement.object_id}>
       <div className="row-title"><h3><Ref id={item.requirement.object_id} /></h3>
         <Badge value={item.verified ? "verified" : "not fully verified"} /></div>
@@ -480,18 +648,27 @@ function History({ data, busy, reopen, exportAudit, act }) {
   return <>
     <section className="panel"><h2>Audit revisions</h2>
       <p>Reopening rechecks current artifact integrity and the evidence applicable to the selected baseline.{!data.local_workflow && " This workspace ends when the fixture process exits."}</p>
+      {data.local_workflow && <><p>Select a historical baseline for read-only inspection. The current baseline stays active for new reviews.</p>
+        <Feedback target="history" /></>}
       {data.revisions.map((revision) => <article className="record" key={revision.id}>
-        <div className="row-title"><code>{revision.commit}</code><Badge value={data.current === revision.id ? "current" : "historical"} /></div>
+        <div className="row-title"><code>{revision.commit}</code><div className="actions">
+          <Badge value={data.current === revision.id ? "current" : "historical"} />
+          {data.audit.baseline.id === revision.id && <Badge value="viewing" />}
+        </div></div>
         <dl className="facts"><Field name="Baseline"><code>{revision.id}</code></Field>
           <Field name="Specification digest"><code>{revision.digest}</code></Field>
           {revision.availability && <Field name="Git pin">{label(revision.availability)}</Field>}</dl>
-        <button className="secondary" disabled={busy || revision.availability === "unavailable"} onClick={() => reopen(revision.id)}>Reopen baseline</button>
+        <button className="secondary" disabled={busy || revision.availability === "unavailable"} onClick={() => reopen(revision.id)}>
+          {data.local_workflow && data.audit.baseline.id === revision.id ? "Recheck baseline integrity" : "Reopen baseline"}</button>
       </article>)}
       <div className="actions"><button onClick={exportAudit} disabled={busy}>Download audit JSON</button>
         {!data.local_workflow && <button className="secondary" onClick={() => act("capture", {})} disabled={busy || data.audit.baseline.id !== data.current}>Capture current verdicts</button>}</div>
     </section>
     <section className="panel"><h2>Captured verdict history</h2>
-      {!data.audit.verdict_history.length && <Empty>No snapshots of earlier verdicts.</Empty>}
+      {data.local_workflow && <p>Approving a new revision captures verdicts for the previous baseline. Open a baseline to inspect its current evaluation.</p>}
+      {!data.audit.verdict_history.length && <Empty>{data.local_workflow
+        ? "No verdict snapshot is available for this baseline. The current evaluation uses revalidated evidence."
+        : "No snapshots of earlier verdicts."}</Empty>}
       {data.audit.verdict_history.map((entry) => <details className="record" key={entry.id}>
         <summary><code>{entry.baseline.commit}</code> · Historical capture</summary>
         <p>Baseline <code>{entry.baseline.id}</code></p>
@@ -516,6 +693,7 @@ function deriveModel(data) {
   const tests = artifacts.filter((item) => ["python-test", "js-test"].includes(item.kind));
   return {
     criteriaOptions,
+    localWorkflow: Boolean(data?.local_workflow),
     targetOptions: [...options(requirements), ...criteriaOptions],
     artifactOptions: artifactOptions(artifacts),
     testOptions: artifactOptions(tests),
@@ -525,12 +703,35 @@ function deriveModel(data) {
   };
 }
 
-export default function Workspace({ profile, client: configuredClient, extras, session, LocalAIPanel, GitHubPanel }) {
+function actionMessage(result, payload, before, fallback) {
+  if (payload.operation_name === "confirm_rule") {
+    if (result.version === payload.version) return "Existing rule retained. No new drafts were generated.";
+    const count = result.drafts.length - before.drafts.length;
+    return count ? `Rule confirmed. Generated ${count} case ${count === 1 ? "draft" : "drafts"}.`
+      : "Rule confirmed. No new drafts were generated.";
+  }
+  if (payload.operation_name === "review_assertion") {
+    return result.version === payload.version ? "Existing assertion review retained." : "Assertion review recorded.";
+  }
+  if (payload.operation_name === "review_trace") {
+    return payload.arguments.decision === "confirmed" ? "Trace link confirmed." : "Trace link rejected.";
+  }
+  if (payload.operation_name === "manual_trace") return "Confirmed trace link saved.";
+  if (payload.operation_name === "case_decision") {
+    return payload.arguments.action === "approve" ? "Case approved. You can now link a pinned test." : "Draft edit saved.";
+  }
+  if (payload.form && result.audit?.reports.length === before.audit?.reports.length) {
+    return "Report already imported. The existing evidence record was retained.";
+  }
+  return fallback;
+}
+
+export default function Workspace({ profile, hosted, client: configuredClient, extras, session, LocalAIPanel, GitHubPanel }) {
   const [hash, setHash] = useState("");
   const [recordIntent, setRecordIntent] = useState(null);
   const [snapshot, setSnapshot] = useState(null);
   const [busy, setBusy] = useState(false);
-  const [status, setStatus] = useState("");
+  const [notice, setNotice] = useState(null);
   const [failure, setFailure] = useState(null);
   const main = useRef(null);
   const pending = useRef(null);
@@ -554,6 +755,10 @@ export default function Workspace({ profile, client: configuredClient, extras, s
   const audit = data?.audit;
   const baseline = audit?.baseline.id ?? null;
   const historical = audit && baseline !== data.current;
+  const workspaceKind = data?.workspace_kind;
+  const mode = workspaceKind === "prepared-sample" ? "Sample audit" : workspaceKind === "custom" ? "Custom audit"
+    : session?.state === "active" ? "Session-only profile" : null;
+  const feedback = notice?.stage === stageId && notice.selection === requested ? notice : null;
   let viewState = "ready";
   if (invalidSelection) viewState = "invalid";
   else if (session?.busy || (client && !data && !error)) viewState = "loading";
@@ -561,6 +766,7 @@ export default function Workspace({ profile, client: configuredClient, extras, s
   else if (!data) viewState = "failed";
   const loading = viewState === "loading" || (client && busy && !invalidSelection);
   const badge = audit ? historical ? "historical baseline" : "staged baseline" : data ? "awaiting intake"
+    : hosted && stageId === "overview" ? "Saved sample"
     : viewState === "profile-disabled" ? "audit unavailable" : null;
 
   function openRecord(href) {
@@ -587,10 +793,11 @@ export default function Workspace({ profile, client: configuredClient, extras, s
     setSnapshot(next);
   }
 
-  async function run(operation, payload, done, receive) {
+  async function run(operation, payload, done, receive, target) {
     const permitted = () => !session || session.isCurrent(grant);
     if (!client || !permitted()) return;
     const selection = activeBaseline(window.location.hash);
+    const stage = activeStage(window.location.hash, githubEnabled);
     if (selection === undefined || (operation === "view" && payload.baseline !== selection)) return;
     if (pending.current?.selection === selection && pending.current.grant === grant) return;
     const ticket = ++sequence.current;
@@ -598,17 +805,26 @@ export default function Workspace({ profile, client: configuredClient, extras, s
     const isCurrent = () => permitted() && ticket === sequence.current && selection === activeBaseline(window.location.hash);
     setBusy(true);
     setFailure(null);
-    setStatus("");
+    setNotice(null);
     try {
       const result = await client(operation, payload);
       if (!isCurrent()) return;
       if (receive) receive(result, selection);
       else publish(result, selection, operation === "stage" ||
         (operation === "apply" && payload.operation_name === "decide_revision"));
-      if (done) setStatus(done);
-      if (operation === "apply" && result.version === payload.version &&
-          !["preview_ai", "consent_ai"].includes(payload.operation_name)) setStatus("Existing decision retained.");
-      if (operation === "report" && result.version === payload.version) setStatus("Report already imported.");
+      let message = done;
+      if (target && (operation === "apply" || operation === "report")) {
+        message = actionMessage(result, payload, data, done);
+      } else if (operation === "apply" && result.version === payload.version &&
+          !["preview_ai", "consent_ai"].includes(payload.operation_name)) {
+        const existing = {
+          confirm_rule: "Existing rule retained.",
+          review_assertion: "Existing assertion review retained.",
+        };
+        message = existing[payload.operation_name] ?? "Existing decision retained.";
+      }
+      if (operation === "report" && result.version === payload.version && !target) message = "Report already imported.";
+      if (message) setNotice({ target, message, stage, selection: activeBaseline(window.location.hash) });
     } catch (failure) {
       // A denial applies to the current grant even if the selection was superseded.
       if (failure.sessionDenied && session && permitted()) {
@@ -621,6 +837,7 @@ export default function Workspace({ profile, client: configuredClient, extras, s
           ? `Could not open baseline ${selection}. ${failure.message}`
           : failure.message;
         setFailure({ selection, message });
+        setNotice({ target, message, stage, selection, error: true });
       }
     } finally {
       if (ticket === sequence.current) {
@@ -636,7 +853,13 @@ export default function Workspace({ profile, client: configuredClient, extras, s
 
   function reopen(selection) {
     if (requested !== selection) selectInLocation(selection);
-    else refresh(selection);
+    if (!data?.local_workflow) {
+      if (requested === selection) return refresh(selection);
+      return;
+    }
+    const message = requested === selection ? "Baseline integrity recheck completed. Review the updated evidence status."
+      : "Baseline opened. Evidence integrity and applicability were rechecked.";
+    return run("view", { baseline: selection }, message, undefined, stageId === "history" ? "history" : undefined);
   }
 
   useEffect(() => {
@@ -674,13 +897,19 @@ export default function Workspace({ profile, client: configuredClient, extras, s
   }, [checkSession, githubEnabled]);
 
   useEffect(() => {
+    if (hosted && hash === "#saved-sample") {
+      document.getElementById("saved-sample")?.focus();
+    }
+  }, [hosted, hash]);
+
+  useEffect(() => {
     if (!client) {
       sequence.current += 1;
       pending.current = null;
       published.current = null;
       setSnapshot(null);
       setFailure(null);
-      setStatus("");
+      setNotice(null);
       setBusy(false);
       return;
     }
@@ -712,61 +941,94 @@ export default function Workspace({ profile, client: configuredClient, extras, s
 
   function act(operation, arguments_) {
     if (!historical && baseline === activeBaseline(window.location.hash)) {
+      const targets = {
+        review_trace: arguments_.link_id,
+        manual_trace: "manual_trace",
+        confirm_rule: "confirm_rule",
+        case_decision: "case_decision",
+        review_assertion: arguments_.result_id,
+      };
+      const target = data.local_workflow ? targets[operation] : undefined;
       return run("apply", {
         operation_name: operation, arguments: arguments_, version: data.version, baseline,
-      }, "Workspace updated.");
+      }, "Workspace updated.", undefined, target);
     }
+  }
+
+  function stage(form) {
+    if (!historical && baseline === activeBaseline(window.location.hash)) {
+      return run("stage", { form, version: data.version, baseline }, data.local_workflow && baseline ? "Revision proposal submitted." : "Baseline staged.");
+    }
+  }
+
+  function stageSample() {
+    if (data?.sample_audit && !audit && !data.current) {
+      const form = new FormData();
+      form.set("revision", data.sample_audit.revision);
+      form.set("format", "markdown");
+      form.set("content", new File([data.sample_audit.specification], "order-export.md", { type: "text/markdown" }));
+      return stage(form);
+    }
+  }
+
+  function importReport(form) {
+    if (!historical && baseline === activeBaseline(window.location.hash)) {
+      return run("report", { form, version: data.version, baseline }, "JUnit report imported.", undefined, data.local_workflow ? "report" : undefined);
+    }
+  }
+
+  function importSample() {
+    if (data?.sample_audit && audit) {
+      const form = new FormData();
+      form.set("content", new File([data.sample_audit.report], data.sample_audit.report_name, { type: "application/xml" }));
+      return importReport(form);
+    }
+  }
+
+  function exportAudit() {
+    return run("export", { baseline }, "Audit export downloaded. The workspace shows the exported snapshot.", (result, selection) => {
+      publish(result.view, selection);
+      const href = URL.createObjectURL(new Blob([result.export], { type: "application/json" }));
+      try {
+        const download = document.createElement("a");
+        download.href = href;
+        download.download = "specguard-audit.json";
+        download.click();
+      } finally {
+        setTimeout(() => URL.revokeObjectURL(href), 1000);
+      }
+    });
   }
 
   const props = { data, model, detail, act, busy: busy || historical };
   let content;
   if (insights) content = <GitHubPanel session={session} />;
-  else if (stageId === "overview") content = (data || viewState === "profile-disabled") && <Overview data={data} />;
-  else if (stageId === "capabilities") content = viewState !== "loading" && <Capabilities {...props} LocalAIPanel={LocalAIPanel} readOnly={historical}
+  else if (stageId === "overview") content = !hosted && (data || viewState === "profile-disabled") && <Overview {...{ data, busy, stageSample, exportAudit }} />;
+  else if (stageId === "capabilities") content = viewState !== "loading" && <Capabilities {...props} LocalAIPanel={LocalAIPanel} readOnly={historical} hosted={hosted}
     dispatch={(previewId) => {
       if (!historical && baseline === activeBaseline(window.location.hash)) {
         run("ai-dispatch", { baseline, version: data.version, preview_id: previewId }, "AI result recorded.");
       }
     }} />;
   else if (stageId === "requirements") content = (data || viewState === "profile-disabled") && <Requirements key={baseline ?? "intake"} {...props} busy={busy}
-    readOnly={historical} stage={(form) => {
-      if (!historical && baseline === activeBaseline(window.location.hash)) {
-        run("stage", { form, version: data.version, baseline }, data.local_workflow && baseline ? "Revision proposal submitted." : "Baseline staged.");
-      }
-    }}
+    readOnly={historical} stage={stage}
     readSource={(object, offset, received) => run("source", { baseline, object, offset }, "", received)} />;
   else if (!audit) {
     if (data) content = <Empty>Stage a synthetic baseline in Requirements to open this view.</Empty>;
     else if (viewState === "profile-disabled") content = <Empty>Audit records are unavailable in this profile.</Empty>;
   }
   else if (stageId === "traceability") content = <Traceability {...props} />;
-  else if (stageId === "cases") content = <Cases {...props} />;
-  else if (stageId === "evidence") content = <Evidence key={baseline} {...props} importReport={(form) => {
-    if (!historical && baseline === activeBaseline(window.location.hash)) {
-      run("report", { form, version: data.version, baseline }, "JUnit report imported.");
-    }
-  }} />;
+  else if (stageId === "cases") content = <Cases key={baseline} {...props} />;
+  else if (stageId === "evidence") content = <Evidence key={baseline} {...props} readOnly={historical} {...{ importReport, importSample }} />;
   else if (stageId === "verdicts") content = <Verdicts {...props} />;
-  else content = <History {...props} busy={busy} reopen={reopen} exportAudit={() => run("export", { baseline },
-    "Audit export downloaded. The workspace shows the exported snapshot.", (result, selection) => {
-    publish(result.view, selection);
-    const href = URL.createObjectURL(new Blob([result.export], { type: "application/json" }));
-    try {
-      const download = document.createElement("a");
-      download.href = href;
-      download.download = "specguard-audit.json";
-      download.click();
-    } finally {
-      setTimeout(() => URL.revokeObjectURL(href), 1000);
-    }
-  })} />;
+  else content = <History {...props} busy={busy} {...{ reopen, exportAudit }} />;
 
   return <SelectedBaseline.Provider value={{
     baseline: baseline ?? requested ?? null,
     localWorkflow,
     invalidQuery: invalidSelection ? baselineQuery(hash) : "",
     openRecord,
-  }}><div className="workspace" onFocusCapture={() => setRecordIntent(null)}>
+  }}><ActionFeedback.Provider value={feedback}><div className="workspace" onFocusCapture={() => setRecordIntent(null)}>
     <a className="skip" href="#workspace-content" onClick={(event) => {
       event.preventDefault();
       document.getElementById("workspace-content").focus();
@@ -777,6 +1039,8 @@ export default function Workspace({ profile, client: configuredClient, extras, s
         <StageLink key={key} stage={key} aria-current={stageId === key ? "page" : undefined}>{value}</StageLink>
       )}{githubEnabled && <StageLink stage="github-insights" aria-current={insights ? "page" : undefined}>GitHub Insights</StageLink>}</nav>
       <p className="profile"><span className="profile-dot" aria-hidden="true" />{profile}</p>
+      {mode && <p className="workspace-mode">{mode}</p>}
+      {session?.signOut && <button className="sign-out" type="button" disabled={session.busy} onClick={session.signOut}>Sign out</button>}
     </aside>
     <main ref={main} id="workspace-content" tabIndex={-1}>
       <header className="page-header">
@@ -791,17 +1055,24 @@ export default function Workspace({ profile, client: configuredClient, extras, s
         </dl>}
       </header>
       {!insights && (client || session) && <div className="workspace-status">
-        <p role="status">{loading ? "Loading workspace…" : client ? status : stageId !== "overview" && session.message}</p>
-        {error && <p role="alert">{error}</p>}
+        {(!feedback?.target || loading || !data) && <p role="status">{loading ? "Loading workspace…" : client
+          ? !feedback?.error && feedback?.message : stageId !== "overview" && session.message}</p>}
+        {error && (!feedback?.target || !data) && <p role="alert">{error}</p>}
         <button className="secondary" disabled={loading || invalidSelection}
           onClick={checkSession ?? (() => refresh())}>Refresh workspace</button>
         {session && stageId !== "overview" && ["signed-out", "ended", "denied"].includes(viewState) &&
           <StageLink stage="overview">Start a local session</StageLink>}
         {error && requested !== null && !data && <button className="secondary" onClick={() => selectInLocation(null, true)}>Open current baseline</button>}
       </div>}
-      {!insights && historical && <Empty>This baseline is open for inspection and export. Open the current baseline to record changes.</Empty>}
+      {!insights && historical && <div className="empty">
+        <p>This baseline is open for inspection and export.</p>
+        <button className="secondary" disabled={busy} onClick={() => reopen(data.current)}>Return to current baseline</button>
+      </div>}
+      {session && stageId === "overview" && <><Onboarding kind={workspaceKind} sampleAvailable={Boolean(data?.sample_audit)} />{session.panel}</>}
       {content}
-      {stageId === "overview" && (session?.panel ?? extras)}
+      {hosted && viewState === "profile-disabled" && stageId !== "overview" && !insights &&
+        <p><a href="#saved-sample">Open saved sample audit</a></p>}
+      {stageId === "overview" && extras}
     </main>
-  </div></SelectedBaseline.Provider>;
+  </div></ActionFeedback.Provider></SelectedBaseline.Provider>;
 }

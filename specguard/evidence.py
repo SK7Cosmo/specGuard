@@ -47,6 +47,10 @@ def _id(*parts):
     return sha256(_json(parts)).hexdigest()
 
 
+def junit_artifact(cases):
+    return _json({"schema_version": 1, "results": [asdict(case) for case in cases]})
+
+
 def _safe_required(value):
     if not isinstance(value, str) or not value.strip() or safe_text(value) is None:
         raise ValueError("unsafe-or-missing-evidence-metadata")
@@ -161,6 +165,11 @@ class _Assessment:
     assertion_digest: str | None
     case_link: CaseTestLink | None
     reason: str | None
+
+
+def _assessment_claim(assessment):
+    review = replace(assessment.review, reviewer="", observation="", rationale="")
+    return replace(assessment, id="", review=review)
 
 
 @dataclass(frozen=True)
@@ -386,7 +395,8 @@ def _verdict(ref, requirement, expected, assessments, notice_ids, clarification)
     reasons = set()
     for assessment, reason in assessments:
         if reason:
-            reasons.add(reason)
+            if reason != "equivalent-assertion-review":
+                reasons.add(reason)
         else:
             evidence_ids.append(assessment.id)
             outcomes.add(assessment.review.observed)
@@ -500,9 +510,7 @@ class ControlledEvidenceVault:
             operation = _Operation(key, baseline.id, len(prior) + 1)
             try:
                 cases = parse_junit(content)
-                artifact = _json(
-                    {"schema_version": 1, "results": [asdict(case) for case in cases]}
-                )
+                artifact = junit_artifact(cases)
                 digest = sha256(artifact).hexdigest()
                 origin_status = None
                 if origin_required:
@@ -673,6 +681,13 @@ class ControlledEvidenceVault:
             identifier = _id("assertion-assessment-v1", asdict(body))
             if identifier in state.assessments:
                 return identifier, False
+            claim = _assessment_claim(body)
+            for previous in state.assessments.values():
+                if (
+                    previous.review.reviewer == review.reviewer
+                    and _assessment_claim(previous) == claim
+                ):
+                    return previous.id, False
             assessment = replace(body, id=identifier)
             updated = replace(
                 state, assessments={**state.assessments, identifier: assessment}
@@ -753,6 +768,8 @@ class ControlledEvidenceVault:
         assessments = defaultdict(list)
         case_assessments = defaultdict(list)
         assertions = {}
+        # Pick support deterministically even when independent reviews arrive in
+        # different orders. Equivalent review records stay addressable by ID.
         for review_id in sorted(state.assessments):
             assessment = state.assessments[review_id]
             review = assessment.review
@@ -762,21 +779,22 @@ class ControlledEvidenceVault:
             assessments[review.criterion.object_id].append((assessment, reason))
         for key, items in assessments.items():
             conflicts = _contradictory_reviews(items)
-            resolved = [
-                (
-                    assessment,
-                    "conflicting-assertion-reviews"
-                    if assessment.id in conflicts
-                    else reason,
-                )
-                for assessment, reason in items
-            ]
-            assessments[key] = resolved
-            for assessment, reason in resolved:
+            resolved = []
+            supported = set()
+            for assessment, reason in items:
+                if assessment.id in conflicts:
+                    reason = "conflicting-assertion-reviews"
+                elif reason is None:
+                    claim = _assessment_claim(assessment)
+                    if claim in supported:
+                        reason = "equivalent-assertion-review"
+                    supported.add(claim)
+                resolved.append((assessment, reason))
                 if assessment.review.case in cases:
                     case_assessments[assessment.review.case].append(
                         (assessment, reason)
                     )
+            assessments[key] = resolved
         verdicts = [
             _verdict(
                 ref,

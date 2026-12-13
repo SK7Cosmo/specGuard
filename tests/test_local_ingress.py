@@ -331,7 +331,7 @@ class BrowserTests(unittest.TestCase):
                     )
                 )
                 page.reload()
-                page.get_by_role("button", name="End session").click()
+                page.get_by_role("button", name="Sign out").click()
                 page.get_by_text("Session ended.", exact=True).wait_for()
                 self.assertEqual(
                     page.request.get(origin + "/api/v1/session").status, 403

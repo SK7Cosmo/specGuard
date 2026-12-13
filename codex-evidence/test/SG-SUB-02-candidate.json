@@ -1,0 +1,692 @@
+{
+  "task": "SG-SUB-02",
+  "initial_candidate": {
+    "head": "181bd179cdd72482e7dcc4d86fe384b683d2a607",
+    "branch": "codex/sg-sub-01-sample-audit",
+    "digest_rule": "SHA-256 of UTF-8 lowercase sha256, two spaces, relative POSIX path, LF per entry, case-sensitive path sort",
+    "tree_sha256": "c5351a6668262bae1ee87a836274bf0d1df404bc67b02037629ef58920acc32d",
+    "changed_files_sha256": "93ed70e72db0c51e997fb2ae224f2b5361c6e5a1d9e3f51af78927f599fb0d1d",
+    "product_and_test_changes_sha256": "576d0a854cea0f5b6d9f276538c64728b7ad205873d5f6d11d927a092e29cb35",
+    "preexisting_changed_evidence_sha256": "f6dbd65059cab66e6cf85eda381a1af2fd0da7b5406f528c3b5613b3558e449f",
+    "changes": [
+      {
+        "path": ".gitattributes",
+        "bytes": 2730,
+        "sha256": "8d17c184b9b732d2fb558a9c4a332bf8df1441b4caa2dcb381badb3f639b16f5",
+        "status": " M",
+        "group": "product or tests"
+      },
+      {
+        "path": "PLANS.md",
+        "bytes": 64570,
+        "sha256": "b06c13b8140a5e21298da1ccf34e98d2da2655fcc7ed8121e79c43459bef8021",
+        "status": " M",
+        "group": "SG-SUB-01 planning, approval or ledger"
+      },
+      {
+        "path": "README.md",
+        "bytes": 8850,
+        "sha256": "cf1b25499615fe517d0f879cfad2c348add5fd8a2fa4106ec7044c3763adf621",
+        "status": " M",
+        "group": "product or tests"
+      },
+      {
+        "path": "codex-evidence/EVIDENCE_INDEX.md",
+        "bytes": 38922,
+        "sha256": "cef569f022dcb1c31b25197b4f517bfdc4d3efeb459074ccd20d28923db20e4b",
+        "status": " M",
+        "group": "SG-SUB-01 planning, approval or ledger"
+      },
+      {
+        "path": "codex-evidence/debug-improve/SG-SUB-01-public-sample-proposal.json",
+        "bytes": 3484,
+        "sha256": "9b7a70c3555af9a0c7989dbfa52bceefefeb530bffb6da23dca1ed9c3c33e21b",
+        "status": "??",
+        "group": "SG-SUB-01 planning, approval or ledger"
+      },
+      {
+        "path": "codex-evidence/debug-improve/SG-SUB-01.md",
+        "bytes": 8559,
+        "sha256": "ec0f563123d7476652ac932c420ae4c20952e4fea306b51fd3d6bb6a2006c640",
+        "status": "??",
+        "group": "SG-SUB-01 planning, approval or ledger"
+      },
+      {
+        "path": "codex-evidence/models/LIFECYCLE_REGISTRY.yaml",
+        "bytes": 3063,
+        "sha256": "28b1e5d9f0ba442ce6a623cdb977d8220f370d2bff49b67407227664a5c69798",
+        "status": " M",
+        "group": "SG-SUB-01 planning, approval or ledger"
+      },
+      {
+        "path": "codex-evidence/models/MODEL_METRICS.json",
+        "bytes": 49935,
+        "sha256": "084477f5c6cf04b6f0c09fcb2e24e3c4454aaac43b1e26a6af07fa552145e936",
+        "status": " M",
+        "group": "SG-SUB-01 planning, approval or ledger"
+      },
+      {
+        "path": "codex-evidence/models/MODEL_REPORT.md",
+        "bytes": 3647,
+        "sha256": "d9d5a6aa13d4c6ebde180908681f7a39569ccc5e71690ff971513046a5075156",
+        "status": " M",
+        "group": "SG-SUB-01 planning, approval or ledger"
+      },
+      {
+        "path": "codex-evidence/models/MODEL_USAGE.csv",
+        "bytes": 118558,
+        "sha256": "26319d445e43cbac73f839df8867a9c7f265ce1ec931f7403449a4afb76da0fc",
+        "status": " M",
+        "group": "SG-SUB-01 planning, approval or ledger"
+      },
+      {
+        "path": "frontend/components/AuditGuidance.jsx",
+        "bytes": 4299,
+        "sha256": "0b362fcd9ac62e48272b8418c32611fc177a243fac133a4e38aaa0e461e0ec1b",
+        "status": "??",
+        "group": "product or tests"
+      },
+      {
+        "path": "frontend/components/Elements.jsx",
+        "bytes": 2564,
+        "sha256": "55f0c476638956aac6335f9ebf2c44d273e97734e9a444bf13a6ee80e45d5ec4",
+        "status": " M",
+        "group": "product or tests"
+      },
+      {
+        "path": "frontend/components/HostedAnalytics.jsx",
+        "bytes": 2990,
+        "sha256": "d0dbf747cbb6013141da806a528b5107644cbafa108e76ec6bf9c8033eca9e9d",
+        "status": " M",
+        "group": "product or tests"
+      },
+      {
+        "path": "frontend/components/HostedSample.jsx",
+        "bytes": 5319,
+        "sha256": "e84139cdc4eb63bfdac617d40812b0d763e61241e7d55c81b83b3e7d85aea8eb",
+        "status": "??",
+        "group": "product or tests"
+      },
+      {
+        "path": "frontend/components/Workspace.jsx",
+        "bytes": 55187,
+        "sha256": "b15c112c1a507671c25df1f3ebcfcbe905abad6b4e39972fd8a34f12718624b7",
+        "status": " M",
+        "group": "product or tests"
+      },
+      {
+        "path": "frontend/components/hosted-sample.json",
+        "bytes": 3484,
+        "sha256": "9b7a70c3555af9a0c7989dbfa52bceefefeb530bffb6da23dca1ed9c3c33e21b",
+        "status": "??",
+        "group": "product or tests"
+      },
+      {
+        "path": "frontend/pages/index.jsx",
+        "bytes": 1703,
+        "sha256": "9fc5260ce9fa62559098d356388e9963cad714f5988e86a711fe75b203fe7787",
+        "status": " M",
+        "group": "product or tests"
+      },
+      {
+        "path": "frontend/public/analytics/model-metrics.json",
+        "bytes": 49935,
+        "sha256": "084477f5c6cf04b6f0c09fcb2e24e3c4454aaac43b1e26a6af07fa552145e936",
+        "status": " M",
+        "group": "SG-SUB-01 planning, approval or ledger"
+      },
+      {
+        "path": "frontend/styles.css",
+        "bytes": 8320,
+        "sha256": "309ba91ad32aa6a7fa3582a8bdfe35d3dcddac154c0794b205876cafbb63de75",
+        "status": " M",
+        "group": "product or tests"
+      },
+      {
+        "path": "scripts/prepare_sample_audit.py",
+        "bytes": 3491,
+        "sha256": "32fec0e19f8f284c74b4604bd50b753073650e90e132b2f82812d591343b420e",
+        "status": "??",
+        "group": "product or tests"
+      },
+      {
+        "path": "specguard/local_workflow.py",
+        "bytes": 34668,
+        "sha256": "0af6aca2414d3d26ae8b7bae92761d9709eb3382eadb8afc5542731aea11298c",
+        "status": " M",
+        "group": "product or tests"
+      },
+      {
+        "path": "specguard/sample_audit.py",
+        "bytes": 3257,
+        "sha256": "ae7a64b8c6e37f50151dfa9851dfb87fab010fe8cabdd22a027f5c0b9327a895",
+        "status": "??",
+        "group": "product or tests"
+      },
+      {
+        "path": "tests/test_local_workflow_browser.py",
+        "bytes": 31097,
+        "sha256": "7298a4b4618296c6ef9031843db99ccb140af68a8e9eca340dff5eccafbf5610",
+        "status": " M",
+        "group": "product or tests"
+      },
+      {
+        "path": "tests/test_workspace_browser.py",
+        "bytes": 39162,
+        "sha256": "47d2e9b7c9d3301962cfead705ef6cfd2d4e5861540cce0c87bfc4dab53d87ca",
+        "status": " M",
+        "group": "product or tests"
+      }
+    ],
+    "file_count": 625
+  },
+  "verification_changes_to_existing_files": {
+    "PLANS.md": {
+      "frozen_sha256": "b06c13b8140a5e21298da1ccf34e98d2da2655fcc7ed8121e79c43459bef8021",
+      "verification_sha256": "05a6757a72b3b315eb9acf496f4d0d57c442fb60923db702dbc0c93ff41f61ee"
+    },
+    "codex-evidence/EVIDENCE_INDEX.md": {
+      "frozen_sha256": "cef569f022dcb1c31b25197b4f517bfdc4d3efeb459074ccd20d28923db20e4b",
+      "verification_sha256": "b9c7149a8cf49bfe1227a2788405190b116a5f71f77a8528dda979697811343f"
+    },
+    "codex-evidence/models/LIFECYCLE_REGISTRY.yaml": {
+      "frozen_sha256": "28b1e5d9f0ba442ce6a623cdb977d8220f370d2bff49b67407227664a5c69798",
+      "verification_sha256": "085e26968f58bf892a21eb0a38d8085c6de80d3ab10ac3ce489ac659850addc5"
+    },
+    "codex-evidence/models/MODEL_METRICS.json": {
+      "frozen_sha256": "084477f5c6cf04b6f0c09fcb2e24e3c4454aaac43b1e26a6af07fa552145e936",
+      "verification_sha256": "6b79ee41825bea6a477fd753d7ad466a3e94c56b32ead1ffe102415012d048ee"
+    },
+    "codex-evidence/models/MODEL_REPORT.md": {
+      "frozen_sha256": "d9d5a6aa13d4c6ebde180908681f7a39569ccc5e71690ff971513046a5075156",
+      "verification_sha256": "89bd3192ef5a24bd4ba837000aafa88908150a20828884c52a15829af9987897"
+    },
+    "codex-evidence/models/MODEL_USAGE.csv": {
+      "frozen_sha256": "26319d445e43cbac73f839df8867a9c7f265ce1ec931f7403449a4afb76da0fc",
+      "verification_sha256": "1ddce60e0d4abeaec472c049a4c024c5153dfe813d4fc3e35f7d86d96c2746c5"
+    },
+    "frontend/public/analytics/model-metrics.json": {
+      "frozen_sha256": "084477f5c6cf04b6f0c09fcb2e24e3c4454aaac43b1e26a6af07fa552145e936",
+      "verification_sha256": "6b79ee41825bea6a477fd753d7ad466a3e94c56b32ead1ffe102415012d048ee"
+    }
+  },
+  "verification_added_paths": [
+    "codex-evidence/test/SG-SUB-02.md",
+    "codex-evidence/test/SG-SUB-02-candidate.json"
+  ],
+  "sample_and_static_exports_at_freeze": {
+    "approvedAssetSha256": "9b7a70c3555af9a0c7989dbfa52bceefefeb530bffb6da23dca1ed9c3c33e21b",
+    "metricsSha256": "084477f5c6cf04b6f0c09fcb2e24e3c4454aaac43b1e26a6af07fa552145e936",
+    "totals": {
+      "recorded_execution_count": 131,
+      "known_platform_session_count": 64,
+      "missing_session_id_count": 17,
+      "distinct_task_count": 101,
+      "contemporaneous_record_count": 129
+    },
+    "latest": "2026-12-13",
+    "phaseTotals": {
+      "P01": 3,
+      "P02": 8,
+      "P03": 8,
+      "P04": 90,
+      "P05": 2,
+      "P06": 20
+    },
+    "exports": {
+      "out": {
+        "files": {
+          "404.html": "a335326f744b110d44bcd1c741ed8e41d02455cda536d55cb8b37490bc18d83f",
+          "_next/static/chunks/494.441baae20092cd33.js": "efc82f611771f7a4ad2dbf097fe3675fb6950edfa430b2e6748fa30fecc97911",
+          "_next/static/chunks/763.361bd0be0cf1ba1f.js": "afe80f26cf140c3fe18e2257278e597400ee1bc682cb7c32f9a443567be65728",
+          "_next/static/chunks/framework-0cfde7341fc339f2.js": "4d599c0aa59541d6faaf549f469a6e1e9a3a86dcc788ae325550e4401806172a",
+          "_next/static/chunks/main-c9f32d02eabecfb0.js": "f00fb1323c6ac88c0ce19fff9fd72786246bd21fd5a06468f36c6ca67e84790c",
+          "_next/static/chunks/pages/_app-db925fbe61fe45c6.js": "432702f59a8163df577d931d3197dbcb2e87037545a608173468a76d2f1341d8",
+          "_next/static/chunks/pages/_error-24de5516728053db.js": "34780ff8473a2a482f7c4b4130dd669fb5f9bb64bb199b6affa21f1b808f05c8",
+          "_next/static/chunks/pages/index-e8eb38f815d3b4cf.js": "ff3cffdd058879534dbab158c69ca9415ff3065e5a9f0ccc3b0f022cdfb3b130",
+          "_next/static/chunks/polyfills-42372ed130431b0a.js": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+          "_next/static/chunks/webpack-b82f8413a40df1e2.js": "34ae0efe26444f854d08e9af16b14ae4b2dc91d25c1931ac1419fe8209a542a8",
+          "_next/static/css/04c32838004877fa.css": "00a24d01ef4dc20dbb709a6bfa8bd1347961732cf269674ab18a03b4fbf556c2",
+          "_next/static/jj_ps1-uUT-qbp1_T-bZ-/_buildManifest.js": "2db4b2f9520278942bddef1a76aabb894a4e18fac9518368474a311d9a82cba9",
+          "_next/static/jj_ps1-uUT-qbp1_T-bZ-/_ssgManifest.js": "6f5b4aa00d2f8d6aed9935b471806bf7acef464d0c1d390260e5fe27f800c67e",
+          "analytics/model-metrics.json": "084477f5c6cf04b6f0c09fcb2e24e3c4454aaac43b1e26a6af07fa552145e936",
+          "index.html": "24c71734472c5b6a23b65d915562cde774d2fe795d4d106da0b14e9a65dcd380"
+        },
+        "sha256": "4206bfe3136de958dadd0ad3e0147b9a50b70c5b31330b2e11561d3825bafe5f"
+      },
+      "out-controlled": {
+        "files": {
+          "404.html": "370443d7e3b463aa94db2735ea7013ee4d24d480fe0fe6310862fdbd9941d867",
+          "_next/static/chunks/494.441baae20092cd33.js": "efc82f611771f7a4ad2dbf097fe3675fb6950edfa430b2e6748fa30fecc97911",
+          "_next/static/chunks/763.361bd0be0cf1ba1f.js": "afe80f26cf140c3fe18e2257278e597400ee1bc682cb7c32f9a443567be65728",
+          "_next/static/chunks/framework-0cfde7341fc339f2.js": "4d599c0aa59541d6faaf549f469a6e1e9a3a86dcc788ae325550e4401806172a",
+          "_next/static/chunks/main-c9f32d02eabecfb0.js": "f00fb1323c6ac88c0ce19fff9fd72786246bd21fd5a06468f36c6ca67e84790c",
+          "_next/static/chunks/pages/_app-db925fbe61fe45c6.js": "432702f59a8163df577d931d3197dbcb2e87037545a608173468a76d2f1341d8",
+          "_next/static/chunks/pages/_error-24de5516728053db.js": "34780ff8473a2a482f7c4b4130dd669fb5f9bb64bb199b6affa21f1b808f05c8",
+          "_next/static/chunks/pages/index-449abdf762f68b4d.js": "28f1d4602dc1e6d58c597ec60bb8cbf0f2193584a64cbc136ca2ff0a33000562",
+          "_next/static/chunks/polyfills-42372ed130431b0a.js": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+          "_next/static/chunks/webpack-b82f8413a40df1e2.js": "34ae0efe26444f854d08e9af16b14ae4b2dc91d25c1931ac1419fe8209a542a8",
+          "_next/static/css/04c32838004877fa.css": "00a24d01ef4dc20dbb709a6bfa8bd1347961732cf269674ab18a03b4fbf556c2",
+          "_next/static/GIAzhL5Jown_ufspjDdaC/_buildManifest.js": "f47056c9d37d460bf2f6a172302dc43d064e37fba5a618415fd8e8754e96b96d",
+          "_next/static/GIAzhL5Jown_ufspjDdaC/_ssgManifest.js": "6f5b4aa00d2f8d6aed9935b471806bf7acef464d0c1d390260e5fe27f800c67e",
+          "analytics/model-metrics.json": "084477f5c6cf04b6f0c09fcb2e24e3c4454aaac43b1e26a6af07fa552145e936",
+          "index.html": "a58707a0c6973c1e485999ea23330c4828317aed9895acdb84d9f4479b979ac1"
+        },
+        "sha256": "40ba6aa1b563c791e214d601f27c7f3d19e7d553dca912803e963b30884ffbb0"
+      },
+      "out-hosted": {
+        "files": {
+          "404.html": "9820cfc0cad9cdc6ec7e6428363e8d33db679e730fe776d2b8e6f3b5bef9ee61",
+          "_next/static/chunks/494.441baae20092cd33.js": "efc82f611771f7a4ad2dbf097fe3675fb6950edfa430b2e6748fa30fecc97911",
+          "_next/static/chunks/763.361bd0be0cf1ba1f.js": "afe80f26cf140c3fe18e2257278e597400ee1bc682cb7c32f9a443567be65728",
+          "_next/static/chunks/framework-0cfde7341fc339f2.js": "4d599c0aa59541d6faaf549f469a6e1e9a3a86dcc788ae325550e4401806172a",
+          "_next/static/chunks/main-c9f32d02eabecfb0.js": "f00fb1323c6ac88c0ce19fff9fd72786246bd21fd5a06468f36c6ca67e84790c",
+          "_next/static/chunks/pages/_app-db925fbe61fe45c6.js": "432702f59a8163df577d931d3197dbcb2e87037545a608173468a76d2f1341d8",
+          "_next/static/chunks/pages/_error-24de5516728053db.js": "34780ff8473a2a482f7c4b4130dd669fb5f9bb64bb199b6affa21f1b808f05c8",
+          "_next/static/chunks/pages/index-9c6bfab441f2d949.js": "4beac81f382cc04563cd15d4f8d86a4a95b1eeec6bd7c5a0b62ef30c2450bd15",
+          "_next/static/chunks/polyfills-42372ed130431b0a.js": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+          "_next/static/chunks/webpack-b82f8413a40df1e2.js": "34ae0efe26444f854d08e9af16b14ae4b2dc91d25c1931ac1419fe8209a542a8",
+          "_next/static/css/04c32838004877fa.css": "00a24d01ef4dc20dbb709a6bfa8bd1347961732cf269674ab18a03b4fbf556c2",
+          "_next/static/jFOfDsucmhQViL5pq2rn5/_buildManifest.js": "8c9f49834e6674a122240a926ef195e2cbbc845109589b97e94147cdd25fddcb",
+          "_next/static/jFOfDsucmhQViL5pq2rn5/_ssgManifest.js": "6f5b4aa00d2f8d6aed9935b471806bf7acef464d0c1d390260e5fe27f800c67e",
+          "analytics/model-metrics.json": "084477f5c6cf04b6f0c09fcb2e24e3c4454aaac43b1e26a6af07fa552145e936",
+          "index.html": "d3f2a4286d9e9918d66ea4b3271f98e532f9e1dbcec9abdc5c0481e64f5803d1"
+        },
+        "sha256": "287517f40b144e2e13f86f14ad9e3f0457c2b4e53ab98cf55a2d3f3fefcb60be"
+      }
+    }
+  },
+  "sample_and_static_exports_after_ledger_refresh": {
+    "approvedAssetSha256": "9b7a70c3555af9a0c7989dbfa52bceefefeb530bffb6da23dca1ed9c3c33e21b",
+    "metricsSha256": "6b79ee41825bea6a477fd753d7ad466a3e94c56b32ead1ffe102415012d048ee",
+    "totals": {
+      "recorded_execution_count": 132,
+      "known_platform_session_count": 65,
+      "missing_session_id_count": 17,
+      "distinct_task_count": 102,
+      "contemporaneous_record_count": 130
+    },
+    "latest": "2026-12-13",
+    "phaseTotals": {
+      "P01": 3,
+      "P02": 8,
+      "P03": 8,
+      "P04": 90,
+      "P05": 3,
+      "P06": 20
+    },
+    "exports": {
+      "out": {
+        "files": {
+          "404.html": "ff0aa2b06824e4f04e7c2e6c4adfb175f157c119ccfcda9b1b205e1daa229600",
+          "_next/static/chunks/494.441baae20092cd33.js": "efc82f611771f7a4ad2dbf097fe3675fb6950edfa430b2e6748fa30fecc97911",
+          "_next/static/chunks/763.361bd0be0cf1ba1f.js": "afe80f26cf140c3fe18e2257278e597400ee1bc682cb7c32f9a443567be65728",
+          "_next/static/chunks/framework-0cfde7341fc339f2.js": "4d599c0aa59541d6faaf549f469a6e1e9a3a86dcc788ae325550e4401806172a",
+          "_next/static/chunks/main-c9f32d02eabecfb0.js": "f00fb1323c6ac88c0ce19fff9fd72786246bd21fd5a06468f36c6ca67e84790c",
+          "_next/static/chunks/pages/_app-db925fbe61fe45c6.js": "432702f59a8163df577d931d3197dbcb2e87037545a608173468a76d2f1341d8",
+          "_next/static/chunks/pages/_error-24de5516728053db.js": "34780ff8473a2a482f7c4b4130dd669fb5f9bb64bb199b6affa21f1b808f05c8",
+          "_next/static/chunks/pages/index-e8eb38f815d3b4cf.js": "ff3cffdd058879534dbab158c69ca9415ff3065e5a9f0ccc3b0f022cdfb3b130",
+          "_next/static/chunks/polyfills-42372ed130431b0a.js": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+          "_next/static/chunks/webpack-b82f8413a40df1e2.js": "34ae0efe26444f854d08e9af16b14ae4b2dc91d25c1931ac1419fe8209a542a8",
+          "_next/static/css/04c32838004877fa.css": "00a24d01ef4dc20dbb709a6bfa8bd1347961732cf269674ab18a03b4fbf556c2",
+          "_next/static/L5LR2tHmuPYtCOopLEZMe/_buildManifest.js": "2db4b2f9520278942bddef1a76aabb894a4e18fac9518368474a311d9a82cba9",
+          "_next/static/L5LR2tHmuPYtCOopLEZMe/_ssgManifest.js": "6f5b4aa00d2f8d6aed9935b471806bf7acef464d0c1d390260e5fe27f800c67e",
+          "analytics/model-metrics.json": "6b79ee41825bea6a477fd753d7ad466a3e94c56b32ead1ffe102415012d048ee",
+          "index.html": "f828a26e13ff8bc0d9138039c028ad32e2e5a132511b5982477712b946b6415b"
+        },
+        "sha256": "1978a4c50ab7548a2fe2da595299607f862e8e63a925c291ab662d2cdab52a93"
+      },
+      "out-controlled": {
+        "files": {
+          "404.html": "d822ab4967015e1a901db5c7a9423459084f1f962ebaad46bfebd5cf0a62efb7",
+          "_next/static/aR8Qm_hGZ0Fl7jkoA6q0C/_buildManifest.js": "f47056c9d37d460bf2f6a172302dc43d064e37fba5a618415fd8e8754e96b96d",
+          "_next/static/aR8Qm_hGZ0Fl7jkoA6q0C/_ssgManifest.js": "6f5b4aa00d2f8d6aed9935b471806bf7acef464d0c1d390260e5fe27f800c67e",
+          "_next/static/chunks/494.441baae20092cd33.js": "efc82f611771f7a4ad2dbf097fe3675fb6950edfa430b2e6748fa30fecc97911",
+          "_next/static/chunks/763.361bd0be0cf1ba1f.js": "afe80f26cf140c3fe18e2257278e597400ee1bc682cb7c32f9a443567be65728",
+          "_next/static/chunks/framework-0cfde7341fc339f2.js": "4d599c0aa59541d6faaf549f469a6e1e9a3a86dcc788ae325550e4401806172a",
+          "_next/static/chunks/main-c9f32d02eabecfb0.js": "f00fb1323c6ac88c0ce19fff9fd72786246bd21fd5a06468f36c6ca67e84790c",
+          "_next/static/chunks/pages/_app-db925fbe61fe45c6.js": "432702f59a8163df577d931d3197dbcb2e87037545a608173468a76d2f1341d8",
+          "_next/static/chunks/pages/_error-24de5516728053db.js": "34780ff8473a2a482f7c4b4130dd669fb5f9bb64bb199b6affa21f1b808f05c8",
+          "_next/static/chunks/pages/index-449abdf762f68b4d.js": "28f1d4602dc1e6d58c597ec60bb8cbf0f2193584a64cbc136ca2ff0a33000562",
+          "_next/static/chunks/polyfills-42372ed130431b0a.js": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+          "_next/static/chunks/webpack-b82f8413a40df1e2.js": "34ae0efe26444f854d08e9af16b14ae4b2dc91d25c1931ac1419fe8209a542a8",
+          "_next/static/css/04c32838004877fa.css": "00a24d01ef4dc20dbb709a6bfa8bd1347961732cf269674ab18a03b4fbf556c2",
+          "analytics/model-metrics.json": "6b79ee41825bea6a477fd753d7ad466a3e94c56b32ead1ffe102415012d048ee",
+          "index.html": "5650bb9743203ef55715a4b54f9d2b969faaa9f796af2d17f772a610fd0d74a5"
+        },
+        "sha256": "1ff35fd80486471f099ea22f1b036e97a02b41761cddd07c83ad9a81b48c2b3c"
+      },
+      "out-hosted": {
+        "files": {
+          "404.html": "e11eabdcf56c4a4ca325afda0309cbd41c8df58ac42f7f94d0529e9bc6f56b89",
+          "_next/static/chunks/494.441baae20092cd33.js": "efc82f611771f7a4ad2dbf097fe3675fb6950edfa430b2e6748fa30fecc97911",
+          "_next/static/chunks/763.361bd0be0cf1ba1f.js": "afe80f26cf140c3fe18e2257278e597400ee1bc682cb7c32f9a443567be65728",
+          "_next/static/chunks/framework-0cfde7341fc339f2.js": "4d599c0aa59541d6faaf549f469a6e1e9a3a86dcc788ae325550e4401806172a",
+          "_next/static/chunks/main-c9f32d02eabecfb0.js": "f00fb1323c6ac88c0ce19fff9fd72786246bd21fd5a06468f36c6ca67e84790c",
+          "_next/static/chunks/pages/_app-db925fbe61fe45c6.js": "432702f59a8163df577d931d3197dbcb2e87037545a608173468a76d2f1341d8",
+          "_next/static/chunks/pages/_error-24de5516728053db.js": "34780ff8473a2a482f7c4b4130dd669fb5f9bb64bb199b6affa21f1b808f05c8",
+          "_next/static/chunks/pages/index-d67335147e78399b.js": "3cf73130f812187dca409ca15903164b2af090c3f55940fc90cfd6bbdb84ed16",
+          "_next/static/chunks/polyfills-42372ed130431b0a.js": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+          "_next/static/chunks/webpack-b82f8413a40df1e2.js": "34ae0efe26444f854d08e9af16b14ae4b2dc91d25c1931ac1419fe8209a542a8",
+          "_next/static/css/04c32838004877fa.css": "00a24d01ef4dc20dbb709a6bfa8bd1347961732cf269674ab18a03b4fbf556c2",
+          "_next/static/Etqc0jJLPyMwnp4InWrWA/_buildManifest.js": "dcc7a80cd639becb40adc9fb9404a0b005ffcc65bd1ff574f9fbf9780d634d7a",
+          "_next/static/Etqc0jJLPyMwnp4InWrWA/_ssgManifest.js": "6f5b4aa00d2f8d6aed9935b471806bf7acef464d0c1d390260e5fe27f800c67e",
+          "analytics/model-metrics.json": "6b79ee41825bea6a477fd753d7ad466a3e94c56b32ead1ffe102415012d048ee",
+          "index.html": "03f21ed0ad4e9e0980112a45ba93c8019819dfc0442445ff0ad7634cfa0d2fea"
+        },
+        "sha256": "94bfd934bfc1aa8c8024e3063a785a3db203942bac83a17e81742e5578ab1017"
+      }
+    }
+  },
+  "browser_observations": {
+    "browser": "158.0.8127.108",
+    "hosted_widths": {
+      "1440": {
+        "Overview": {
+          "viewport": 1440,
+          "document": 1440
+        },
+        "Requirements": {
+          "viewport": 1440,
+          "document": 1440
+        },
+        "Traceability": {
+          "viewport": 1440,
+          "document": 1440
+        },
+        "Adversarial cases": {
+          "viewport": 1440,
+          "document": 1440
+        },
+        "Evidence Vault": {
+          "viewport": 1440,
+          "document": 1440
+        },
+        "Verdicts": {
+          "viewport": 1440,
+          "document": 1440
+        },
+        "History & export": {
+          "viewport": 1440,
+          "document": 1440
+        },
+        "Capabilities": {
+          "viewport": 1440,
+          "document": 1440
+        },
+        "GitHub Insights": {
+          "viewport": 1440,
+          "document": 1440
+        }
+      },
+      "768": {
+        "Overview": {
+          "viewport": 768,
+          "document": 768
+        },
+        "Requirements": {
+          "viewport": 768,
+          "document": 768
+        },
+        "Traceability": {
+          "viewport": 768,
+          "document": 768
+        },
+        "Adversarial cases": {
+          "viewport": 768,
+          "document": 768
+        },
+        "Evidence Vault": {
+          "viewport": 768,
+          "document": 768
+        },
+        "Verdicts": {
+          "viewport": 768,
+          "document": 768
+        },
+        "History & export": {
+          "viewport": 768,
+          "document": 768
+        },
+        "Capabilities": {
+          "viewport": 768,
+          "document": 768
+        },
+        "GitHub Insights": {
+          "viewport": 768,
+          "document": 768
+        }
+      },
+      "390": {
+        "Overview": {
+          "viewport": 390,
+          "document": 390
+        },
+        "Requirements": {
+          "viewport": 390,
+          "document": 390
+        },
+        "Traceability": {
+          "viewport": 390,
+          "document": 390
+        },
+        "Adversarial cases": {
+          "viewport": 390,
+          "document": 390
+        },
+        "Evidence Vault": {
+          "viewport": 390,
+          "document": 390
+        },
+        "Verdicts": {
+          "viewport": 390,
+          "document": 390
+        },
+        "History & export": {
+          "viewport": 390,
+          "document": 390
+        },
+        "Capabilities": {
+          "viewport": 390,
+          "document": 390
+        },
+        "GitHub Insights": {
+          "viewport": 390,
+          "document": 390
+        }
+      },
+      "320": {
+        "Overview": {
+          "viewport": 320,
+          "document": 320
+        },
+        "Requirements": {
+          "viewport": 320,
+          "document": 320
+        },
+        "Traceability": {
+          "viewport": 320,
+          "document": 320
+        },
+        "Adversarial cases": {
+          "viewport": 320,
+          "document": 320
+        },
+        "Evidence Vault": {
+          "viewport": 320,
+          "document": 320
+        },
+        "Verdicts": {
+          "viewport": 320,
+          "document": 320
+        },
+        "History & export": {
+          "viewport": 320,
+          "document": 320
+        },
+        "Capabilities": {
+          "viewport": 320,
+          "document": 320
+        },
+        "GitHub Insights": {
+          "viewport": 320,
+          "document": 320
+        }
+      }
+    },
+    "hosted_keyboard": {
+      "skip": "main",
+      "selector": "Home / End",
+      "section": "sample-specification",
+      "activeAfterAnchor": "BODY",
+      "firstAfterAnchor": "SG-R001-AC01"
+    },
+    "hosted_requests": {
+      "GET /": 2,
+      "GET /_next/static/css/04c32838004877fa.css": 2,
+      "GET /_next/static/chunks/webpack-b82f8413a40df1e2.js": 2,
+      "GET /_next/static/chunks/framework-0cfde7341fc339f2.js": 2,
+      "GET /_next/static/chunks/main-c9f32d02eabecfb0.js": 2,
+      "GET /_next/static/chunks/pages/_app-db925fbe61fe45c6.js": 2,
+      "GET /_next/static/chunks/pages/index-d67335147e78399b.js": 2,
+      "GET /_next/static/Etqc0jJLPyMwnp4InWrWA/_buildManifest.js": 2,
+      "GET /_next/static/Etqc0jJLPyMwnp4InWrWA/_ssgManifest.js": 2
+    },
+    "hosted_states": {
+      "Before import": {
+        "criteria": [
+          [
+            "SG-R001-AC01",
+            "unresolved",
+            "no-admissible-assertion"
+          ],
+          [
+            "SG-R002-AC01",
+            "unresolved",
+            "no-admissible-assertion"
+          ],
+          [
+            "SG-R024-AC01",
+            "unresolved",
+            "no-admissible-assertion"
+          ]
+        ],
+        "reports": 0,
+        "supporting": 0
+      },
+      "Imported, awaiting review": {
+        "criteria": [
+          [
+            "SG-R001-AC01",
+            "unresolved",
+            "no-admissible-assertion"
+          ],
+          [
+            "SG-R002-AC01",
+            "unresolved",
+            "no-admissible-assertion"
+          ],
+          [
+            "SG-R024-AC01",
+            "unresolved",
+            "no-admissible-assertion"
+          ]
+        ],
+        "reports": 1,
+        "supporting": 0
+      },
+      "After assertion review": {
+        "criteria": [
+          [
+            "SG-R001-AC01",
+            "failed",
+            "assertion-mismatch"
+          ],
+          [
+            "SG-R002-AC01",
+            "verified",
+            "assertion-supports-expectation"
+          ],
+          [
+            "SG-R024-AC01",
+            "unresolved",
+            "no-admissible-assertion"
+          ]
+        ],
+        "reports": 1,
+        "supporting": 2
+      }
+    },
+    "before_ledger_refresh": {
+      "filter": 77,
+      "latest": "2026-12-13",
+      "recorded_execution_count": 131,
+      "known_platform_session_count": 64,
+      "missing_session_id_count": 17,
+      "distinct_task_count": 101,
+      "contemporaneous_record_count": 129
+    },
+    "after_ledger_refresh": {
+      "filter": 78,
+      "latest": "2026-12-13",
+      "recorded_execution_count": 132,
+      "known_platform_session_count": 65,
+      "missing_session_id_count": 17,
+      "distinct_task_count": 102,
+      "contemporaneous_record_count": 130
+    },
+    "local_prepared_sample_export": {
+      "download_sha256": [
+        "688aa2271f44e0049d3530a56bf0086864b929308af8d55b3f461ebfa1084684",
+        "20898e41c5bdd6eeafa09cbdfb83bdf2d2a41b47e2f9c4b0edbc1544b3eaf3ef",
+        "af0403e356f940d6f59c729ec20a04c1d7562540c19b16b3467b2d24deaf885c"
+      ],
+      "report_artifact_sha256": "113b3db0fa3d9c0d480a38a5726ccb46366a8fd71c246f52705abc69b5171d7e",
+      "report_origin": "matched",
+      "matched_evidence_references": 2,
+      "criterion_verdicts": {
+        "SG-R001-AC01": "failed",
+        "SG-R002-AC01": "verified",
+        "SG-R024-AC01": "unresolved"
+      },
+      "discount_case": "no-result",
+      "one_baseline_across_all_downloads": true
+    },
+    "local_distinct_report_control": {
+      "commit": "40ba8c18d9167b4b1bec4656aa80cc0afb20cbff",
+      "tree": "749eea88cdb562e12a604b0cfbe3845fd3193954",
+      "original_digest": "0bf2e4e477832a6ce7cc37e567d6992e301d9e19b5dc065acdf2c05f1eabe8e1",
+      "distinct_digest": "10946450dc1f4f4916c40d665d2a6ab93f917601d1b9eba5cf451947b98459bc",
+      "markdown": "accepted visible example",
+      "yaml-v1": "accepted visible example",
+      "stored_artifact_digest": "58a834418b06c5e322b2e4dd489b6b36fc7a0446bdc55d7153593731ecc759c6",
+      "browser": "158.0.8127.108",
+      "report_name": "distinct-report.xml",
+      "matched_distinct_artifact": true,
+      "import_authored_button_available": false,
+      "suggested_review_on_distinct_artifact": true,
+      "verdicts": [
+        "unresolved",
+        "unresolved",
+        "unresolved"
+      ]
+    }
+  },
+  "regression": {
+    "discovery_methods": 311,
+    "passing_methods": 307,
+    "failure_entries": 12,
+    "failing_methods": 4,
+    "browser_methods_passed_in_discovery": 22,
+    "baseline_control_methods_passed": 7,
+    "independent_g4a_methods_passed": 2,
+    "frontend_methods_passed": 8,
+    "report_generator_methods_passed": 17,
+    "raw_transcript_sha256": {
+      "full-regression.log": "ce3463bfc34bfa8d31165c3b1b8f31c3b97b848bc70ec9d19910bad6ae64ddff",
+      "baseline-failures.log": "b44da927f7075e40989c7f88b981be6dab9876867a03a306c6996a8674f1de8e",
+      "g4a.log": "aad5066ef78ca6d77b0e29de580966486040c406f7fc0afabbf848813ddffa2c",
+      "refreshed-hosted-browser.log": "f059cad1eeaaa3462bf5ea966a8b4a01e18a949cea2144928284d4aa897219de"
+    }
+  }
+}

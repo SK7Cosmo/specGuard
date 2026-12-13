@@ -313,6 +313,25 @@ def _numeric(rule: ConfirmedRule, definition: NumericRule) -> _Prepared:
     return _Prepared(rule, tuple(samples), interval=interval)
 
 
+def numeric_rule_key(rule: ConfirmedRule) -> tuple | None:
+    """Compare valid numeric rules using their exact domain and planned cases."""
+    definition = rule.definition
+    if type(definition) is not NumericRule:
+        return None
+    try:
+        prepared = _prepare(rule)
+    except _Invalid:
+        return None
+    return (
+        definition.field,
+        definition.kind,
+        definition.valid_outcome,
+        definition.violation_outcome,
+        prepared.interval,
+        prepared.samples,
+    )
+
+
 def _field(rule: ConfirmedRule, definition: FieldRule) -> _Prepared:
     if type(definition.kind) is not str or definition.kind not in _FIELD_TYPES:
         raise _Invalid("unsupported-domain")
