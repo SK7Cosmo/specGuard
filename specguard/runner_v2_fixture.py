@@ -7,7 +7,6 @@ This module does not open product stores, launch workloads or authenticate nativ
 import json
 from copy import deepcopy
 from dataclasses import dataclass, field
-from threading import RLock
 
 from .runner_v2 import drain_deadline, guest_cutoff
 from .runner_v2_wire import MAX_STREAM, MAX_U64, ProtocolDenied, canonical, is_hex, require, sha
@@ -95,8 +94,9 @@ def live_session(session, actor, domain, at):
 class FixtureAuthority:
     """One serial order for fake BOOTTIME, authority changes and irreversible fixture events."""
 
-    def __init__(self, graph):
-        self.lock = RLock()
+    def __init__(self, graph, store):
+        self.store = store
+        self.lock = store.order
         self.state = deepcopy(graph["authority"])
         self.scope = deepcopy(graph["scope"])
         self.lease = deepcopy(graph["lease"])
@@ -107,8 +107,9 @@ class FixtureAuthority:
         self.pending = False
         self.opened_pairs = set()
         self.spent_pairs = set()
-        self.consumed_grants = set()
+        self.consumed_grants = {}
         self.active_lease = None
+        self._journal_event = None
 
     def advance(self, at):
         require(type(at) is int and self.now <= at <= MAX_U64, "clock-order")
@@ -154,13 +155,16 @@ class FixtureAuthority:
 
     def guard(self, grant, lease, at, *, launch=False):
         self.advance(at)
-        require(not self.pending and self.loss_at is None, "authority-fenced")
+        self.store.work_guard(self.domain)
+        require(not self.pending, "authority-fenced")
         require(grant["scope"] == self.scope and grant["domain"] == self.domain, "authority-scope")
         require(lease == self.lease and lease["grant"] == grant["id"] and lease["domain"] == self.domain,
                 "authority-lease")
         require(at < min(self.deadline, uint(grant["useUntil"])) and (not launch or at < uint(grant["launchUntil"])),
                 "authority-expired")
         approver, operator = grant["approver"], grant["operator"]
+        require(self.state["authorized_broker"] is True and self.state["attested_peer_uid"] == operator["uid"],
+                "authority-peer")
         self.role("approver", approver, at)
         self.operator(operator, at)
         actor = operator["actor"]
@@ -170,6 +174,36 @@ class FixtureAuthority:
                     and designation["scope"] == self.scope and at < uint(designation["expiresAt"]), "authority-dual-role")
         else:
             require(actor["session"] != approver["session"], "authority-session-alias")
+        require(self.loss_at is None, "authority-fenced")
+
+    def custody_guard(self, grant, lease, intent):
+        binding = canonical(grant), intent
+        require(self.active_lease == lease and self.consumed_grants.get(grant["id"]) == binding
+                and self.store.active_binding(grant["id"]) == binding,
+                "authority-custody")
+
+    def release(self, at):
+        with self.lock:
+            self.advance(at)
+            require(self.active_lease is not None, "authority-custody")
+            self.store.release(self.active_lease)
+            self.active_lease = None
+
+    def observe_journal_event(self, stage, sequence, lower, upper):
+        """Record the test controller's proposed event independently of the offered seal."""
+        with self.lock:
+            grant = json.loads(stage.grant)
+            lease = json.loads(stage.intent)["lease"]
+            self._journal_event = canonical({
+                "schema": "sg.runner.admission.v2", "attempt": stage.attempt, "lease": lease,
+                "candidate": sha(stage.candidate).hex(), "grant": sha(stage.grant).hex(),
+                "approver": grant["approver"], "operator": grant["operator"], "policy": grant["scope"]["policy"],
+                "baseline": grant["scope"]["baseline"], "journalSequence": str(sequence),
+                "eventLo": str(lower), "eventHi": str(upper),
+            })
+
+    def authenticate_event(self, raw):
+        require(raw == self._journal_event, "admission-journal")
 
     def read_guard(self, scope, at):
         self.advance(at)
@@ -190,15 +224,20 @@ class FixtureAttempt:
     def __init__(self, authority):
         self.authority = authority
         self.pair = self.grant = self.lease = None
+        self.intent = None
+        self.source = None
+        self.unpaused_at = None
         self.state = "idle"
         self.cutoff = None
         self.possible_sends = self.accepted_starts = self.first_executions = 0
         self.start_intents = self.paused_allocations = self.unpauses = 0
+        self.media_graphs = self.collections = 0
 
     def open_pair(self, form, at, *, uid):
         a = self.authority
         with a.lock:
             a.advance(at)
+            a.store.work_guard(a.domain)
             require(self.state == "idle" and not a.pending and a.loss_at is None, "pair-state")
             pair = canonical_record(form, PAIR, "sg.runner.pair.v2")
             operator = pair["operator"]
@@ -241,36 +280,76 @@ class FixtureAttempt:
                     and intent["grant_sha256"] == pin(self.grant) and uint(intent["durable_at"]) == at, "lease-intent")
             a.guard(self.grant, lease, at, launch=True)
             require(self.grant["id"] not in a.consumed_grants, "grant-replay")
+            self.intent = canonical(intent)
+            grant_bytes = canonical(self.grant)
+            a.store.consume(self.grant["id"], grant_bytes, self.intent, a.domain)
             a.active_lease = self.lease = deepcopy(lease)
-            a.consumed_grants.add(self.grant["id"])
+            a.consumed_grants[self.grant["id"]] = grant_bytes, self.intent
             self.state = "intent"
 
-    def guarded(self, previous, after, at):
+    def guarded(self, previous, after, at, *, preflight=None):
         a = self.authority
         with a.lock:
             require(self.state == previous, "lifecycle-order")
             try:
-                require(a.active_lease == self.lease, "authority-lease")
+                a.custody_guard(self.grant, self.lease, self.intent)
                 a.guard(self.grant, self.lease, at, launch=True)
+                if preflight is not None:
+                    preflight()
             except ProtocolDenied:
                 self.state = "stopped"
                 a.fence(at)
                 raise
             self.state = after
 
-    def paused(self, at, *, confined):
-        require(confined is True, "host-confinement")
-        self.guarded("intent", "paused", at)
-        self.paused_allocations += 1
+    def paused(self, at, shared, media, *, caller=None, covering_intent=True):
+        def preflight():
+            require(caller is None or caller == shared["profile"]["inventory"]["supervisor"], "host-actor")
+            require(covering_intent is True and self.intent is not None, "host-allocation-intent")
+            check_deadline("paused", uint(json.loads(self.intent)["durable_at"]), at)
+            validate_media(media["manifest"], bytes.fromhex(media["manifest_bytes_hex"]), media["authentication"],
+                           media["effective"], shared["media"]["manifest"]["signer"])
 
-    def unpause(self, at):
-        self.guarded("paused", "booted", at)
-        self.unpauses += 1
+        with self.authority.lock:
+            self.guarded("intent", "paused", at, preflight=preflight)
+            self.media_graphs += 1
+            self.paused_allocations += 1
 
-    def start_intent(self, at, *, ready):
-        require(ready is True, "ready-pin")
-        self.guarded("booted", "start_intent", at)
-        self.start_intents += 1
+    def unpause(self, at, approved, observed):
+        def preflight():
+            validate_host_inventory(approved, observed, self.lease, covering_intent=self.intent is not None)
+
+        with self.authority.lock:
+            self.guarded("paused", "booted", at, preflight=preflight)
+            self.unpaused_at = at
+            self.unpauses += 1
+
+    def receive_source(self, at, protocol, transcript, invocation, approved_guest, observed_guest, *, hello_at):
+        with self.authority.lock:
+            require(self.state == "booted" and self.source is None, "lifecycle-order")
+            try:
+                self.authority.custody_guard(self.grant, self.lease, self.intent)
+                self.authority.guard(self.grant, self.lease, at, launch=True)
+                check_deadline("hello", self.unpaused_at, hello_at)
+                check_deadline("ready", hello_at, at)
+                require(protocol.source_state == "unready" and protocol.binding.attempt.hex() == self.lease["attempt"]
+                        and protocol.binding.manifest.hex() == self.grant["scope"]["manifest"], "ready-binding")
+                validate_invocation(invocation, protocol.pins["invocation"])
+                validate_guest_confinement(approved_guest, observed_guest)
+                for direction, raw in transcript:
+                    require(tuple(frame.encode() for frame in protocol.feed(direction, raw)) == (raw,), "ready-transcript")
+                require(protocol.source_state == "ready", "ready-pin")
+            except ProtocolDenied:
+                self.state = "stopped"
+                self.authority.fence(at)
+                raise
+            self.source = protocol
+
+    def start_intent(self, at):
+        with self.authority.lock:
+            require(self.source is not None and self.source.source_state == "ready", "ready-pin")
+            self.guarded("booted", "start_intent", at)
+            self.start_intents += 1
 
     def send(self, at, *, h0, h1, g0, same_boot, error):
         a = self.authority
@@ -278,6 +357,7 @@ class FixtureAttempt:
             require(self.state == "start_intent" and self.possible_sends == 0, "start-single-use")
             try:
                 require(same_boot is True and 0 <= error <= 10_000_000 and h0 <= h1 <= at, "start-clock")
+                a.custody_guard(self.grant, self.lease, self.intent)
                 a.guard(self.grant, self.lease, at, launch=True)
                 expiries = [uint(a.state["map"]["exclusive_expiry"]), uint(self.grant["launchUntil"])]
                 for actor, role in ((self.grant["operator"]["actor"], "operator"), (self.grant["approver"], "approver")):
@@ -306,6 +386,12 @@ class FixtureAttempt:
     def execute(self, at):
         self.guarded("accepted", "executed", at)
         self.first_executions += 1
+
+    def collect(self, approved, observed):
+        with self.authority.lock:
+            require(self.state == "executed", "collection-order")
+            validate_guest_confinement(approved, observed)
+            self.collections += 1
 
 
 def validate_guest_confinement(approved, observed):
@@ -358,6 +444,7 @@ class ProducerCustody:
         self.generation = generation
         self.scope = deepcopy(scope)
         self.operations = {}
+        self.live_resources = {}
         self.fenced_at = None
         self.sealed_at = None
 
@@ -384,8 +471,15 @@ class ProducerCustody:
             require(item["domain"] == self.lease["domain"] and item["lease"] == self.lease["id"]
                     and item["class"] == op["class"] and item["locator"].startswith(self.scope["locator"] + "/")
                     and item["lineage"], "producer-resource")
+        adopted = {item["object"]: deepcopy(item) for item in resources}
+        require(len(adopted) == len(resources) and not self.live_resources.keys() & adopted.keys(), "producer-resource")
+        self.live_resources.update(adopted)
         op["state"] = "accounted" if resources else "sealed_empty"
         op["resources"] = deepcopy(resources)
+
+    def destroy(self, item):
+        require(self.fenced_at is not None and self.live_resources.get(item["object"]) == item, "producer-resource")
+        del self.live_resources[item["object"]]
 
     def seal(self, at, *, quiescent):
         require(self.fenced_at is not None and self.sealed_at is None and self.fenced_at <= at and quiescent is True
@@ -396,17 +490,21 @@ class ProducerCustody:
     def census(self, at, remaining, *, current_generation, independently_covered):
         require(self.sealed_at is not None and self.sealed_at < at and independently_covered is True
                 and current_generation == self.generation and set(remaining) == INVENTORY_CLASSES
-                and all(value == 0 for value in remaining.values()), "producer-absence")
+                and not self.live_resources and all(value == 0 for value in remaining.values()), "producer-absence")
 
 
 RECOVERY = frozenset("schema id blockedAttempt reason priorLease currentDomain recoveryOperator fencingGeneration issuedAt expiresAt".split())
 
 
-def validate_recovery(observation, block, at, *, current_domain, current_generation, current_challenge):
+def validate_recovery(observation, block, current):
     """Recheck sealed absence and recovery role at the simulated durable clear."""
+    require(type(current) is dict and {"at", "domain", "generation", "challenge", "session", "map", "allow", "peer_uid"}
+            <= current.keys(), "recovery-current-authority")
+    at = current["at"]
+    current_domain, current_generation = current["domain"], current["generation"]
     challenge, event, absence, seal = (observation[key] for key in ("challenge", "clear_event", "absence", "producer_seal"))
     bounded(challenge, RECOVERY, 4096, "sg.runner.recovery.v2")
-    require(challenge["id"] == current_challenge and challenge["blockedAttempt"] == block["attempt"]
+    require(challenge == current["challenge"] and challenge["blockedAttempt"] == block["attempt"]
             and challenge["priorLease"] == block["prior_lease"] and challenge["currentDomain"] == current_domain
             and seal["currentDomain"] == current_domain and uint(challenge["fencingGeneration"]) == current_generation
             and current_generation > uint(block["old_generation"]), "recovery-challenge")
@@ -421,12 +519,14 @@ def validate_recovery(observation, block, at, *, current_domain, current_generat
     require(event["clears_attempt"] == block["attempt"] and event["absence"] == pin(absence)
             and event["challenge"] == pin(challenge) and uint(event["journal_sequence"]) > 0, "recovery-event")
     operator = challenge["recoveryOperator"]
-    actor, session, mapping, permit = operator["actor"], observation["session"], observation["map"], observation["allow"]
-    require(session["id"] == actor["session"] and live_session(session, actor, current_domain, at)
-            and str(observation["peer_uid"]) == operator["uid"] == mapping["uid"] and mapping["epoch"] == operator["mapEpoch"]
+    actor, session, mapping, permit = operator["actor"], current["session"], current["map"], current["allow"]
+    require(session is not None and session["id"] == actor["session"] and live_session(session, actor, current_domain, at)
+            and mapping is not None and str(current["peer_uid"]) == operator["uid"] == mapping["uid"]
+            and mapping["epoch"] == operator["mapEpoch"]
             and mapping["principal"] == actor["principal"] and "recovery" in mapping["roles"] and mapping["revoked"] is False,
             "recovery-operator")
-    require(permit["attempt"] == block["attempt"] and permit["operator"] == operator and permit["domain"] == current_domain
+    require(permit is not None and permit.get("revoked", False) is False
+            and permit["attempt"] == block["attempt"] and permit["operator"] == operator and permit["domain"] == current_domain
             and permit["role"] == "recovery" and permit["action"] == "clear_exact_block", "recovery-permission")
     issue = uint(challenge["issuedAt"])
     expiry = min(issue + 30 * NS, uint(permit["exclusive_end"]), uint(mapping["expiry"]), uint(session["expiry"]))
@@ -437,7 +537,10 @@ def validate_recovery(observation, block, at, *, current_domain, current_generat
     require(epoch <= MAX_U64, "recovery-epoch")
     return {"authorityEpoch": str(epoch), "block_cleared": True, "challenge_consumed": challenge["id"],
             "new_grant_required": True, "old_grants_invalid": True, "prior_outcome": block["prior_outcome"],
-            "prior_record_sha256": sha(blob(block["prior_record"])).hex()}
+            "prior_record_sha256": sha(blob(block["prior_record"])).hex(),
+            "recoveryOperator": deepcopy(operator), "currentDomain": deepcopy(current_domain),
+            "journalSequence": event["journal_sequence"], "eventLo": event["lo"], "eventHi": event["hi"],
+            "absence": event["absence"]}
 
 
 def validate_host_inventory(approved, observed, lease, *, covering_intent):
@@ -565,10 +668,15 @@ def validate_terminal(terminal, transport, lease, first_execution, deadline):
     drain_deadline(uint(empty["eventLo"]), deadline, latest)
 
 
-def inspect_blobs(graph, shared, detector=lambda _raw: True):
+def inspect_blobs(graph, shared, detector, capture_chunks, metadata):
     candidate, facts = graph["candidate"], graph["facts"]
     required = {"0", "1"} | {str(item["index"]) for item in shared["invocation"]["artifacts"] if item["required"]}
     width = 2 + len(shared["invocation"]["artifacts"])
+    policy = shared["policy"]
+    require(callable(detector) and getattr(detector, "policy_pin", None) == pin(policy["detector"]), "inspection-detector")
+    for raw in metadata:
+        inspect_raw(raw, detector)
+    inspect_raw(canonical(facts["guest"]), detector)
     captured, admitted = [], []
     for key, rows, sink in (("capture_blobs", facts["guest"]["result_inventory"], captured),
                             ("admitted_blobs", candidate["streams"], admitted)):
@@ -583,17 +691,25 @@ def inspect_blobs(graph, shared, detector=lambda _raw: True):
             total += size
             require(total <= MAX_STREAM, "inspection-aggregate")
             if label in offered:
+                chunks = capture_chunks.get(label) if key == "capture_blobs" else None
+                if chunks is not None:
+                    require(all(type(chunk) is bytes for chunk in chunks)
+                            and sum(map(len, chunks)) <= MAX_STREAM, "inspection-aggregate")
+                    supplied = b"".join(chunks)
+                    inspect_raw(supplied, detector)
                 raw = blob(offered[label], cap=size)
+                if chunks is not None:
+                    require(raw == supplied, "inspection-byte-binding")
                 require(len(raw) == size and sha(raw).hex() == row["digest"], "inspection-byte-binding")
                 require(row["disposition"] == "exact" and row["transform"] is None
                         or key == "admitted_blobs" and row["disposition"] == "derivative", "inspection-disposition")
-                inspect_raw(raw, detector)
+                if chunks is None:
+                    inspect_raw(raw, detector)
                 sink.append((label, raw))
             else:
                 require(row["disposition"] == "absent" and size == 0 and row["digest"] is row["transform"] is None,
                         "inspection-absent")
     inspection = facts["inspection"]
-    policy = shared["policy"]
     require(inspection["coverage"] == "clear" and inspection["policy"] == pin(policy)
             and inspection["detector"] == pin(policy["detector"]) and inspection["decisions"] == candidate["streams"],
             "inspection-policy")
@@ -627,20 +743,21 @@ class StagedAdmission:
     attempt: str
     candidate: bytes = field(repr=False)
     grant: bytes = field(repr=False)
+    intent: bytes = field(repr=False)
     receipts: tuple[tuple[str, bytes], ...] = field(repr=False)
     artifacts: tuple[tuple[str, bytes], ...] = field(repr=False)
     links: tuple[tuple[str, str], ...]
     staged_at: int
 
 
-def prepare_admission(graph, shared):
+def prepare_admission(graph, shared, detector, *, capture_chunks=None, metadata=()):
     try:
-        return _prepare_admission(graph, shared)
+        return _prepare_admission(graph, shared, detector, capture_chunks or {}, metadata)
     except (KeyError, TypeError, IndexError, UnicodeError, OverflowError):
         raise ProtocolDenied("fixture-graph-shape") from None
 
 
-def _prepare_admission(graph, shared):
+def _prepare_admission(graph, shared, detector, capture_chunks, metadata):
     """Validate the complete synthetic joins and retain only inspected projection bytes."""
     scope, lease, time = (graph[key] for key in ("scope", "lease", "time"))
     candidate, receipts, facts = (graph[key] for key in ("candidate", "receipts", "facts"))
@@ -663,10 +780,10 @@ def _prepare_admission(graph, shared):
             and facts["absence"] == absence, "terminal-absence")
     deadline = uint(time["attemptDeadline"])
     staged_at, drain, absent = map(uint, (time["staged"], time["drainLatest"], time["absence_complete"]))
+    validate_terminal(graph["terminal"], facts["guest"]["guest_boot"], lease, uint(time["first_execution"]), deadline)
     require(deadline == uint(time["intent"]) + 600 * NS and drain < uint(seal["sealed_at"]) < absent <= staged_at < deadline
             and drain == uint(graph["terminal"]["latest_completion"]) and absent < uint(time["teardownOrigin"]) + 30 * NS,
             "lifecycle-order")
-    validate_terminal(graph["terminal"], facts["guest"]["guest_boot"], lease, uint(time["first_execution"]), deadline)
     require(facts["guest"]["terminal"] == graph["terminal"]["observations"][1], "terminal-receipt")
     argv = validate_invocation(shared["invocation"], graph["bind"]["invocation"])
     host, guest = facts["host"], facts["guest"]
@@ -718,6 +835,6 @@ def _prepare_admission(graph, shared):
             and assertion["depends_on"] == [sha(raw).hex() for _, raw in receipt_rows[:-1]]
             and assertion["artifacts"] == [row["digest"] for row in candidate["streams"]]
             and graph["links"] == [{"baseline": scope["baseline"], "criterion": assertion["criterion"]}], "assertion-bindings")
-    artifacts = inspect_blobs(graph, shared)
-    return StagedAdmission(lease["attempt"], raw_candidate, canonical(grant), tuple(receipt_rows), artifacts,
+    artifacts = inspect_blobs(graph, shared, detector, capture_chunks, metadata)
+    return StagedAdmission(lease["attempt"], raw_candidate, canonical(grant), canonical(graph["intent"]), tuple(receipt_rows), artifacts,
                            ((scope["baseline"], assertion["criterion"]),), staged_at)
