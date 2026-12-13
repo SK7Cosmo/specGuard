@@ -1,0 +1,7 @@
+Cloning into '<disposable-copy>\clone'...
+      0 [main] sh (24472) C:\Program Files\Git\usr\bin\sh.exe: *** fatal error - NtCreateDirectoryObject(\BaseNamedObjects\msys-2.0S5-1888ae32e00d56aa): 0xC0000022
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+Initialized empty Git repository in C:/Users/REDACTED-PROFILE/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{959eafa6-75af-4945-bafd-027be8c83773}/Temp/sg-b01-clone-diag-fd5612fdb0dd42c0b696bf1747776ca6/init/.git/

@@ -1,0 +1,2 @@
+Used exact historical Windows checkout representation: codex-evidence/design/SG-04D-document-check-results.json
+Used exact historical Windows checkout representation: codex-evidence/design/SG-04D-contract-check-results.json

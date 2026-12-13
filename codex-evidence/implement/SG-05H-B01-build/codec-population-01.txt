@@ -1,0 +1,280 @@
+..FFFFFFFFFEEF..
+======================================================================
+ERROR: test_effective_codec_population (test_runner_v2.CodecOracles.test_effective_codec_population) (case='B01A-D-SEQUENCE-OVERFLOW')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 219, in test_effective_codec_population
+    self.check_codec_case(fixture, self.expected[case])
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 240, in check_codec_case
+    isolated_binding = self.binding(context.get("wire_identity", context))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 158, in binding
+    return Binding.from_hex(context["attempt_id"], context["nonce"], context["approved_manifest_sha256"])
+                                                                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'approved_manifest_sha256'
+
+======================================================================
+ERROR: test_effective_codec_population (test_runner_v2.CodecOracles.test_effective_codec_population) (case='B01A-D-INSPECTION-DETECTOR-ERROR')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 219, in test_effective_codec_population
+    self.check_codec_case(fixture, self.expected[case])
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 284, in check_codec_case
+    self.assertEqual(inspected.hex(), expected["inspected_stream_sha256"])
+                                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'inspected_stream_sha256'
+
+======================================================================
+FAIL: test_effective_codec_population (test_runner_v2.CodecOracles.test_effective_codec_population) (case='B01A-P-SIGNAL-MIN')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 219, in test_effective_codec_population
+    self.check_codec_case(fixture, self.expected[case])
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 271, in check_codec_case
+    self.assertEqual(protocol.result_state, expected["result_state"])
+AssertionError: 'provisional' != 'incomplete'
+- provisional
++ incomplete
+
+
+======================================================================
+FAIL: test_effective_codec_population (test_runner_v2.CodecOracles.test_effective_codec_population) (case='B01A-P-SIGNAL-MAX')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 219, in test_effective_codec_population
+    self.check_codec_case(fixture, self.expected[case])
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 271, in check_codec_case
+    self.assertEqual(protocol.result_state, expected["result_state"])
+AssertionError: 'provisional' != 'incomplete'
+- provisional
++ incomplete
+
+
+======================================================================
+FAIL: test_effective_codec_population (test_runner_v2.CodecOracles.test_effective_codec_population) (case='B01A-P-LIMIT-STATUS')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 219, in test_effective_codec_population
+    self.check_codec_case(fixture, self.expected[case])
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 271, in check_codec_case
+    self.assertEqual(protocol.result_state, expected["result_state"])
+AssertionError: 'provisional' != 'incomplete'
+- provisional
++ incomplete
+
+
+======================================================================
+FAIL: test_effective_codec_population (test_runner_v2.CodecOracles.test_effective_codec_population) (case='B01A-P-COLLECTION-FAILURE')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 219, in test_effective_codec_population
+    self.check_codec_case(fixture, self.expected[case])
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 271, in check_codec_case
+    self.assertEqual(protocol.result_state, expected["result_state"])
+AssertionError: 'provisional' != 'incomplete'
+- provisional
++ incomplete
+
+
+======================================================================
+FAIL: test_effective_codec_population (test_runner_v2.CodecOracles.test_effective_codec_population) (case='B01A-P-ENTRY-16M-LENGTH')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 219, in test_effective_codec_population
+    self.check_codec_case(fixture, self.expected[case])
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 251, in check_codec_case
+    self.assert_frame(frame, expected)
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 206, in assert_frame
+    self.assertEqual(frame.fields, expected["body_fields"])
+AssertionError: {'ordinal': 0, 'path_hex': '412e747874', 'm[168 chars]5d5'} != {'content_length': 16777216}
+- {'content_length': 16777216,
+?                            ^
+
++ {'content_length': 16777216}
+?                            ^
+
+-  'content_sha256': '55c7e25571a69216de25162f191bb2847201a09ee7efe46b5bada034acc695d5',
+-  'mode': 0,
+-  'oid': '7e51e01e97aeb04ce42acc09ef1d3cb652150217',
+-  'ordinal': 0,
+-  'path_hex': '412e747874'}
+
+======================================================================
+FAIL: test_effective_codec_population (test_runner_v2.CodecOracles.test_effective_codec_population) (case='B01A-D-ENTRY-RAW-DIGEST')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 264, in check_codec_case
+    frames = self.deliver(protocol, context, events)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 175, in deliver
+    frames.extend(protocol.feed(event["direction"], wire[offset:offset + size]))
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2.py", line 140, in feed
+    raise error from None
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2.py", line 127, in feed
+    self._accept(frame)
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2.py", line 145, in _accept
+    self._source_frame(kind, body)
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2.py", line 203, in _source_frame
+    self._source.entry(body)
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2_source.py", line 169, in entry
+    require(entry == self.plan.entries[entry.ordinal], "source-membership")
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2_wire.py", line 44, in require
+    raise ProtocolDenied(reason)
+specguard.runner_v2_wire.ProtocolDenied: source-membership
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 219, in test_effective_codec_population
+    self.check_codec_case(fixture, self.expected[case])
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 293, in check_codec_case
+    self.assertEqual(disposition, expected["disposition"], denied.reason)
+AssertionError: 'withhold_ready_and_start' != 'terminate_attempt'
+- withhold_ready_and_start
++ terminate_attempt
+ : source-membership
+
+======================================================================
+FAIL: test_effective_codec_population (test_runner_v2.CodecOracles.test_effective_codec_population) (case='B01A-D-ENTRY-MODE-SUBSTITUTION')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 264, in check_codec_case
+    frames = self.deliver(protocol, context, events)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 175, in deliver
+    frames.extend(protocol.feed(event["direction"], wire[offset:offset + size]))
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2.py", line 140, in feed
+    raise error from None
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2.py", line 127, in feed
+    self._accept(frame)
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2.py", line 145, in _accept
+    self._source_frame(kind, body)
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2.py", line 203, in _source_frame
+    self._source.entry(body)
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2_source.py", line 169, in entry
+    require(entry == self.plan.entries[entry.ordinal], "source-membership")
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2_wire.py", line 44, in require
+    raise ProtocolDenied(reason)
+specguard.runner_v2_wire.ProtocolDenied: source-membership
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 219, in test_effective_codec_population
+    self.check_codec_case(fixture, self.expected[case])
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 293, in check_codec_case
+    self.assertEqual(disposition, expected["disposition"], denied.reason)
+AssertionError: 'withhold_ready_and_start' != 'terminate_attempt'
+- withhold_ready_and_start
++ terminate_attempt
+ : source-membership
+
+======================================================================
+FAIL: test_effective_codec_population (test_runner_v2.CodecOracles.test_effective_codec_population) (case='B01A-D-ENTRY-PATH-SUBSTITUTION')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 264, in check_codec_case
+    frames = self.deliver(protocol, context, events)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 175, in deliver
+    frames.extend(protocol.feed(event["direction"], wire[offset:offset + size]))
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2.py", line 140, in feed
+    raise error from None
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2.py", line 127, in feed
+    self._accept(frame)
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2.py", line 145, in _accept
+    self._source_frame(kind, body)
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2.py", line 203, in _source_frame
+    self._source.entry(body)
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2_source.py", line 169, in entry
+    require(entry == self.plan.entries[entry.ordinal], "source-membership")
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2_wire.py", line 44, in require
+    raise ProtocolDenied(reason)
+specguard.runner_v2_wire.ProtocolDenied: source-membership
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 219, in test_effective_codec_population
+    self.check_codec_case(fixture, self.expected[case])
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 293, in check_codec_case
+    self.assertEqual(disposition, expected["disposition"], denied.reason)
+AssertionError: 'withhold_ready_and_start' != 'terminate_attempt'
+- withhold_ready_and_start
++ terminate_attempt
+ : source-membership
+
+======================================================================
+FAIL: test_effective_codec_population (test_runner_v2.CodecOracles.test_effective_codec_population) (case='B01A-D-ENTRY-CONTENT-SUBSTITUTION')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 264, in check_codec_case
+    frames = self.deliver(protocol, context, events)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 175, in deliver
+    frames.extend(protocol.feed(event["direction"], wire[offset:offset + size]))
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2.py", line 140, in feed
+    raise error from None
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2.py", line 127, in feed
+    self._accept(frame)
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2.py", line 145, in _accept
+    self._source_frame(kind, body)
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2.py", line 203, in _source_frame
+    self._source.entry(body)
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2_source.py", line 169, in entry
+    require(entry == self.plan.entries[entry.ordinal], "source-membership")
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2_wire.py", line 44, in require
+    raise ProtocolDenied(reason)
+specguard.runner_v2_wire.ProtocolDenied: source-membership
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 219, in test_effective_codec_population
+    self.check_codec_case(fixture, self.expected[case])
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 293, in check_codec_case
+    self.assertEqual(disposition, expected["disposition"], denied.reason)
+AssertionError: 'withhold_ready_and_start' != 'terminate_attempt'
+- withhold_ready_and_start
++ terminate_attempt
+ : source-membership
+
+======================================================================
+FAIL: test_effective_codec_population (test_runner_v2.CodecOracles.test_effective_codec_population) (case='B01A-D-SOURCE-REORDERED-LEAF')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 264, in check_codec_case
+    frames = self.deliver(protocol, context, events)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 175, in deliver
+    frames.extend(protocol.feed(event["direction"], wire[offset:offset + size]))
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2.py", line 140, in feed
+    raise error from None
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2.py", line 127, in feed
+    self._accept(frame)
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2.py", line 145, in _accept
+    self._source_frame(kind, body)
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2.py", line 203, in _source_frame
+    self._source.entry(body)
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2_source.py", line 169, in entry
+    require(entry == self.plan.entries[entry.ordinal], "source-membership")
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\specguard\runner_v2_wire.py", line 44, in require
+    raise ProtocolDenied(reason)
+specguard.runner_v2_wire.ProtocolDenied: source-membership
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 219, in test_effective_codec_population
+    self.check_codec_case(fixture, self.expected[case])
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1f7b72e5-dd11-429d-925f-351b636b077a}\Temp\specguard-b01-codec-1a484c8212e04a7b8ab765fec721ef28\tests\test_runner_v2.py", line 293, in check_codec_case
+    self.assertEqual(disposition, expected["disposition"], denied.reason)
+AssertionError: 'withhold_ready_and_start' != 'terminate_attempt'
+- withhold_ready_and_start
++ terminate_attempt
+ : source-membership
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.674s
+
+FAILED (failures=10, errors=2)

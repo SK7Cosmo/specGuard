@@ -1,0 +1,4 @@
+SQLite 3.45.3: commit-first seal retained, receipt.id denial reached, no losing projection, matched fresh attempt admitted and stable reopen
+Verified R3 host receipts, durable event order and fresh custody across 30 graphs and 185 case bindings
+Inventory SHA-256 2175a4b2368e56e335d67841299e0aa6ce9d43016a356d59ac0c71e68faaf1dc
+Manifest SHA-256 4e4dc57cc5b14bba1ec6eaa5882ee170786c12ea2b9d42845fb262bc96005c23

@@ -1,0 +1,26 @@
+test_commonjs_framework_notice_requires_unshadowed_literal_call (test_static_analysis.StaticAnalysisTests.test_commonjs_framework_notice_requires_unshadowed_literal_call) ... skipped 'locked local TypeScript compiler required'
+test_exact_tokens_and_no_implicit_approval (test_static_analysis.StaticAnalysisTests.test_exact_tokens_and_no_implicit_approval) ... ok
+test_explicit_testcase_aliases_ignore_unrelated_bases (test_static_analysis.StaticAnalysisTests.test_explicit_testcase_aliases_ignore_unrelated_bases) ... ok
+test_explicit_unittest_class_links_leave_implementation_gaps_open (test_static_analysis.StaticAnalysisTests.test_explicit_unittest_class_links_leave_implementation_gaps_open) ... ok
+test_framework_and_blob_parser_limits (test_static_analysis.StaticAnalysisTests.test_framework_and_blob_parser_limits) ... ok
+test_handler_binding_writes_and_shadowing (test_static_analysis.StaticAnalysisTests.test_handler_binding_writes_and_shadowing) ... skipped 'locked local TypeScript compiler required'
+test_invalid_and_unsupported_scope_distinguish_missing_trace (test_static_analysis.StaticAnalysisTests.test_invalid_and_unsupported_scope_distinguish_missing_trace) ... ok
+test_javascript_grammar_modes_keep_valid_pinned_artifacts (test_static_analysis.StaticAnalysisTests.test_javascript_grammar_modes_keep_valid_pinned_artifacts) ... skipped 'locked local TypeScript compiler required'
+test_missing_node_preserves_scope_diagnostic (test_static_analysis.StaticAnalysisTests.test_missing_node_preserves_scope_diagnostic) ... ok
+test_pinned_unsupported_entry_is_reported_without_traversal (test_static_analysis.StaticAnalysisTests.test_pinned_unsupported_entry_is_reported_without_traversal) ... ok
+test_python_positive_negative_and_non_execution (test_static_analysis.StaticAnalysisTests.test_python_positive_negative_and_non_execution) ... ok
+test_resource_limits_abort_without_publishing_partial_results (test_static_analysis.StaticAnalysisTests.test_resource_limits_abort_without_publishing_partial_results) ... ok
+test_review_models_keep_attribution_and_require_implementation_artifact (test_static_analysis.StaticAnalysisTests.test_review_models_keep_attribution_and_require_implementation_artifact) ... ok
+test_snapshot_identity_locations_and_deterministic_repeat (test_static_analysis.StaticAnalysisTests.test_snapshot_identity_locations_and_deterministic_repeat) ... ok
+test_test_class_manual_link_and_conventional_test_file (test_static_analysis.StaticAnalysisTests.test_test_class_manual_link_and_conventional_test_file) ... ok
+test_test_file_reference_does_not_satisfy_implementation_gap (test_static_analysis.StaticAnalysisTests.test_test_file_reference_does_not_satisfy_implementation_gap) ... ok
+test_timed_out_parser_is_reaped (test_static_analysis.StaticAnalysisTests.test_timed_out_parser_is_reaped) ... ok
+test_typescript_artifact_inside_recognized_test_preserves_test_provenance (test_static_analysis.StaticAnalysisTests.test_typescript_artifact_inside_recognized_test_preserves_test_provenance) ... skipped 'locked local TypeScript compiler required'
+test_typescript_ast_depth_limit (test_static_analysis.StaticAnalysisTests.test_typescript_ast_depth_limit) ... skipped 'locked local TypeScript compiler required'
+test_typescript_malformed_negative_and_unicode_source_locations (test_static_analysis.StaticAnalysisTests.test_typescript_malformed_negative_and_unicode_source_locations) ... skipped 'locked local TypeScript compiler required'
+test_typescript_react_next_and_named_js_test (test_static_analysis.StaticAnalysisTests.test_typescript_react_next_and_named_js_test) ... skipped 'locked local TypeScript compiler required'
+
+----------------------------------------------------------------------
+Ran 21 tests in 21.704s
+
+OK (skipped=7)

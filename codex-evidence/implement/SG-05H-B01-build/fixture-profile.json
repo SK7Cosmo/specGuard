@@ -1,0 +1,15 @@
+{
+  "schema": "sg.b01.fixture-profile.v1",
+  "capability": "in_process_synthetic",
+  "native_execution": false,
+  "hosted_demo_execution": false,
+  "local_engineering_execution": false,
+  "publication_store": "disposable_test_owned_SQLite",
+  "clock": "synthetic_BOOTTIME_nanoseconds",
+  "detector": "tests/runner_v2_test_support.py#FixtureDetector",
+  "codec_harness": "tests/test_runner_v2.py",
+  "fixture_harness": "tests/test_runner_v2_fixture.py",
+  "contract_sha256": "8b6b0b32f3ada1d4e047c36c3a431e3000e2955432e8f26898b1d734ea522c5e",
+  "oracle_r3_inventory_sha256": "2175a4b2368e56e335d67841299e0aa6ce9d43016a356d59ac0c71e68faaf1dc",
+  "oracle_r3_manifest_sha256": "4e4dc57cc5b14bba1ec6eaa5882ee170786c12ea2b9d42845fb262bc96005c23"
+}

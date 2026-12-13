@@ -10,3 +10,9 @@ Use the least capable model that can reliably handle the bounded task. Record ac
 | Critical escalation | GPT-6.2 Astra High, if available | Reserve for critical cases where escalation is justified and the model is available. |
 
 Record the task scope and selection rationale, not just the model name. Capture validation results, elapsed duration, and resource usage only when actually observable. Keep experiments reproducible by recording the prompt/task, model, effort, inputs, method, and outcome. Do not use model output as a substitute for deterministic verification where deterministic checks apply.
+
+## Recording model metadata
+
+- For new records, use the exact model ID reported by the platform and the observed reasoning effort. Use lowercase reasoning-effort values with surrounding whitespace removed. Record executions separately by execution ID, including when they share a session, model or effort.
+- Use `scripts.generate_model_report.normalize_model_metadata` when preparing records programmatically. It also provides the reporting projection for existing records. Add aliases there only when the full model ID and display name are verified as the same identity. The reporting labels for unknown names are trimmed and case-folded without inferring a version or mapping bare family names to a versioned model.
+- Preserve historical ledger rows and protected evidence bytes. Run `python -m scripts.generate_model_report` after new records to validate the ledger and refresh the Markdown report and both metrics copies.

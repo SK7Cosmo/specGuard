@@ -1,0 +1,21 @@
+.EE.
+======================================================================
+ERROR: test_corrected_guest_denials_have_no_publication_ready_or_start (test_runner_v2.CodecOracles.test_corrected_guest_denials_have_no_publication_ready_or_start)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1688b5cc-8ce8-40cb-829f-3cf0afd9ca92}\Temp\specguard-b01-codec-ce0141add51b4cb7a13179ba59df1669\tests\test_runner_v2.py", line 97, in test_corrected_guest_denials_have_no_publication_ready_or_start
+    from specguard.runner_v2 import FixtureProtocol
+ModuleNotFoundError: No module named 'specguard.runner_v2'
+
+======================================================================
+ERROR: test_host_source_plan_matches_both_ready_controls (test_runner_v2.CodecOracles.test_host_source_plan_matches_both_ready_controls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1688b5cc-8ce8-40cb-829f-3cf0afd9ca92}\Temp\specguard-b01-codec-ce0141add51b4cb7a13179ba59df1669\tests\test_runner_v2.py", line 81, in test_host_source_plan_matches_both_ready_controls
+    from specguard.runner_v2_source import SourcePlan
+ModuleNotFoundError: No module named 'specguard.runner_v2_source'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.081s
+
+FAILED (errors=2)

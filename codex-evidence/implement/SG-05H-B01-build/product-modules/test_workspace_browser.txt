@@ -1,0 +1,13 @@
+test_clarification_revision_history_and_delayed_selection (test_workspace_browser.WorkspaceBrowserTests.test_clarification_revision_history_and_delayed_selection) ... skipped 'set SPECGUARD_WORKSPACE_BROWSER to an approved Chromium executable'
+test_conflict_stale_history_and_consent (test_workspace_browser.WorkspaceBrowserTests.test_conflict_stale_history_and_consent) ... skipped 'set SPECGUARD_WORKSPACE_BROWSER to an approved Chromium executable'
+test_controlled_intake_case_review_evidence_and_export (test_workspace_browser.WorkspaceBrowserTests.test_controlled_intake_case_review_evidence_and_export) ... skipped 'set SPECGUARD_WORKSPACE_BROWSER to an approved Chromium executable'
+test_explicit_baseline_bookmarks_fail_closed_and_recover_deliberately (test_workspace_browser.WorkspaceBrowserTests.test_explicit_baseline_bookmarks_fail_closed_and_recover_deliberately) ... skipped 'set SPECGUARD_WORKSPACE_BROWSER to an approved Chromium executable'
+test_hosted_static_desktop_tablet_mobile_and_keyboard (test_workspace_browser.WorkspaceBrowserTests.test_hosted_static_desktop_tablet_mobile_and_keyboard) ... skipped 'set SPECGUARD_WORKSPACE_BROWSER to an approved Chromium executable'
+test_local_browser_session_with_real_loopback_application (test_workspace_browser.WorkspaceBrowserTests.test_local_browser_session_with_real_loopback_application) ... skipped 'set SPECGUARD_WORKSPACE_BROWSER to an approved Chromium executable'
+test_long_source_navigation_and_export_synchronize_visible_state (test_workspace_browser.WorkspaceBrowserTests.test_long_source_navigation_and_export_synchronize_visible_state) ... skipped 'set SPECGUARD_WORKSPACE_BROWSER to an approved Chromium executable'
+test_open_assertion_form_cannot_publish_a_review_after_artifact_damage (test_workspace_browser.WorkspaceBrowserTests.test_open_assertion_form_cannot_publish_a_review_after_artifact_damage) ... skipped 'set SPECGUARD_WORKSPACE_BROWSER to an approved Chromium executable'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK (skipped=8)

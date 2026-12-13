@@ -1,0 +1,3 @@
+Exact observation population: 27 codec positives, 198 inherited denials, 2 corrected denials, and 185 supplemental cases.
+Verified all observed transcript frame hashes and fields, asserted denial effects, and exact supplemental expected/actual objects.
+candidate-cases.jsonl SHA-256 332767bf5a569264d4f9d8c3c1e03ca65abf2e8ac6aca523bbf88274fb7d4f40

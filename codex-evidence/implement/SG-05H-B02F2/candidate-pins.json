@@ -1,0 +1,29 @@
+{
+  "candidate_bundle_sha256": "591c90e0ffb9817b648661489f24544a191986e5d3c8c9e03d3084afa204c0da",
+  "candidate_commit": "a56d26db3f806a5f451b2d6a7663ecba2bb2c628",
+  "candidate_harness_sha256": "4b4aed3c90946497263e456f61520aa59c6281f41444ea5c513bcfa9eb05a97b",
+  "candidate_observations_sha256": "93d201a89cf161c2bdc4f73dd552c7be8f79caf128043529b86df13ada7939c3",
+  "candidate_source_archive_sha256": "3989b384baf9ca4f983a136ffe9da44880bc97dfd429b77a7cddfe84aece9d01",
+  "candidate_transitions_sha256": "858a2f6ce65f9149310602288bfc2478652b2e263dc4358d528050a13871627c",
+  "candidate_tree": "76cedc65f83e24cc5d15944f828588f2008ea5ef",
+  "modified_candidate_paths": [
+    "tests/test_runner_v2_fixture.py"
+  ],
+  "review_inputs_sha256": {
+    "codex-evidence/implement/SG-05H-B01A-R2/inventory-authority.json": "ca20ff01321988d22c68de36ad66b940fc3ce14afde977a94a3ba66880fd48f8",
+    "codex-evidence/implement/SG-05H-B01A-R3/MANIFEST.json": "4e4dc57cc5b14bba1ec6eaa5882ee170786c12ea2b9d42845fb262bc96005c23",
+    "codex-evidence/implement/SG-05H-B01A-R3/SHA256SUMS": "2175a4b2368e56e335d67841299e0aa6ce9d43016a356d59ac0c71e68faaf1dc",
+    "codex-evidence/implement/SG-05H-B01B-R3.md": "a4d0cc9431a3c443b7715a14271a8df84cf4461221a5fab998b33a263de8b7c2",
+    "codex-evidence/implement/SG-05H-B02/verify_observations.py": "a6d3062b2ebcfce06e034ba2a09cbfadb450f0ac9d3bf6fd61f7197e82b2c67b",
+    "codex-evidence/implement/SG-05H-B02F-R.md": "bba0bf9ab4f3b0839111cff516f76cad3adfbdaded807110d04e0053b4f350ad",
+    "codex-evidence/implement/SG-05H-B02F-R/SHA256SUMS": "17469d86656a7e892e9631d5b3860fc544f1bfdb8d45632e123480d0e429ab19",
+    "codex-evidence/implement/SG-05H-B02F-R/reconstruct.py": "1d20dd4c32670597d084611ce821ea26f8379fe6ea79c79925abd263eaa9844d",
+    "codex-evidence/implement/SG-05H-B02F/SHA256SUMS": "6ae35e417bb14bff637555f64ac9e677d1ebf8e54b2c234cd969cb5f126e192b",
+    "codex-evidence/implement/SG-05H-B02F/candidate-pins.json": "708e62ea3b95be5b1e5f88b46d8f1021ce73ba21c8e1e43e4c13f7cd8db6d21d",
+    "docs/adr/SG-P06-R04C-runner-contract.md": "15b546b4b5be326d7d6c483b220f65963849615cf62b2a9a4f4f158e479a5aca",
+    "docs/adr/SG-P06-R04G-runner-contract.md": "8b6b0b32f3ada1d4e047c36c3a431e3000e2955432e8f26898b1d734ea522c5e"
+  },
+  "reviewed_parent": "da556bb0a5369b3e2e3a9dd64b52109488bd69a4",
+  "schema": "sg.b02f2.candidate-pins.v1",
+  "workspace_opening_commit": "d34217c99489d3de6606865f98b79b8385c21107"
+}

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\SK7 Officials\SK7 Codebase\GitHub Sourced Projects\SpecGuard\codex-evidence\implement\SG-05H-B02\verify_observations.py", line 74, in <module>
+    verify(*map(Path, sys.argv[1:]))
+  File "C:\SK7 Officials\SK7 Codebase\GitHub Sourced Projects\SpecGuard\codex-evidence\implement\SG-05H-B02\verify_observations.py", line 37, in verify
+    assert raw == historical.read_bytes(), "Rerun differs from BUILD observations"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rerun differs from BUILD observations

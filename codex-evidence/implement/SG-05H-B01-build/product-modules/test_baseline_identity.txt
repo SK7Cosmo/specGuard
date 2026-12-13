@@ -1,0 +1,7 @@
+test_incomplete_identity_is_rejected (test_baseline_identity.IdentityTests.test_incomplete_identity_is_rejected) ... ok
+test_reference_is_immutable_and_scoped (test_baseline_identity.IdentityTests.test_reference_is_immutable_and_scoped) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK

@@ -1,0 +1,54 @@
+F821 Undefined name `expected`
+  --> tests\test_runner_v2_fixture.py:65:73
+   |
+63 |                             authority.revoke("approver", int(stamp))
+64 |                         elif name == "wait":
+65 |                             self.assertEqual(store.projection(attempt), expected["projection_before"])
+   |                                                                         ^^^^^^^^
+66 |                         elif name == "commit":
+67 |                             seal = fixture["controls"]["offered_seal_at_boundary"]
+   |
+
+F821 Undefined name `expected`
+  --> tests\test_runner_v2_fixture.py:68:32
+   |
+66 |                         elif name == "commit":
+67 |                             seal = fixture["controls"]["offered_seal_at_boundary"]
+68 |                             if expected["historical_graph_retained"]:
+   |                                ^^^^^^^^
+69 |                                 store.admit(staged, seal, authority, int(stamp))
+70 |                             else:
+   |
+
+F821 Undefined name `expected`
+  --> tests\test_runner_v2_fixture.py:73:65
+   |
+71 |                                 with self.assertRaises(ProtocolDenied):
+72 |                                     store.admit(staged, seal, authority, int(stamp))
+73 |                     self.assertEqual(store.projection(attempt), expected["projection_after"])
+   |                                                                 ^^^^^^^^
+74 |
+75 |     def takes_effect(self, operation, *args, **kwargs):
+   |
+
+F841 Local variable `expected` is assigned to but never used
+  --> tests\test_runner_v2_fixture.py:96:26
+   |
+94 |                 database = Path(directory) / "fixture.sqlite3"
+95 |                 graph = self.graphs[case["fixture"]["graph"]]
+96 |                 fixture, expected = case["fixture"], case["expected"]
+   |                          ^^^^^^^^
+97 |                 steps, controls = dict(fixture["steps"]), fixture["controls"]
+98 |                 with FixtureStore(database) as store:
+   |
+help: Remove assignment to unused variable `expected`
+   |
+95 |                 graph = self.graphs[case["fixture"]["graph"]]
+   -                 fixture, expected = case["fixture"], case["expected"]
+96 +                 fixture, _expected = case["fixture"], case["expected"]
+97 |                 steps, controls = dict(fixture["steps"]), fixture["controls"]
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 4 errors.
+1 unsafe fix available with `--fix --unsafe-fixes`.

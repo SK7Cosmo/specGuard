@@ -1,0 +1,19 @@
+test_concurrent_approvals_only_latest_and_context_bound_result (test_ai.ControlledAITests.test_concurrent_approvals_only_latest_and_context_bound_result) ... ok
+test_duplicate_and_conflicting_rows (test_ai.ControlledAITests.test_duplicate_and_conflicting_rows) ... ok
+test_endpoint_policy_and_live_path_denial (test_ai.ControlledAITests.test_endpoint_policy_and_live_path_denial) ... ok
+test_final_expiry_and_inspection_fail_closed_before_capture (test_ai.ControlledAITests.test_final_expiry_and_inspection_fail_closed_before_capture) ... ok
+test_mutations_expiry_revocation_and_explicit_reapproval (test_ai.ControlledAITests.test_mutations_expiry_revocation_and_explicit_reapproval) ... ok
+test_new_approval_after_dispatch_reuses_committed_operation (test_ai.ControlledAITests.test_new_approval_after_dispatch_reuses_committed_operation) ... ok
+test_original_exact_bytes_and_destination_oracle_and_default_denial (test_ai.ControlledAITests.test_original_exact_bytes_and_destination_oracle_and_default_denial) ... ok
+test_original_mixed_reference_validation_and_reviewer_boundary (test_ai.ControlledAITests.test_original_mixed_reference_validation_and_reviewer_boundary) ... ok
+test_original_provider_failures_redirect_and_prior_audit_state (test_ai.ControlledAITests.test_original_provider_failures_redirect_and_prior_audit_state) ... ok
+test_original_redaction_and_failure_oracles_across_sinks (test_ai.ControlledAITests.test_original_redaction_and_failure_oracles_across_sinks) ... ok
+test_pre_and_post_start_revocation_and_concurrent_replay (test_ai.ControlledAITests.test_pre_and_post_start_revocation_and_concurrent_replay) ... ok
+test_request_input_and_resource_validation (test_ai.ControlledAITests.test_request_input_and_resource_validation) ... ok
+test_response_validation_cannot_publish_to_a_replaced_audit (test_ai.ControlledAITests.test_response_validation_cannot_publish_to_a_replaced_audit) ... ok
+test_status_and_stream_errors_cannot_echo_or_trigger_a_second_request (test_ai.ControlledAITests.test_status_and_stream_errors_cannot_echo_or_trigger_a_second_request) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.037s
+
+OK

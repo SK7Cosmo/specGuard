@@ -8,6 +8,32 @@ The active sequence begins with SG-05A, followed by SG-05C through SG-05N. SG-05
 
 [SG-05I-G1](SG-05I-G1-gate-closure.md) is a Phase 04 BUILD follow-up to merged SG-05I. It reconciles open gates and identifies SG-05J entry dependencies. The numbered acceptance sequence and each activation restriction continue to apply.
 
+[SG-05H-B01](../../codex-evidence/implement/SG-05H-B01.md) is the first fixture-only BUILD increment under SG-05H. It covers the independent codec evidence foundation and the in-process v2 codec. The [independent R3 approval](../../codex-evidence/implement/SG-05H-B01B-R3.md) supplies the approved positive and denial oracles under the merged R04I fixture authorization.
+
+[SG-05H-B01A](../../codex-evidence/implement/SG-05H-B01A.md) supplies the frozen positive and denial packet for the B01 codec boundary. The [SG-05H-B01B review](../../codex-evidence/implement/SG-05H-B01B.md) verified the original freeze and held approval on two guest source denials. The first B01 codec change remains blocked pending focused correction, refreeze and independent approval. B01B records how the remaining authorized fixture work can be consolidated.
+
+[SG-05H-B01A-R1](../../codex-evidence/implement/SG-05H-B01A-R1.md) freezes a versioned correction for both denials and the supplemental inert fixture oracles. The [SG-05H-B01B-R1 review](../../codex-evidence/implement/SG-05H-B01B-R1.md) verified both guest denials and held the consolidated packet on supplemental coherence and coverage. After owner reassessment, independent correction and approval are required before one consolidated implementation session can complete B01 and advance the authorized lifecycle, recovery and test-owned SQLite work.
+
+[SG-05H-B01A-R2](../../codex-evidence/implement/SG-05H-B01A-R2.md) refreezes the consolidated fixture oracles and preserves the R1 hold. The owner extended Option C for this bounded correction, independent approval, consolidated fixture implementation and independent candidate-evidence review. Scope and activation restrictions continue to apply.
+
+[SG-05H-B01B-R2](../../codex-evidence/implement/SG-05H-B01B-R2.md) independently verified the R2 freeze and retained the B01B hold for two mandatory fixture blockers. Consolidated fixture implementation and separate candidate-evidence review depend on owner reassessment and a favorable digest-bound oracle disposition.
+
+[SG-05H-B01A-R3](../../codex-evidence/implement/SG-05H-B01A-R3.md) freezes the two localized corrections for separate approval. The owner retained the existing implementation and candidate-evidence review slots. The B01B hold and fixture scope still apply.
+
+[SG-05H-B01B-R3](../../codex-evidence/implement/SG-05H-B01B-R3.md#direct-handoff-to-consolidated-b01-build) approves the pinned effective packet, lifts the B01B hold and directs the next session to consolidated B01 fixture implementation. Independent candidate-evidence review follows. Native execution remains disabled and D01–D12 stay OPEN.
+
+The [consolidated SG-05H-B01 BUILD](../../codex-evidence/implement/SG-05H-B01-build.md) completed the V2 codec and inert D-RUN-01–06 fixture implementation and bound a candidate with 412 approved case observations. The [candidate handoff](../../codex-evidence/implement/SG-05H-B01-build/REVIEW.md) is ready for separate independent review. Native work and gate activation keep their separate approval requirements.
+
+[SG-05H-B02](../../codex-evidence/implement/SG-05H-B02.md) reproduced the pinned fixture outputs and blocked candidate approval and controlled component PR readiness on four mandatory findings. The carried product regression/browser gap remains open. The review ends at owner authorization for any follow-on work.
+
+[SG-05H-B02F](../../codex-evidence/implement/SG-05H-B02F.md) completed the authorized fixture remediation and submitted the revised candidate for targeted independent closure. The product regression and browser gap remains open. Native execution remains disabled and D01–D12 remain OPEN.
+
+[SG-05H-B02F-R](../../codex-evidence/implement/SG-05H-B02F-R.md) closed B02-01 through B02-03 and reproduced the pinned cases, READY graphs, runner regressions and eight negative controls. It held fixture approval and controlled disabled-component PR readiness on the two frozen B02-04 denials at collection.
+
+[SG-05H-B02F2](../../codex-evidence/implement/SG-05H-B02F2.md) moved the two frozen denials to collection after READY and modeled execution. The author verification withheld collection with zero durable additions and detected both predicate omissions. [Targeted handoff](../../codex-evidence/implement/SG-05H-B02F2/REVIEW.md)
+
+[SG-05H-B02F2-R](../../codex-evidence/implement/SG-05H-B02F2-R.md) independently closed B02-04 and approved the pinned inert fixture candidate and its evidence. The controlled disabled-component PR is technically ready for an owner decision. Exact-candidate product regression, both profile browser checks and Vercel verification remain open. Native execution stays disabled and D01–D12 remain OPEN. [Native readiness prerequisites](../../codex-evidence/implement/SG-05H-B02F2-R/NATIVE_READINESS.md)
+
 ## Progression rules
 
 - Start each task when its design contract and listed prerequisites are ready; record its own lifecycle phase, task/execution/session IDs, actual model metadata, and starting Git commit.

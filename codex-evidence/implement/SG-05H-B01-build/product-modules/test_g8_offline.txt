@@ -1,0 +1,51 @@
+test_interrupted_write_restart_retry_and_consistent_backup (test_g8_offline.G8OfflineTests.test_interrupted_write_restart_retry_and_consistent_backup) ... ERROR
+test_real_loopback_denies_before_continue_or_store_open (test_g8_offline.G8OfflineTests.test_real_loopback_denies_before_continue_or_store_open) ... ERROR
+test_hosted_navigation_has_no_protected_requests_or_controls (test_g8_offline.HostedExportTests.test_hosted_navigation_has_no_protected_requests_or_controls) ... skipped 'build Hosted Demo and set the Chrome path'
+test_ui_reopen_and_export_for_all_pinned_scopes (test_g8_offline.ProtectedScopeBrowserTests.test_ui_reopen_and_export_for_all_pinned_scopes) ... skipped 'approved browser, Git and Node required'
+
+======================================================================
+ERROR: test_interrupted_write_restart_retry_and_consistent_backup (test_g8_offline.G8OfflineTests.test_interrupted_write_restart_retry_and_consistent_backup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<candidate-build>\tests\test_local_ingress.py", line 81, in running_server
+    raise RuntimeError("Local fixture failed to start")
+RuntimeError: Local fixture failed to start
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<candidate-build>\tests\test_g8_offline.py", line 190, in test_interrupted_write_restart_retry_and_consistent_backup
+    running_server(workflow=workflow) as (origin, code),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "<candidate-build>\tests\test_local_ingress.py", line 88, in running_server
+    raise RuntimeError("Local fixture failed to stop")
+RuntimeError: Local fixture failed to stop
+
+======================================================================
+ERROR: test_real_loopback_denies_before_continue_or_store_open (test_g8_offline.G8OfflineTests.test_real_loopback_denies_before_continue_or_store_open)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<candidate-build>\tests\test_local_ingress.py", line 81, in running_server
+    raise RuntimeError("Local fixture failed to start")
+RuntimeError: Local fixture failed to start
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<candidate-build>\tests\test_g8_offline.py", line 96, in test_real_loopback_denies_before_continue_or_store_open
+    running_server(lambda: now, workflow=workflow) as (origin, code),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "<candidate-build>\tests\test_local_ingress.py", line 88, in running_server
+    raise RuntimeError("Local fixture failed to stop")
+RuntimeError: Local fixture failed to stop
+
+----------------------------------------------------------------------
+Ran 4 tests in 42.238s
+
+FAILED (errors=2, skipped=2)

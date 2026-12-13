@@ -1,0 +1,8 @@
+admission-custody: detected by test_admission_requires_live_custody_and_authenticated_event (condition='never-consumed')
+admission-journal: detected by test_admission_requires_live_custody_and_authenticated_event (condition='event-sequence-changed')
+detector-decision: detected by test_frozen_custody_and_receipts (CUSTODY-DETECTOR-UNCERTAIN)
+recovery-current-roles: detected by test_recovery_uses_current_authority_instead_of_offered_snapshot (field='session')
+recovery-epoch: detected by test_recovery_epoch_blocks_admission_and_requires_fresh_dispatch (^fixture-authority-epoch$)
+inventory-unpause: detected by test_frozen_inventory_and_media (HOST-BIRTH-GAP)
+staged-surface: detected by test_persistence_frozen_cases (DB-STAGED)
+ambiguous-without-commit: detected by test_persistence_frozen_cases (DB-AMBIGUOUS-COMMIT)

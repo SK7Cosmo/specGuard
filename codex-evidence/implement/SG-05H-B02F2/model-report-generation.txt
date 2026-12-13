@@ -1,0 +1,3 @@
+Validated 126 ledger executions with python -E -s -B -m scripts.generate_model_report.
+MODEL_REPORT.md SHA-256 3e764d54c79d920508e060593871b5cca17f6fb95b3fbca8e800ab50569e287c
+Canonical and frontend metrics SHA-256 161716a0655a2085c430a280c25fc439d3d47e39c1969e56d82e784f1acd6e3a

@@ -1,0 +1,20 @@
+E
+======================================================================
+ERROR: test_runner_v2 (unittest.loader._FailedTest.test_runner_v2)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_runner_v2
+Traceback (most recent call last):
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "C:\Users\REDACTED-PROFILE\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{e2e775d6-d878-45b4-8fcd-22e4311c1f31}\Temp\specguard-b01-red-9584f96fd8aa4a06921c7aa2b36aaf17\tests\test_runner_v2.py", line 9, in <module>
+    from specguard.runner_v2_wire import Binding, FrameDecoder, FrameKind, ProtocolDenied
+ModuleNotFoundError: No module named 'specguard.runner_v2_wire'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

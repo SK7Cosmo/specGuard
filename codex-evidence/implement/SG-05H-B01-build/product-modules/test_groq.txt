@@ -1,0 +1,15 @@
+test_bad_responses_have_no_proposals (test_groq.GroqTests.test_bad_responses_have_no_proposals) ... ok
+test_candidate_deadline_and_timeout_do_not_retry (test_groq.GroqTests.test_candidate_deadline_and_timeout_do_not_retry) ... ok
+test_configured_credential_and_final_size_are_checked_before_preview (test_groq.GroqTests.test_configured_credential_and_final_size_are_checked_before_preview) ... ok
+test_disabled_missing_credentials_and_fixed_url (test_groq.GroqTests.test_disabled_missing_credentials_and_fixed_url) ... ok
+test_exact_final_bytes_credential_isolation_replay_and_authority (test_groq.GroqTests.test_exact_final_bytes_credential_isolation_replay_and_authority) ... ok
+test_mock_transport_never_resolves_and_closes_on_failure (test_groq.GroqTests.test_mock_transport_never_resolves_and_closes_on_failure) ... ok
+test_policy_body_changes_invalidate_applicable_consent (test_groq.GroqTests.test_policy_body_changes_invalidate_applicable_consent) ... ok
+test_prepared_request_mutation_and_expiry_during_preparation (test_groq.GroqTests.test_prepared_request_mutation_and_expiry_during_preparation) ... ok
+test_redirect_and_failing_status_never_retry (test_groq.GroqTests.test_redirect_and_failing_status_never_retry) ... ok
+test_revocation_while_streaming_discards_proposals (test_groq.GroqTests.test_revocation_while_streaming_discards_proposals) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.064s
+
+OK

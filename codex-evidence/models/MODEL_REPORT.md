@@ -3,16 +3,18 @@
 This report summarizes **Codex development model usage only**. It does not describe SpecGuard runtime LLM usage.
 Execution counts are record counts; they do not represent token usage, monetary cost, or computational consumption.
 
+Model and effort labels use trimmed, case-insensitive values and verified model aliases. Historical ledger labels remain as recorded.
+
 `MODEL_METRICS.json` uses schema `specguard-model-metrics` version 2. The same sanitized JSON is emitted to `frontend/public/analytics/model-metrics.json` for static frontend builds.
 
 ## Recorded activity
 
 | Measure | Count |
 |---|---:|
-| Recorded executions | 112 |
-| Distinct tasks | 83 |
-| Records with session ID | 95 |
-| Distinct known platform sessions | 51 |
+| Recorded executions | 130 |
+| Distinct tasks | 100 |
+| Records with session ID | 113 |
+| Distinct known platform sessions | 63 |
 | Records missing session ID | 17 |
 | Retrospective records | 2 |
 
@@ -27,7 +29,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | Understand | P01 | 3 | unavailable |
 | Plan | P02 | 8 | unavailable |
 | Design | P03 | 8 | unavailable |
-| Build | P04 | 72 | unavailable |
+| Build | P04 | 90 | unavailable |
 | Test | P05 | 2 | unavailable |
 | Debug & Improve | P06 | 19 | unavailable |
 | Deploy | P07 | 0 | unavailable |
@@ -37,23 +39,20 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 
 | Value | Count |
 |---|---:|
-| Astra | 1 |
-| GPT-6 Luna | 13 |
-| GPT-6.1 Sol | 1 |
-| GPT-6.2 Astra | 13 |
-| GPT-6.2 Sol | 58 |
-| gpt-6.2-sol | 18 |
-| Sol | 6 |
+| astra | 1 |
+| gpt-6-luna | 13 |
+| gpt-6.1 sol | 1 |
+| gpt-6.2-astra | 13 |
+| gpt-6.2-sol | 94 |
+| sol | 6 |
 | unavailable | 2 |
 
 ## Reasoning effort distribution
 
 | Value | Count |
 |---|---:|
-| High | 79 |
-| high | 4 |
-| Medium | 23 |
-| medium | 1 |
+| high | 99 |
+| medium | 26 |
 | unavailable | 3 |
 | xhigh | 2 |
 
@@ -63,16 +62,16 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 |---|---:|
 | architecture | 10 |
 | automation | 1 |
-| documentation | 1 |
+| documentation | 2 |
 | feasibility | 3 |
-| implementation | 16 |
+| implementation | 17 |
 | initialization | 1 |
-| metadata_maintenance | 3 |
+| metadata_maintenance | 4 |
 | planning | 1 |
-| remediation | 27 |
+| remediation | 31 |
 | research | 1 |
-| review | 43 |
-| specification | 1 |
+| review | 50 |
+| specification | 5 |
 | testing | 4 |
 
 ## Execution mode distribution
@@ -80,7 +79,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | Value | Count |
 |---|---:|
 | agent | 1 |
-| default | 101 |
+| default | 119 |
 | plan | 4 |
 | unavailable | 6 |
 
@@ -88,48 +87,48 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 
 | Value | Count |
 |---|---:|
-| blocked | 1 |
-| complete | 94 |
+| blocked | 2 |
+| complete | 111 |
 | partial | 17 |
 
 ## Phase by model
 
-| Phase | Astra | GPT-6 Luna | GPT-6.1 Sol | GPT-6.2 Astra | GPT-6.2 Sol | gpt-6.2-sol | Sol | unavailable |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| understand | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
-| plan | 0 | 2 | 0 | 0 | 5 | 0 | 0 | 1 |
-| design | 0 | 5 | 0 | 0 | 3 | 0 | 0 | 0 |
-| build | 1 | 3 | 1 | 13 | 48 | 0 | 5 | 1 |
-| test | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
-| debug_improve | 0 | 0 | 0 | 0 | 0 | 18 | 1 | 0 |
-| deploy | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| automate | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Phase | astra | gpt-6-luna | gpt-6.1 sol | gpt-6.2-astra | gpt-6.2-sol | sol | unavailable |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| understand | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
+| plan | 0 | 2 | 0 | 0 | 5 | 0 | 1 |
+| design | 0 | 5 | 0 | 0 | 3 | 0 | 0 |
+| build | 1 | 3 | 1 | 13 | 66 | 5 | 1 |
+| test | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| debug_improve | 0 | 0 | 0 | 0 | 18 | 1 | 0 |
+| deploy | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| automate | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Phase by reasoning effort
 
-| Phase | high | High | Medium | medium | unavailable | xhigh |
-|---|---:|---:|---:|---:|---:|---:|
-| understand | 0 | 1 | 2 | 0 | 0 | 0 |
-| plan | 0 | 6 | 1 | 0 | 1 | 0 |
-| design | 0 | 8 | 0 | 0 | 0 | 0 |
-| build | 0 | 51 | 19 | 0 | 2 | 0 |
-| test | 0 | 2 | 0 | 0 | 0 | 0 |
-| debug_improve | 4 | 11 | 1 | 1 | 0 | 2 |
-| deploy | 0 | 0 | 0 | 0 | 0 | 0 |
-| automate | 0 | 0 | 0 | 0 | 0 | 0 |
+| Phase | high | medium | unavailable | xhigh |
+|---|---:|---:|---:|---:|
+| understand | 1 | 2 | 0 | 0 |
+| plan | 6 | 1 | 1 | 0 |
+| design | 8 | 0 | 0 | 0 |
+| build | 67 | 21 | 2 | 0 |
+| test | 2 | 0 | 0 | 0 |
+| debug_improve | 15 | 2 | 0 | 2 |
+| deploy | 0 | 0 | 0 | 0 |
+| automate | 0 | 0 | 0 | 0 |
 
 ## Escalations
 
-Known escalation values: 104; escalated: 69; unavailable: 8.
+Known escalation values: 122; escalated: 70; unavailable: 8.
 
 ## Resource measurements
 
 | Measure | Available | Missing | Total |
 |---|---:|---:|---:|
-| duration_seconds | 0 | 112 | N/A |
-| input_tokens | 0 | 112 | N/A |
-| output_tokens | 0 | 112 | N/A |
-| resource_usage | 0 | 112 | N/A |
+| duration_seconds | 0 | 130 | N/A |
+| input_tokens | 0 | 130 | N/A |
+| output_tokens | 0 | 130 | N/A |
+| resource_usage | 0 | 130 | N/A |
 
 ## Timeline records
 

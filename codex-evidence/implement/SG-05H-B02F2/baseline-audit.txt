@@ -1,0 +1,9 @@
+Exact B02F observations.jsonl SHA-256 93d201a89cf161c2bdc4f73dd552c7be8f79caf128043529b86df13ada7939c3
+Exact B02F transitions.jsonl SHA-256 d9d3f1087d330dec14ee38404a2b800ec9700b056efb1c131e56b3be1596e914
+B01AR2-DB-BASELINE-LOSS-FIRST: false -> integer 0; projection=[0, 0, 0, 0, 0, 0]; historical_graph_retained=False
+B01AR2-DB-BASELINE-COMMIT-FIRST: false -> integer 0; projection=[1, 1, 1, 3, 1, 1]; historical_graph_retained=True
+Zero unauthorized durable projections in 15 losing admissions, 19 staging denials and 19 recovery traces.
+CONFINEMENT-WRITER-REMAINS: frozen observation passes; collection entered only in state stopped.
+CONFINEMENT-WRITER-REMAINS: late matched check reached executed; mutated collection denied with zero projection. The separate CONFINEMENT-EXACT companion collected successfully.
+CONFINEMENT-LINK-COUNT: frozen observation passes; collection entered only in state stopped.
+CONFINEMENT-LINK-COUNT: late matched check reached executed; mutated collection denied with zero projection. The separate CONFINEMENT-EXACT companion collected successfully.

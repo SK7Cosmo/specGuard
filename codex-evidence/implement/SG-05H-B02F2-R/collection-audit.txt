@@ -1,0 +1,4 @@
+CONFINEMENT-WRITER-REMAINS ('closed_before_artifact_collection' -> 'unknown_or_live'): READY=1, accepted START=1, executed=1, collection guard entered once; guest-confinement, no reply or retained stage, collections=0. All 13 SQLite tables, including prior history, identical before, after and on post-close reopen.
+CONFINEMENT-WRITER-REMAINS negative control: omitting only writer_inventory at collection accepted one collection; the selected test failed with ProtocolDenied not raised.
+CONFINEMENT-LINK-COUNT (1 -> 2): READY=1, accepted START=1, executed=1, collection guard entered once; guest-confinement, no reply or retained stage, collections=0. All 13 SQLite tables, including prior history, identical before, after and on post-close reopen.
+CONFINEMENT-LINK-COUNT negative control: omitting only artifact_link_count at collection accepted one collection; the selected test failed with ProtocolDenied not raised.

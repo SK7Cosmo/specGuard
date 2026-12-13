@@ -1,0 +1,46 @@
+# Phase 04 | BUILD | SG-05H-B01A-R2 | Consolidated Independent Fixture Correction
+
+**Frozen for separate independent approval.** R2 addresses all seven findings in the R1 hold at the author boundary. The B01B hold remains effective before the first critical codec change. The owner extended Option C for this bounded correction, independent approval, consolidated fixture implementation and independent candidate-evidence review. [Independent R1 hold](SG-05H-B01B-R1.md#consolidated-blocking-findings) · [R2 reviewer handoff](SG-05H-B01A-R2/REVIEW.md)
+
+## Author and baseline
+
+- December 12, 2026, Asia/Calcutta. Task SG-05H-B01A-R2, P04 / build / specification / default / contemporaneous. Desktop and shell session 01a269da-563d-70a1-8bf4-e70b42ac8b3b, turn 01a26a3d-8c45-7a52-8247-7da4169c174f. Desktop metadata reports gpt-6.2-sol at high effort, proportionate to independently verifying exact byte, authority and timing joins across the seven findings. Duration, tokens and resource measurements were unavailable.
+- The owner renewed the independent correction remit and extended the Option C ceiling in this turn. This is the existing R1 author thread, continuing the original B01A author role. The R1 independent review was performed in separate session 01a26a29-b441-76c1-b6db-a7d3a645f82c. This author took neither the implementer role nor the approval role. [Original designation](SG-05H-B01A.md#preflight-and-author-eligibility) · [Independent R1 review provenance](SG-05H-B01B-R1.md#reviewer-and-authority)
+- Branch codex/sg-05h-b01-fixture-codec at d34217c99489d3de6606865f98b79b8385c21107. The worktree started with the queued B01 evidence, R1 hold and evidence tracking. Verified the applicable exact prior pins, including normalized checkout against the final R04I Git blob, and snapshotted 25 historical files. Their bytes, the index and HEAD remain at entry state. [R04I approval scope](../debug-improve/SG-P06-R04I.md#implementation-boundary-and-handoff)
+
+## Frozen binding
+
+| Attachment | SHA-256 |
+| --- | --- |
+| [Approved R04G.1](../../docs/adr/SG-P06-R04G-runner-contract.md) | 8b6b0b32f3ada1d4e047c36c3a431e3000e2955432e8f26898b1d734ea522c5e |
+| [R2 inventory](SG-05H-B01A-R2/SHA256SUMS) | 6d09b328a318d79d4df1fddb87adfcbba0216936223b42635c0d87a0a04a4bc7 |
+| [R2 manifest](SG-05H-B01A-R2/MANIFEST.json) | 5a572d7774dcd9133270b11a6fd1ae86335b698e8005c8862d1860588c570deb |
+| [Preserved R1 codec corrections](SG-05H-B01A-R1/codec-corrections.json) | 60dd906378d4f9d36e50d599adf8f82d96733f024ff98da98120a46667250537 |
+| [Independent R1 hold receipt](SG-05H-B01B-R1.md) | efbd9ff6e26cdc402ced086d341d7efe4bde02fa63933fa5e91803ad5b38255d |
+
+The manifest contains the exact external attachment pins. The inventory binds every R2 member. The effective corpus keeps the 27 positive and 200 denial codec fixtures with the existing two-case R1 overlay. R2 replaces the 175 R1 supplemental cases and adds ten mandatory probes. The three suites use 30 exact joined graph inputs, including the base, with explicit scope for isolated snapshots. [Finding-to-case mapping](SG-05H-B01A-R2/findings.csv) · [D-RUN-01–06 contract mappings](SG-05H-B01A-R2/traceability.csv)
+
+## Finding dispositions
+
+1. Rebound the supplemental BIND and READY to the exact ENTRY digest, with the distinction between the BIND pin and READY source digest checked explicitly. Reconstructed capture and RESULT from the pinned positive, restored required stream 3, and propagated the new inventory through the receipts, evidence candidate, seal and SQLite projection.
+2. Joined START acceptance to later execution and population, and timely drain to subsequent producer seal, absence and durable admission. The RTT denial reaches the host clock gate before START emission. The late-fault case distinguishes the tightened 111 s force deadline from the actual 113 s force and retains the block.
+3. Bound independently authenticated role actions, exact proof, Pair, Grant, intent, lease and seal for distinct and designated dual roles. The use-order pair shares one exact Grant. Later role-loss cases isolate approver or operator authority after possible START send and assert zero release and resend.
+4. Bound synthetic media manifest, signer, retained and effective graph, and exact approved executable, dependencies, configuration and invocation. Isolated invalid media authentication, boot/scratch identity alias and wrong tool or dependency with the other facts valid.
+5. Rebuilt receipt and enclosing graph digests before testing wrong producer and trusted-source malformed typed facts. Inspected derivative cases have original capture below cap and paired admitted totals of 10,485,760 and 10,485,761 bytes.
+6. Built independently coherent alternate graphs before exercising duplicate attempt or receipt identities and changed bytes on rollback. Added exact replay with the same live session/scope and only its read permission revoked. The SQLite primitive probe hits both intended unique constraints after graph validation and observes unchanged historical bytes and rollback of the losing projection.
+7. Bound the reopened durable block to a fresh scoped session, mapping, challenge, reconciled old producer, current observer seal and post-challenge absence. Changed only the guarded domain or fence binding after fresh absence to verify denial, preserving the prior outcome and history.
+
+## Verification and evidence updates
+
+- In disposable evidence copies, python -I -B on the [R2 author verifier](SG-05H-B01A-R2/verify_packet.py) checked the declared R04I scope, both recursive Git formats through READY, the exact joined graphs, 185 case pairs, 19 reciprocal contract rows, isolated trust and clock predicates and current recovery custody. A first replay check assumed common sequence positions in the two positive transcripts and was corrected to use frame kinds in each. Both replayed successfully.
+- Replayed the original and R1 artifact verifiers from the disposable copies. Checked 2,099 original byte objects, all 227 case/expectation pairs and both corrected guest barriers with the original byte pins. Rejected raw payload tampering and semantic controls for a BIND-as-source substitution, first execution before START acceptance, and an unrebound typed receipt mutation.
+- The disposable [SQLite probe](SG-05H-B01A-R2/probe_sqlite.py) passed with SQLite 3.45.3. It checked independent-reader visibility, rollback, both exact uniqueness constraints, successful projection with an unrelated fresh attempt, exact immutable graph and link reopen, and byte-stable prior history. Authority-checked candidate replay and enforcement at a real durable boundary remain outside the primitive observation.
+- With Python 3.12.7 and PyYAML 6.0.3, the report-only disposable copy passed all 16 tests using python -E -s -B -m unittest discover -s tests -p test_generate_model_report.py. PYTHONHASHSEED=0 python -s -B -m scripts.generate_model_report reproduced the 117-record starting artifacts and validated the 118-record ledger. Model report SHA-256 is 8ae3eab0e74db2bdcc8cbbfb65afcae6254b8f8d590a0098483909f9888510da. Both metrics copies match at 2bf04b1bf16c7a6618e78fe4d8bacb9eacdf891098ca9fd45a0486110c24c193.
+- Final checks verified 22 changed paths, all 25 historical files byte-for-byte, seven mapped findings, all exact packet and report pins, checkout attributes, links, unchanged HEAD and an empty index diff. git diff --check passed with the standing Windows line-ending notices for the generated report and metrics.
+- The runtime and native paths were unexercised. Local Engineering execution stays disabled and Hosted Demo stays static and synthetic. No runtime dependencies, production code, configuration, approved requirements or gates changed. The illustrative signed media, authority and detector facts are test-local. File-backed SQLite uses disposable test-owned storage. D01–D12 remain OPEN and Vercel was unexercised.
+
+Changed paths comprise this checkpoint, the 12 R2 packet files, [.gitattributes](../../.gitattributes), [plans](../../PLANS.md), [roadmap](../../docs/design/SG-04R-implementation-roadmap.md), [evidence index](../EVIDENCE_INDEX.md), [lifecycle registry](../models/LIFECYCLE_REGISTRY.yaml), [usage ledger](../models/MODEL_USAGE.csv), [model report](../models/MODEL_REPORT.md), [canonical metrics](../models/MODEL_METRICS.json) and [static metrics mirror](../../frontend/public/analytics/model-metrics.json).
+
+## Next authorized boundary
+
+An eligible separate reviewer needs to record the owner designation and bind an independent disposition to R04G.1, both R2 digests and the exact approved attachments. A favorable review unlocks consolidated inert fixture BUILD. Use approved oracles in TDD from the first critical change, verify B01 codec/source first, then complete synthetic validation, lifecycle, recovery and SQLite within the same implementation session. Bind the actual build, harness, profile, detector, fixture and oracle bytes before candidate evidence reliance, and preserve failures. The subsequent independent candidate-evidence review completes the three remaining steps in the extended plan. [Full reviewer and implementer obligations](SG-05H-B01A-R2/REVIEW.md#independent-disposition-and-implementation-entry)

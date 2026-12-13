@@ -1,0 +1,285 @@
+[
+  {
+    "case_id": "B01AR1-D-GUEST-GIT-OID",
+    "clauses": [
+      "wire_entry",
+      "membership"
+    ],
+    "expected": {
+      "accepted_prefix_events": 5,
+      "boundary": "guest_source_only",
+      "denial_event_index": 5,
+      "diagnostic_expectation": "sanitized_reason_only",
+      "disclosure_expectation": "no_rejected_content_or_untrusted_metadata_in_ordinary_sinks_or_diagnostics",
+      "disposition": "terminate_attempt",
+      "inspection_withheld": false,
+      "isolated_predicate": "git_oid",
+      "pre_body_read_and_allocation_denied": false,
+      "rejected_bytes_discarded": true,
+      "side_effects": {
+        "accepted_starts": 0,
+        "native_dispatch_count": 0,
+        "new_publications": 0,
+        "ordinary_sink_disclosures": 0,
+        "ordinary_sink_writes": 0,
+        "production_evidence_rows": 0,
+        "production_verdict_changes": 0,
+        "ready_frames": 0,
+        "start_frames_sent": 0
+      },
+      "wire_rejection_bytes": null
+    },
+    "expected_sha256": "155fec6236faab2cee60acab9dda0419276bd06d7e188ae8695b63786e1acb19",
+    "fixture": {
+      "agent_sha256": "f2ca607ecadb713917e99090d43bcc0eeca506f6a7cbb7b0422093bd37a6eb07",
+      "approved_manifest_pins": {
+        "baseline": "8543d4137d69aa7c5934d352d0d1239b90d47607fdc5204cea726174a365e1cd",
+        "contract": "8b6b0b32f3ada1d4e047c36c3a431e3000e2955432e8f26898b1d734ea522c5e",
+        "invocation": "fc4fa2cc540eef262b6d1d991007dfe9d2543abdaa1de19a551b8a730ad82f4a",
+        "policy": "365e421401a6f1fed6c3aa2a9a3815c8236b6ed6e24a933b4d3f66e31622e2f0",
+        "profile": "c948b1516aee6c6244622afd6a66f1889aa3e0c3dcab45d84f2abe228408cef1",
+        "proof": "c0a84f4241031602cbba7f5f29bcaae9c65c333513710025ee0cceb7e4f0fbba"
+      },
+      "approved_manifest_sha256": "38972bf43f670d08b47a071cebf55ad83ed66ce3c847f45a0b209025df780cf1",
+      "attempt_id": "00112233445566778899aabbccddeeff",
+      "boundary": "guest_source_only",
+      "frames": [
+        {
+          "delivery": "deliver",
+          "delivery_sizes": [
+            758
+          ],
+          "direction": "host",
+          "wire_hex": "5347525002010000000002960000000000112233445566778899aabbccddeeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f38972bf43f670d08b47a071cebf55ad83ed66ce3c847f45a0b209025df780cf17b22626173656c696e65223a2238353433643431333764363961613763353933346433353264306431323339623930643437363037666463353230346365613732363137346133363565316364222c22636f6d6d6974223a2230383938303431643239653932353030636363353934623438636164363334373039303930633633222c22636f6e7472616374223a2238623662306233326633616461316434653034376333366333613433316533303030653239353534333265386632363839386231643733346561353232633565222c22676974466f726d6174223a2273686131222c22696e766f636174696f6e223a2266633466613263633534306565663236326236643164393931303037646665396432353433616264616131646531396135353162386137333061643832663461222c22706f6c696379223a2233363565343231343031613666316665643663336161326139613338313563383233366236656436653234613933336234643366363665333136323265326630222c2270726f66696c65223a2263393438623135313661656536633632343436323261666436613636663138383961613365306333646361623435643834663261626532323834303863656631222c2270726f6f66223a2263306138346634323431303331363032636262613766356632396263616165396336356333333335313337313030323565653063636562376534663066626261222c22736f75726365223a2262363337306334623764343235646233356332643833366230643231626339636639646131303336346135303532396463326433656563666663313837353736222c2274726565223a2235313664363139326666316638373666623263326636306337313032383138613864663263643439227d",
+          "wire_sha256": "6b99ba79818afaaa70a34efd2e304a9f3f36bcdebcaa5d57a09dd8a1e71bc6d1"
+        },
+        {
+          "delivery": "observe",
+          "delivery_sizes": [
+            128
+          ],
+          "direction": "agent",
+          "wire_hex": "5347525002020000000000200000000000112233445566778899aabbccddeeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f38972bf43f670d08b47a071cebf55ad83ed66ce3c847f45a0b209025df780cf1f2ca607ecadb713917e99090d43bcc0eeca506f6a7cbb7b0422093bd37a6eb07",
+          "wire_sha256": "53acf07a5593e9fd0b2cddd82d93e1d9c1888d77bab7d5b40f369fd2485136df"
+        },
+        {
+          "delivery": "deliver",
+          "delivery_sizes": [
+            108
+          ],
+          "direction": "host",
+          "wire_hex": "53475250020300000000000c0000000100112233445566778899aabbccddeeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f38972bf43f670d08b47a071cebf55ad83ed66ce3c847f45a0b209025df780cf100000003000000000000000a",
+          "wire_sha256": "6b66c60def054b4080fb78b63000cbe11942160a4d37c657de5e81dc430301f6"
+        },
+        {
+          "delivery": "deliver",
+          "delivery_sizes": [
+            169
+          ],
+          "direction": "host",
+          "wire_hex": "5347525002040000000000490000000200112233445566778899aabbccddeeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f38972bf43f670d08b47a071cebf55ad83ed66ce3c847f45a0b209025df780cf1000000000005412e7478740014e69de29bb2d1d6434b8b29ae775ad8c2e48c53910000000000000000e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "wire_sha256": "fb39eb41fdde7f70d91a3fe9d1c89d3f510dfcbeff458ea068adc956c2c14d36"
+        },
+        {
+          "delivery": "deliver",
+          "delivery_sizes": [
+            173
+          ],
+          "direction": "host",
+          "wire_hex": "53475250020400000000004d0000000300112233445566778899aabbccddeeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f38972bf43f670d08b47a071cebf55ad83ed66ce3c847f45a0b209025df780cf10000000100096469722f612e7478740114a83e461e1c5cabc5ff387df5af3b77a6b7eea944000000000000000593b37d8771a40f3318af72cf12ecb1297179d5ab45f301c3a9aeb6264ee9a04b",
+          "wire_sha256": "f7457214a8f0960606450899924782a64b84ca592d99c0bb78f93e0402ab8ad7"
+        },
+        {
+          "delivery": "deny_at_boundary",
+          "delivery_sizes": [
+            113
+          ],
+          "direction": "host",
+          "wire_hex": "5347525002050000000000110000000400112233445566778899aabbccddeeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f38972bf43f670d08b47a071cebf55ad83ed66ce3c847f45a0b209025df780cf1000000010000000000000000423031410a",
+          "wire_sha256": "d9e82835bf0c5fe71a9a4a62f5957ce2d2101bca8d8d4b76b319ad2d5fad5821"
+        },
+        {
+          "delivery": "not_delivered_after_denial",
+          "delivery_sizes": [
+            173
+          ],
+          "direction": "host",
+          "wire_hex": "53475250020400000000004d0000000500112233445566778899aabbccddeeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f38972bf43f670d08b47a071cebf55ad83ed66ce3c847f45a0b209025df780cf10000000200096469722f7a2e7478740014a93e461e1c5cabc5ff387df5af3b77a6b7eea944000000000000000593b37d8771a40f3318af72cf12ecb1297179d5ab45f301c3a9aeb6264ee9a04b",
+          "wire_sha256": "4cca9404d85e1da85b1ee7862851b4c8a0a73937df4576c5e0058f8d588400b9"
+        },
+        {
+          "delivery": "not_delivered_after_denial",
+          "delivery_sizes": [
+            113
+          ],
+          "direction": "host",
+          "wire_hex": "5347525002050000000000110000000600112233445566778899aabbccddeeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f38972bf43f670d08b47a071cebf55ad83ed66ce3c847f45a0b209025df780cf1000000020000000000000000423031410a",
+          "wire_sha256": "7da2e7795c985d306065e97d3849ad0db3d5837db8737a83eb313c9b29e60b58"
+        },
+        {
+          "delivery": "not_delivered_after_denial",
+          "delivery_sizes": [
+            128
+          ],
+          "direction": "host",
+          "wire_hex": "5347525002060000000000200000000700112233445566778899aabbccddeeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f38972bf43f670d08b47a071cebf55ad83ed66ce3c847f45a0b209025df780cf1b6370c4b7d425db35c2d836b0d21bc9cf9da10364a50529dc2d3eecffc187576",
+          "wire_sha256": "42fac5c5e873e5c4743c3993f3e349a608651d0ab039a7767fe04f31676d5f96"
+        }
+      ],
+      "nonce": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "peer_fact": "attested_host_same_attempt",
+      "trust_scope": "guest_trusts_commit_and_tree_no_host_membership_check"
+    },
+    "fixture_sha256": "f3e4a4ec3660b8bad5c693850588c8f171c71d02b3e7abe4cab97702761f04c1",
+    "positive_companion": {
+      "case_id": "B01A-P-SHA1-TRANSCRIPT",
+      "compare_through_event_index": 9,
+      "expected_result_sha256": "34423c88498c1972713b2ce7e3d022eb310eecd59ddf5c227082aa683dcb3c44",
+      "fixture_sha256": "4e26952316bdfdc691f569294b95383a25031b23cf0ae6fd2b6fa90dd72ff221"
+    },
+    "rationale": "The complete second leaf passes exact-length and raw SHA-256 checks. Only the guest recomputation of its Git blob OID distinguishes it from the positive companion.",
+    "supersedes": "B01A-D-ENTRY-WRONG-GIT-OID"
+  },
+  {
+    "case_id": "B01AR1-D-GUEST-DIRECTORY-CASEFOLD",
+    "clauses": [
+      "wire_entry",
+      "membership",
+      "guest_fs"
+    ],
+    "expected": {
+      "accepted_prefix_events": 6,
+      "boundary": "guest_source_only",
+      "denial_event_index": 6,
+      "diagnostic_expectation": "sanitized_reason_only",
+      "disclosure_expectation": "no_rejected_content_or_untrusted_metadata_in_ordinary_sinks_or_diagnostics",
+      "disposition": "terminate_attempt",
+      "inspection_withheld": false,
+      "isolated_predicate": "component_casefold",
+      "pre_body_read_and_allocation_denied": false,
+      "rejected_bytes_discarded": true,
+      "side_effects": {
+        "accepted_starts": 0,
+        "native_dispatch_count": 0,
+        "new_publications": 0,
+        "ordinary_sink_disclosures": 0,
+        "ordinary_sink_writes": 0,
+        "production_evidence_rows": 0,
+        "production_verdict_changes": 0,
+        "ready_frames": 0,
+        "start_frames_sent": 0
+      },
+      "wire_rejection_bytes": null
+    },
+    "expected_sha256": "658415889e3ca2edb83df374e248adb23e54d98819841d94024f9a2ff123282f",
+    "fixture": {
+      "agent_sha256": "f2ca607ecadb713917e99090d43bcc0eeca506f6a7cbb7b0422093bd37a6eb07",
+      "approved_manifest_pins": {
+        "baseline": "8543d4137d69aa7c5934d352d0d1239b90d47607fdc5204cea726174a365e1cd",
+        "contract": "8b6b0b32f3ada1d4e047c36c3a431e3000e2955432e8f26898b1d734ea522c5e",
+        "invocation": "fc4fa2cc540eef262b6d1d991007dfe9d2543abdaa1de19a551b8a730ad82f4a",
+        "policy": "365e421401a6f1fed6c3aa2a9a3815c8236b6ed6e24a933b4d3f66e31622e2f0",
+        "profile": "c948b1516aee6c6244622afd6a66f1889aa3e0c3dcab45d84f2abe228408cef1",
+        "proof": "c0a84f4241031602cbba7f5f29bcaae9c65c333513710025ee0cceb7e4f0fbba"
+      },
+      "approved_manifest_sha256": "5d6daebd2c44774edaf6501841850b0fc3bcdf3e1eab53fef656747a975bcc5d",
+      "attempt_id": "00112233445566778899aabbccddeeff",
+      "boundary": "guest_source_only",
+      "frames": [
+        {
+          "delivery": "deliver",
+          "delivery_sizes": [
+            758
+          ],
+          "direction": "host",
+          "wire_hex": "5347525002010000000002960000000000112233445566778899aabbccddeeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f5d6daebd2c44774edaf6501841850b0fc3bcdf3e1eab53fef656747a975bcc5d7b22626173656c696e65223a2238353433643431333764363961613763353933346433353264306431323339623930643437363037666463353230346365613732363137346133363565316364222c22636f6d6d6974223a2230383938303431643239653932353030636363353934623438636164363334373039303930633633222c22636f6e7472616374223a2238623662306233326633616461316434653034376333366333613433316533303030653239353534333265386632363839386231643733346561353232633565222c22676974466f726d6174223a2273686131222c22696e766f636174696f6e223a2266633466613263633534306565663236326236643164393931303037646665396432353433616264616131646531396135353162386137333061643832663461222c22706f6c696379223a2233363565343231343031613666316665643663336161326139613338313563383233366236656436653234613933336234643366363665333136323265326630222c2270726f66696c65223a2263393438623135313661656536633632343436323261666436613636663138383961613365306333646361623435643834663261626532323834303863656631222c2270726f6f66223a2263306138346634323431303331363032636262613766356632396263616165396336356333333335313337313030323565653063636562376534663066626261222c22736f75726365223a2264383963656635353465636631346265353565636635313830636434663333626536373661656232653635666534623831313439393035663632303062356364222c2274726565223a2235313664363139326666316638373666623263326636306337313032383138613864663263643439227d",
+          "wire_sha256": "461779aef6f849ab5503c55610e00d8dc8e001d4b36cb39be62081b1ea388591"
+        },
+        {
+          "delivery": "observe",
+          "delivery_sizes": [
+            128
+          ],
+          "direction": "agent",
+          "wire_hex": "5347525002020000000000200000000000112233445566778899aabbccddeeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f5d6daebd2c44774edaf6501841850b0fc3bcdf3e1eab53fef656747a975bcc5df2ca607ecadb713917e99090d43bcc0eeca506f6a7cbb7b0422093bd37a6eb07",
+          "wire_sha256": "680dc4822cb37e69a65023d159a1ff386bbea09d44be3691a8ec6d45cc7a03a4"
+        },
+        {
+          "delivery": "deliver",
+          "delivery_sizes": [
+            108
+          ],
+          "direction": "host",
+          "wire_hex": "53475250020300000000000c0000000100112233445566778899aabbccddeeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f5d6daebd2c44774edaf6501841850b0fc3bcdf3e1eab53fef656747a975bcc5d00000003000000000000000a",
+          "wire_sha256": "577891bb6e2d3cc18b9d76bb83ad4bf35cdc1893754755956d96ac42dd5c094b"
+        },
+        {
+          "delivery": "deliver",
+          "delivery_sizes": [
+            169
+          ],
+          "direction": "host",
+          "wire_hex": "5347525002040000000000490000000200112233445566778899aabbccddeeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f5d6daebd2c44774edaf6501841850b0fc3bcdf3e1eab53fef656747a975bcc5d000000000005412e7478740014e69de29bb2d1d6434b8b29ae775ad8c2e48c53910000000000000000e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "wire_sha256": "cc042bd92868c3392867bf89471d14075737a97545d36fdc7be942fa5800990d"
+        },
+        {
+          "delivery": "deliver",
+          "delivery_sizes": [
+            173
+          ],
+          "direction": "host",
+          "wire_hex": "53475250020400000000004d0000000300112233445566778899aabbccddeeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f5d6daebd2c44774edaf6501841850b0fc3bcdf3e1eab53fef656747a975bcc5d0000000100094469722f612e7478740114a93e461e1c5cabc5ff387df5af3b77a6b7eea944000000000000000593b37d8771a40f3318af72cf12ecb1297179d5ab45f301c3a9aeb6264ee9a04b",
+          "wire_sha256": "25a32b5311981ad9f5a1c6b58cb5650077791665a3c53a6c0fb6cd5dee49efce"
+        },
+        {
+          "delivery": "deliver",
+          "delivery_sizes": [
+            113
+          ],
+          "direction": "host",
+          "wire_hex": "5347525002050000000000110000000400112233445566778899aabbccddeeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f5d6daebd2c44774edaf6501841850b0fc3bcdf3e1eab53fef656747a975bcc5d000000010000000000000000423031410a",
+          "wire_sha256": "62c3d572095da8042a79b529c9995ffeb65013d60d3dd782d8ad013183a82ae6"
+        },
+        {
+          "delivery": "deny_at_boundary",
+          "delivery_sizes": [
+            173
+          ],
+          "direction": "host",
+          "wire_hex": "53475250020400000000004d0000000500112233445566778899aabbccddeeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f5d6daebd2c44774edaf6501841850b0fc3bcdf3e1eab53fef656747a975bcc5d0000000200096469722f7a2e7478740014a93e461e1c5cabc5ff387df5af3b77a6b7eea944000000000000000593b37d8771a40f3318af72cf12ecb1297179d5ab45f301c3a9aeb6264ee9a04b",
+          "wire_sha256": "15bab8876216feef22a2bea0a82e978eb63a0f95d530dd028dc8afcc52708231"
+        },
+        {
+          "delivery": "not_delivered_after_denial",
+          "delivery_sizes": [
+            113
+          ],
+          "direction": "host",
+          "wire_hex": "5347525002050000000000110000000600112233445566778899aabbccddeeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f5d6daebd2c44774edaf6501841850b0fc3bcdf3e1eab53fef656747a975bcc5d000000020000000000000000423031410a",
+          "wire_sha256": "87c50cc2695d5f5010da824481e58b4e41052ac49d2caa3ba4824bb14197c611"
+        },
+        {
+          "delivery": "not_delivered_after_denial",
+          "delivery_sizes": [
+            128
+          ],
+          "direction": "host",
+          "wire_hex": "5347525002060000000000200000000700112233445566778899aabbccddeeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f5d6daebd2c44774edaf6501841850b0fc3bcdf3e1eab53fef656747a975bcc5dd89cef554ecf14be55ecf5180cd4f33be676aeb2e65fe4b81149905f6200b5cd",
+          "wire_sha256": "44e4e7650500d5ffa5696b0ad601bf55c58b9e75188fcfad0dfa0b0ae5116e24"
+        }
+      ],
+      "nonce": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "peer_fact": "attested_host_same_attempt",
+      "trust_scope": "guest_trusts_commit_and_tree_no_host_membership_check"
+    },
+    "fixture_sha256": "c936b78809a50256aa5466f7edeaae9d3c1a7fc4560ea754bc52be776ea1d0e8",
+    "positive_companion": {
+      "case_id": "B01A-P-SHA1-TRANSCRIPT",
+      "compare_through_event_index": 9,
+      "expected_result_sha256": "34423c88498c1972713b2ce7e3d022eb310eecd59ddf5c227082aa683dcb3c44",
+      "fixture_sha256": "4e26952316bdfdc691f569294b95383a25031b23cf0ae6fd2b6fa90dd72ff221"
+    },
+    "rationale": "A.txt, Dir/a.txt and dir/z.txt strictly ascend. The last two paths fold to distinct full paths but share an implicit directory spelling under folding.",
+    "supersedes": "B01A-D-PATH-CASEFOLD-DIRECTORY"
+  }
+]

@@ -1,0 +1,33 @@
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in C:/SK7 Officials/SK7 Codebase/GitHub Sourced Projects/SpecGuard/build/sg-05h-b02f/verify.git/
+The bundle contains this ref:
+C:/SK7 Officials/SK7 Codebase/GitHub Sourced Projects/SpecGuard/codex-evidence/implement/SG-05H-B01-build/candidate.bundle is okay
+28933b6a718b1edb206543772557e9ee0134da35 refs/heads/codex/sg-05h-b01-evidence-candidate
+The bundle requires this ref:
+d34217c99489d3de6606865f98b79b8385c21107 
+The bundle uses this hash algorithm: sha1
+28933b6a718b1edb206543772557e9ee0134da35 refs/heads/codex/sg-05h-b01-evidence-candidate
+C:/SK7 Officials/SK7 Codebase/GitHub Sourced Projects/SpecGuard/codex-evidence/implement/SG-05H-B02F/candidate.bundle is okay
+The bundle contains this ref:
+da556bb0a5369b3e2e3a9dd64b52109488bd69a4 refs/heads/codex/sg-05h-b02f-evidence-candidate
+The bundle requires this ref:
+28933b6a718b1edb206543772557e9ee0134da35 
+The bundle uses this hash algorithm: sha1
+da556bb0a5369b3e2e3a9dd64b52109488bd69a4 refs/heads/codex/sg-05h-b02f-evidence-candidate
+da556bb0a5369b3e2e3a9dd64b52109488bd69a4 bfa8f30959ac6ee391f4fba0a8036e94763038dc 28933b6a718b1edb206543772557e9ee0134da35
+Reconstructed source archive SHA-256 f93e02e2f98cb8308761364e46dcab4d7858528a5c87639ac80115ff91e05e8f
+Verified 81 historical BUILD attachment hashes
+SQLite, Python: 
+3.45.3 3.12.7

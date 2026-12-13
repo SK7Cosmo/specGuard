@@ -1,0 +1,2 @@
+CONFINEMENT-WRITER-REMAINS: intact check passed; omitting writer_inventory accepted one modeled collection and failed the corresponding denial assertion.
+CONFINEMENT-LINK-COUNT: intact check passed; omitting artifact_link_count accepted one modeled collection and failed the corresponding denial assertion.

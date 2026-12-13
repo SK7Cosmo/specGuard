@@ -1,0 +1,63 @@
+{
+  "author": {
+    "designation": "Owner-renewed independent author for two R2 blockers",
+    "effort": "high",
+    "model": "gpt-6.2-sol",
+    "session": "01a269da-563d-70a1-8bf4-e70b42ac8b3b",
+    "turn": "01a26aa6-eec1-7400-950c-79e577821819"
+  },
+  "baseline": {
+    "branch": "codex/sg-05h-b01-fixture-codec",
+    "git_commit": "d34217c99489d3de6606865f98b79b8385c21107",
+    "git_tree": "288eb82d784daf4ef812e9bd186384a01c140021",
+    "merge_pull_request": 24,
+    "repo": "SK7Cosmo/SpecGuard"
+  },
+  "counts": {
+    "codec_denial": 200,
+    "codec_positive": 27,
+    "new_cases": 0,
+    "resolved_graphs": 30,
+    "supplemental": 185
+  },
+  "effective_attachment_rule": "Use the R2 exact external pins and inventory members transitively. Resolve overlay.json over the pinned R2 input and use the bindings.json result pins.",
+  "files": {
+    "REVIEW.md": "45c957c1c87b4f1fc440aa6eeb2f28b4aeb882305c6182c31ed5b040b4ae2c9d",
+    "bindings.json": "679124c4df046026fac6544485e938b0b33a57aee5937eb71a6a90d2225e2649",
+    "overlay.json": "2bbc61965eaece332b363d1dbb611d807db98ca58f62ab082dafd50ba305de71",
+    "verify_overlay.py": "76d8a8658a7bb632e516e51bba5b3d72b13f227a962f71943b1695263165ba56"
+  },
+  "lifecycle": {
+    "activity_type": "specification",
+    "execution_mode": "default",
+    "lifecycle_phase": "build",
+    "phase_id": "P04",
+    "record_origin": "contemporaneous"
+  },
+  "parent_pins": [
+    {
+      "path": "codex-evidence/implement/SG-05H-B01A-R2/MANIFEST.json",
+      "sha256": "5a572d7774dcd9133270b11a6fd1ae86335b698e8005c8862d1860588c570deb"
+    },
+    {
+      "path": "codex-evidence/implement/SG-05H-B01A-R2/SHA256SUMS",
+      "sha256": "6d09b328a318d79d4df1fddb87adfcbba0216936223b42635c0d87a0a04a4bc7"
+    },
+    {
+      "path": "codex-evidence/implement/SG-05H-B01A-R2.md",
+      "sha256": "ad0df890b308d6231797462ae822344c740294479fb574a8abb57fbd8b5122cc"
+    },
+    {
+      "path": "codex-evidence/implement/SG-05H-B01B-R2.md",
+      "sha256": "98c4cbbf3cbe2f82aa9e6d31bea9565ffa2b834fc7a22ed873b48446af29dc91"
+    },
+    {
+      "path": "codex-evidence/implement/SG-05H-B01B-R2-audit.py",
+      "sha256": "dac2586acb0cec424fa82bc1674d045c392ad95291f7ef80d500c93c3bf0a75b"
+    }
+  ],
+  "revision": 4,
+  "scope": "R04I inert fixture-only authorization D-RUN-01 to D-RUN-06 and separate approved dual-role rule",
+  "status": "awaiting_separate_independent_oracle_approval",
+  "task": "SG-05H-B01A-R3"
+}

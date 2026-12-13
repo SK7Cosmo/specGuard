@@ -1,0 +1,5 @@
+Owner pins, five direct R3 parent pins, 16 transitive attachments and all four inventories verified
+Independently resolved 30 graph pins and 185 case pairs; verified preserved R2 failure observations
+Receipt observation ends at 113 s; commit-first at 115999999999 ns; loss-first withholds every projection
+Fresh custody meets upstream modeled checks; the repeated host receipt ID is the sole input difference
+Independent SQLite 3.45.3: exact seal on reopen, receipt.id denial, zero new projection, matched success

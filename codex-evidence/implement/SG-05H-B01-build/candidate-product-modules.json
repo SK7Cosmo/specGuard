@@ -1,0 +1,347 @@
+[
+  {
+    "module": "test_adversarial_rules.py",
+    "status": "passed",
+    "ran": 10,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 0,
+    "log": "product-modules/test_adversarial_rules.txt"
+  },
+  {
+    "module": "test_ai.py",
+    "status": "passed",
+    "ran": 14,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 0,
+    "log": "product-modules/test_ai.txt"
+  },
+  {
+    "module": "test_baseline_identity.py",
+    "status": "passed",
+    "ran": 2,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 0,
+    "log": "product-modules/test_baseline_identity.txt"
+  },
+  {
+    "module": "test_evidence_vault.py",
+    "status": "passed",
+    "ran": 17,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 0,
+    "log": "product-modules/test_evidence_vault.txt"
+  },
+  {
+    "module": "test_foundation_storage.py",
+    "status": "passed",
+    "ran": 3,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 0,
+    "log": "product-modules/test_foundation_storage.txt"
+  },
+  {
+    "module": "test_g10_github_proof.py",
+    "status": "timed_out",
+    "ran": null,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 1,
+    "log": "product-modules/test_g10_github_proof.txt"
+  },
+  {
+    "module": "test_g6f_browser.py",
+    "status": "passed",
+    "ran": 3,
+    "skipped": 3,
+    "reported_failures": [],
+    "exit_status": 0,
+    "log": "product-modules/test_g6f_browser.txt"
+  },
+  {
+    "module": "test_g6f_ingress.py",
+    "status": "timed_out",
+    "ran": null,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 1,
+    "log": "product-modules/test_g6f_ingress.txt"
+  },
+  {
+    "module": "test_g8_offline.py",
+    "status": "failed",
+    "ran": 4,
+    "skipped": 2,
+    "reported_failures": [
+      "test_interrupted_write_restart_retry_and_consistent_backup (test_g8_offline.G8OfflineTests.test_interrupted_write_restart_retry_and_consistent_backup)",
+      "test_real_loopback_denies_before_continue_or_store_open (test_g8_offline.G8OfflineTests.test_real_loopback_denies_before_continue_or_store_open)"
+    ],
+    "exit_status": 1,
+    "log": "product-modules/test_g8_offline.txt"
+  },
+  {
+    "module": "test_g8f2_observations.py",
+    "status": "passed",
+    "ran": 3,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 0,
+    "log": "product-modules/test_g8f2_observations.txt"
+  },
+  {
+    "module": "test_g8f3_checkout.py",
+    "status": "passed",
+    "ran": 1,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 0,
+    "log": "product-modules/test_g8f3_checkout.txt"
+  },
+  {
+    "module": "test_g8f_browser.py",
+    "status": "passed",
+    "ran": 1,
+    "skipped": 1,
+    "reported_failures": [],
+    "exit_status": 0,
+    "log": "product-modules/test_g8f_browser.txt"
+  },
+  {
+    "module": "test_g8f_case_evidence.py",
+    "status": "failed",
+    "ran": 1,
+    "skipped": 0,
+    "reported_failures": [
+      "test_approved_cases_join_results_and_verdicts_after_process_restart (test_g8f_case_evidence.ApprovedCaseEvidenceTests.test_approved_cases_join_results_and_verdicts_after_process_restart)"
+    ],
+    "exit_status": 1,
+    "log": "product-modules/test_g8f_case_evidence.txt"
+  },
+  {
+    "module": "test_g8f_dispatch.py",
+    "status": "timed_out",
+    "ran": null,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 1,
+    "log": "product-modules/test_g8f_dispatch.txt"
+  },
+  {
+    "module": "test_g8f_handoff.py",
+    "status": "passed",
+    "ran": 3,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 0,
+    "log": "product-modules/test_g8f_handoff.txt"
+  },
+  {
+    "module": "test_g9_offline.py",
+    "status": "timed_out",
+    "ran": null,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 1,
+    "log": "product-modules/test_g9_offline.txt"
+  },
+  {
+    "module": "test_g9f4_recovery.py",
+    "status": "timed_out",
+    "ran": null,
+    "skipped": 2,
+    "reported_failures": [],
+    "exit_status": 1,
+    "log": "product-modules/test_g9f4_recovery.txt"
+  },
+  {
+    "module": "test_g9f_recovery.py",
+    "status": "passed",
+    "ran": 1,
+    "skipped": 1,
+    "reported_failures": [],
+    "exit_status": 0,
+    "log": "product-modules/test_g9f_recovery.txt"
+  },
+  {
+    "module": "test_generate_model_report.py",
+    "status": "passed",
+    "ran": 16,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 0,
+    "log": "product-modules/test_generate_model_report.txt"
+  },
+  {
+    "module": "test_git_snapshot.py",
+    "status": "passed",
+    "ran": 9,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 0,
+    "log": "product-modules/test_git_snapshot.txt"
+  },
+  {
+    "module": "test_github_insights.py",
+    "status": "timed_out",
+    "ran": null,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 1,
+    "log": "product-modules/test_github_insights.txt"
+  },
+  {
+    "module": "test_github_insights_browser.py",
+    "status": "passed",
+    "ran": 2,
+    "skipped": 2,
+    "reported_failures": [],
+    "exit_status": 0,
+    "log": "product-modules/test_github_insights_browser.txt"
+  },
+  {
+    "module": "test_groq.py",
+    "status": "passed",
+    "ran": 10,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 0,
+    "log": "product-modules/test_groq.txt"
+  },
+  {
+    "module": "test_groq_https.py",
+    "status": "timed_out",
+    "ran": null,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 1,
+    "log": "product-modules/test_groq_https.txt"
+  },
+  {
+    "module": "test_groq_tls_batch.py",
+    "status": "timed_out",
+    "ran": null,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 1,
+    "log": "product-modules/test_groq_tls_batch.txt"
+  },
+  {
+    "module": "test_local_ai.py",
+    "status": "timed_out",
+    "ran": null,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 1,
+    "log": "product-modules/test_local_ai.txt"
+  },
+  {
+    "module": "test_local_authority.py",
+    "status": "timed_out",
+    "ran": null,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 1,
+    "log": "product-modules/test_local_authority.txt"
+  },
+  {
+    "module": "test_local_ingress.py",
+    "status": "timed_out",
+    "ran": null,
+    "skipped": 1,
+    "reported_failures": [],
+    "exit_status": 1,
+    "log": "product-modules/test_local_ingress.txt"
+  },
+  {
+    "module": "test_local_workflow.py",
+    "status": "timed_out",
+    "ran": null,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 1,
+    "log": "product-modules/test_local_workflow.txt"
+  },
+  {
+    "module": "test_local_workflow_browser.py",
+    "status": "passed",
+    "ran": 3,
+    "skipped": 3,
+    "reported_failures": [],
+    "exit_status": 0,
+    "log": "product-modules/test_local_workflow_browser.txt"
+  },
+  {
+    "module": "test_local_workflow_reference.py",
+    "status": "timed_out",
+    "ran": null,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 1,
+    "log": "product-modules/test_local_workflow_reference.txt"
+  },
+  {
+    "module": "test_runner.py",
+    "status": "passed",
+    "ran": 41,
+    "skipped": 0,
+    "log": "candidate-existing-runner.txt"
+  },
+  {
+    "module": "test_runner_v2.py",
+    "status": "passed",
+    "ran": 5,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 0,
+    "log": "product-modules/test_runner_v2.txt"
+  },
+  {
+    "module": "test_runner_v2_fixture.py",
+    "status": "passed",
+    "ran": 8,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 0,
+    "log": "product-modules/test_runner_v2_fixture.txt"
+  },
+  {
+    "module": "test_specification.py",
+    "status": "passed",
+    "ran": 11,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 0,
+    "log": "product-modules/test_specification.txt"
+  },
+  {
+    "module": "test_static_analysis.py",
+    "status": "passed",
+    "ran": 21,
+    "skipped": 7,
+    "reported_failures": [],
+    "exit_status": 0,
+    "log": "product-modules/test_static_analysis.txt"
+  },
+  {
+    "module": "test_workspace.py",
+    "status": "timed_out",
+    "ran": null,
+    "skipped": 0,
+    "reported_failures": [],
+    "exit_status": 1,
+    "log": "product-modules/test_workspace.txt"
+  },
+  {
+    "module": "test_workspace_browser.py",
+    "status": "passed",
+    "ran": 8,
+    "skipped": 8,
+    "reported_failures": [],
+    "exit_status": 0,
+    "log": "product-modules/test_workspace_browser.txt"
+  }
+]

@@ -1,0 +1,5 @@
+All 412 frozen observations are byte-identical to B02F; SHA-256 93d201a89cf161c2bdc4f73dd552c7be8f79caf128043529b86df13ada7939c3.
+CONFINEMENT-WRITER-REMAINS: one READY and first execution, collection denied, zero durable additions, stable reopen.
+CONFINEMENT-LINK-COUNT: one READY and first execution, collection denied, zero durable additions, stable reopen.
+The other 222 transition rows are byte-identical, including 30 matched READY graphs.
+Revised transition SHA-256 858a2f6ce65f9149310602288bfc2478652b2e263dc4358d528050a13871627c.

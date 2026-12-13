@@ -1,0 +1,18 @@
+
+> specguard-local-ui@0.1.0 test
+> node --test checks/*.test.mjs
+
+✔ navigation handles direct links and malformed hashes (1.9126ms)
+✔ GitHub Insights navigation is enabled only in profiles with a view (1.4494ms)
+✔ navigation round-trips a baseline together with stage and criterion (0.6537ms)
+✔ summary counts only backend verdicts (2.0223ms)
+✔ review controls require current, intact reports (0.5036ms)
+✔ badge presentation distinguishes a raw pass and inferred state from verified (0.3218ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 238.146

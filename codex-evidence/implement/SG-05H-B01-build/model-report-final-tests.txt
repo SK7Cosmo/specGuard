@@ -1,0 +1,21 @@
+test_all_eight_phases_in_canonical_order_including_zeroes (test_generate_model_report.ModelReportTests.test_all_eight_phases_in_canonical_order_including_zeroes) ... ok
+test_deterministic_json_and_phase_order (test_generate_model_report.ModelReportTests.test_deterministic_json_and_phase_order) ... ok
+test_duplicate_execution_id_rejected (test_generate_model_report.ModelReportTests.test_duplicate_execution_id_rejected) ... ok
+test_historical_phase_normalization_preserves_facts_and_is_idempotent (test_generate_model_report.ModelReportTests.test_historical_phase_normalization_preserves_facts_and_is_idempotent) ... ok
+test_invalid_phase_and_phase_id_rejected (test_generate_model_report.ModelReportTests.test_invalid_phase_and_phase_id_rejected) ... ok
+test_invalid_vocab_status_measurement_and_identifiers_rejected (test_generate_model_report.ModelReportTests.test_invalid_vocab_status_measurement_and_identifiers_rejected) ... ok
+test_malformed_csv_row_is_rejected (test_generate_model_report.ModelReportTests.test_malformed_csv_row_is_rejected) ... ok
+test_metadata_completeness_and_escalation_outcomes_are_structured (test_generate_model_report.ModelReportTests.test_metadata_completeness_and_escalation_outcomes_are_structured) ... ok
+test_missing_sessions_and_retrospective_records_are_separate_metadata (test_generate_model_report.ModelReportTests.test_missing_sessions_and_retrospective_records_are_separate_metadata) ... ok
+test_multiple_executions_for_one_task_count_once_as_task (test_generate_model_report.ModelReportTests.test_multiple_executions_for_one_task_count_once_as_task) ... ok
+test_report_distinguishes_executions_tasks_sessions_and_excludes_notes (test_generate_model_report.ModelReportTests.test_report_distinguishes_executions_tasks_sessions_and_excludes_notes) ... ok
+test_session_record_counts_are_distinct_from_unique_platform_sessions (test_generate_model_report.ModelReportTests.test_session_record_counts_are_distinct_from_unique_platform_sessions) ... ok
+test_task_phase_mismatch_rejected (test_generate_model_report.ModelReportTests.test_task_phase_mismatch_rejected) ... ok
+test_unavailable_model_effort_and_measurements_are_valid_and_counted (test_generate_model_report.ModelReportTests.test_unavailable_model_effort_and_measurements_are_valid_and_counted) ... ok
+test_unrecognized_model_and_effort_are_retained_without_guessing (test_generate_model_report.ModelReportTests.test_unrecognized_model_and_effort_are_retained_without_guessing) ... ok
+test_versioned_public_json_is_safe_and_written_to_static_frontend_artifact (test_generate_model_report.ModelReportTests.test_versioned_public_json_is_safe_and_written_to_static_frontend_artifact) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.241s
+
+OK

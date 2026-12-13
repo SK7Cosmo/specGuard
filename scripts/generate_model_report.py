@@ -32,10 +32,28 @@ LEDGER_COLUMNS = [
 ]
 STATUSES = {"complete", "partial", "blocked", "in_progress", "cancelled"}
 MEASUREMENTS = ("duration_seconds", "input_tokens", "output_tokens", "resource_usage")
+MODEL_ALIASES = {
+    "gpt-6 luna": "gpt-6-luna",
+    "gpt-6.2 astra": "gpt-6.2-astra",
+    "gpt-6.2 sol": "gpt-6.2-sol",
+}
 
 
 def available(value: str | None) -> bool:
     return bool(value and value.strip() and value.strip().casefold() not in {"n/a", "na", "unavailable"})
+
+
+def _metadata_label(value: str | None) -> str:
+    return value.strip().casefold() if value and available(value) else "unavailable"
+
+
+def normalize_model_metadata(row: dict[str, str]) -> dict[str, str]:
+    """Project canonical reporting labels while preserving the source row."""
+    model = _metadata_label(row.get("model"))
+    return row | {
+        "model": MODEL_ALIASES.get(model, model),
+        "reasoning_effort": _metadata_label(row.get("reasoning_effort")),
+    }
 
 
 def load_registry(path: Path | str = DEFAULT_REGISTRY) -> dict:
@@ -179,7 +197,7 @@ def read_ledger(csv_path: Path | str = DEFAULT_CSV, registry_path: Path | str = 
                 continue
             rows.append(dict(source))
     validate_records(rows, registry)
-    return rows, registry
+    return [normalize_model_metadata(row) for row in rows], registry
 
 
 def number(value: str | None) -> float | None:
@@ -193,15 +211,17 @@ def _distribution(values: list[str]) -> dict[str, int]:
 
 
 def build_metrics(rows: list[dict[str, str]], registry: dict) -> dict:
+    rows = [normalize_model_metadata(row) for row in rows]
     phases = registry["phases"]
     order = [p["lifecycle_phase"] for p in phases]
     phase_rows = {name: [r for r in rows if r["lifecycle_phase"] == name] for name in order}
-    model_values = [(r.get("model") or "").strip() or "unavailable" for r in rows]
-    effort_values = [(r.get("reasoning_effort") or "").strip() or "unavailable" for r in rows]
-    def matrix(field: str) -> dict[str, dict[str, int]]:
-        columns = sorted({(r.get(field) or "").strip() or "unavailable" for r in rows}, key=str.casefold)
-        return {phase: {col: sum(1 for r in phase_rows[phase] if ((r.get(field) or "").strip() or "unavailable") == col) for col in columns}
+    model_distribution = _distribution([row["model"] for row in rows])
+    effort_distribution = _distribution([row["reasoning_effort"] for row in rows])
+
+    def matrix(field: str, distribution: dict[str, int]) -> dict[str, dict[str, int]]:
+        return {phase: {col: sum(r[field] == col for r in phase_rows[phase]) for col in distribution}
                 for phase in order}
+
     sessions = {r["session_id"].strip() for r in rows if available(r.get("session_id"))}
     session_records = sum(available(r.get("session_id")) for r in rows)
     resources = {}
@@ -222,8 +242,8 @@ def build_metrics(rows: list[dict[str, str]], registry: dict) -> dict:
         "lifecycle_progression_status": "unavailable: execution records do not establish milestone completion",
         "phases": [{"phase_id": p["phase_id"], "lifecycle_phase": p["lifecycle_phase"], "display_name": p["display_name"],
                     "recorded_execution_count": len(phase_rows[p["lifecycle_phase"]]), "progression_status": "unavailable"} for p in phases],
-        "model_distribution": _distribution(model_values), "reasoning_effort_distribution": _distribution(effort_values),
-        "phase_by_model": matrix("model"), "phase_by_reasoning_effort": matrix("reasoning_effort"),
+        "model_distribution": model_distribution, "reasoning_effort_distribution": effort_distribution,
+        "phase_by_model": matrix("model", model_distribution), "phase_by_reasoning_effort": matrix("reasoning_effort", effort_distribution),
         "activity_type_distribution": _distribution([r["activity_type"] for r in rows]),
         "execution_mode_distribution": _distribution([r["execution_mode"] for r in rows]),
         "completion_status_distribution": _distribution([r["completion_status"].casefold() for r in rows]),
@@ -235,7 +255,7 @@ def build_metrics(rows: list[dict[str, str]], registry: dict) -> dict:
         "resources": resources,
         "timeline": [{"sequence": index, "date": r["date"], "phase_id": r["phase_id"], "lifecycle_phase": r["lifecycle_phase"],
                       "task_id": r["task_id"],
-                      "model": (r.get("model") or "").strip() or "unavailable", "reasoning_effort": (r.get("reasoning_effort") or "").strip() or "unavailable",
+                      "model": r["model"], "reasoning_effort": r["reasoning_effort"],
                       "activity_type": r["activity_type"], "execution_mode": r["execution_mode"],
                       "completion_status": r["completion_status"].casefold()}
                      for index, r in enumerate(ordered_rows, 1)],
@@ -250,6 +270,7 @@ def build_metrics(rows: list[dict[str, str]], registry: dict) -> dict:
 def build_report(metrics: dict) -> str:
     lines = ["# Codex development model usage report", "", "This report summarizes **Codex development model usage only**. It does not describe SpecGuard runtime LLM usage.",
              "Execution counts are record counts; they do not represent token usage, monetary cost, or computational consumption.", "",
+             "Model and effort labels use trimmed, case-insensitive values and verified model aliases. Historical ledger labels remain as recorded.", "",
              f"`MODEL_METRICS.json` uses schema `{metrics['schema_name']}` version {metrics['schema_version']}. The same sanitized JSON is emitted to `frontend/public/analytics/model-metrics.json` for static frontend builds.", "",
              "## Recorded activity", "", "| Measure | Count |", "|---|---:|",
              f"| Recorded executions | {metrics['recorded_execution_count']} |", f"| Distinct tasks | {metrics['distinct_task_count']} |",
