@@ -1219,6 +1219,96 @@ class LocalWorkflowTests(LocalWorkflowHarness):
             self.assertEqual(view["drafts"], approved["drafts"])
             self.assertEqual(view["audit"]["cases"], approved["audit"]["cases"])
 
+    async def test_loaded_field_rule_preserves_identity_across_case_approval(self):
+        codes = []
+        app = create_app(self.addr, codes.append, workflow=self.workflow())
+        async with app.router.lifespan_context(app):
+            client = await self.session(app)
+            await self.bootstrap(client, codes[-1])
+            staged = await self.send(client, "stage", self.stage(), "stage")
+            self.assertEqual(staged.status_code, 200, staged.text)
+            view = staged.json()
+            baseline = view["current"]
+
+            async def apply(operation, arguments, key):
+                return await self.send(
+                    client,
+                    "apply",
+                    {
+                        "baseline": baseline,
+                        "version": view["version"],
+                        "operation_name": operation,
+                        "arguments": arguments,
+                    },
+                    key,
+                )
+
+            field = {
+                "criterion": "SG-R001-AC01",
+                "criterion_revision": 1,
+                "kind": "field",
+                "rationale": "Reviewed against the staged criterion.",
+                "definition": {
+                    "field": "count",
+                    "kind": "integer",
+                    "required": True,
+                    "valid_example": 7,
+                    "valid_outcome": "accept",
+                    "missing_outcome": "reject missing",
+                    "wrong_type_example": True,
+                    "wrong_type_outcome": "reject wrong type",
+                },
+            }
+            confirmed = await apply("confirm_rule", field, "confirm-field")
+            self.assertEqual(confirmed.status_code, 200, confirmed.text)
+            view = confirmed.json()
+            (rule,) = view["rules"]
+            self.assertEqual(len(view["drafts"]), 3)
+            loaded = rule["definition"]
+            self.assertNotIn("allowed_values", field["definition"])
+            self.assertIn("allowed_values", loaded)
+            self.assertIsNone(loaded["allowed_values"])
+            field = {
+                **field,
+                "definition": loaded,
+                "rationale": "Rechecked the loaded field rule.",
+            }
+
+            async def assert_unchanged(key):
+                retry = await apply("confirm_rule", field, key)
+                self.assertEqual(retry.status_code, 200, retry.text)
+                actual = retry.json()
+                for name in ("rules", "drafts", "version"):
+                    self.assertEqual(actual[name], view[name])
+                self.assertEqual(actual["audit"]["cases"], view["audit"]["cases"])
+
+            await assert_unchanged("before-approval")
+            approval = await apply(
+                "case_decision",
+                {
+                    "case_id": view["drafts"][0]["revision"]["object_id"],
+                    "action": "approve",
+                    "rationale": "The case matches the declared outcome.",
+                },
+                "approve-case",
+            )
+            self.assertEqual(approval.status_code, 200, approval.text)
+            view = approval.json()
+            self.assertEqual(len(view["audit"]["cases"]), 1)
+            self.assertEqual(len(view["drafts"]), 2)
+            await assert_unchanged("after-approval")
+
+            for change in ({"valid_example": 8}, {"wrong_type_example": 1}):
+                with self.subTest(change=change):
+                    rejected = await apply(
+                        "confirm_rule",
+                        {**field, "definition": {**loaded, **change}},
+                        f"modified-{next(iter(change))}",
+                    )
+                    self.assertEqual(rejected.status_code, 422, rejected.text)
+                    self.assertEqual(rejected.json()["code"], "rules-reviewed")
+            await assert_unchanged("after-rejected-changes")
+
     async def test_decline_wording_replacement_split_retirement_and_id_reuse(self):
         def requirement(number, wording):
             identifier = f"SG-R{number:03d}"

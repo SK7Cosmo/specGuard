@@ -21,7 +21,7 @@ from .adversarial_rules import (
 from .domain import RevisionRef
 from .junit import safe_text
 from .local_ai import ai_export
-from .local_workflow_records import UnavailablePin
+from .local_workflow_records import UnavailablePin, serialize
 from .workspace import ControlledWorkspace, WorkspaceError, _reviewer, _safe_projection
 
 
@@ -360,11 +360,19 @@ class LocalAuditWorkspace(ControlledWorkspace):
             **review,
         )
         numeric_key = numeric_rule_key(rule)
+        # Compare parsed field definitions, including their optional defaults,
+        # without conflating values of different types (such as true and 1).
+        field_key = serialize(parsed) if isinstance(parsed, FieldRule) else None
         if any(
             item.criterion == scoped
             and (
                 item.revision.object_id == identifier
                 or (numeric_key is not None and numeric_rule_key(item) == numeric_key)
+                or (
+                    field_key is not None
+                    and isinstance(item.definition, FieldRule)
+                    and serialize(item.definition) == field_key
+                )
             )
             for item in row.rules
         ):
