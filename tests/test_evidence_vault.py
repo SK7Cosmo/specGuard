@@ -745,6 +745,58 @@ class VaultTests(unittest.TestCase):
                 )
             )
 
+    def test_equivalent_reviews_do_not_multiply_support(self):
+        context = fixture(
+            source=SOURCE.replace(
+                b'    assert "evidence_ids" in export_record\n\n',
+                b'    assert "evidence_ids" in export_record\n    assert "evidence_ids" in export_record\n\n',
+            )
+        )
+        item = self.import_(
+            "report", report(("test_export", "passed")), baseline=context.baseline
+        )
+        test = next(a for a in context.analysis.artifacts if a.name == "test_export")
+        original = self.reviewed(
+            item,
+            test=test,
+            ref=context.baseline.criterion_ref(FIELD),
+            observed="passed",
+        )
+        first_id = self.vault.record_review(context, original)
+        repeated = replace(
+            original,
+            rationale="Rechecked the assertion.",
+            observation="The field is present.",
+        )
+        self.assertEqual(self.vault.record_review(context, repeated), first_id)
+        self.assertEqual(self.criterion(context)["evidence_ids"], [first_id])
+        independent = self.vault.record_review(
+            context, replace(repeated, reviewer="Second reviewer")
+        )
+        self.assertNotEqual(independent, first_id)
+        supporting, equivalent = sorted((first_id, independent))
+        self.assertEqual(self.criterion(context)["evidence_ids"], [supporting])
+        view = self.vault.reopen(context)
+        by_id = {row["id"]: row for row in view["assessments"]}
+        self.assertEqual(by_id[independent]["review"]["reviewer"], "Second reviewer")
+        self.assertEqual(by_id[first_id]["review"]["rationale"], original.rationale)
+        self.assertEqual(
+            by_id[equivalent]["current_exclusion"], "equivalent-assertion-review"
+        )
+        distinct = self.vault.record_review(context, replace(original, line=5))
+        mapped = self.vault.record_review(
+            context,
+            replace(
+                original,
+                criterion=context.baseline.criterion_ref(NOTICE),
+                expected="Expose coverage diagnostics.",
+            ),
+        )
+        self.assertCountEqual(
+            self.criterion(context)["evidence_ids"], [supporting, distinct]
+        )
+        self.assertEqual(self.criterion(context, NOTICE)["evidence_ids"], [mapped])
+
     def test_contradictory_review_of_the_same_assertion_does_not_promote(self):
         item = self.import_("report", report(("test_export", "passed")))
         original = self.reviewed(item, observed="passed")

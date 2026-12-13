@@ -762,10 +762,66 @@ class WorkspaceBrowserTests(unittest.TestCase):
         context, page = self.page()
         requests = fixture_routes(context, HOSTED)
         page.goto(ORIGIN + "/")
+        sample = page.get_by_role("region", name="Order export sample audit")
+        expect(
+            page.locator(".page-header").get_by_text("Saved sample", exact=True)
+        ).to_be_visible()
+        navigation(page, "Evidence Vault")
+        expect(
+            page.get_by_text("Audit records are unavailable in this profile.")
+        ).to_be_visible()
+        page.get_by_role("link", name="Open saved sample audit").press("Enter")
+        expect(sample).to_be_focused()
+        expect(
+            sample.get_by_text(
+                "Test execution, report import and live verification are unavailable here.",
+                exact=False,
+            )
+        ).to_be_visible()
+        expect(sample.get_by_text("Static snapshots", exact=True)).to_be_visible()
+        expect(sample.get_by_text("1 of 3", exact=True)).to_be_visible()
+        expect(sample.get_by_text("assertion mismatch", exact=False)).to_be_visible()
+        expect(
+            sample.get_by_text("The response omits the records field.", exact=True)
+        ).to_be_visible()
+        state = sample.get_by_label("Recorded audit state")
+        state.select_option(label="Before import")
+        expect(sample.get_by_text("0 of 3", exact=True)).to_be_visible()
+        expect(
+            sample.get_by_text("No reports had been imported in this snapshot.")
+        ).to_be_visible()
+        state.select_option(label="Imported, awaiting review")
+        expect(
+            sample.get_by_text("Awaiting assertion review in this snapshot.")
+        ).to_have_count(2)
+        expect(sample.get_by_text("0 of 3", exact=True)).to_be_visible()
+        state.select_option(label="After assertion review")
+        sample.get_by_role(
+            "link", name="Specification and traceability", exact=True
+        ).click()
+        self.assertEqual(page.evaluate("location.hash"), "#sample-specification")
+        sample.get_by_role("link", name="Supporting observation").first.click()
+        self.assertEqual(page.evaluate("location.hash"), "#sample-review-SG-R001-AC01")
+        for name in ("Stage sample audit", "Import authored sample JUnit", "Run tests"):
+            expect(sample.get_by_role("button", name=name)).to_have_count(0)
         expect(
             page.get_by_role("heading", name="Codex development activity")
         ).to_be_visible()
         expect(page.get_by_text("Distinct tasks", exact=True)).to_be_visible()
+        ledger_date = page.locator("time").inner_text()
+        self.assertRegex(ledger_date, r"^\d{4}-\d{2}-\d{2}$")
+        expect(page.locator("time")).to_have_attribute("datetime", ledger_date)
+        recorded = (
+            page.get_by_text("Recorded executions", exact=True)
+            .locator("..")
+            .locator("strong")
+        )
+        snapshot_total = recorded.inner_text()
+        page.get_by_text("Records by activity", exact=True).click()
+        page.get_by_label("Model", exact=True).select_option(index=1)
+        expect(recorded).to_have_text(snapshot_total)
+        expect(page.get_by_text("matching records", exact=False)).to_be_visible()
+        page.goto(ORIGIN + "/")
         page.keyboard.press("Tab")
         expect(
             page.get_by_role("link", name="Skip to workspace content")
@@ -787,11 +843,21 @@ class WorkspaceBrowserTests(unittest.TestCase):
                 expect(
                     page.get_by_role("link", name=stage, exact=True)
                 ).to_have_attribute("aria-current", "page")
+        expect(
+            page.get_by_role("heading", name="Saved sample walkthrough")
+        ).to_be_visible()
+        expect(
+            page.get_by_text("unavailable in this mode", exact=True).first
+        ).to_be_visible()
+        expect(
+            page.get_by_text("qualification pending", exact=True).first
+        ).to_be_visible()
         page.goto(ORIGIN + "/#verdicts/SG-R018-AC01")
         expect(page.get_by_role("heading", level=1)).to_have_text("Verdicts")
         expect(
             page.get_by_text("Audit records are unavailable in this profile.")
         ).to_be_visible()
+        self.assertTrue(all(method in {"GET", "HEAD"} for method, _ in requests))
         self.assertFalse(
             any(path.startswith(("/api/", "/__sg_test__/")) for _, path in requests)
         )
@@ -824,5 +890,5 @@ class WorkspaceBrowserTests(unittest.TestCase):
                 page.get_by_text("Audit records are unavailable in this profile.")
             ).to_be_visible()
             navigation(page, "Overview")
-            page.get_by_role("button", name="End session").click()
+            page.get_by_role("button", name="Sign out").click()
             expect(page.get_by_text("Session ended.", exact=True)).to_be_visible()

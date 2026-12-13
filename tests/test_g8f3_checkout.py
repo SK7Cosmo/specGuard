@@ -11,7 +11,8 @@ import unittest
 from hashlib import sha256
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+from g8f_frozen_inputs import frozen_g8_checkout
+
 IMPLEMENT = Path("codex-evidence/implement")
 CONTRACT = IMPLEMENT / "SG-05I-G8F-handoff-contract.json"
 MATRIX = IMPLEMENT / "SG-05I-G8-case-results.csv"
@@ -32,6 +33,10 @@ RAW_PINS = {
 
 @unittest.skipUnless(GIT, "an installed Git executable is required")
 class EvidenceCheckoutTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.frozen = cls.enterClassContext(frozen_g8_checkout())
+
     def test_authentic_handoff_survives_git_filters_and_still_rejects_changes(self):
         env = {
             key: os.environ[key] for key in ("PATH", "SystemRoot") if key in os.environ
@@ -64,7 +69,7 @@ class EvidenceCheckoutTests(unittest.TestCase):
                 check=False,
             )
 
-        contract = json.loads((ROOT / CONTRACT).read_bytes())
+        contract = json.loads((self.frozen / CONTRACT).read_bytes())
         pins = {
             Path(name): digest
             for name, digest in contract["independent_review_bytes_sha256"].items()
@@ -85,14 +90,14 @@ class EvidenceCheckoutTests(unittest.TestCase):
         ):
             sources.update(map(Path, contract[key]))
         sources.update(
-            map(Path, json.loads((ROOT / ORACLES).read_bytes())["text_sha256"])
+            map(Path, json.loads((self.frozen / ORACLES).read_bytes())["text_sha256"])
         )
         sources.update(
             IMPLEMENT / item["receipt"]
             for item in contract["evidence_updates"].values()
             if "receipt" in item
         )
-        with (ROOT / MATRIX).open(encoding="utf-8", newline="") as stream:
+        with (self.frozen / MATRIX).open(encoding="utf-8", newline="") as stream:
             for row in csv.DictReader(stream):
                 sources.update(
                     Path(ref.partition("::")[0]) for ref in row["replay"].split("; ")
@@ -109,7 +114,7 @@ class EvidenceCheckoutTests(unittest.TestCase):
                 for path in sources:
                     destination = source / path
                     destination.parent.mkdir(parents=True, exist_ok=True)
-                    destination.write_bytes((ROOT / path).read_bytes())
+                    destination.write_bytes((self.frozen / path).read_bytes())
                 binary = b"synthetic\0\r\n\xff\n"
                 (source / "control.bin").write_bytes(binary)
                 (source / "control.txt").write_bytes(b"ordinary\ntext\n")
@@ -166,7 +171,7 @@ class EvidenceCheckoutTests(unittest.TestCase):
                     )
                     blob = git(checkout, "cat-file", "blob", f"HEAD:{name}")
                     checked_out = (checkout / path).read_bytes()
-                    self.assertEqual(blob, (ROOT / path).read_bytes())
+                    self.assertEqual(blob, (self.frozen / path).read_bytes())
                     self.assertEqual(checked_out, blob)
                     self.assertEqual(sha256(checked_out).hexdigest(), digest)
                 self.assertEqual(

@@ -10,18 +10,25 @@ from contextlib import contextmanager
 from pathlib import Path
 from unittest.mock import patch
 
-IMPLEMENT = Path(__file__).resolve().parents[1] / "codex-evidence" / "implement"
+from g8f_frozen_inputs import frozen_g8_checkout
+
 RESULTS = "SG-05I-G8-case-results.csv"
 ORACLES = "SG-05I-G8-fixture-oracles.json"
 
 
 class HandoffVerifierTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.implement = (
+            cls.enterClassContext(frozen_g8_checkout()) / "codex-evidence/implement"
+        )
+
     def setUp(self):
-        self.verify = runpy.run_path(str(IMPLEMENT / "sg05i_g8_verify.py"))[
+        self.verify = runpy.run_path(str(self.implement / "sg05i_g8_verify.py"))[
             "verify_manifest"
         ]
         self.contract = json.loads(
-            (IMPLEMENT / "SG-05I-G8F-handoff-contract.json").read_bytes()
+            (self.implement / "SG-05I-G8F-handoff-contract.json").read_bytes()
         )
 
     @contextmanager
@@ -35,7 +42,7 @@ class HandoffVerifierTests(unittest.TestCase):
                 if "receipt" in entry
             )
             for name in files:
-                (destination / name).write_bytes((IMPLEMENT / name).read_bytes())
+                (destination / name).write_bytes((self.implement / name).read_bytes())
             with patch.dict(self.verify.__globals__, IMPLEMENT=destination):
                 yield destination
 

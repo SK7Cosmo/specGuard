@@ -31,19 +31,19 @@ export function Location({ span }) {
     : <span>Source location unavailable</span>;
 }
 
-export function Select({ name, title, options, optional = false }) {
+export function Select({ name, title, options, optional = false, defaultValue = "", onChange }) {
   const labelId = useId();
-  return <label><span id={labelId}>{title}</span><select name={name} aria-labelledby={labelId} required={!optional} defaultValue="">
+  return <label><span id={labelId}>{title}</span><select name={name} aria-labelledby={labelId} required={!optional} defaultValue={defaultValue} onChange={onChange}>
     <option value="" disabled={!optional}>{optional ? "None" : "Select…"}</option>
     {options.map(([value, caption]) => <option value={value} key={value}>{caption}</option>)}
   </select></label>;
 }
 
-export function ReviewerFields() {
+export function ReviewerFields({ rationale } = {}) {
   const { localWorkflow } = useContext(SelectedBaseline);
   return <div className="form-grid">
     {!localWorkflow && <label>Reviewer<input name="reviewer" required maxLength={120} autoComplete="off" /></label>}
-    <label>Rationale<input name="rationale" required maxLength={400} autoComplete="off" /></label>
+    <label>Rationale<input name="rationale" defaultValue={rationale} required maxLength={400} autoComplete="off" /></label>
   </div>;
 }
 

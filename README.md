@@ -23,13 +23,51 @@ The launcher uses process memory only. Migration tests create temporary database
 npm.cmd run build:hosted --prefix frontend
 ```
 
-The static site is emitted to `frontend/out-hosted`. It includes stage navigation, capability conditions and development ledger analytics. Hosting requires only these static files. Vercel deployment and approval of interactive hosted capabilities are outstanding.
+The static site is emitted to `frontend/out-hosted`. Overview includes the approved Order export sample. Switch between three recorded snapshots and follow links to the specification, source excerpts, case, evidence and verdicts. The site also includes capability information and development ledger analytics. It serves static files only. Repository access, uploads, report reviews, test execution and live verification are unavailable. Vercel verification is tracked separately.
 
 ## Exercise the protected Local Engineering workflow
+
+### Open the prepared sample audit
+
+Build the Local Engineering export, prepare a new private scratch directory, and launch its synthetic profile. The preparation command needs trusted Git and Node executables on PATH.
+
+```powershell
+npm.cmd run build --prefix frontend
+$sampleDir = Join-Path ([System.IO.Path]::GetTempPath()) ("specguard-sample-" + [guid]::NewGuid())
+.\.venv\Scripts\python -m scripts.prepare_sample_audit $sampleDir
+.\.venv\Scripts\python -m specguard --synthetic-workflow (Join-Path $sampleDir "profile.json")
+```
+
+Enter the terminal code and select **Stage sample audit** in Overview. The sample supplies its own Markdown, pinned source and authored JUnit XML. Follow the on-screen links to review the discount boundary case, import the report, and record the two assertion reviews. The discount criterion stays unresolved because the report has no result for its test. Overview offers the JSON export. Restart with the same profile to reopen the saved audit, or prepare a new directory to start from the beginning.
+
+### Audit your repository
 
 Build the Local Engineering export with `npm run build --prefix frontend`. From an interactive terminal, run `python -m specguard --synthetic-workflow <profile.json>`. Open the displayed loopback URL and enter the one-time code. The existing `--local-check` profile serves session operations alone.
 
 Use an operator-owned JSON file outside public assets. Provide `database` as an absolute canonical path in an existing private scratch directory, `repository` as the absolute path of a disposable synthetic Git repository, `git` and `node` as absolute paths to trusted installed tools, and `commits` as a list of full pinned commit IDs. Do not change the object store while it is being pinned. Keep the pinned objects available and the same SQLite file for reopen. The setup needs the locked local syntax tooling under `specguard/_static`.
+
+For a fresh audit, use an unused database path. This PowerShell example assumes the synthetic repository is already checked out and the specification is ready for upload.
+
+```powershell
+$repository = (Resolve-Path 'C:\path\to\your-synthetic-repo').Path
+$commit = git -C $repository rev-parse HEAD
+$customDir = Join-Path ([System.IO.Path]::GetTempPath()) ("specguard-custom-" + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $customDir | Out-Null
+$customProfile = Join-Path $customDir "profile.json"
+$customConfig = @{
+    database = (Join-Path $customDir "audit.db")
+    repository = $repository
+    git = (Get-Command git.exe).Source
+    node = (Get-Command node.exe).Source
+    commits = @($commit)
+} | ConvertTo-Json
+[System.IO.File]::WriteAllText($customProfile, $customConfig)
+.\.venv\Scripts\python -m specguard --synthetic-workflow $customProfile
+```
+
+Open the printed loopback URL, enter the terminal code, and select **Open specification intake** under **Audit your repository**. Choose the pinned commit and file format, upload the specification, and select **Stage baseline**. The workspace analyzes that Git snapshot and starts with fresh audit state.
+
+Use **Sign out** in the sidebar to end the browser session and return to Overview. To switch workspace, stop the terminal process with Ctrl+C and launch the other profile. Open its printed URL and enter its new code. The profiles can point to the same repository and commit while using separate databases. Hosted Demo offers its saved sample as a static walkthrough.
 
 The optional `report_origins` object maps exact raw report SHA-256 strings to operator-reviewed records with `commit`, `specification_digest` and `acquisition_reference` fields. Add an entry only after independently establishing the report's acquisition and originating baseline. Uploading a report without a matching record keeps it available for inspection with an unproven origin. Export distinguishes the receiving baseline from the origin.
 

@@ -1091,6 +1091,42 @@ class LocalWorkflowTests(LocalWorkflowHarness):
                 case["inputs"][0][1:] + [case["expected"]] for case in view["drafts"]
             ]
             self.assertCountEqual(actual, expected["D02"]["numeric_rows"][:6])
+            original = view
+            integer_rule = {
+                "criterion": "SG-R024-AC01",
+                "criterion_revision": 1,
+                "kind": "numeric",
+                "rationale": "Rechecked the same integer boundary.",
+                "definition": {
+                    "kind": "integer",
+                    "field": "discount",
+                    "lower": None,
+                    "upper": {"value": 100, "inclusive": True},
+                    "step": 1,
+                    "valid_outcome": "accept",
+                    "violation_outcome": "reject",
+                },
+            }
+            await review("confirm_rule", integer_rule, "integer-retry")
+            self.assertEqual(len(view["drafts"]), len(original["drafts"]))
+            await review("confirm_rule", integer_rule, "integer-retry")
+            await review("confirm_rule", integer_rule, "integer-new-key")
+            self.assertEqual(view["version"], original["version"])
+            self.assertEqual(view["rules"], original["rules"])
+            self.assertEqual(view["drafts"], original["drafts"])
+            await review(
+                "case_decision",
+                {
+                    "case_id": view["drafts"][0]["revision"]["object_id"],
+                    "action": "edit",
+                    "expected": "Updated declared outcome",
+                    "rationale": "Kept as an explicit revised draft.",
+                },
+                "edit-generated",
+            )
+            edited = view["drafts"]
+            await review("confirm_rule", integer_rule, "retry-after-edit")
+            self.assertEqual(view["drafts"], edited)
             self.assertEqual(view["audit"]["cases"], [])
             draft = view["drafts"][0]
             await review(
@@ -1177,6 +1213,11 @@ class LocalWorkflowTests(LocalWorkflowHarness):
             self.assertEqual(case["expected"], draft["expected"])
             self.assertEqual(case["status"], "no-result")
             self.assertEqual(len(view["drafts"]), 8)
+            approved = view
+            await review("confirm_rule", integer_rule, "retry-after-approval")
+            self.assertEqual(view["rules"], approved["rules"])
+            self.assertEqual(view["drafts"], approved["drafts"])
+            self.assertEqual(view["audit"]["cases"], approved["audit"]["cases"])
 
     async def test_decline_wording_replacement_split_retirement_and_id_reuse(self):
         def requirement(number, wording):

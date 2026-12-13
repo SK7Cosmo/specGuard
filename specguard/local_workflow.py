@@ -14,6 +14,7 @@ from hashlib import sha256
 from hmac import compare_digest, digest
 from pathlib import Path
 
+from . import sample_audit
 from .ai import Result, SendDenied
 from .ai_payload import EXCHANGE_REJECTIONS, Rejected
 from .evidence import EvidenceStore, ReportOrigin
@@ -429,6 +430,14 @@ class LocalWorkflow:
             view["ai"] = self.ai.project(
                 workspace, view["audit"]["baseline"]["id"], principal
             )
+        prepared = sample_audit.COMMIT in self.snapshots and self.report_origins.get(
+            sample_audit.REPORT_DIGEST
+        ) == sample_audit.report_origin(sample_audit.COMMIT)
+        view["workspace_kind"] = "prepared-sample" if prepared else "custom"
+        if prepared:
+            sample = sample_audit.sample_view(view.get("audit", {}).get("baseline"))
+            if sample is not None:
+                view["sample_audit"] = sample
         return view
 
     def _read(self, workspace, operation, data, principal):

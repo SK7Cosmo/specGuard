@@ -53,6 +53,8 @@ summary .badge { margin-inline-start: .45rem; }
 .sidebar nav a[aria-current=page] { color: #edffc4; background: #2a4437; box-shadow: inset .2rem 0 var(--accent); }
 .profile { margin: auto .25rem 0; padding: 1.3rem 0 .25rem; color: #cbded2; font-size: .83rem; display: flex; align-items: center; gap: .48rem; }
 .profile-dot { display: inline-block; width: .48rem; height: .48rem; flex: 0 0 auto; border-radius: 50%; background: var(--accent); }
+.workspace-mode { margin: 0 .25rem; color: #f0f5ef; font-size: .9rem; }
+.sign-out { margin: .75rem .25rem 0; align-self: start; }
 .skip { position: fixed; left: 1rem; top: 1rem; z-index: 1; color: var(--ink); background: var(--accent); padding: .6rem .85rem; transform: translateY(-200%); }
 .skip:focus { transform: none; }
 main { padding: clamp(1.25rem, 3vw, 3rem); width: 100%; max-width: 91rem; }
@@ -79,6 +81,14 @@ details[open] > summary { margin-bottom: .6rem; }
 .row-title + p, .actions, .row-title + dl { margin-top: .65rem; }
 .workspace-status { justify-content: space-between; margin-bottom: .85rem; }
 .workspace-status p { margin: 0; }
+.action-feedback p { margin: .65rem 0 0; }
+.action-feedback p:empty { margin: 0; }
+.rule-fields { display: grid; gap: .85rem; justify-self: stretch; min-width: 0; }
+.rule-fields > p { margin: 0; }
+.rule-fields > button { justify-self: start; }
+.rule-fields textarea { width: 100%; min-width: 0; min-height: 16rem; resize: vertical; padding: .7rem;
+  border: 1px solid #a4b4a8; border-radius: .45rem; background: #fff; color: var(--ink);
+  font: 400 .9rem/1.45 "Cascadia Mono", Consolas, ui-monospace, monospace; tab-size: 2; }
 [role=alert] { color: #8a3024; }
 .facts { display: grid; gap: .55rem; margin: .65rem 0; }
 .facts > div { display: grid; grid-template-columns: minmax(7rem, 12rem) minmax(0, 1fr); gap: .5rem; }
@@ -91,6 +101,9 @@ details[open] > summary { margin-bottom: .6rem; }
 .neutral { background: #e7ece7; color: #374e43; }
 .empty { padding: .68rem .85rem; border-left: 3px solid #98aa9b; background: #eaf0e8; color: #304d3e; }
 .source-text { white-space: pre-wrap; }
+.sample-heading { margin-top: 1rem; }
+[id^="sample-"] h4 { margin: 0 0 .55rem; overflow-wrap: anywhere; }
+[id^="sample-"] { scroll-margin-block: 1rem; }
 .summary-link { display: inline-flex; align-items: center; gap: .35rem; text-decoration: none; }
 .summary-link:hover { text-decoration: underline; }
 .plain-list { padding-left: 1.3rem; }
