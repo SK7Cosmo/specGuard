@@ -50,3 +50,8 @@
 # The owner approved the exact LF bytes of this static sample projection.
 /codex-evidence/debug-improve/SG-SUB-01-public-sample-proposal.json text eol=lf
 /frontend/components/hosted-sample.json text eol=lf
+
+# Preserve the Loan API specification digest and imported evidence bytes.
+/codex-evidence/implement/SG-SUB-04C/loan-api-specification.md text eol=lf
+/codex-evidence/implement/SG-SUB-04C/loan-api-junit.xml -text whitespace=-blank-at-eol
+/codex-evidence/implement/SG-SUB-04C/loan-api.bundle binary

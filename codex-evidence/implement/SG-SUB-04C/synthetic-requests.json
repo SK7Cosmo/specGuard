@@ -1,0 +1,90 @@
+{
+  "eligible": {
+    "applicant": {
+      "full_name": "Demo Applicant",
+      "email": "applicant@example.test",
+      "annual_income_usd": 60000,
+      "monthly_debt_usd": 800,
+      "credit_score": 710
+    },
+    "amount_usd": 12000,
+    "term_months": 36
+  },
+  "ineligible": {
+    "applicant": {
+      "full_name": "Demo Applicant",
+      "email": "applicant@example.test",
+      "annual_income_usd": 24000,
+      "monthly_debt_usd": 1200,
+      "credit_score": 620
+    },
+    "amount_usd": 60000,
+    "term_months": 72
+  },
+  "credit_679": {
+    "applicant": {
+      "full_name": "Demo Applicant",
+      "email": "applicant@example.test",
+      "annual_income_usd": 60000,
+      "monthly_debt_usd": 800,
+      "credit_score": 679
+    },
+    "amount_usd": 12000,
+    "term_months": 36
+  },
+  "income_29999": {
+    "applicant": {
+      "full_name": "Demo Applicant",
+      "email": "applicant@example.test",
+      "annual_income_usd": 29999,
+      "monthly_debt_usd": 800,
+      "credit_score": 710
+    },
+    "amount_usd": 12000,
+    "term_months": 36
+  },
+  "debt_40_percent": {
+    "applicant": {
+      "full_name": "Demo Applicant",
+      "email": "applicant@example.test",
+      "annual_income_usd": 60000,
+      "monthly_debt_usd": 2000,
+      "credit_score": 710
+    },
+    "amount_usd": 12000,
+    "term_months": 36
+  },
+  "amount_50000": {
+    "applicant": {
+      "full_name": "Demo Applicant",
+      "email": "applicant@example.test",
+      "annual_income_usd": 60000,
+      "monthly_debt_usd": 800,
+      "credit_score": 710
+    },
+    "amount_usd": 50000,
+    "term_months": 36
+  },
+  "extended_term_rate": {
+    "applicant": {
+      "full_name": "Demo Applicant",
+      "email": "applicant@example.test",
+      "annual_income_usd": 60000,
+      "monthly_debt_usd": 800,
+      "credit_score": 740
+    },
+    "amount_usd": 12000,
+    "term_months": 37
+  },
+  "invalid_applicant": {
+    "applicant": {
+      "full_name": "Demo Applicant",
+      "email": "demo.invalid",
+      "annual_income_usd": 60000,
+      "monthly_debt_usd": 800,
+      "credit_score": 710
+    },
+    "amount_usd": 12000,
+    "term_months": 36
+  }
+}
