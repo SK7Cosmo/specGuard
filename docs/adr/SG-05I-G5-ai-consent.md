@@ -4,6 +4,8 @@
 
 ## Consent and send commit
 
+The [approved SG-SUB-04B.3 decision](SG-SUB-04B.3-public-synthetic-ai-assurance.md) replaces this historical transport and send-commit method for the supported public/synthetic scope. The historical schema and observations remain applicable to their original records.
+
 The approved baseline requires consent to the current exact payload and destination. Approval is bounded by the originating session's absolute deadline, idle expiry and revocation. It binds the audit ID, baseline, audit version, actor, preview, request bytes, endpoint, model and policy. The UI obtains a new preview ID when it rebuilds the request. A restart requires new active consent.
 
 SQLite commits the single-use reservation and operation binding before dialing. The candidate frames the entire verified POST with h11. OpenSSL has two in-memory BIOs and no network writer. Only the handshake can flush control output before the application supplies any HTTP bytes. A successful handshake must finish with an empty output BIO. The application calls `SSLObject.write` once with the complete HTTP message. Either WANT result, a short return, or missing output aborts the connection. Any pending bytes from an unsuccessful encode are discarded on close, including control-only output. There is no retry, TLS shutdown flush, or later request fragment.

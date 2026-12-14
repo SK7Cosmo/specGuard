@@ -339,12 +339,12 @@ def decode_json(body):
         raise Rejected("invalid-response") from None
 
 
-def _decode_rows(body):
+def decode_proposal_rows(body, schema, fields):
     data = decode_json(body)
     if (
         type(data) is not dict
         or data.keys() != {"schema", "proposals"}
-        or data["schema"] != SCHEMA
+        or data["schema"] != schema
         or type(data["proposals"]) is not list
     ):
         raise Rejected("invalid-response")
@@ -354,7 +354,7 @@ def _decode_rows(body):
     for row in rows:
         if (
             type(row) is not dict
-            or row.keys() != _ROW_FIELDS
+            or row.keys() != fields
             or any(
                 type(value) is not (int if key in {"start_byte", "end_byte"} else str)
                 for key, value in row.items()
@@ -408,13 +408,29 @@ def _proposal(row, prepared, targets, excerpts, payload_digest, endpoint_digest)
 
 
 def normalize_response(body, prepared, targets, payload_digest, endpoint_digest):
-    rows = _decode_rows(body)
+    return normalize_rows(
+        decode_proposal_rows(body, SCHEMA, _ROW_FIELDS),
+        prepared,
+        targets,
+        payload_digest,
+        endpoint_digest,
+    )
+
+
+def normalize_rows(
+    rows, prepared, targets, payload_digest, endpoint_digest, *, resolve=None
+):
     excerpts = {excerpt.selection.artifact_id: excerpt for excerpt in prepared.excerpts}
     grouped, rejections = {}, []
     for index, row in enumerate(rows, start=1):
         try:
             proposal = _proposal(
-                row, prepared, targets, excerpts, payload_digest, endpoint_digest
+                resolve(row) if resolve is not None else row,
+                prepared,
+                targets,
+                excerpts,
+                payload_digest,
+                endpoint_digest,
             )
         except Rejected as error:
             if str(error) == "inspection-incomplete":

@@ -8,6 +8,7 @@ The machine-readable [requirements catalog](REQUIREMENTS.yaml) is the normative 
 
 ## Approved product scope
 
+- Audit published Git commits from public repositories or prepared synthetic repositories. Use synthetic specifications, reports and supplemental audit inputs. Private repositories and confidential or unpublished data are unsupported. [Public and synthetic assurance decision](adr/SG-SUB-04B.3-public-synthetic-ai-assurance.md)
 - A loopback-only web interface audits one local Git commit and an explicitly selected original specification per run. The MVP supports Python/FastAPI backends and React/Next.js frontends, including a repository containing both. Show supported artifact locations, reviewed and candidate links, criterion verdicts, ghost findings, and requirement-derived tests.
 - Collect existing JUnit XML and run developer-approved existing test invocations in disposable isolation. Requirement-derived cases begin as reviewable inputs and expected outcomes. Existing tests are eligible only after exact invocation approval.
 - Offer remote AI trace suggestions as an opt-in MVP capability. Show the exact sanitized outbound payload and provider endpoint for per-audit authorization. Revalidate both and the current consent before dispatch. A changed payload or destination requires fresh consent. Provider redirects are prohibited. Deterministic and manual trace workflows remain available without a provider.

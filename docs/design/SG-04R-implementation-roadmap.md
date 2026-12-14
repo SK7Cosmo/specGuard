@@ -46,6 +46,8 @@ The [consolidated SG-05H-B01 BUILD](../../codex-evidence/implement/SG-05H-B01-bu
 
 ## Sessions
 
+The [approved SG-SUB-04B.3 decision](../adr/SG-SUB-04B.3-public-synthetic-ai-assurance.md) amends the AI assurance method for SG-05G and the related AI evidence and review in SG-05I/SG-05J. The existing sequence and full P0 acceptance obligations still apply.
+
 | Task / lifecycle | Requirements and deliverable | Dependencies | Acceptance checks and applicable gates | Capability restriction | Exit condition |
 |---|---|---|---|---|---|
 | **SG-05A Foundation and local authority** — Implement | Shared domain types, FastAPI shell, static React/Next.js export served from FastAPI, config, versioned migrations, session/bootstrap/revocation foundation. Primarily R030–R031 and shared baseline/authority obligations. | SG-04R decision review; no global D01–D12 closure prerequisite. | TDD for Host/Origin, bootstrap, CSRF, session expiry/revocation/restart and deny-before-disclosure; independent request/browser oracle. Use an in-process ASGI harness first, then a disposable loopback-only test instance with synthetic data to observe listener/origin behavior. D08 and applicable D11 evidence. | No generally available protected product service until D08 controls pass. The controlled test instance may serve only synthetic data to the designated local test client. Do not persist audit/spec/evidence until D11. | Reproducible local build and migration; reviewed D08 evidence; session authority boundary documented. |

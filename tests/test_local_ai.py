@@ -6,17 +6,27 @@ import ssl
 import sys
 import unittest
 from contextlib import closing
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock, patch
 
 import httpcore
 import httpx
+from test_groq_standard import (
+    HOST,
+    OPENSSL,
+    certificate,
+    fixture_route,
+    receiver,
+    reply,
+)
 from test_groq_tls_batch import queued_proactor
 from test_local_workflow import GIT, NODE, SPEC, LocalWorkflowHarness
 
 from specguard.__main__ import load_synthetic_profile
 from specguard.app import create_app
 from specguard.groq import ENDPOINT, MODEL, GroqExchange
+from specguard.groq_https import production_groq_exchange
 from specguard.local_workflow import LocalWorkflow
 from specguard.local_workflow_records import decode, encode
 from specguard.session import MAX_SECONDS
@@ -28,15 +38,11 @@ def provider_reply(request, rationale="Fixture suggestion"):
     context = json.loads(json.loads(request.content)["messages"][1]["content"])
     excerpt = context["excerpts"][0]
     row = {
-        key: excerpt[key] for key in ("artifact_id", "path", "start_byte", "end_byte")
+        "span_id": excerpt["span_id"],
+        "rationale": rationale,
+        "uncertainty": "medium",
     }
-    row.update(
-        target_id="SG-R001-AC01",
-        quote=excerpt["text"],
-        rationale=rationale,
-        uncertainty="medium",
-    )
-    content = json.dumps({"schema": "specguard-trace-v1", "proposals": [row]})
+    content = json.dumps({"schema": "specguard-trace-spans-v1", "proposals": [row]})
     return httpx.Response(
         200,
         json={
@@ -140,7 +146,7 @@ class LocalAITests(LocalWorkflowHarness):
         profile.write_text(json.dumps(values), encoding="utf-8")
         with (
             patch("specguard.__main__.os", SimpleNamespace(environ=environment)),
-            patch("specguard.groq_https.production_groq_exchange") as factory,
+            patch("specguard.groq_standard.StandardGroqExchange") as factory,
             self.assertRaisesRegex(ValueError, "not authorized"),
         ):
             load_synthetic_profile(profile)
@@ -195,10 +201,12 @@ class LocalAITests(LocalWorkflowHarness):
             patch("specguard.groq_https._DISPATCH_APPROVED", True),
             patch("specguard.groq_https._APPROVED_GROQ_ADDRESS", "192.0.0.9"),
         ):
-            with self.assertRaisesRegex(ValueError, "credential is unavailable"):
-                self.workflow(ai_preview=True, ai_live=True, ai_environment={})
             workflow = self.workflow(
-                ai_preview=True, ai_live=True, ai_environment={"GROQ_API_KEY": KEY}
+                ai_preview=True, ai_environment={"GROQ_API_KEY": KEY}
+            )
+            workflow.ai.transport = "groq-https"
+            workflow.ai.exchange = production_groq_exchange(
+                workflow.ai.wire, approved_address="192.0.0.9"
             )
         now = [100.0]
         with patch.object(self, "workflow", return_value=workflow):
@@ -330,6 +338,136 @@ class LocalAITests(LocalWorkflowHarness):
         self.assertEqual(
             (await self.send(client, "view", {"baseline": None})).json(), stage
         )
+
+    @unittest.skipUnless(
+        Path(OPENSSL).is_file(), "local fixture certificates require OpenSSL"
+    )
+    async def test_standard_qualification_scope_decline_review_reopen_and_single_use(
+        self,
+    ):
+        scope = {
+            "source": "synthetic",
+            "commit": self.commit,
+            "specification_sha256": hashlib.sha256(SPEC).hexdigest(),
+        }
+        client, code = await self.open(ai_preview=True, ai_scope=scope)
+        await self.bootstrap(client, code)
+        stage = (await self.send(client, "stage", self.stage(), "stage")).json()
+        preview = (await self.prepare(client, stage))["ai"]["preview"]
+        grant = (self.commit, scope["specification_sha256"], preview["digest"])
+        with patch("specguard.groq_standard._APPROVED_QUALIFICATION", grant):
+            with self.assertRaisesRegex(ValueError, "authorized synthetic profile"):
+                self.workflow(
+                    ai_preview=True, ai_live=True, ai_scope=scope | {"source": "public"}
+                )
+            with self.assertRaisesRegex(ValueError, "credential is unavailable"):
+                self.workflow(ai_preview=True, ai_live=True, ai_scope=scope)
+            client, code = await self.open(
+                ai_preview=True,
+                ai_live=True,
+                ai_scope=scope,
+                ai_environment={"GROQ_API_KEY": KEY},
+            )
+        await self.bootstrap(client, code)
+        view = (await self.send(client, "view", {"baseline": None})).json()
+        prepared = await self.prepare(client, view, "standard-preview")
+        self.assertEqual(prepared["ai"]["source_scope"], "synthetic")
+        self.assertTrue(prepared["ai"]["dispatch_available"])
+
+        pem, context = certificate(self.root, HOST)
+        captures = []
+
+        def respond(body):
+            suggestion = provider_reply(SimpleNamespace(content=body))
+            return reply(b"200 OK", suggestion.content)
+
+        async with receiver(context, respond, captures) as port:
+            with fixture_route(port, pem):
+                decline = await self.consent(client, prepared, "decline")
+                self.assertGreaterEqual(
+                    (await self.dispatch(client, decline, "declined-send")).status_code,
+                    400,
+                )
+                self.assertEqual(captures, [])
+                fresh = await self.prepare(client, decline, "fresh-preview")
+                approved = await self.consent(client, fresh, "approve")
+                result = await self.dispatch(client, approved)
+                self.assertEqual(result.status_code, 200, result.text)
+                completed = result.json()
+                attempt = completed["ai"]["attempts"][-1]
+                self.assertEqual(attempt["send_outcome"], "handed-off")
+                self.assertEqual(attempt["transport"], "groq-https-standard")
+                self.assertEqual(
+                    captures[0][2], fresh["ai"]["preview"]["payload"].encode()
+                )
+                (suggestion,) = attempt["suggestions"]
+                self.assertEqual(
+                    (suggestion["provenance"], suggestion["state"]),
+                    ("inferred", "awaiting-review"),
+                )
+                for key in ("criteria", "links", "reports", "verdict_history"):
+                    self.assertEqual(completed["audit"][key], view["audit"][key])
+                reviewed = await self.apply(
+                    client,
+                    completed,
+                    "review_ai",
+                    {
+                        "suggestion_id": suggestion["id"],
+                        "decision": "confirm",
+                        "rationale": "Checked the proposed location against the fixture.",
+                    },
+                    "review-standard",
+                )
+                self.assertEqual(reviewed.status_code, 200, reviewed.text)
+                fresh = await self.prepare(client, reviewed.json(), "spent-preview")
+                self.assertFalse(fresh["ai"]["dispatch_available"])
+                approved_again = await self.consent(
+                    client, fresh, "approve", "another-approval"
+                )
+                blocked = await self.dispatch(client, approved_again, "another-send")
+                self.assertEqual(blocked.json()["code"], "ai-qualification-spent")
+                self.assertEqual(len(captures), 1)
+
+        reopened, code = await self.open(ai_preview=True)
+        await self.bootstrap(reopened, code)
+        result = await self.send(reopened, "export", {"baseline": None})
+        exported = result.json()["export"]
+        activity = [
+            row
+            for row in json.loads(exported)["ai_activity"]
+            if row["send_outcome"] == "handed-off"
+        ]
+        self.assertEqual(len(activity), 1)
+        self.assertEqual(activity[0]["reviews"][0]["state"], "confirmed")
+        self.assertNotIn(KEY, exported)
+
+        backup = self.root / "restore.db"
+        with (
+            closing(sqlite3.connect(self.database)) as database,
+            closing(sqlite3.connect(backup)) as restored,
+        ):
+            database.backup(restored)
+            self.assertEqual(
+                restored.execute("PRAGMA integrity_check").fetchone(), ("ok",)
+            )
+        self.database = backup
+        with patch("specguard.groq_standard._APPROVED_QUALIFICATION", grant):
+            restored_client, code = await self.open(
+                ai_preview=True,
+                ai_live=True,
+                ai_scope=scope,
+                ai_environment={"GROQ_API_KEY": KEY},
+            )
+        await self.bootstrap(restored_client, code)
+        restored = (await self.send(restored_client, "view", {"baseline": None})).json()
+        fresh = await self.prepare(restored_client, restored, "restore-preview")
+        self.assertFalse(fresh["ai"]["dispatch_available"])
+        approved = await self.consent(
+            restored_client, fresh, "approve", "restore-approval"
+        )
+        refused = await self.dispatch(restored_client, approved, "restore-send")
+        self.assertEqual(refused.json()["code"], "ai-qualification-spent")
+        self.assertEqual(len(captures), 1)
 
     async def test_exact_single_use_review_and_restart(self):
         captured = []

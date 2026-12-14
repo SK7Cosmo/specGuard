@@ -1,5 +1,7 @@
 # SG-05I-G5 controlled HTTPS verification protocol
 
+**Historical protocol.** The [approved SG-SUB-04B.3 decision](../adr/SG-SUB-04B.3-public-synthetic-ai-assurance.md) supersedes this unexecuted wire proof for the public/synthetic profile.
+
 **Draft for separate approval.** Use one disposable Windows environment if it can enforce sender-specific egress and provide independent observations of both receivers. G5F2 used socket-free fixtures. Running this protocol requires authorization for the frozen scope. [Mandatory conditions](../adr/SG-03D-m3-mandatory-conditions.md) · [Send and schema contract](../adr/SG-05I-G5-ai-consent.md)
 
 ## Environment and custody

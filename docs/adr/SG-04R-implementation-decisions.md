@@ -7,6 +7,8 @@
 
 ## Decisions
 
+The [approved SG-SUB-04B.3 decision](SG-SUB-04B.3-public-synthetic-ai-assurance.md) governs the current provider transport, supported AI scope and verification method.
+
 | Area | Preferred initial choice | Boundary and rationale | Verification / activation |
 |---|---|---|---|
 | Backend and frontend | FastAPI + React/Next.js static export | Matches the approved product scope and SG-04A container boundaries. Keep the verifier independent of web, storage, provider, and runner control. Static export lets FastAPI serve UI assets and `/api` on one origin without a second frontend server. | D04/D08 browser and local-authority controls before untrusted-content views or protected service exposure. |

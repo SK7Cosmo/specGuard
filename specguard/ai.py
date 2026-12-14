@@ -130,7 +130,7 @@ class ProviderWire(Protocol):
 
     def request_body(self, context: bytes) -> bytes: ...
 
-    def proposal_body(self, body: bytes) -> bytes: ...
+    def normalize_reply(self, body, preview, prepared, targets, approval): ...
 
 
 class SendDenied(Exception):
@@ -495,14 +495,18 @@ class ControlledAI:
             if not 200 <= reply.status < 300:
                 return Result("provider-status")
             body = response_body(reply.chunks, policy.max_response_bytes)
-            if self._wire:
-                body = self._wire.proposal_body(body)
-            proposals, rejections = normalize_response(
-                body,
-                prepared,
-                targets,
-                approval.payload_digest,
-                approval.endpoint_digest,
+            proposals, rejections = (
+                self._wire.normalize_reply(
+                    body, self._preview, prepared, targets, approval
+                )
+                if self._wire
+                else normalize_response(
+                    body,
+                    prepared,
+                    targets,
+                    approval.payload_digest,
+                    approval.endpoint_digest,
+                )
             )
             return Result(
                 "complete" if proposals else "no-valid-proposals", proposals, rejections

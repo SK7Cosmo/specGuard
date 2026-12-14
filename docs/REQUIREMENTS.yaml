@@ -1,5 +1,7 @@
 # Canonical product requirements. Reference paths are relative to this file.
 schema_version: 1
+# Supported input and AI assurance scope: PRD.md#approved-product-scope and
+# adr/SG-SUB-04B.3-public-synthetic-ai-assurance.md.
 requirements:
   - id: SG-R001
     feature: "Requirement DNA"
@@ -452,7 +454,7 @@ requirements:
     priority: P0
     acceptance_criteria:
       - id: SG-R039-AC01
-        expected: "No request is sent when AI is disabled, consent is declined or revoked, or the audit, exact sanitized payload bytes or endpoint differ from the approval. After explicit approval for the current audit, payload and endpoint, only the matching payload reaches the displayed endpoint."
+        expected: "No request is sent when AI is disabled, consent is declined or revoked before the last application-controlled handoff, or the audit, exact sanitized payload bytes or endpoint differ from the approval. After explicit approval for the current audit, payload and endpoint, only the matching payload reaches the displayed endpoint. After handoff, revocation withholds proposals and the spent attempt cannot be replayed."
       - id: SG-R039-AC02
         expected: "The approved endpoint may receive the approved request. The redirect target receives no request. The audit records a provider failure and retains prior evidence and verdicts."
     verification_method: automated_test

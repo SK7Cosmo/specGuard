@@ -79,12 +79,14 @@ function Capabilities({ data, model, busy, act, dispatch, readOnly, LocalAIPanel
   const runner = data?.local_workflow && data.runner?.state === "unavailable"
     && data.runner.selection === selection && data.runner.baseline === (baseline?.id ?? null)
     && data.runner.commit === (baseline?.commit ?? null) ? data.runner : null;
+  const groqConfigured = process.env.NEXT_PUBLIC_SPECGUARD_PROFILE === "local"
+    && ai?.mode === "groq-https-standard";
   return <>
     {hosted && <section className="panel"><div className="row-title"><h2>Saved sample walkthrough</h2><Badge value="available" /></div>
       <p>Inspect recorded specification, source, case, evidence and verdicts from the Hosted Demo sample.</p>
     </section>}
     <div className="feature-grid">{disabledCapabilities.slice(data?.local_workflow ? 2 : 0)
-      .filter(([name]) => name !== "Live AI provider" || ai?.mode !== "groq-https")
+      .filter(([name]) => name !== "Live AI provider" || !groqConfigured)
       .map(([name, gates, message]) =>
       <section className="panel" key={name}><div className="row-title"><h2>{name}</h2>
         <Badge value={name === "Live AI provider" ? "qualification pending" : "unavailable in this mode"} /></div>
@@ -250,6 +252,7 @@ function Requirements({ data, detail, busy, stage, model, act, readOnly, readSou
     {data && (!readOnly || !data.local_workflow) && <section className="panel"><h2>{proposing ? "Propose a new specification revision" : "Specification intake"}</h2>
       <p>{proposing ? "Upload a revised specification to propose a change. The staged baseline remains current until the proposal is approved."
         : "Choose a pinned commit and upload a Markdown or YAML v1 specification to stage the first baseline."}</p>
+      {data.local_workflow && <p>Use a published commit from a public repository or a prepared synthetic repository. Use synthetic specifications and reports.</p>}
       <ActionForm busy={busy || readOnly} onSubmit={stage}>
         <div className="form-grid">
           <Select name="revision" title="Pinned Git commit" options={data.snapshots.map((commit) => [commit, commit])}

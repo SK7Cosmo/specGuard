@@ -5,16 +5,17 @@ const transportLabels = {
   gated: "Gated",
   "httpx-mock": "In-process fixture",
   "groq-https": "Pinned Groq HTTPS",
+  "groq-https-standard": "Groq HTTPS",
 };
 const modeDescriptions = {
   disabled: "AI preview and dispatch are unavailable in this view.",
   gated: "You can preview and approve the exact request. Live provider dispatch is gated.",
   "httpx-mock": "Suggestions come from an in-process fixture. No request leaves SpecGuard.",
-  "groq-https": "After approval, dispatch sends the displayed request to Groq.",
+  "groq-https-standard": "Only the approved synthetic qualification preview can be sent to Groq.",
 };
 const dispatchLabels = {
   "httpx-mock": "Get fixture suggestions",
-  "groq-https": "Send approved request to Groq",
+  "groq-https-standard": "Send approved request to Groq",
 };
 
 export default function LocalAI({ ai, model, busy, act, dispatch, readOnly }) {
@@ -33,6 +34,7 @@ export default function LocalAI({ ai, model, busy, act, dispatch, readOnly }) {
       <dl className="facts">
         <Field name="Destination"><code>{preview.endpoint}</code></Field>
         <Field name="Model"><code>{preview.model}</code></Field>
+        <Field name="Audit scope">{ai.source_scope || "Unclassified"}</Field>
         <Field name="Payload digest"><code>{preview.digest}</code></Field>
         <Field name="Redacted classes">{preview.redacted_classes.join(", ") || "None"}</Field>
       </dl>

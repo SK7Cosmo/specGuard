@@ -1,5 +1,6 @@
 """Session-bound Groq consent and minimized Local Engineering evidence."""
 
+import re
 import time
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime, timedelta
@@ -24,6 +25,8 @@ def ai_error(code):
         "consent-expired": "The local approval expired. Build and approve a fresh preview.",
         "stale-preview": "The audit context or preview changed. Build a new preview.",
         "in-progress": "This approval already has a dispatch in progress.",
+        "ai-scope-required": "This audit or preview is outside the approved synthetic scope.",
+        "ai-qualification-spent": "The qualification request has already been reserved.",
     }.get(code, "The AI operation could not complete.")
     return WorkspaceError(code, message)
 
@@ -53,7 +56,7 @@ class Pending:
 class LocalAI:
     model = MODEL
 
-    def __init__(self, enabled, environment, handler, *, live=False):
+    def __init__(self, enabled, environment, handler, *, live=False, scope=None):
         if (
             type(enabled) is not bool
             or type(live) is not bool
@@ -61,10 +64,28 @@ class LocalAI:
             or (live and handler is not None)
         ):
             raise ValueError("Invalid local AI profile")
+        self.qualification = None
         if live:
-            from .groq_https import approved_groq_address, production_groq_exchange
+            from .groq_standard import StandardGroqExchange, approved_qualification
 
-            address = approved_groq_address()
+            self.qualification = approved_qualification()
+        if scope is not None and (
+            type(scope) is not dict
+            or scope.keys() != {"source", "commit", "specification_sha256"}
+            or scope["source"] not in ("public", "synthetic")
+            or type(scope["commit"]) is not str
+            or not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", scope["commit"])
+            or type(scope["specification_sha256"]) is not str
+            or not re.fullmatch(r"[0-9a-f]{64}", scope["specification_sha256"])
+        ):
+            raise ValueError("Invalid local AI scope")
+        self.scope = dict(scope) if scope is not None else None
+        if live and self.scope != {
+            "source": "synthetic",
+            "commit": self.qualification[0],
+            "specification_sha256": self.qualification[1],
+        }:
+            raise ValueError("Live Groq requires the authorized synthetic profile")
         self.enabled = enabled
         self.clock = time.monotonic
         self.pending = None
@@ -77,9 +98,7 @@ class LocalAI:
             if self.wire.credential is None:
                 raise ValueError("Live Groq credential is unavailable")
             self.transport = LIVE_TRANSPORT
-            self.exchange = production_groq_exchange(
-                self.wire, approved_address=address
-            )
+            self.exchange = StandardGroqExchange(self.wire)
         elif handler is not None:
             self.transport = FIXTURE_TRANSPORT
             self.exchange = mock_groq_exchange(self.wire, handler)
@@ -89,6 +108,31 @@ class LocalAI:
 
     def clear(self):
         self.pending = None
+
+    def source_scope(self, baseline):
+        if self.scope and (
+            baseline.snapshot.commit == self.scope["commit"]
+            and baseline.specification.sha256 == self.scope["specification_sha256"]
+        ):
+            return self.scope["source"]
+        return None
+
+    def require_dispatch_scope(self, workspace, baseline, preview):
+        if self.qualification is None:
+            return
+        if self.source_scope(baseline) != "synthetic" or (
+            preview.payload_digest != self.qualification[2]
+        ):
+            raise ai_error("ai-scope-required")
+        if self.qualification_spent(workspace):
+            raise ai_error("ai-qualification-spent")
+
+    @staticmethod
+    def qualification_spent(workspace):
+        return any(
+            record["transport"] == LIVE_TRANSPORT and "reserved_at" in record
+            for record in workspace.ai_attempts
+        )
 
     def project(self, workspace, baseline, principal):
         if not self.enabled and not workspace.ai_attempts:
@@ -112,6 +156,11 @@ class LocalAI:
         current = (
             self.enabled and baseline is not None and baseline == workspace._current
         )
+        source_scope = (
+            self.source_scope(workspace._select(baseline).context.baseline)
+            if current
+            else None
+        )
         state, preview = ("ready" if current else "ai-disabled"), None
         if current and pending and pending.principal == principal:
             if pending.matches(workspace, principal, baseline):
@@ -123,7 +172,18 @@ class LocalAI:
         return {
             "enabled": current,
             "mode": self.transport if current else "disabled",
-            "dispatch_available": current and self.exchange is not None,
+            "dispatch_available": current
+            and self.exchange is not None
+            and (
+                self.qualification is None
+                or (
+                    source_scope == "synthetic"
+                    and preview is not None
+                    and preview.payload_digest == self.qualification[2]
+                    and not self.qualification_spent(workspace)
+                )
+            ),
+            "source_scope": source_scope,
             "state": state,
             "attempts": attempts,
             "preview": {

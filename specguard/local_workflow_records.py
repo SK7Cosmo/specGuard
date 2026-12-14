@@ -22,7 +22,8 @@ AI_SECTION = 1
 MAX_AI_RECORDS = 128
 GATED_TRANSPORT = "gated"
 FIXTURE_TRANSPORT = "httpx-mock"
-LIVE_TRANSPORT = "groq-https"
+PINNED_TRANSPORT = "groq-https"
+LIVE_TRANSPORT = "groq-https-standard"
 
 _ATTEMPT_REQUIRED = {
     "id",
@@ -145,9 +146,20 @@ def validate_ai_records(attempts, audit_id, revisions):
             or attempt["decision"] not in ("approve", "decline")
             or attempt["expiry_policy"] != "local-session"
             or attempt["transport"]
-            not in (GATED_TRANSPORT, FIXTURE_TRANSPORT, LIVE_TRANSPORT)
+            not in (
+                GATED_TRANSPORT,
+                FIXTURE_TRANSPORT,
+                PINNED_TRANSPORT,
+                LIVE_TRANSPORT,
+            )
             or attempt["send_outcome"]
-            not in ("not-submitted", "submitted-or-partial", "unknown")
+            not in (
+                "not-submitted",
+                "unknown",
+                "handed-off"
+                if attempt["transport"] == LIVE_TRANSPORT
+                else "submitted-or-partial",
+            )
             or not _CODE.fullmatch(attempt["status"])
             or any(
                 not _CHECKSUM.fullmatch(attempt[key])

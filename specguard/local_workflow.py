@@ -213,6 +213,7 @@ class LocalWorkflow:
         report_origins=None,
         ai_preview=False,
         ai_live=False,
+        ai_scope=None,
         ai_environment=None,
         groq_test_handler=None,
     ):
@@ -240,6 +241,7 @@ class LocalWorkflow:
             ai_environment if ai_environment is not None else {},
             groq_test_handler,
             live=ai_live,
+            scope=ai_scope,
         )
         self.snapshots = {}
         self.rejected_pins = {}
@@ -688,6 +690,9 @@ class LocalWorkflow:
                 pending = self.ai.select(
                     workspace, row.context.baseline.id, principal, preview_id
                 )
+                self.ai.require_dispatch_scope(
+                    workspace, row.context.baseline, pending.preview
+                )
                 if pending.reserved:
                     raise ai_error(
                         "in-progress"
@@ -777,7 +782,11 @@ class LocalWorkflow:
                     send_outcome = "unknown"
                     if accept is not None:
                         accept()
-                    send_outcome = "submitted-or-partial"
+                    send_outcome = (
+                        "handed-off"
+                        if self.ai.qualification is not None
+                        else "submitted-or-partial"
+                    )
 
             result = await self._exchange_ai(request, authorize, pending)
             _require_authority(authorized)

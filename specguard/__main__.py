@@ -31,6 +31,7 @@ def load_synthetic_profile(path):
         "report_origins",
         "ai_preview",
         "ai_live",
+        "ai_scope",
     }:
         raise ValueError("Invalid local workflow configuration")
     repository = LocalGitRepository(
@@ -48,6 +49,7 @@ def load_synthetic_profile(path):
         report_origins=origins,
         ai_preview=profile.get("ai_preview", False),
         ai_live=profile.get("ai_live", False),
+        ai_scope=profile.get("ai_scope"),
         ai_environment=os.environ,
     )
 
