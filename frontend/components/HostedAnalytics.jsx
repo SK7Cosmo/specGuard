@@ -11,6 +11,7 @@ export default function HostedAnalytics() {
   return <section className="panel">
     <h2>Codex development activity</h2>
     <p>Counts come from the validated SpecGuard development ledger. SpecGuard runtime model activity is outside this report.</p>
+    <p><a href="/development-analytics.html">Explore the dashboard</a></p>
     {supported ? <>
       <h3>Ledger snapshot</h3>
       <p>Latest recorded ledger date {latestDate ? <time dateTime={latestDate}>{latestDate}</time> : "unavailable"}.</p>

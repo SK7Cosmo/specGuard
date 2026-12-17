@@ -60,7 +60,11 @@ The December 12 SG-P06-R01R1 repeat verification confirmed the trace closure and
 
 [SG-SUB-05](automate/SG-SUB-05.md) records public Git pinning, the keyless engineering workflow and local verification. The [independent review](test/SG-SUB-05.R.md) approves commit, push and PR creation. Merge awaits successful GitHub-hosted CI and artifact verification.
 
-[SG-SUB-05.CI-01](automate/SG-SUB-05.CI-01.md) records the PR #31 analytics line-ending fix and focused Windows replay. The [independent remediation review](test/SG-SUB-05.CI-01.R.md) approves staging, commit and push to PR #31. Merge awaits a successful run for the updated PR revision and inspection of the corresponding verification artifact.
+[SG-SUB-05.CI-01](automate/SG-SUB-05.CI-01.md) records the PR #31 analytics line-ending fix and focused Windows replay. The [independent remediation review](test/SG-SUB-05.CI-01.R.md) approves staging, commit and push to PR #31. The owner subsequently confirmed GitHub Actions passed, and PR #31 merged.
+
+[SG-SUB-06](implement/SG-SUB-06.md) records the dedicated Codex Development Analytics dashboard, the ledger and static-export reconciliation, and the local verification candidate for independent review. Vercel deployment is tracked in SG-SUB-07.
+
+[SG-SUB-06.R](test/SG-SUB-06.R.md) independently approves the frozen dashboard candidate for the owner to apply the tracking patch and open a pull request. Merge requires owner visual acceptance and successful Engineering verification with its artifact. Live Vercel verification belongs to SG-SUB-07.
 
 SG-P06-R01F2 independently closed T01-02 and R01R1-01, retained T01-01 closure and cleared the combined R01 candidate for a controlled component PR. P06 remains in progress. [Closure report](debug-improve/SG-P06-R01F2.md) · [Independent browser driver](debug-improve/sg_p06_r01f2_browser.py) · [R01 receipt](debug-improve/SG-P06-R01F2/ordering-prior.json) · [F1 receipt](debug-improve/SG-P06-R01F2/ordering-candidate.json) · [Preservation receipt](debug-improve/SG-P06-R01F2/preservation.json)
 
@@ -172,7 +176,7 @@ The product owner confirmed the canonical model names: `Sol` means `GPT-6.2 Sol`
 
 The [lifecycle registry](models/LIFECYCLE_REGISTRY.yaml) is authoritative for phase IDs, machine-readable lifecycle values, task mappings, and structured-field vocabularies. The validated ledger generates [MODEL_REPORT.md](models/MODEL_REPORT.md) and [MODEL_METRICS.json](models/MODEL_METRICS.json). The SG-05A-META [BUILD evidence](implement/SG-05A-META.md) records the verified baseline, normalization and current execution metadata.
 
-The SG-05A-META Vercel readiness addendum records the local/hosted deployment profiles and official platform documentation checked. Its 2026-11-28 closure section records the schema-v2 session-record reconciliation and verified static export. `python -m scripts.generate_model_report` also emits `frontend/public/analytics/model-metrics.json`, a schema-versioned sanitized static asset intended for a future frontend-only Vercel project. No dashboard or deployment is claimed.
+The SG-05A-META Vercel readiness addendum records the local/hosted deployment profiles and official platform documentation checked. Its 2026-11-28 closure section records the schema-v2 session-record reconciliation and verified static export. `python -m scripts.generate_model_report` also emits `frontend/public/analytics/model-metrics.json`, a schema-versioned sanitized static asset intended for a future frontend-only Vercel project. SG-SUB-06 uses that asset for the dedicated dashboard. [Analytics methodology](models/ANALYTICS.md)
 
 SG-04E records developer-confirmed GPT-6.2 Sol / High and the observed Codex session ID. Its [Design evidence](design/SG-04E.md) records the documentation checks and unobserved usage measurements.
 
