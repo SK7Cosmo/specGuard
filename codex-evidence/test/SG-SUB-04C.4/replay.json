@@ -1,0 +1,79 @@
+{
+  "browser_test_elapsed_seconds": 39.399,
+  "candidate": {
+    "branch": "feat/sg-sub-04c1-native-runner",
+    "candidate_file_sha256": {
+      "frontend/components/NativeExecution.jsx": "99feb07162d1bf68b97e4f0f7ccec8e6e747b473a9e91d124bd15321cc857e3c",
+      "frontend/components/Workspace.jsx": "8cc7edc99841ae0d278759af3b87886d17ef986f086adb7b18a064cef345b5c6",
+      "frontend/components/local-client.mjs": "3fb4cfdd48307000d79d403e8d7e1d75b13a851f59a147cf9e3b5d42a8b07bbb",
+      "specguard/__main__.py": "6b8a76954ca6a3afde4b01e92e6389ddbcc8e18682393c8aa742a0ff92aedf42",
+      "specguard/_static/loan_api_worker.py": "e083b6f7f88c281f732d7c4b7df124e5cb1e77d01363bb9ecc2e2fc22f38a2ed",
+      "specguard/app.py": "a69c0b72bbe83517a6cf15189dac7269e952e360999de57ee8b0b42c41b802ca",
+      "specguard/evidence.py": "26b089fdd81a0339aab51569321649c53f21efaee2a267b374484833faf67432",
+      "specguard/local_workflow.py": "7e592b76edf10d5792fc80fbc2d1a32974219d1855ff34dd1ba4b9849d191879",
+      "specguard/native_loan.py": "e24e0da3cdc75d37c0d71d16fcdf881b7b50c8d7202ddb80a49583cebbc3ca6f",
+      "specguard/static_analysis.py": "37f0177be02e8c59ad6c3086695a709e04382624309c1fe81f925d1594df58b6",
+      "specguard/workspace.py": "e1401f20ff6c88b1458d540dce48deb071560317bc1373c664fa8e5127f64651",
+      "tests/test_g6f_ingress.py": "ff4228e08a816a21d6bc0869e5ec40d6fc11e8c30b7fe98fc927731d0cf1485a",
+      "tests/test_native_loan.py": "f019f829d9e3e496a40a7a374c0cbf5c55eeb21a8adbf09d45b47fc170091c35",
+      "tests/test_workspace_browser.py": "71420cf38d1a33315b5982a27f703ebe2a3ec32d43240c9080f8757373b5d4d3"
+    },
+    "candidate_manifest_sha256": "e025b53e2d043cd64980c2afb84ee8d61e978c9a066dd3e6e4c32cd9c69a0737",
+    "changes_from_prior_review": [
+      "frontend/components/NativeExecution.jsx",
+      "tests/test_native_loan.py"
+    ],
+    "head": "c38d5d69ef46bd0cb0f6a92796143a0811ceb976",
+    "review_evidence_sha256": {
+      "codex-evidence/implement/SG-SUB-04C.1/implementation.sha256": "9fcb761669b3e4b7a920ffd0abd800a7652760085a53ce520cc3ab4a68d218a1",
+      "codex-evidence/test/SG-SUB-04C.2.md": "1dfe79e9ffd0440f51bfa8a3dc463aa1b3aba2cb1349948e76ec6d807bc9b5f4",
+      "codex-evidence/test/SG-SUB-04C.2/native-junit.xml": "2e41fadf2f29d0726e0e933bcd34309fa507bc58cdf479140b638987a6d86524",
+      "codex-evidence/test/SG-SUB-04C.2/replay.json": "2174f7a0e39d9559cb8792c5ec030a3cc4fd83f5340bdf8b9f9498cff0bf878f"
+    }
+  },
+  "finding": "closed",
+  "loan_commit": "3c04a45b9afe098b45c3ca04a758270be8013997",
+  "local_build_passed": true,
+  "merge_recommendation": "APPROVED",
+  "native_browser": {
+    "downloads": [
+      {
+        "display_verified": true,
+        "filename": "native-f5d9fd74ea226f81e4d2bc6b28753925-process.log",
+        "id": "native-f5d9fd74ea226f81e4d2bc6b28753925",
+        "sha256": "4ed41d94a07a46c6479871136e8f56f5b15a502ad40fab18ac9af91077861c33",
+        "status": "completed",
+        "stored_sha256": "4ed41d94a07a46c6479871136e8f56f5b15a502ad40fab18ac9af91077861c33"
+      },
+      {
+        "display_verified": true,
+        "filename": "native-0045259ebcb2cace22af8d1e1edeaaf5-process.log",
+        "id": "native-0045259ebcb2cace22af8d1e1edeaaf5",
+        "sha256": "4d5e056079947a82e98993afbad579b0e5d5b2a98be9342550e6dd003abde1a8",
+        "status": "execution-failed",
+        "stored_sha256": "4d5e056079947a82e98993afbad579b0e5d5b2a98be9342550e6dd003abde1a8"
+      },
+      {
+        "display_verified": true,
+        "filename": "native-f5d9fd74ea226f81e4d2bc6b28753925-process.log",
+        "id": "native-f5d9fd74ea226f81e4d2bc6b28753925",
+        "sha256": "4ed41d94a07a46c6479871136e8f56f5b15a502ad40fab18ac9af91077861c33",
+        "status": "completed",
+        "stored_sha256": "4ed41d94a07a46c6479871136e8f56f5b15a502ad40fab18ac9af91077861c33"
+      }
+    ],
+    "junit": {
+      "filename": "native-f5d9fd74ea226f81e4d2bc6b28753925.xml",
+      "sha256": "c2ae33e2eafb8f37a1030bdf60f1303883b2817d6d35a6dcc8ad67eabccd8893"
+    },
+    "running_log_download_offered": false,
+    "terminal_no_log_control": {
+      "download_offered": false,
+      "id": "native-28902d93b6164cf98627706421243ddb",
+      "retained_log": false,
+      "status": "timed-out",
+      "worker_output_simulated": true
+    }
+  },
+  "prior_hosted_export_metrics_sha256": "0208717532461b88f28c066cb2296f5cc8bd4185542c23a0c73d0139f4a3a850"
+}

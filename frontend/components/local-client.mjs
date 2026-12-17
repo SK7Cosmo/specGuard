@@ -2,7 +2,7 @@ import { prepareFile } from "./controlled-client.mjs";
 
 const workflowPath = "/api/v1/workflow";
 
-/** @param {"view" | "stage" | "report" | "apply" | "export" | "source" | "ai-dispatch"} operation
+/** @param {"view" | "stage" | "report" | "apply" | "export" | "source" | "ai-dispatch" | "native-start" | "native-cancel" | "native-junit"} operation
  * @param {Record<string, unknown> & {form?: FormData}} payload
  */
 export default async function localClient(operation, payload) {
@@ -15,7 +15,7 @@ export default async function localClient(operation, payload) {
   if (typeof recovery === "string" && recovery && recovery !== "new") {
     headers.set("X-SpecGuard-Report-Recovery", recovery);
   }
-  if (recovery === "new" || (operation === "apply" && input.operation_name === "preview_ai")) {
+  if (recovery === "new" || operation === "native-start" || (operation === "apply" && input.operation_name === "preview_ai")) {
     headers.set("Idempotency-Key", crypto.randomUUID());
   } else if (operation === "stage" || operation === "report" || operation === "apply" || operation === "ai-dispatch") {
     const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(body));

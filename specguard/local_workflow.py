@@ -7,6 +7,7 @@ import json
 import re
 import secrets
 import sqlite3
+import time
 from contextlib import closing
 from dataclasses import replace
 from datetime import UTC, datetime
@@ -23,6 +24,8 @@ from .junit import MAX_REPORT_BYTES, ReportRejected, safe_text
 from .local_ai import LocalAI, ai_error
 from .local_audit import LocalAuditWorkspace
 from .local_workflow_records import AI_GRAPH, LEGACY_GRAPH, load_graph, save_graph
+from .native_loan import COMMIT as LOAN_COMMIT
+from .native_loan import LOCK, POLICY, SOURCE, TREE, LoanNativeRunner, matches
 from .storage import immediate
 from .workspace import WorkspaceError, _Revision, _source_allowed
 
@@ -30,10 +33,12 @@ WORKFLOW_PATH = "/api/v1/workflow"
 READS = frozenset({"view", "source", "export"})
 WRITES = frozenset({"stage", "report", "apply"})
 AI_DISPATCH = "ai-dispatch"
+NATIVE_START = "native-start"
+NATIVE_OPERATIONS = frozenset({NATIVE_START, "native-cancel", "native-junit"})
 SPEC_BYTES = 8 * 1024**2
 METADATA_BYTES = 32 * 1024
 BODY_LIMITS = {
-    **dict.fromkeys(READS | {"apply", AI_DISPATCH}, METADATA_BYTES),
+    **dict.fromkeys(READS | NATIVE_OPERATIONS | {"apply", AI_DISPATCH}, METADATA_BYTES),
     "stage": 4 * ((SPEC_BYTES + 2) // 3) + METADATA_BYTES,
     "report": 4 * ((MAX_REPORT_BYTES + 2) // 3) + METADATA_BYTES,
 }
@@ -42,6 +47,9 @@ MAX_ARTIFACT_BYTES = 128 * 1024**2
 MAX_OPERATIONS = 4096
 MAX_SNAPSHOT_BYTES = 128 * 1024**2
 APPLICATION_ID = 0x53474155
+MAX_NATIVE_RUNS = 32
+NATIVE_LEASE = 60
+ACTIVE_NATIVE = ("running", "cancelling")
 
 _KEY = re.compile(r"[A-Za-z0-9_-]{1,120}\Z")
 _SHA256 = re.compile(r"[0-9a-f]{64}\Z")
@@ -216,6 +224,7 @@ class LocalWorkflow:
         ai_scope=None,
         ai_environment=None,
         groq_test_handler=None,
+        native_loan=None,
     ):
         database = Path(database)
         commits = tuple(commits)
@@ -233,6 +242,18 @@ class LocalWorkflow:
         ):
             raise ValueError("Invalid local workflow profile")
         self.database = database
+        self.native = None
+        self._native_task = None
+        if native_loan is not None:
+            if (
+                type(native_loan) is not dict
+                or native_loan.keys() != {"site_packages"}
+                or type(native_loan["site_packages"]) is not str
+            ):
+                raise ValueError("Invalid native Loan API configuration")
+            self.native = LoanNativeRunner(
+                native_loan["site_packages"], database.parent
+            )
         self.node = Path(node)
         if not self.node.is_absolute() or not self.node.is_file():
             raise ValueError("A trusted local Node path is required")
@@ -257,6 +278,13 @@ class LocalWorkflow:
                 if total > MAX_SNAPSHOT_BYTES:
                     raise ValueError("Local Git pins exceed the profile bound")
                 self.snapshots[commit] = snapshot
+        if self.native and (
+            LOAN_COMMIT not in self.snapshots
+            or not matches(self.snapshots[LOAN_COMMIT])
+        ):
+            raise ValueError(
+                "The native Loan API snapshot must be present in the profile"
+            )
         self.report_origins = dict(report_origins or {})
         if len(self.report_origins) > 256:
             raise ValueError("Too many origin records")
@@ -288,7 +316,7 @@ class LocalWorkflow:
                     "SELECT name FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%'"
                 ).fetchall()
                 if app_id == APPLICATION_ID and version in (LEGACY_GRAPH, AI_GRAPH):
-                    if {name for (name,) in objects} != {
+                    if {name for (name,) in objects} - {"native_runs"} != {
                         "audit",
                         "artifacts",
                         "operations",
@@ -318,6 +346,11 @@ class LocalWorkflow:
                     )
                 else:
                     raise ValueError("Unrecognized local audit database")
+                db.execute("""CREATE TABLE IF NOT EXISTS native_runs (
+                    id TEXT PRIMARY KEY NOT NULL, request TEXT UNIQUE NOT NULL,
+                    binding BLOB NOT NULL, baseline TEXT NOT NULL, lease INTEGER NOT NULL,
+                    receipt TEXT NOT NULL, junit BLOB
+                ) STRICT""")
             if db.execute("PRAGMA journal_mode=WAL").fetchone() != ("wal",):
                 raise ValueError("WAL mode is required")
 
@@ -426,6 +459,259 @@ class LocalWorkflow:
     def _before_commit(self):
         """Fault-injection seam after the audit, artifact and retry records are staged."""
 
+    @staticmethod
+    def _native_receipt(encoded, lease):
+        receipt = json.loads(encoded)
+        if receipt["status"] in ACTIVE_NATIVE and lease <= time.time():
+            receipt.update(status="interrupted", reason="worker-lease-expired")
+        return receipt
+
+    def _native_view(self, workspace, baseline):
+        db = workspace._vault.store._db
+        runs = [
+            self._native_receipt(encoded, lease)
+            for encoded, lease in db.execute(
+                "SELECT receipt,lease FROM native_runs WHERE baseline=? ORDER BY rowid DESC",
+                (baseline["id"],),
+            )
+        ]
+        if not (runs or self.native):
+            return None
+        if not self.native:
+            availability = "profile-disabled"
+        elif baseline["id"] != workspace._current:
+            availability = "historical-baseline"
+        elif baseline["commit"] != LOAN_COMMIT:
+            availability = "different-revision"
+        else:
+            availability = "ready"
+        return {"availability": availability, "runs": runs}
+
+    async def native_operation(
+        self, operation, raw, operation_key, authorized, principal
+    ):
+        _require_authority(authorized)
+        data = self._request(operation, raw, operation_key)
+        required = (
+            {"baseline", "version"}
+            if operation == NATIVE_START
+            else {"baseline", "run"}
+        )
+        if data.keys() != required or not isinstance(data["baseline"], str):
+            raise _invalid()
+        try:
+            with closing(self._connect()) as db, immediate(db):
+                _require_authority(authorized)
+                workspace, _, key = self._restore(db)
+                row = workspace._select(
+                    data["baseline"], mutable=operation == NATIVE_START
+                )
+                baseline = row.context.baseline
+                if operation != NATIVE_START:
+                    result = self._native_existing(
+                        db, baseline.id, operation, data["run"]
+                    )
+                    _require_authority(authorized)
+                    if operation == "native-junit":
+                        return result
+                    return self._view(workspace, baseline.id, principal)
+
+                binding = digest(key, raw, "sha256")
+                prior = db.execute(
+                    "SELECT binding FROM native_runs WHERE request=?", (operation_key,)
+                ).fetchone()
+                if prior:
+                    if not compare_digest(prior[0], binding):
+                        raise WorkflowFailure(
+                            409,
+                            "idempotency-conflict",
+                            _SAFE_ERRORS["idempotency-conflict"],
+                        )
+                    return self._view(workspace, baseline.id, principal)
+                workspace._check_version(data["version"])
+                if not self.native or not matches(baseline.snapshot):
+                    raise WorkflowFailure(
+                        422,
+                        "native-unavailable",
+                        "This baseline is outside the native Loan API profile.",
+                    )
+                active = db.execute(
+                    "SELECT receipt,lease FROM native_runs WHERE lease>?",
+                    (time.time(),),
+                )
+                if self._native_task is not None or any(
+                    self._native_receipt(*run)["status"] in ACTIVE_NATIVE
+                    for run in active
+                ):
+                    raise WorkflowFailure(
+                        409,
+                        "in-progress",
+                        "A native run is already active for this audit.",
+                    )
+                if (
+                    db.execute("SELECT count(*) FROM native_runs").fetchone()[0]
+                    >= MAX_NATIVE_RUNS
+                ):
+                    raise WorkflowFailure(
+                        422,
+                        "native-run-limit",
+                        "This audit has reached its native run limit.",
+                    )
+                run_id = "native-" + secrets.token_hex(16)
+                receipt = {
+                    "id": run_id,
+                    "mode": "native",
+                    "status": "running",
+                    "audit_id": baseline.audit_id,
+                    "baseline": baseline.id,
+                    "baseline_version": data["version"],
+                    "commit": LOAN_COMMIT,
+                    "tree": TREE,
+                    "snapshot_digest": SOURCE,
+                    "lock_digest": LOCK,
+                    "specification_digest": baseline.specification.sha256,
+                    "policy": POLICY,
+                    "started_at": datetime.now(UTC).isoformat(),
+                }
+                db.execute(
+                    "INSERT INTO native_runs VALUES (?,?,?,?,?,?,NULL)",
+                    (
+                        run_id,
+                        operation_key,
+                        binding,
+                        baseline.id,
+                        int(time.time()) + NATIVE_LEASE,
+                        json.dumps(receipt),
+                    ),
+                )
+                result = self._view(workspace, baseline.id, principal)
+                self._before_commit()
+                _require_authority(authorized)
+            self._native_task = asyncio.create_task(
+                self._run_native(baseline, receipt, authorized)
+            )
+            return result
+        except WorkspaceError as error:
+            raise _workspace_failure(error) from None
+        except (sqlite3.Error, OSError, ValueError, TypeError):
+            raise WorkflowFailure(
+                503, "native-store-unavailable", "The native run store is unavailable."
+            ) from None
+
+    def _native_existing(self, db, baseline, operation, run_id):
+        if not isinstance(run_id, str) or not re.fullmatch(
+            r"native-[a-f0-9]{32}", run_id
+        ):
+            raise _invalid()
+        row = db.execute(
+            "SELECT receipt,lease,junit FROM native_runs WHERE id=? AND baseline=?",
+            (run_id, baseline),
+        ).fetchone()
+        if row is None:
+            raise WorkflowFailure(
+                404, "unknown-native-run", "Select a run belonging to this baseline."
+            )
+        receipt = self._native_receipt(row[0], row[1])
+        if operation == "native-junit":
+            junit = row[2]
+            if not junit or receipt.get("junit_digest") != sha256(junit).hexdigest():
+                raise WorkflowFailure(
+                    422,
+                    "junit-unavailable",
+                    "Intact JUnit evidence is unavailable for this run.",
+                )
+            return {"junit": junit.decode("utf-8")}
+        if receipt["status"] == "running":
+            receipt["status"] = "cancelling"
+            db.execute(
+                "UPDATE native_runs SET receipt=? WHERE id=?",
+                (json.dumps(receipt), run_id),
+            )
+
+    async def _run_native(self, baseline, receipt, authorized):
+        run_id = receipt["id"]
+
+        def stop():
+            if not authorized():
+                return True
+            with closing(self._connect()) as db:
+                record = db.execute(
+                    "SELECT receipt,lease FROM native_runs WHERE id=?", (run_id,)
+                ).fetchone()
+            return not record or self._native_receipt(*record)["status"] != "running"
+
+        try:
+            result, junit = await asyncio.to_thread(
+                self.native.execute, baseline.snapshot, stop
+            )
+            with closing(self._connect()) as db, immediate(db):
+                stored = db.execute(
+                    "SELECT receipt,lease FROM native_runs WHERE id=?", (run_id,)
+                ).fetchone()
+                status = self._native_receipt(*stored)["status"]
+                if status == "interrupted":
+                    return
+                if status == "cancelling" or not authorized():
+                    result.update(status="cancelled", reason="cancelled")
+                    junit = None
+                if junit is not None:
+                    workspace, _, _ = self._restore(db)
+                    if workspace._current != baseline.id:
+                        result.update(
+                            status="execution-failed", reason="baseline-changed"
+                        )
+                        junit = None
+                    else:
+                        self.screen_credential(junit)
+                        report = workspace._vault.import_report(
+                            baseline,
+                            junit,
+                            key=run_id,
+                            source=f"Loan API native run {run_id}",
+                            acquired_at=datetime.now(UTC),
+                            origin_required=True,
+                            origin=ReportOrigin(
+                                LOAN_COMMIT, baseline.specification.sha256, run_id
+                            ),
+                        )
+                        workspace._version += 1
+                        self._save(db, workspace)
+                        result["report_id"] = report.id
+                if junit is None:
+                    result.pop("junit_digest", None)
+                self.screen_credential(result.get("log", "").encode())
+                receipt.update(result, finished_at=datetime.now(UTC).isoformat())
+                db.execute(
+                    "UPDATE native_runs SET receipt=?,junit=? WHERE id=?",
+                    (json.dumps(receipt), junit, run_id),
+                )
+                self._before_commit()
+        except (sqlite3.Error, OSError, ValueError, WorkflowFailure, WorkspaceError):
+            # On an admission or storage failure retain no partly published evidence.
+            receipt.update(
+                status="execution-failed",
+                reason="evidence-publication-failed",
+                finished_at=datetime.now(UTC).isoformat(),
+            )
+            receipt.pop("report_id", None)
+            receipt.pop("junit_digest", None)
+            receipt.pop("log", None)
+            try:
+                with closing(self._connect()) as db, immediate(db):
+                    db.execute(
+                        "UPDATE native_runs SET receipt=? WHERE id=? AND junit IS NULL",
+                        (json.dumps(receipt), run_id),
+                    )
+            except sqlite3.Error:
+                # The durable lease surfaces interruption if the store remains unavailable.
+                pass
+        finally:
+            self._native_task = None
+
+    async def finish_native(self):
+        if self._native_task is not None:
+            await self._native_task
+
     def screen_credential(self, content):
         try:
             self.ai.wire.screen_source(content)
@@ -438,6 +724,9 @@ class LocalWorkflow:
             view["ai"] = self.ai.project(
                 workspace, view["audit"]["baseline"]["id"], principal
             )
+            native = self._native_view(workspace, view["audit"]["baseline"])
+            if native is not None:
+                view["native_execution"] = native
         prepared = sample_audit.COMMIT in self.snapshots and self.report_origins.get(
             sample_audit.REPORT_DIGEST
         ) == sample_audit.report_origin(sample_audit.COMMIT)
@@ -454,6 +743,12 @@ class LocalWorkflow:
         if operation == "export" and data.keys() == {"baseline"}:
             result = workspace.export_snapshot(data["baseline"])
             self._view(workspace, data["baseline"], principal, result["view"])
+            if native := result["view"].get("native_execution"):
+                payload = json.loads(result["export"])
+                payload["native_runs"] = native["runs"]
+                result["export"] = json.dumps(
+                    payload, ensure_ascii=True, sort_keys=True, separators=(",", ":")
+                )
             return result
         if operation == "source" and data.keys() == {"baseline", "object", "offset"}:
             return workspace.source_page(
@@ -565,7 +860,7 @@ class LocalWorkflow:
                 raise _invalid()
         except (ValueError, UnicodeError, RecursionError):
             raise _invalid() from None
-        if (operation in WRITES or operation == AI_DISPATCH) and (
+        if (operation in WRITES or operation in {AI_DISPATCH, NATIVE_START}) and (
             not operation_key
             or not _KEY.fullmatch(operation_key)
             or safe_text(operation_key) is None

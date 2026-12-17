@@ -847,6 +847,10 @@ class WorkspaceBrowserTests(unittest.TestCase):
             page.get_by_role("heading", name="Saved sample walkthrough")
         ).to_be_visible()
         expect(
+            page.get_by_text("Hosted Demo serves recorded evidence and cannot start tests.")
+        ).to_be_visible()
+        expect(page.get_by_role("button", name="Run Loan API tests")).to_have_count(0)
+        expect(
             page.get_by_text("unavailable in this mode", exact=True).first
         ).to_be_visible()
         expect(

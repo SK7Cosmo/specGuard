@@ -75,6 +75,14 @@ Stage the first specification in Requirements. A later upload proposes a revisio
 
 Set `"ai_preview": true` in the profile to enable the authenticated AI trace panel. Declare scope with an `ai_scope` object containing `source` (`public` or `synthetic`), `commit` (the complete pinned Git ID), and `specification_sha256` (the digest of the exact specification bytes). Select a requirement or criterion and a pinned source excerpt to inspect the exact Groq body and destination before approving or declining. This preview is keyless. Approval applies to one dispatch attempt within the current session and audit version. Restart requires a new preview and approval. Live dispatch remains gated by default. Synthetic verification exercises the standard authenticated HTTPS path against a loopback receiver. [AI assurance and activation](docs/adr/SG-SUB-04B.3-public-synthetic-ai-assurance.md)
 
+### Run the pinned Loan API suite
+
+Use the owner-controlled bundle at commit `3c04a45b9afe098b45c3ca04a758270be8013997`. On Windows, run `uv sync --locked --python 3.12.7` from the sample checkout to provision its dedicated dependencies before starting SpecGuard. Use an already provisioned environment or add `--offline` when the approved dependencies are cached. Start SpecGuard with Windows CPython 3.12.7 and add `"native_loan": {"site_packages": "<absolute path to the sample .venv/Lib/site-packages>"}` to the local synthetic profile. Pin the Loan commit in `commits` and use a private database directory. [Loan API bundle](codex-evidence/implement/SG-SUB-04C/loan-api.bundle)
+
+Stage the Loan API specification, then open **Evidence Vault → Native test execution** and select **Run Loan API tests**. A complete run can contain failing tests. Expand the run to view its log, duration and pinned revision, download its JUnit, or open its report. Approve and link cases and review individual test assertions as applicable. The verdict engine uses admissible reviewed assertions. The run ID links the report and its assertion reviews to the execution. [Loan API specification](codex-evidence/implement/SG-SUB-04C/loan-api-specification.md)
+
+**Import JUnit XML** continues to accept previously acquired evidence. The Order export walkthrough shows authored fixture outcomes. Hosted Demo serves saved evidence and cannot start tests. [Native runner checkpoint](codex-evidence/implement/SG-SUB-04C.1.md)
+
 ## GitHub Insights
 
 Open **GitHub Insights** from the workspace navigation. Hosted Demo shows a labelled synthetic snapshot for `SK7Cosmo/SpecGuard` with example activity and language shares. The snapshot is built into the static export.

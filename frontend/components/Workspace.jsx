@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { PreparedSample, SpecificationGuide, VerdictGuide } from "./AuditGuidance";
 import { ActionForm, Badge, Empty, Field, Location, Ref, ReviewerFields, Select, SelectedBaseline, StageLink } from "./Elements";
+import NativeExecution, { nativeActive } from "./NativeExecution";
 import { activeBaseline, activeDetail, activeStage, baselineQuery, label, mayReviewReport, stages, verdictCounts, workspaceHref } from "./workflow.mjs";
 
 const stageDescriptions = {
@@ -8,7 +9,7 @@ const stageDescriptions = {
   requirements: "Inspect the specification and its acceptance criteria against the pinned source.",
   traceability: "Inspect source mappings, coverage and static findings.",
   cases: "Review declared outcomes and deterministic boundary cases.",
-  evidence: "Inspect imported test results, assertion reviews and artifact provenance.",
+  evidence: "Inspect test results, assertion reviews and evidence provenance.",
   verdicts: "Read criteria, verdict reasons and supporting observations.",
   history: "Reopen a baseline or export the backend audit record.",
   capabilities: "Inspect capability availability and the conditions that govern use.",
@@ -92,6 +93,13 @@ function Capabilities({ data, model, busy, act, dispatch, readOnly, LocalAIPanel
         <Badge value={name === "Live AI provider" ? "qualification pending" : "unavailable in this mode"} /></div>
         <p>{message}</p><p className="muted">Open conditions · {gates}</p></section>
     )}<DisabledRunner runner={runner} /></div>
+    <section className="panel">
+      <div className="row-title"><h2>Restricted native Loan API runner</h2>
+        <Badge value={data?.native_execution?.availability === "ready" ? "available" : "unavailable in this mode"} />
+      </div>
+      {hosted ? <p>Hosted Demo serves recorded evidence and cannot start tests.</p>
+        : <p>An operator-configured Local Engineering profile can execute the pinned Loan API suite from the Evidence Vault.</p>}
+    </section>
     {LocalAIPanel && ai && <LocalAIPanel {...{ ai, model, busy, act, dispatch, readOnly }} />}
     {data?.local_workflow && <section className="panel"><div className="row-title"><h2>Local audit</h2><Badge value="available" /></div>
       <p>Stage a pinned synthetic specification, review mappings and cases, import JUnit evidence, and export the audit.</p>
@@ -545,7 +553,7 @@ function ReportResults({ report, reviews, detail, model, busy, act, suggestions 
   </>;
 }
 
-function Evidence({ data, detail, model, busy, act, importReport, importSample, readOnly }) {
+function Evidence({ data, detail, model, busy, act, importReport, importSample, readOnly, execute, downloadJUnit }) {
   const reviews = new Map();
   const sample = data.sample_audit;
   const isSample = (report) => sample && report.freshness === "current"
@@ -557,12 +565,18 @@ function Evidence({ data, detail, model, busy, act, importReport, importSample, 
     && report.origin?.acquisition_reference === sample.acquisition_reference;
   const retryable = process.env.NEXT_PUBLIC_SPECGUARD_PROFILE === "local"
     ? (data.report_recovery ?? []).filter((attempt) => attempt.retry_available) : [];
+  const nativeReports = new Set(data.native_execution?.runs.map((run) => run.report_id));
   for (const review of data.audit.assessments) {
     const id = review.review.result_id;
     if (!reviews.has(id)) reviews.set(id, []);
     reviews.get(id).push(review);
   }
   return <>
+    {process.env.NEXT_PUBLIC_SPECGUARD_PROFILE === "local" && data.local_workflow
+      ? <NativeExecution execution={data.native_execution} busy={busy} execute={execute}
+        download={downloadJUnit} feedback={<Feedback target="native-execution" />} />
+      : <section className="panel"><h2>Fixture execution</h2>
+        <p>This controlled fixture displays simulated outcomes. Native execution is unavailable.</p></section>}
     <section className="panel"><h2>Import JUnit XML</h2>
       <p>Upload JUnit XML up to 16 MiB. Check the originating commit and specification, artifact integrity and the matching indexed test. Review the specific assertion for relevance and outcome before relying on it as evidence. An unproven or different-baseline origin can be inspected in the report and is excluded from verdict support.</p>
       {data.local_workflow && <Feedback target="report" />}
@@ -593,13 +607,15 @@ function Evidence({ data, detail, model, busy, act, importReport, importSample, 
       </div>)}
     </section>}
     <section className="panel"><h2>Reports and reviews</h2>
-      {!data.audit.reports.length && <Empty>No JUnit reports have been imported.</Empty>}
+      {!data.audit.reports.length && <Empty>No JUnit reports are available.</Empty>}
       {data.audit.reports.map((report) => <details className="record" key={report.id}
         open={detail === report.id || data.audit.assessments.some((review) => review.id === detail && review.review.report_id === report.id) || undefined}>
-        <summary>{report.source ?? "Import source withheld"} <Badge value={report.integrity} /> <Badge value={report.freshness} /></summary>
+        <summary data-record-target={report.id} tabIndex={-1}>{report.source ?? "Import source withheld"}
+          <Badge value={report.integrity} /> <Badge value={report.freshness} /></summary>
         <dl className="facts">
           <Field name="Report"><code>{report.id}</code></Field>
-          <Field name="Provenance">{report.provenance} · {report.parser_version}</Field>
+          <Field name="Provenance">{nativeReports.has(report.id) ? "Native execution"
+            : isSample(report) ? "Authored fixture XML" : "Imported execution evidence"} · {report.parser_version}</Field>
           <Field name={data.local_workflow ? "Receiving baseline commit" : "Pinned commit"}>
             <code>{(report.receiving_baseline ?? report.baseline).commit}</code>
           </Field>
@@ -764,6 +780,7 @@ export default function Workspace({ profile, hosted, client: configuredClient, e
   const mode = workspaceKind === "prepared-sample" ? "Sample audit" : workspaceKind === "custom" ? "Custom audit"
     : session?.state === "active" ? "Session-only profile" : null;
   const feedback = notice?.stage === stageId && notice.selection === requested ? notice : null;
+  const activeNative = nativeActive(data?.native_execution?.runs)?.id;
   let viewState = "ready";
   if (invalidSelection) viewState = "invalid";
   else if (session?.busy || (client && !data && !error)) viewState = "loading";
@@ -925,6 +942,12 @@ export default function Workspace({ profile, hosted, client: configuredClient, e
   }, [client, requested, grant]);
 
   useEffect(() => {
+    if (!activeNative || stageId !== "evidence") return;
+    const polling = window.setInterval(() => run("view", { baseline: requested }), 1000);
+    return () => window.clearInterval(polling);
+  }, [activeNative, stageId, requested, grant]);
+
+  useEffect(() => {
     if (!recordIntent || recordIntent.href !== hash || hash !== window.location.hash) return;
     if (!data || (session && !session.isCurrent(grant))) {
       if (viewState !== "loading") setRecordIntent(null);
@@ -990,6 +1013,23 @@ export default function Workspace({ profile, hosted, client: configuredClient, e
     }
   }
 
+  function execute(runId) {
+    return run(runId ? "native-cancel" : "native-start", runId
+      ? { baseline, run: runId } : { baseline, version: data.version },
+    undefined, undefined, "native-execution");
+  }
+
+  function downloadJUnit(runId) {
+    return run("native-junit", { baseline, run: runId }, undefined, ({ junit }) => {
+      const url = URL.createObjectURL(new Blob([junit], { type: "application/xml" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${runId}.xml`;
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }, "native-execution");
+  }
+
   function exportAudit() {
     return run("export", { baseline }, "Audit export downloaded. The workspace shows the exported snapshot.", (result, selection) => {
       publish(result.view, selection);
@@ -1024,7 +1064,7 @@ export default function Workspace({ profile, hosted, client: configuredClient, e
   }
   else if (stageId === "traceability") content = <Traceability {...props} />;
   else if (stageId === "cases") content = <Cases key={baseline} {...props} />;
-  else if (stageId === "evidence") content = <Evidence key={baseline} {...props} readOnly={historical} {...{ importReport, importSample }} />;
+  else if (stageId === "evidence") content = <Evidence key={baseline} {...props} readOnly={historical} {...{ importReport, importSample, execute, downloadJUnit }} />;
   else if (stageId === "verdicts") content = <Verdicts {...props} />;
   else content = <History {...props} busy={busy} {...{ reopen, exportAudit }} />;
 

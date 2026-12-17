@@ -46,6 +46,7 @@ from .static_analysis import (
     implementation_gaps,
     manual_link,
     review_candidate,
+    reviewable_assertions,
 )
 
 
@@ -258,7 +259,7 @@ class ControlledWorkspace:
                     raw[site.start_byte : site.end_byte].decode("utf-8")
                 ),
             }
-            for site in artifact.assertions
+            for site in reviewable_assertions(baseline.snapshot, artifact)
         ]
 
     def view(self, baseline_id=None):

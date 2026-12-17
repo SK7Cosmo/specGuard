@@ -74,6 +74,17 @@ These sources establish platform behavior only. They do not prove that SpecGuard
 
 `npm run build` produces the existing Local Engineering export in `frontend/out` for the FastAPI loopback app. `npm run build:hosted` produces a separate static export in `frontend/out-hosted`, with stage navigation, capability restrictions and the allowed model metrics. The hosted build entry selects the static profile at build time. Page links use fragments so static navigation does not require a server rewrite or a hosted function.
 
+### SG-SUB-04C.1 execution capability matrix
+
+| Capability | Local Engineering | Hosted Demo |
+| --- | --- | --- |
+| Restricted native Loan API POC | Operator opt-in on Windows CPython 3.12.7. The authenticated operator starts the fixed pytest suite for the pinned synthetic Loan API. | Unavailable. No native controls or execution service. |
+| Acquired JUnit evidence | Authenticated upload and assertion review with the existing origin and admission controls. | Saved reports in the static walkthrough. |
+| Fixture evidence | Existing controlled fixtures and authored Order sample workflow. | Recorded Order sample walkthrough. |
+| Historical isolated runner | Qualification and independent review pending under the existing gate requirements. | Unavailable. |
+
+The restricted native POC uses a fresh local scratch directory and a Windows Job. The owner-provisioned interpreter, locked dependencies and private SQLite directory are part of its trust boundary. Arbitrary repository execution, confidential inputs and general generated-case execution remain outside this POC. See the [implementation checkpoint](../../codex-evidence/implement/SG-SUB-04C.1.md).
+
 The third output, `frontend/out-controlled`, is a development fixture. Playwright intercepts its synthetic origin and delegates to in-process Python components. It is excluded from hosted packaging and the production HTTP app denies the fixture route. No fixture audit data ships in the Hosted Demo. The local and hosted build and browser observations are recorded in the [SG-05I BUILD evidence](../../codex-evidence/implement/SG-05I.md).
 
 SG-05I-G3 adds a protected client to the Local Engineering export. The operator must explicitly enable the synthetic profile on a same-origin loopback server with approved Git pins, trusted analyzer tooling and a private file-backed SQLite store. The Hosted Demo export remains static and excludes that client, the intercepted transport, local audit content and the SQLite store. Provider and runner track approvals remain separate. [SG-05I-G3 verification and restrictions](../../codex-evidence/implement/SG-05I-G3.md)
