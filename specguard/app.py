@@ -20,6 +20,8 @@ from .local_report_recovery import include_recovery, perform_report
 from .local_workflow import (
     AI_DISPATCH,
     BODY_LIMITS,
+    NATIVE_OPERATIONS,
+    NATIVE_START,
     WORKFLOW_PATH,
     WRITES,
     WorkflowFailure,
@@ -150,6 +152,7 @@ def create_app(
             session.clear()
             if workflow is not None:
                 workflow.ai.clear()
+                await workflow.finish_native()
 
     app = FastAPI(
         lifespan=lifespan,
@@ -245,7 +248,10 @@ def create_app(
                     )
                 )
                 or "content-encoding" in request.headers
-                or ((operation in WRITES or operation == AI_DISPATCH) and not keys)
+                or (
+                    (operation in WRITES or operation in {AI_DISPATCH, NATIVE_START})
+                    and not keys
+                )
             ):
                 return JSONResponse(
                     {
@@ -302,6 +308,14 @@ def create_app(
                         raw=bytes(body),
                         authorized=authorized,
                         principal=principal,
+                    )
+                elif operation in NATIVE_OPERATIONS:
+                    result = await workflow.native_operation(
+                        operation,
+                        bytes(body),
+                        keys[0] if keys else None,
+                        authorized,
+                        principal,
                     )
                 elif operation == "report":
                     result = perform_report(

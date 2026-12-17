@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import hashlib
 import heapq
 import json
@@ -25,6 +26,7 @@ from .baseline import StagedBaseline
 from .domain import RevisionRef
 from .domain import validate_reviewer_details as _reviewer_details
 from .git_snapshot import GitRejection, SnapshotLocation
+from .native_loan import matches as is_approved_loan
 from .specification import CRITERION_ID, REQUIREMENT_ID
 
 ANALYZER_VERSION = "sg-05d-v3"
@@ -126,6 +128,54 @@ class Artifact:
     route_path: str | None = field(default=None, repr=False)
     test_only: bool = False
     assertions: tuple[SourceSpan, ...] = ()
+
+
+def reviewable_assertions(snapshot, artifact):
+    """Extend assertion review for the byte-pinned Loan suite."""
+    location = artifact.span.source
+    if (
+        artifact.kind != "python-test"
+        or location.path != "tests/test_applications.py"
+        or not is_approved_loan(snapshot)
+    ):
+        return artifact.assertions
+    raw = snapshot.read(location.path)
+    if (
+        not isinstance(raw, bytes)
+        or hashlib.sha256(raw).hexdigest()
+        != "8f37a4f816fbb35b09458af5cea1d50a4b9bc7980adf09d92bad2fc752d1970a"
+    ):
+        return artifact.assertions
+    # These exact reviewed bytes can be parsed in process. Field membership in
+    # ordinary snapshots remains subject to the bounded parser worker.
+    tree = ast.parse(raw, filename="<pinned-loan-tests>")
+    offsets = [0]
+    for line in raw.splitlines(keepends=True):
+        offsets.append(offsets[-1] + len(line))
+    assertions = list(artifact.assertions)
+    for function in tree.body:
+        if not isinstance(function, ast.FunctionDef) or function.name != artifact.name:
+            continue
+        for statement in function.body:
+            if (
+                isinstance(statement, ast.Assert)
+                and statement.lineno == statement.end_lineno
+                and statement.msg is None
+                and isinstance(statement.test, ast.Compare)
+                and len(statement.test.ops) == 1
+                and isinstance(statement.test.ops[0], ast.Eq)
+            ):
+                start = offsets[statement.lineno - 1]
+                assertions.append(
+                    SourceSpan(
+                        location,
+                        start + statement.col_offset,
+                        start + statement.end_col_offset,
+                        statement.lineno,
+                        statement.col_offset + 1,
+                    )
+                )
+    return tuple(sorted(assertions, key=lambda site: site.start_byte))
 
 
 @dataclass(frozen=True)

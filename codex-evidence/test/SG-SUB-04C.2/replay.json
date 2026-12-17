@@ -1,0 +1,156 @@
+{
+  "baseline": {
+    "audit_id": "audit-c90ff27637949ec2650a928e9a369b0f",
+    "commit": "3c04a45b9afe098b45c3ca04a758270be8013997",
+    "id": "1a11f0449c51108c47a406205da7fa6c38cfd2cafcde16b82b13ad183683024b",
+    "specification_digest": "b7466bc2f406e1ba82585b42de3f13146816f3f01532acaa57b4c66dbf0942ee",
+    "tree": "fc20624f3555aeccc17b4f3d395618b9ecf89709"
+  },
+  "failure_test_names": [
+    "test_underwriting_boundaries[credit_score-679-reasons1]",
+    "test_underwriting_boundaries[monthly_debt_usd-2000-reasons6]",
+    "test_approved_rate_by_credit_band_and_term[740-37-7.75]"
+  ],
+  "implementation_junit_sha256": "d36e7ee83914747faa3c5bb489857a115c6ff6e4ad32ae2be81613e5a20e482c",
+  "implementation_manifest_sha256": "9fcb761669b3e4b7a920ffd0abd800a7652760085a53ce520cc3ab4a68d218a1",
+  "implementation_replay_sha256": "6ade2922745332d4ee9738e059e41b5f12f46e0219dfec48633cb3fc5054974b",
+  "independent_audit_export_sha256": "d05e800d54a403de72641dfcc17fbb716bc6f90984c844330ec16be73ffcda75",
+  "matched_fallback_report_id": "4963ac7b3d66e9634a9fa1865f912076f02acf6455c83127335bfe6af38a2002",
+  "native_result_ids_disjoint": true,
+  "negative_controls": [
+    {
+      "id": "native-ba3b4c17d85a0cf3fe1461e7148c30c9",
+      "reason": "pytest-did-not-complete",
+      "report_admitted": false,
+      "status": "execution-failed"
+    },
+    {
+      "id": "native-eadf2b122cafe11c413b4c82612781de",
+      "reason": "cancelled",
+      "report_admitted": false,
+      "status": "cancelled"
+    },
+    {
+      "id": "native-a499339a86554bb497dc33c7a80be445",
+      "reason": "timed-out",
+      "report_admitted": false,
+      "status": "timed-out"
+    }
+  ],
+  "reference_junit_sha256": "f20998bea3955ed4dceb326c93c5d5c8295209351cfb4469a8c306f188df6aac",
+  "reviews": [
+    {
+      "criterion_id": "SG-R902-AC01",
+      "line": 118,
+      "observed": "failed",
+      "report_id": "cb969a267d3e2062dfde544f1acd2cbb60f10208d0e222a257a9f81778b386e0",
+      "result_id": "e6fe90efd648d532c56cde4a3d697edd9087cb95f7409fb004e9fb0960d249a2",
+      "test_name": "test_underwriting_boundaries[credit_score-679-reasons1]"
+    },
+    {
+      "criterion_id": "SG-R903-AC01",
+      "line": 118,
+      "observed": "failed",
+      "report_id": "cb969a267d3e2062dfde544f1acd2cbb60f10208d0e222a257a9f81778b386e0",
+      "result_id": "82ae475db2b0cec71dd7932eb29ac906cbceb668fcfe94a685d15ac139c0137f",
+      "test_name": "test_underwriting_boundaries[monthly_debt_usd-2000-reasons6]"
+    },
+    {
+      "criterion_id": "SG-R905-AC02",
+      "line": 159,
+      "observed": "passed",
+      "report_id": "cb969a267d3e2062dfde544f1acd2cbb60f10208d0e222a257a9f81778b386e0",
+      "result_id": "c9d6908ee6d7fa699ead2cf602aef77b317b9c8c53a8c9efa2d6215287fc5cb4",
+      "test_name": "test_approved_rate_by_credit_band_and_term[739-36-8.00]"
+    },
+    {
+      "criterion_id": "SG-R905-AC02",
+      "line": 159,
+      "observed": "passed",
+      "report_id": "cb969a267d3e2062dfde544f1acd2cbb60f10208d0e222a257a9f81778b386e0",
+      "result_id": "22450d192a55843031ff7bd206569e8ce023460e363b48889169b8ecb2a69a54",
+      "test_name": "test_approved_rate_by_credit_band_and_term[740-36-6.50]"
+    },
+    {
+      "criterion_id": "SG-R905-AC03",
+      "line": 159,
+      "observed": "failed",
+      "report_id": "cb969a267d3e2062dfde544f1acd2cbb60f10208d0e222a257a9f81778b386e0",
+      "result_id": "2ff0406be89b8bd61617035d66d515962497261c652527cedddd5cf591e5f043",
+      "test_name": "test_approved_rate_by_credit_band_and_term[740-37-7.75]"
+    }
+  ],
+  "runs": [
+    {
+      "audit_id": "audit-c90ff27637949ec2650a928e9a369b0f",
+      "baseline": "1a11f0449c51108c47a406205da7fa6c38cfd2cafcde16b82b13ad183683024b",
+      "baseline_version": 4,
+      "commit": "3c04a45b9afe098b45c3ca04a758270be8013997",
+      "counts": {
+        "error": 0,
+        "failed": 3,
+        "passed": 31,
+        "skipped": 0
+      },
+      "duration_ms": 10766,
+      "exit_code": 1,
+      "finished_at": "2026-12-17T00:34:33.874629+00:00",
+      "id": "native-d1f65d66bc83b9fcbde1249e312f81fa",
+      "junit_digest": "2e41fadf2f29d0726e0e933bcd34309fa507bc58cdf479140b638987a6d86524",
+      "lock_digest": "20207ea3ba231bb5b0c0aeb5055e4dc17339670ebccf3bdffdf82e3e0b11ab18",
+      "log_sha256": "fd0b395a6a0f1b3de9112eb99c89df17b1e781860e8cb948c06817d27964a085",
+      "mode": "native",
+      "policy": "loan-api-windows-pytest-v1",
+      "reason": null,
+      "report_id": "cb969a267d3e2062dfde544f1acd2cbb60f10208d0e222a257a9f81778b386e0",
+      "snapshot_digest": "b186860362095a0c6e264c2c0e6c57555b814766cce976bf10b9429d5516d173",
+      "specification_digest": "b7466bc2f406e1ba82585b42de3f13146816f3f01532acaa57b4c66dbf0942ee",
+      "started_at": "2026-12-17T00:34:22.718498+00:00",
+      "status": "completed",
+      "tree": "fc20624f3555aeccc17b4f3d395618b9ecf89709"
+    },
+    {
+      "audit_id": "audit-c90ff27637949ec2650a928e9a369b0f",
+      "baseline": "1a11f0449c51108c47a406205da7fa6c38cfd2cafcde16b82b13ad183683024b",
+      "baseline_version": 10,
+      "commit": "3c04a45b9afe098b45c3ca04a758270be8013997",
+      "counts": {
+        "error": 0,
+        "failed": 3,
+        "passed": 31,
+        "skipped": 0
+      },
+      "duration_ms": 22656,
+      "exit_code": 1,
+      "finished_at": "2026-12-17T00:34:58.537560+00:00",
+      "id": "native-872b4c2f12afe7af55b76aae3e3a3f6f",
+      "junit_digest": "5947862e671ef1988dd3262bcb1de3fdfaf5e18b3373b2f878e86f8b35c99933",
+      "lock_digest": "20207ea3ba231bb5b0c0aeb5055e4dc17339670ebccf3bdffdf82e3e0b11ab18",
+      "log_sha256": "7e0a3b524a4bf0c1efdca9efa6da8217ced46b0e79a5b0e9f79269e8016e1ffd",
+      "mode": "native",
+      "policy": "loan-api-windows-pytest-v1",
+      "reason": null,
+      "report_id": "bd53226444b74b301a37973a3f90e90879bafb83417334b49e5795b323209072",
+      "snapshot_digest": "b186860362095a0c6e264c2c0e6c57555b814766cce976bf10b9429d5516d173",
+      "specification_digest": "b7466bc2f406e1ba82585b42de3f13146816f3f01532acaa57b4c66dbf0942ee",
+      "started_at": "2026-12-17T00:34:35.316451+00:00",
+      "status": "completed",
+      "tree": "fc20624f3555aeccc17b4f3d395618b9ecf89709"
+    }
+  ],
+  "verdicts": {
+    "SG-R901-AC01": "unresolved",
+    "SG-R901-AC02": "unresolved",
+    "SG-R901-AC03": "unresolved",
+    "SG-R902-AC01": "failed",
+    "SG-R902-AC02": "unresolved",
+    "SG-R903-AC01": "failed",
+    "SG-R904-AC01": "unresolved",
+    "SG-R904-AC02": "unresolved",
+    "SG-R905-AC01": "unresolved",
+    "SG-R905-AC02": "verified",
+    "SG-R905-AC03": "failed",
+    "SG-R906-AC01": "unresolved",
+    "SG-R906-AC02": "unresolved"
+  }
+}

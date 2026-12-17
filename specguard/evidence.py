@@ -21,6 +21,7 @@ from .junit import (
     parse_junit,
     safe_text,
 )
+from .native_loan import matches as is_approved_loan
 from .static_analysis import (
     TEST_KINDS,
     GhostFinding,
@@ -28,6 +29,7 @@ from .static_analysis import (
     StaticAnalysis,
     TraceLink,
     analysis_matches_baseline,
+    reviewable_assertions,
 )
 
 if TYPE_CHECKING:
@@ -299,7 +301,11 @@ def _observation_reason(review, result, case, expected, assertion_digest):
 
 
 def _assertion(baseline, test, line):
-    sites = [site for site in test.assertions if site.line == line]
+    sites = [
+        site
+        for site in reviewable_assertions(baseline.snapshot, test)
+        if site.line == line
+    ]
     if len(sites) != 1:
         return None, None
     site = sites[0]
@@ -662,7 +668,11 @@ class ControlledEvidenceVault:
             if result is None:
                 raise ValueError("unknown-result")
             if result.identity_withheld or not _matches_indexed_test(
-                result, test, analysis
+                result,
+                test,
+                analysis,
+                loan_parameters=report.origin_status == "matched"
+                and is_approved_loan(baseline.snapshot),
             ):
                 raise ValueError("test-identity-mismatch")
             review = replace(review, requirement=parent)
@@ -888,10 +898,22 @@ def _junit_identity(test):
     return f"{module}.{owner}" if owner else module, name
 
 
-def _matches_indexed_test(result, test, analysis):
+def _matches_indexed_test(result, test, analysis, *, loan_parameters=False):
     # Unsupported assertion syntaxes may still have an inspectable test association.
     if test.kind == "python-test":
-        identity = (result.classname, result.name)
+        name = result.name
+        # The reviewed Loan suite uses pytest's function[param-id] JUnit names.
+        # Retain the full invocation as the evidence identity and join its
+        # assertion sites to the unambiguous function in the pinned module.
+        if (
+            loan_parameters
+            and result.classname == "tests.test_applications"
+            and test.span.source.path == "tests/test_applications.py"
+            and name
+            and name.endswith("]")
+        ):
+            name = name.partition("[")[0]
+        identity = (result.classname, name)
         return (
             _junit_identity(test) == identity
             and sum(

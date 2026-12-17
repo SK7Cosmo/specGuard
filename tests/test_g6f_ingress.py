@@ -1,7 +1,7 @@
 """G6F admission, session and evidence preservation at the protected API."""
 
 import asyncio
-from unittest.mock import Mock, patch
+from unittest.mock import AsyncMock, Mock, patch
 
 import httpx
 import test_local_workflow as fixtures
@@ -130,7 +130,7 @@ class G6FAdmissionTests(fixtures.LocalWorkflowHarness):
             self.assertNotEqual(accepted.json()["current"], selection["baseline"])
 
     async def test_16_dedicated_asgi_denials_before_body_and_workflow(self):
-        workflow = Mock()
+        workflow = Mock(finish_native=AsyncMock())
         codes = []
         now = [1000]
         app = create_app(
@@ -173,7 +173,7 @@ class G6FAdmissionTests(fixtures.LocalWorkflowHarness):
             workflow.dispatch_ai.assert_not_called()
 
     def test_eight_real_loopback_responses_keep_runner_paths_disabled(self):
-        workflow = Mock()
+        workflow = Mock(finish_native=AsyncMock())
         with (
             running_server(workflow=workflow) as (origin, code),
             httpx.Client(base_url=origin, trust_env=False) as client,
