@@ -59,3 +59,8 @@
 # Preserve the exact bytes downloaded from the selected SG-SUB-04D run.
 /codex-evidence/test/SG-SUB-04D/native-junit.xml -text whitespace=-blank-at-eol
 /codex-evidence/test/SG-SUB-04D/native-process.txt -text whitespace=-blank-at-eol
+
+# Generated analytics are compared byte-for-byte with the LF generator output.
+/codex-evidence/models/MODEL_REPORT.md text eol=lf
+/codex-evidence/models/MODEL_METRICS.json text eol=lf
+/frontend/public/analytics/model-metrics.json text eol=lf
