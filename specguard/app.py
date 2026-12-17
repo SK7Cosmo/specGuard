@@ -29,6 +29,8 @@ from .local_workflow import (
 from .session import MAX_SECONDS, Session
 
 SESSION_PATH = "/api/v1/session"
+ANALYTICS_PAGE = "/development-analytics.html"
+ANALYTICS_ASSET = "/analytics/model-metrics.json"
 EXPORT = Path(__file__).resolve().parents[1] / "frontend" / "out"
 SAFE_HEADERS = {
     "Cache-Control": "no-store",
@@ -109,6 +111,8 @@ class LocalBoundary:
             return method in ("GET", "POST", "DELETE") and not scope["query_string"]
         if self.github_insights and path == GITHUB_INSIGHTS_PATH:
             return method in ("GET", "POST") and not scope["query_string"]
+        if path in (ANALYTICS_PAGE, ANALYTICS_ASSET):
+            return method in ("GET", "HEAD") and not scope["query_string"]
         return method in ("GET", "HEAD") and (
             path == "/" or path.startswith("/_next/static/")
         )
@@ -357,6 +361,20 @@ def create_app(
         if not (EXPORT / "index.html").is_file():
             return JSONResponse({"error": "ui_unavailable"}, status_code=503)
         return FileResponse(EXPORT / "index.html")
+
+    @app.api_route(ANALYTICS_PAGE, methods=["GET", "HEAD"], include_in_schema=False)
+    async def development_analytics():
+        page = EXPORT / "development-analytics.html"
+        if not page.is_file():
+            return JSONResponse({"error": "ui_unavailable"}, status_code=503)
+        return FileResponse(page, media_type="text/html")
+
+    @app.api_route(ANALYTICS_ASSET, methods=["GET", "HEAD"], include_in_schema=False)
+    async def development_metrics():
+        asset = EXPORT / "analytics" / "model-metrics.json"
+        if not asset.is_file():
+            return JSONResponse({"error": "analytics_unavailable"}, status_code=404)
+        return FileResponse(asset, media_type="application/json")
 
     assets = EXPORT / "_next" / "static"
     if assets.is_dir():

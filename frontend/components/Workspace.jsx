@@ -1082,7 +1082,9 @@ export default function Workspace({ profile, hosted, client: configuredClient, e
       <div className="identity"><div className="brand-mark" aria-hidden="true">SG</div><div><strong>SpecGuard</strong><span>Audit workspace</span></div></div>
       <nav aria-label="Workspace views">{stages.map(([key, value]) =>
         <StageLink key={key} stage={key} aria-current={stageId === key ? "page" : undefined}>{value}</StageLink>
-      )}{githubEnabled && <StageLink stage="github-insights" aria-current={insights ? "page" : undefined}>GitHub Insights</StageLink>}</nav>
+      )}{githubEnabled && <StageLink stage="github-insights" aria-current={insights ? "page" : undefined}>GitHub Insights</StageLink>}
+        <a href="/development-analytics.html">Codex Development Analytics</a>
+      </nav>
       <p className="profile"><span className="profile-dot" aria-hidden="true" />{profile}</p>
       {mode && <p className="workspace-mode">{mode}</p>}
       {session?.signOut && <button className="sign-out" type="button" disabled={session.busy} onClick={session.signOut}>Sign out</button>}

@@ -55,6 +55,14 @@ Open [the local static demo](http://127.0.0.1:8080/) after starting the file ser
 
 The static site is emitted to `frontend/out-hosted`. Overview includes the approved Order export sample. Switch between three recorded snapshots and follow links to the specification, source excerpts, case, evidence and verdicts. The site also includes capability information and development ledger analytics. It serves static files only. Repository access, uploads, report reviews, test execution and live verification are unavailable. Vercel verification is tracked separately.
 
+## Explore Codex Development Analytics
+
+Choose **Codex Development Analytics** in the workspace navigation for Local Engineering, Controlled or Hosted Demo. For the Hosted Demo server above, open [the dashboard directly](http://127.0.0.1:8080/development-analytics.html). In Local Engineering, append `/development-analytics.html` to the loopback origin printed by SpecGuard. The dashboard opens before starting a local session.
+
+Inspect all eight phases, compare models and effort, review activity and historical outcomes, and filter the daily timeline and sanitized execution explorer. The whole-ledger cards and metadata stay fixed while filters change the distributions and explorer.
+
+Regenerate the static snapshot after a ledger update, then rebuild the desired profile. [Analytics methodology and maintenance](codex-evidence/models/ANALYTICS.md)
+
 ## Exercise the protected Local Engineering workflow
 
 ### Open the prepared sample audit
