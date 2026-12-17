@@ -55,3 +55,7 @@
 /codex-evidence/implement/SG-SUB-04C/loan-api-specification.md text eol=lf
 /codex-evidence/implement/SG-SUB-04C/loan-api-junit.xml -text whitespace=-blank-at-eol
 /codex-evidence/implement/SG-SUB-04C/loan-api.bundle binary
+
+# Preserve the exact bytes downloaded from the selected SG-SUB-04D run.
+/codex-evidence/test/SG-SUB-04D/native-junit.xml -text whitespace=-blank-at-eol
+/codex-evidence/test/SG-SUB-04D/native-process.txt -text whitespace=-blank-at-eol

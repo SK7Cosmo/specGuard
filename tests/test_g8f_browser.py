@@ -35,8 +35,8 @@ class ProtectedManualReviewTests(unittest.TestCase):
     def test_clarifications_manual_links_and_draft_choices_reopen(self):
         from playwright.sync_api import expect, sync_playwright
 
-        def changed(page):
-            expect(page.get_by_text("Workspace updated.", exact=True)).to_be_visible()
+        def changed(page, message="Workspace updated."):
+            expect(page.get_by_text(message, exact=True)).to_be_visible()
 
         def open_audit(origin, code):
             context = browser.new_context(service_workers="block")
@@ -122,8 +122,10 @@ class ProtectedManualReviewTests(unittest.TestCase):
                         form.get_by_label("Rationale").fill(
                             "Inspected the pinned source location."
                         )
-                        form.get_by_role("button", name="Save confirmed link").click()
-                        changed(page)
+                        save_link = form.get_by_role("button", name="Save confirmed link")
+                        save_link.click()
+                        expect(save_link).to_be_enabled()
+                        changed(page, "Confirmed trace link saved.")
 
                     navigate(page, "Adversarial cases")
                     page.get_by_label("Criterion revision").select_option(
@@ -149,7 +151,7 @@ class ProtectedManualReviewTests(unittest.TestCase):
                         "Reviewed the inclusive limit."
                     )
                     button.click()
-                    changed(page)
+                    changed(page, "Rule confirmed. Generated 3 case drafts.")
                     case_panel = page.locator("section").filter(
                         has=page.get_by_role("heading", name="Case review")
                     )
@@ -166,7 +168,7 @@ class ProtectedManualReviewTests(unittest.TestCase):
                         "Clarified the declared case outcome."
                     )
                     draft.get_by_role("button", name="Save edit").click()
-                    changed(page)
+                    changed(page, "Draft edit saved.")
                     draft.locator("summary").click()
                     expect(
                         draft.get_by_text(REVISED_OUTCOME, exact=False)
@@ -175,7 +177,7 @@ class ProtectedManualReviewTests(unittest.TestCase):
                         "Approved the saved case revision."
                     )
                     draft.get_by_role("button", name="Approve saved draft").click()
-                    changed(page)
+                    changed(page, "Case approved. You can now link a pinned test.")
                     context.close()
 
                 with _process(profile) as (origin, code):

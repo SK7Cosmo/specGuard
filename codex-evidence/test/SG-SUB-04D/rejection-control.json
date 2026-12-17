@@ -1,0 +1,35 @@
+{
+  "transport": "httpx-mock",
+  "fixture_deliveries": 1,
+  "provider_requests": 0,
+  "commit": "3c04a45b9afe098b45c3ca04a758270be8013997",
+  "provider_validation_rejections": [
+    "unknown-span"
+  ],
+  "operator_rejected_trace": {
+    "id": "34c16d152f9b40519806b8bc0fbd0901",
+    "target": {
+      "audit_id": "audit-7ee1d25eb0c9bfec5d40720366d67499",
+      "baseline_id": "70c509cfdba06a65414a8df49df131e97dd97e56b3e9061b97f78e447df04392",
+      "object_id": "SG-R902-AC01",
+      "revision": 1
+    },
+    "artifact_id": "397eaf351de88e2a967b13607e14050a8a70577f6e7bedf141f7b65718458c67",
+    "path": "loan_api/underwriting.py",
+    "start_byte": 1285,
+    "end_byte": 1445,
+    "rationale": "Fixture proposes the annual rate function for an underwriting reason.",
+    "uncertainty": "medium",
+    "provenance": "inferred",
+    "state": "rejected",
+    "review": {
+      "reviewer": "operator-a96f506c8b4ea8776a8f0d1182ad986f",
+      "rationale": "The rate function does not decide whether to reject a loan for credit score 679.",
+      "at": "2026-12-17T01:39:54.476375+00:00"
+    }
+  },
+  "reopened": true,
+  "export_matched_rejection": true,
+  "links_unchanged": true,
+  "criteria_unchanged": true
+}

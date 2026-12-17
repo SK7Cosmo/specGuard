@@ -1,0 +1,29 @@
+.............F....F............F..                                       [100%]
+================================== FAILURES ===================================
+___________ test_underwriting_boundaries[credit_score-679-reasons1] ___________
+tests\test_applications.py:118: in test_underwriting_boundaries
+    assert body["rejection_reasons"] == reasons
+E   AssertionError: assert [] == ['credit_score_below_minimum']
+E     
+E     Right contains one more item: 'credit_score_below_minimum'
+E     Use -v to get more diff
+________ test_underwriting_boundaries[monthly_debt_usd-2000-reasons6] _________
+tests\test_applications.py:118: in test_underwriting_boundaries
+    assert body["rejection_reasons"] == reasons
+E   AssertionError: assert ['debt_to_inc...bove_maximum'] == []
+E     
+E     Left contains one more item: 'debt_to_income_above_maximum'
+E     Use -v to get more diff
+___________ test_approved_rate_by_credit_band_and_term[740-37-7.75] ___________
+tests\test_applications.py:159: in test_approved_rate_by_credit_band_and_term
+    assert response.json()["annual_interest_rate_percent"] == rate
+E   AssertionError: assert '6.50' == '7.75'
+E     
+E     - 7.75
+E     + 6.50
+- generated xml file: <run>\loan-api-junit.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_applications.py::test_underwriting_boundaries[credit_score-679-reasons1]
+FAILED tests/test_applications.py::test_underwriting_boundaries[monthly_debt_usd-2000-reasons6]
+FAILED tests/test_applications.py::test_approved_rate_by_credit_band_and_term[740-37-7.75]
+3 failed, 31 passed, 1 warning in 2.75s

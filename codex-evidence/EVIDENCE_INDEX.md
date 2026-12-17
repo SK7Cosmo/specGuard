@@ -54,6 +54,10 @@ The December 12 SG-P06-R01R1 repeat verification confirmed the trace closure and
 
 [SG-SUB-04C.4](test/SG-SUB-04C.4.md) closes the process log download finding. The candidate is approved for the existing PR and merge workflow, with SG-SUB-04D ready to begin after merge. [Focused replay receipt](test/SG-SUB-04C.4/replay.json)
 
+[SG-SUB-04D](test/SG-SUB-04D.md) records the completed Local Engineering Loan API walkthrough, one live Groq trace, native evidence and the deterministic comparison. Independent review is pending. [Audit receipt](test/SG-SUB-04D/replay.json)
+
+[SG-SUB-04D.R](test/SG-SUB-04D.R.md) independently approves the frozen SG-SUB-04D candidate for the commit, pull request and merge workflow. SG-SUB-05 follows merge.
+
 SG-P06-R01F2 independently closed T01-02 and R01R1-01, retained T01-01 closure and cleared the combined R01 candidate for a controlled component PR. P06 remains in progress. [Closure report](debug-improve/SG-P06-R01F2.md) · [Independent browser driver](debug-improve/sg_p06_r01f2_browser.py) · [R01 receipt](debug-improve/SG-P06-R01F2/ordering-prior.json) · [F1 receipt](debug-improve/SG-P06-R01F2/ordering-candidate.json) · [Preservation receipt](debug-improve/SG-P06-R01F2/preservation.json)
 
 SG-P06-R02 verified the merged R01 component and recorded the synthetic performance baseline. [Verification and performance report](debug-improve/SG-P06-R02.md) · [Protocol](../benchmarks/SG-P06-R02.md) · [Measurement driver](../benchmarks/sg_p06_r02.py) · [Regression method results](debug-improve/SG-P06-R02/regression.csv) · [Raw performance samples](debug-improve/SG-P06-R02/performance.json) · [Incomplete attempts](debug-improve/SG-P06-R02/measurement-attempts.json) · [Requirement mapping](debug-improve/SG-P06-R02-requirements.md) · [Remaining delivery work](debug-improve/SG-P06-R02-delivery.md)
