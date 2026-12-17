@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import unittest
 
 import httpx
@@ -129,7 +130,7 @@ class DevelopmentAnalyticsBrowserTests(unittest.TestCase):
         generic_sol = METRICS["model_distribution"]["sol"]
         expect(
             page.locator("#analysis").get_by_role(
-                "button", name=f"Sol {generic_sol}", exact=False
+                "button", name=re.compile(rf"^Sol {generic_sol} \d+(?:\.\d+)?%$")
             )
         ).to_be_visible()
         page.get_by_label("Compare by").select_option("effort")
