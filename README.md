@@ -1,27 +1,57 @@
 # SpecGuard
 
-SpecGuard compares an original specification with implementation evidence. Local Engineering provides an opt-in synthetic audit workflow for verification. General protected access, provider dispatch and runner execution remain gated.
+[![Engineering verification](https://github.com/SK7Cosmo/SpecGuard/actions/workflows/engineering-verification.yml/badge.svg?branch=main)](https://github.com/SK7Cosmo/SpecGuard/actions/workflows/engineering-verification.yml)
 
-## Run the local session check
+SpecGuard is a research-grade audit workbench for developers and reviewers who need to tell whether an implementation satisfies its original specification. It brings the requirement, exact source revision, test evidence and review decision into one record so a reported pass can be traced back to the assertion that supports it.
 
-Use Python 3.12, uv, Node.js and npm. From the repository root in PowerShell:
+## How an audit works
+
+1. Stage a Markdown or YAML specification against a full pinned Git commit.
+2. Inspect parsed criteria, source spans and potential trace gaps. Link the relevant source and review candidate boundary or adversarial cases.
+3. Import JUnit XML, or run the fixed Loan API suite in its approved local Windows environment. Review each relevant assertion against the criterion and its evidence origin.
+4. Inspect verified, failed and unresolved verdicts. Reopen earlier baselines and export the audit record from History & export.
+
+Verdicts use admissible, reviewed evidence and keep unsupported criteria unresolved. Optional AI assistance can suggest a source trace after an operator previews and authorizes the exact request. The audit works with AI disabled. Inferred suggestions require human review and cannot set a verdict.
+
+## Application profiles
+
+| Profile | Use |
+| --- | --- |
+| Local Engineering | Protected IPv4 loopback workspace for pinned source, review, evidence import and export. The session check is a smaller launcher for exercising local authentication. |
+| Hosted Demo | Static Order export walkthrough with saved synthetic evidence, illustrative GitHub Insights and development analytics. It serves no audit APIs. |
+| Controlled | Static build for the intercepted browser integration fixture. It uses synthetic data and is intended for development checks. |
+
+The [Loan API walkthrough](#run-the-pinned-loan-api-suite) shows how a deliberately mismatched synthetic implementation and native test evidence surface failed and unresolved requirements. The [reviewed walkthrough record](codex-evidence/test/SG-SUB-04D.md) also shows how one authorized AI trace was reviewed alongside the same deterministic audit.
+
+## Set up the local toolchain
+
+Run these commands from the repository root in Windows PowerShell. The engineering workflow uses Python 3.12.7 and Node.js 26.3.0. Install uv, npm and Git as well.
 
 ```powershell
 uv sync --locked --no-python-downloads
 npm.cmd ci --prefix frontend --ignore-scripts
+npm.cmd ci --prefix specguard/_static --ignore-scripts
+```
+
+## Run the local session check
+
+```powershell
 npm.cmd run build --prefix frontend
-.\.venv\Scripts\python -m specguard --local-check
+.\.venv\Scripts\python.exe -m specguard --local-check
 ```
 
 Open the exact IPv4 loopback URL printed in the interactive terminal and enter its one-time code. The service selects a free port. To select a port explicitly, append `--port 8765`. Use a non-default HTTP port so the browser includes it in Host and Origin. The static UI can establish a session, display its status and revoke it. After expiry or revocation, stop with Ctrl+C and restart for a fresh code. Request access logs and framework build telemetry are disabled.
 
-The launcher uses process memory only. Migration tests create temporary databases, enable foreign keys and WAL, and write application and schema version metadata. Audit inputs and records have no storage or request path.
+The session-check launcher uses process memory only. Migration tests create temporary databases, enable foreign keys and WAL, and write application and schema version metadata. Audit inputs and records have no storage or request path.
 
 ## Build Hosted Demo
 
 ```powershell
 npm.cmd run build:hosted --prefix frontend
+.\.venv\Scripts\python.exe -m http.server 8080 --bind 127.0.0.1 --directory frontend/out-hosted
 ```
+
+Open [the local static demo](http://127.0.0.1:8080/) after starting the file server.
 
 The static site is emitted to `frontend/out-hosted`. Overview includes the approved Order export sample. Switch between three recorded snapshots and follow links to the specification, source excerpts, case, evidence and verdicts. The site also includes capability information and development ledger analytics. It serves static files only. Repository access, uploads, report reviews, test execution and live verification are unavailable. Vercel verification is tracked separately.
 
@@ -41,6 +71,8 @@ $sampleDir = Join-Path ([System.IO.Path]::GetTempPath()) ("specguard-sample-" + 
 Enter the terminal code and select **Stage sample audit** in Overview. The sample supplies its own Markdown, pinned source and authored JUnit XML. Follow the on-screen links to review the discount boundary case, import the report, and record the two assertion reviews. The discount criterion stays unresolved because the report has no result for its test. Overview offers the JSON export. Restart with the same profile to reopen the saved audit, or prepare a new directory to start from the beginning.
 
 ### Audit your repository
+
+For a public GitHub repository, obtain its Git objects with Git from the public HTTPS clone URL and identify the full published commit ID. Give SpecGuard the local checkout path and that full commit ID. The audit selector does not fetch a URL or resolve a branch, tag or abbreviated hash. The snapshot binds source paths and byte ranges to the selected commit, tree and blob. GitHub Insights uses its own optional `OWNER/REPO` identifier for supplementary metadata.
 
 Build the Local Engineering export with `npm run build --prefix frontend`. From an interactive terminal, run `python -m specguard --synthetic-workflow <profile.json>`. Open the displayed loopback URL and enter the one-time code. The existing `--local-check` profile serves session operations alone.
 
@@ -87,7 +119,7 @@ Stage the Loan API specification, then open **Evidence Vault → Native test exe
 
 Open **GitHub Insights** from the workspace navigation. Hosted Demo shows a labelled synthetic snapshot for `SK7Cosmo/SpecGuard` with example activity and language shares. The snapshot is built into the static export.
 
-In Local Engineering, start a session with the synthetic workflow as described above. The view defaults to `SK7Cosmo/SpecGuard`. Set a different public repository at startup by appending `--github-repository OWNER/REPO`. Live access is disabled, and the local view reports that state. The controlled tests exercise manual refresh, stale data and GitHub links through deterministic responses. GitHub metadata is separate from the audit record and verdicts. [Integration boundary](docs/adr/SG-GH-01-github-insights.md)
+In Local Engineering, start a session with the synthetic workflow as described above. The view defaults to `SK7Cosmo/SpecGuard`. Set a different public repository at startup by appending `--github-repository OWNER/REPO`. The ordinary launcher supplies no live transport and displays the unavailable state. The existing controlled adapter uses credential-free requests and distinguishes fresh, stale and unavailable metadata, including missing repositories and rate limits. The controlled tests exercise manual refresh and GitHub links through deterministic responses. GitHub metadata is separate from the audit record and verdicts. [Integration boundary](docs/adr/SG-GH-01-github-insights.md)
 
 ## Exercise the intercepted component fixture
 
@@ -103,18 +135,28 @@ Within the fixture, stage a Markdown or YAML specification against an available 
 
 ## Verify
 
-Set the browser variable to an approved Chromium executable. The browser scenario is skipped when the variable is absent. To reproduce an exact historical version, also set `SPECGUARD_TEST_BROWSER_VERSION`. The original run used Chrome 157.0.8103.79. [SG-05A evidence](codex-evidence/implement/SG-05A.md)
+Build all three outputs before running the full suite. Set both browser variables to an approved Chromium executable to enable the session check and workspace browser scenarios. Each suite reports explicit skips when its prerequisites are absent. To reproduce an exact historical version, also set `SPECGUARD_TEST_BROWSER_VERSION`. The original run used Chrome 157.0.8103.79. [SG-05A evidence](codex-evidence/implement/SG-05A.md)
 
 ```powershell
+npm.cmd run build --prefix frontend
+npm.cmd run build:controlled --prefix frontend
+npm.cmd run build:hosted --prefix frontend
 $env:SPECGUARD_TEST_BROWSER = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+$env:SPECGUARD_WORKSPACE_BROWSER = $env:SPECGUARD_TEST_BROWSER
 .\.venv\Scripts\python -B -m unittest discover -s tests -v
-.\.venv\Scripts\python -B experiments/sg04r/validate_documents.py
 npm.cmd test --prefix frontend
 ```
+
+The [engineering workflow](.github/workflows/engineering-verification.yml) runs the locked Windows regression and profile builds without personal API credentials. It also regenerates model analytics to temporary files and checks all three committed outputs. To refresh the tracked outputs after a ledger update, run `.\.venv\Scripts\python.exe -B -m scripts.generate_model_report`.
+
+## Scope and limitations
+
+The submission scope covers published public Git commits and prepared synthetic repositories, with synthetic specifications and reports. Private repositories, confidential or unpublished material, GitHub OAuth and write-back are outside scope. The local runner executes the one pinned Loan API suite on owner-provisioned Windows CPython 3.12.7. Other audit inputs use imported evidence. Live AI dispatch and live GitHub Insights require separate approval. Hosted Demo is a static walkthrough and Vercel verification remains a separate delivery step. [Goals and boundaries](GOALS.md) · [Audit operating decision](docs/adr/0001-audit-operating-boundary.md)
 
 ## Project records
 
 - [Milestones and eight development phases](PLANS.md)
+- [Engineering verification and GitHub integration checkpoint](codex-evidence/automate/SG-SUB-05.md)
 - [Implementation roadmap](docs/design/SG-04R-implementation-roadmap.md)
 - [Requirements](docs/REQUIREMENTS.yaml) and [verification policy](docs/VERIFICATION_POLICY.md)
 - [Local authority decision](docs/adr/SG-05A-local-foundation.md)

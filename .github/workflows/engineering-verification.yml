@@ -1,0 +1,175 @@
+name: Engineering verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: engineering-verification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Windows regression and builds
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+      PYTHONUNBUFFERED: '1'
+
+    steps:
+      - name: Initialize evidence and preserve fixture bytes on checkout
+        run: |
+          $evidence = Join-Path $env:RUNNER_TEMP 'specguard-ci'
+          New-Item -ItemType Directory -Path $evidence -Force | Out-Null
+          "EVIDENCE_DIR=$evidence" | Add-Content -LiteralPath $env:GITHUB_ENV
+          git config --global core.autocrlf false
+
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0 # Historical synthetic fixtures read pinned Git objects.
+          persist-credentials: false
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12.7'
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26.3.0'
+          package-manager-cache: false
+
+      - name: Install locked dependencies
+        id: dependencies
+        run: |
+          python -m pip install --disable-pip-version-check uv==0.11.21
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          uv sync --locked --no-python-downloads
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm.cmd ci --prefix frontend --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm.cmd ci --prefix specguard/_static --ignore-scripts --no-audit --no-fund
+          exit $LASTEXITCODE
+
+      - name: Verify generated model analytics
+        id: analytics
+        run: |
+          $output = @(
+            '--output', "$env:EVIDENCE_DIR/MODEL_REPORT.md",
+            '--json-output', "$env:EVIDENCE_DIR/MODEL_METRICS.json",
+            '--frontend-json-output', "$env:EVIDENCE_DIR/model-metrics.json"
+          )
+          .\.venv\Scripts\python.exe -B -m scripts.generate_model_report @output
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+          $outputs = [ordered]@{
+            'codex-evidence/models/MODEL_REPORT.md' = 'MODEL_REPORT.md'
+            'codex-evidence/models/MODEL_METRICS.json' = 'MODEL_METRICS.json'
+            'frontend/public/analytics/model-metrics.json' = 'model-metrics.json'
+          }
+          $drift = $false
+          foreach ($tracked in $outputs.Keys) {
+            $expected = (Get-FileHash -LiteralPath $tracked).Hash
+            $generated = (Get-FileHash -LiteralPath "$env:EVIDENCE_DIR/$($outputs[$tracked])").Hash
+            $sameBytes = $expected -eq $generated
+            "$tracked matches=$sameBytes committed=$expected generated=$generated" |
+              Tee-Object -FilePath "$env:EVIDENCE_DIR/analytics-check.txt" -Append
+            if (!$sameBytes) { $drift = $true }
+          }
+          if ($drift) { throw 'Model analytics drift. Run python -m scripts.generate_model_report and review its outputs.' }
+
+      - name: Frontend regression
+        id: frontend
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          npm.cmd test --prefix frontend 2>&1 | Tee-Object -FilePath "$env:EVIDENCE_DIR/frontend-tests.txt"
+          exit $LASTEXITCODE
+
+      - name: Build and verify static profiles
+        id: builds
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          $profiles = [ordered]@{
+            'build' = 'out'
+            'build:controlled' = 'out-controlled'
+            'build:hosted' = 'out-hosted'
+          }
+          foreach ($command in $profiles.Keys) {
+            $export = $profiles[$command]
+            npm.cmd run $command --prefix frontend 2>&1 |
+              Tee-Object -FilePath "$env:EVIDENCE_DIR/$export-build.txt"
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            if (!(Test-Path -LiteralPath "frontend/$export/index.html" -PathType Leaf)) {
+              throw "Missing static entry point for $export"
+            }
+          }
+          $public = Get-FileHash -LiteralPath frontend/public/analytics/model-metrics.json
+          $hosted = Get-FileHash -LiteralPath frontend/out-hosted/analytics/model-metrics.json
+          if ($public.Hash -ne $hosted.Hash) { throw 'Hosted Demo contains a different analytics asset.' }
+          "Hosted Demo analytics SHA-256 $($hosted.Hash)" |
+            Tee-Object -FilePath "$env:EVIDENCE_DIR/hosted-analytics.txt"
+
+      - name: Backend, browser and Hosted Demo regression
+        id: regression
+        if: ${{ !cancelled() && steps.builds.outcome == 'success' }}
+        run: |
+          $chrome = Join-Path $env:ProgramFiles 'Google/Chrome/Application/chrome.exe'
+          if (!(Test-Path -LiteralPath $chrome -PathType Leaf)) { throw 'Runner Chrome executable is unavailable.' }
+          $env:SPECGUARD_TEST_BROWSER = $chrome
+          $env:SPECGUARD_WORKSPACE_BROWSER = $chrome
+
+          # Prefer native Git for Windows OpenSSL for the loopback certificate fixtures.
+          $gitRoot = Split-Path (Split-Path (Get-Command git.exe).Source)
+          $openssl = Join-Path $gitRoot 'mingw64/bin/openssl.exe'
+          if (Test-Path -LiteralPath $openssl -PathType Leaf) {
+            $env:Path = "$(Split-Path $openssl);$env:Path"
+          }
+          openssl version
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "Chrome $((Get-Item $chrome).VersionInfo.ProductVersion)"
+          .\.venv\Scripts\python.exe -B -m unittest discover -s tests -v 2>&1 |
+            Tee-Object -FilePath "$env:EVIDENCE_DIR/unittest.txt"
+          exit $LASTEXITCODE
+
+      - name: Summarize verification
+        if: ${{ !cancelled() }}
+        run: |
+          @"
+          ## SpecGuard engineering verification
+
+          Commit: $env:GITHUB_SHA
+
+          | Check | Result |
+          | --- | --- |
+          | Locked dependency install | ${{ steps.dependencies.outcome }} |
+          | Generated analytics | ${{ steps.analytics.outcome }} |
+          | Frontend regression | ${{ steps.frontend.outcome }} |
+          | Local Engineering, Controlled, and Hosted Demo builds | ${{ steps.builds.outcome }} |
+          | Backend, Chrome and Hosted Demo regression | ${{ steps.regression.outcome }} |
+
+          The unittest report lists skip reasons and Playwright failure details. The restricted Loan API native suite needs the owner-provisioned Windows environment and is outside hosted CI. Pinned TLS checks retain their Windows and OpenSSL prerequisites.
+          "@ | Tee-Object -FilePath "$env:EVIDENCE_DIR/summary.md" |
+            Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
+
+      - name: Upload verification evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: specguard-engineering-verification
+          path: |
+            ${{ runner.temp }}/specguard-ci/summary.md
+            ${{ runner.temp }}/specguard-ci/unittest.txt
+            ${{ runner.temp }}/specguard-ci/frontend-tests.txt
+            ${{ runner.temp }}/specguard-ci/*-build.txt
+            ${{ runner.temp }}/specguard-ci/hosted-analytics.txt
+            ${{ runner.temp }}/specguard-ci/analytics-check.txt
+            ${{ runner.temp }}/specguard-ci/MODEL_REPORT.md
+            ${{ runner.temp }}/specguard-ci/MODEL_METRICS.json
+          if-no-files-found: error
+          retention-days: 14

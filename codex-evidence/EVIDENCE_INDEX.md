@@ -54,9 +54,13 @@ The December 12 SG-P06-R01R1 repeat verification confirmed the trace closure and
 
 [SG-SUB-04C.4](test/SG-SUB-04C.4.md) closes the process log download finding. The candidate is approved for the existing PR and merge workflow, with SG-SUB-04D ready to begin after merge. [Focused replay receipt](test/SG-SUB-04C.4/replay.json)
 
-[SG-SUB-04D](test/SG-SUB-04D.md) records the completed Local Engineering Loan API walkthrough, one live Groq trace, native evidence and the deterministic comparison. Independent review is pending. [Audit receipt](test/SG-SUB-04D/replay.json)
+[SG-SUB-04D](test/SG-SUB-04D.md) records the completed Local Engineering Loan API walkthrough, one live Groq trace, native evidence and the deterministic comparison. [Audit receipt](test/SG-SUB-04D/replay.json)
 
-[SG-SUB-04D.R](test/SG-SUB-04D.R.md) independently approves the frozen SG-SUB-04D candidate for the commit, pull request and merge workflow. SG-SUB-05 follows merge.
+[SG-SUB-04D.R](test/SG-SUB-04D.R.md) independently approves the frozen SG-SUB-04D candidate for the commit, pull request and merge workflow. PR #30 merged the approved candidate.
+
+[SG-SUB-05](automate/SG-SUB-05.md) records public Git pinning, the keyless engineering workflow and local verification. The [independent review](test/SG-SUB-05.R.md) approves commit, push and PR creation. Merge awaits successful GitHub-hosted CI and artifact verification.
+
+[SG-SUB-05.CI-01](automate/SG-SUB-05.CI-01.md) records the PR #31 analytics line-ending fix and focused Windows replay. The [independent remediation review](test/SG-SUB-05.CI-01.R.md) approves staging, commit and push to PR #31. Merge awaits a successful run for the updated PR revision and inspection of the corresponding verification artifact.
 
 SG-P06-R01F2 independently closed T01-02 and R01R1-01, retained T01-01 closure and cleared the combined R01 candidate for a controlled component PR. P06 remains in progress. [Closure report](debug-improve/SG-P06-R01F2.md) · [Independent browser driver](debug-improve/sg_p06_r01f2_browser.py) · [R01 receipt](debug-improve/SG-P06-R01F2/ordering-prior.json) · [F1 receipt](debug-improve/SG-P06-R01F2/ordering-candidate.json) · [Preservation receipt](debug-improve/SG-P06-R01F2/preservation.json)
 
