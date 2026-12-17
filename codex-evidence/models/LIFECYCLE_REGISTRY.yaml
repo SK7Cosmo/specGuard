@@ -111,6 +111,12 @@ task_mappings:
   SG-SUB-06.CI-01: P08
   SG-SUB-07: P07
   SG-SUB-07.R2: P07
+  SG-SUB-08: P05
+  SG-SUB-08A: P07
+  SG-SUB-08A.R1: P07
+  SG-SUB-08A.P1: P07
+  SG-SUB-08A.P1.R1: P07
+  SG-SUB-09A: P07
   SG-05J: P05
   SG-P06-R01: P06
   SG-P06-R01R1: P06  # Independent review and repeat verification of R01.

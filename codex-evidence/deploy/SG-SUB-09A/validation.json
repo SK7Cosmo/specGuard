@@ -1,0 +1,96 @@
+{
+  "master": {
+    "file": "SpecGuard-0.1.0-showcase.mp4",
+    "bytes": 25680191,
+    "sha256": "ebc33e12999b2558441109b9cd01089f71a723e08fecdeb1efdbf06afda10b29",
+    "seconds": 245,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "release": "https://github.com/SK7Cosmo/specGuard/releases/tag/v0.1.0"
+  },
+  "decoded_video_frames": 7350,
+  "video_codec": "H.264",
+  "audio_streams": 0,
+  "black_segments_at_least_150ms": 0,
+  "validated_pngs": 15,
+  "source_commit": "020595845de1eedf382e44678ba479716a1fe119",
+  "public_release_verified": "https://github.com/SK7Cosmo/specGuard/releases/tag/v0.1.0",
+  "engineering_workflow": "https://github.com/SK7Cosmo/specGuard/actions/runs/50060149882",
+  "windows_zip_sha256": "26c74265c543d4f5add3182cc04b9ef40cace85bcc3aecddf9f253c55d228d3a",
+  "loan_commit": "3c04a45b9afe098b45c3ca04a758270be8013997",
+  "loan_audit": "audit-cc42eb5249022ac6d32e2cc1ca15ee10",
+  "loan_baseline": "9324ec3b45fd0840662263d4a64fe94f35ce09369ea025120325fd634fc8b25a",
+  "native_run": "native-c007b4ab22e8c3b50212a03e0557ca8f",
+  "native_counts": {
+    "passed": 31,
+    "failed": 3,
+    "skipped": 0,
+    "error": 0
+  },
+  "junit_sha256": "a7fd2c85bc98feec8a9ce5b091b1e7d02ffb7b7d81d6d5ef5d52ea82f67ea350",
+  "process_log_sha256": "1173b2592bb30407ca9df7b305598f78d6ff88522e440b645493141861d7d72d",
+  "assertion_reviews": 5,
+  "verdict_counts": {
+    "unresolved": 9,
+    "failed": 3,
+    "verified": 1
+  },
+  "reopened_export_sha256": "5a7e0f52ce772e5a57b630628e4fea18015e7009fb0a08cafedab85ee614eb5b",
+  "durable_provider_dispatches": 0,
+  "historical_ai": {
+    "source": "SG-SUB-04D retained audit reopened from a copy",
+    "retained_db_sha256": "523e33a511134b7a3478815952281b85952c6d304f6dbe61274d4fd32aa3924e",
+    "inferred": true,
+    "confirmed": true,
+    "send_control_present": false
+  },
+  "order_authored_fixture": {
+    "scenario": "Order export",
+    "report": "authored fixture XML",
+    "report_origin": "matched",
+    "verdicts": {
+      "verified": 1,
+      "failed": 1,
+      "unresolved": 1
+    }
+  },
+  "analytics_snapshot_sha256": "83b2b7b5e948b7d284a0bc7708930d79df249995ae897df2cc2a8893af5c4264",
+  "analytics": {
+    "total": 172,
+    "known_sessions": 90,
+    "test_filter": "20 of 172 matching records",
+    "model_filter": "16 of 172 matching records",
+    "effort_distribution_changed": true,
+    "timeline_dates": [
+      "2026-11-24",
+      "2026-12-17"
+    ],
+    "release_matching_records": 6
+  },
+  "analytics_seconds": 30,
+  "browser_playback": {
+    "frame": 0.133333,
+    "seeks": [
+      37,
+      116,
+      217,
+      241
+    ],
+    "seconds": 245,
+    "width": 1920,
+    "height": 1080
+  },
+  "visual_review": {
+    "sampled_final_scenes": 33,
+    "curated_screens_reviewed": 15,
+    "caption_and_end_card_legibility_checked": true,
+    "visible_secrets_private_paths_and_session_codes_found": false,
+    "native_xml_and_log_scanned_for_path_and_credential_patterns": true
+  },
+  "model_report": {
+    "canonical_executions_after_showcase": 173,
+    "generator_tests_passed": 17,
+    "regenerated_projection_sha256": "f85944eb30662be85872589b82fc90e62f3c0b34de1567d355b5cf965aab9bd9"
+  }
+}

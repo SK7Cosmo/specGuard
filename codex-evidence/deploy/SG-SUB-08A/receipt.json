@@ -1,0 +1,171 @@
+{
+  "task": "SG-SUB-08A",
+  "verdict": "PARTIAL",
+  "reason": "Focused extracted-package validation passed on the development Windows machine. Independent clean Windows and first-time online setup remain pending.",
+  "source_commit": "020595845de1eedf382e44678ba479716a1fe119",
+  "candidate": {
+    "file": "dist/sg-sub-08a/SpecGuard-0.1.0-windows-x64.zip",
+    "bytes": 5369819,
+    "sha256": "a4912f7a6165cedc2fff3c286c28b70b974820328dc43155be4ce0be1200fcf3",
+    "manifest_hashed_entries": 450,
+    "checksum_manifest_and_scoped_secret_path_scan": "pass",
+    "tag_recommendation": "v0.1.0",
+    "publication": "pending"
+  },
+  "sample_identities": {
+    "order_export": {
+      "commit": "40ba8c18d9167b4b1bec4656aa80cc0afb20cbff",
+      "report_origin": "authored fixture"
+    },
+    "loan_api": {
+      "commit": "3c04a45b9afe098b45c3ca04a758270be8013997",
+      "tree": "fc20624f3555aeccc17b4f3d395618b9ecf89709",
+      "lock_sha256": "20207ea3ba231bb5b0c0aeb5055e4dc17339670ebccf3bdffdf82e3e0b11ab18",
+      "input_sha256": {
+        "loan-api.bundle": "acddd9e4ecea7035ba3f35a8b30cf709dbd4018f8874483ec2691c180b89e891",
+        "loan-api-specification.md": "b7466bc2f406e1ba82585b42de3f13146816f3f01532acaa57b4c66dbf0942ee"
+      }
+    }
+  },
+  "validation_environment": {
+    "platform": "Windows x64 build 26300 on the development machine",
+    "powershell": "7.7.0",
+    "python": "3.12.7",
+    "uv": "0.11.21",
+    "git": "2.53.0.windows.2",
+    "node": "26.3.0",
+    "npm": "11.16.0",
+    "chrome": "158.0.8127.108",
+    "package_and_state_paths_contained_spaces": true,
+    "first_and_repeated_setup": "pass with populated uv cache in fresh extracted environment",
+    "clean_machine": "not tested",
+    "first_online_install": "not tested",
+    "browser_launcher": "shipped interactive Launch.ps1 under Windows pseudo console; fresh Chrome contexts",
+    "relocation": "Same Order workspace and byte-identical export from another extraction."
+  },
+  "loan": {
+    "native": {
+      "id": "native-9e6d4e2e4c071ff3b1c573d4c5e1f7c4",
+      "mode": "native",
+      "status": "completed",
+      "audit_id": "audit-5f47b331d084c740706eb13b7d067976",
+      "baseline": "27a9742f15be4512798fd67dad685c0eece8f97a30b7e23348b97a383b657983",
+      "baseline_version": 5,
+      "commit": "3c04a45b9afe098b45c3ca04a758270be8013997",
+      "tree": "fc20624f3555aeccc17b4f3d395618b9ecf89709",
+      "snapshot_digest": "b186860362095a0c6e264c2c0e6c57555b814766cce976bf10b9429d5516d173",
+      "lock_digest": "20207ea3ba231bb5b0c0aeb5055e4dc17339670ebccf3bdffdf82e3e0b11ab18",
+      "specification_digest": "b7466bc2f406e1ba82585b42de3f13146816f3f01532acaa57b4c66dbf0942ee",
+      "policy": "loan-api-windows-pytest-v1",
+      "started_at": "2026-12-17T14:38:33.488515+00:00",
+      "reason": null,
+      "exit_code": 1,
+      "counts": {
+        "passed": 31,
+        "failed": 3,
+        "skipped": 0,
+        "error": 0
+      },
+      "junit_digest": "1e32e48d39f238e52eeba3add7304eb5096dec7e89e9c1e21222d74b5fc779ca",
+      "duration_ms": 10594,
+      "report_id": "36e6f35dd5179d46c7052d6fd9c67f12f61f212b0ce7f4f747d7e794055f2a84",
+      "finished_at": "2026-12-17T14:38:44.169144+00:00"
+    },
+    "indexed_artifacts": 23,
+    "coverage": "partial",
+    "reviewed_assertions": 5,
+    "verdicts": {
+      "unresolved": 9,
+      "failed": 3,
+      "verified": 1
+    },
+    "sqlite_integrity": "ok",
+    "live_provider_dispatches": 0,
+    "vault_report_sha256": "376f1ae886a9dd6c8c64be7e31d55e159bb247d9feb3b6399fe08d320541a7a7",
+    "export_after_reopen_sha256": "6e3de14f15f5fe8c8099ddf5ee035539371897beaa854ffa5421929ecc56b450",
+    "native_process_log_sha256": "f8e813be8e68d24f8c75bcb8c83cfac9a3b0a061b756cd30e32b30029ef6b6f0",
+    "browser_uncaught_page_errors": 0,
+    "expected_signed_out_session_denials": 2,
+    "navigation_cancellations": 6
+  },
+  "order_custom_and_analytics": {
+    "order_authored_origin": "matched",
+    "order_reopened_bytes": "identical",
+    "order_export_sha256": "0b3da0fbda0ec5b24a0595c465ab31c1f2be62e63c3f3bb8248cb7c31ac91400",
+    "order_verdicts": {
+      "verified": 1,
+      "failed": 1,
+      "unresolved": 1
+    },
+    "reset_old_database_unchanged": true,
+    "reset_new_database_empty": true,
+    "loan_reset_old_database_unchanged": true,
+    "loan_reset_new_database_empty": true,
+    "custom_source_commit": "020595845de1eedf382e44678ba479716a1fe119",
+    "custom_intake": "yaml-v1",
+    "custom_index_scope": "partial",
+    "custom_github_access": "gated",
+    "analytics": {
+      "whole_ledger_executions": 164,
+      "phases": 8,
+      "test": 19,
+      "test_gpt_6_2_sol": 15,
+      "milestone_matches": 3
+    }
+  },
+  "prerequisite_messages": {
+    "git": "Missing git.exe",
+    "node": "Missing node.exe",
+    "python": "Missing python.exe",
+    "setup": "Run Setup.ps1",
+    "parser": "Missing release file",
+    "loan_site_packages": "Loan site-packages unavailable"
+  },
+  "approved_analytics_sha256": "4cc83fb6a675bf6347f2b7066456e0064c1a387595a9b49859561255b51a8f8c",
+  "tracking": {
+    "records": 167,
+    "row": {
+      "date": "2026-12-17",
+      "lifecycle_phase": "deploy",
+      "phase_id": "P07",
+      "activity_type": "deployment",
+      "execution_mode": "unavailable",
+      "record_origin": "contemporaneous",
+      "task_id": "SG-SUB-08A",
+      "execution_id": "SG-SUB-08A-20261217-01",
+      "session_id": "01a2845a-69df-7a53-a680-0683652e2785",
+      "task_scope": "Package and validate the Windows Local Engineering release and extend the recording storyboard.",
+      "model": "Sol",
+      "reasoning_effort": "medium",
+      "selection_rationale": "Owner confirmed the Sol display label and Medium effort. The precise version is unavailable. Medium fits the packaging and focused cross-layer release qualification.",
+      "starting_git_commit": "020595845de1eedf382e44678ba479716a1fe119",
+      "completion_status": "partial",
+      "escalation": "no",
+      "escalation_outcome": "unavailable",
+      "validation_results": "Extracted ZIP passed locked setup and repeat, protected browser Loan and Order audits, two non-destructive resets, public-source YAML audit, analytics filters, verdict review and byte-identical exports after reopen. Separate clean machine and online install pending.",
+      "duration_seconds": "unavailable",
+      "input_tokens": "unavailable",
+      "output_tokens": "unavailable",
+      "resource_usage": "unavailable",
+      "resource_usage_source": "unavailable",
+      "notes": "Owner selected the runnable release and authorized up to 30 more storyboard seconds. Publication and a separate clean Windows machine or VM check remain pending. Projections are deferred to preserve the release analytics."
+    },
+    "projection_sha256": {
+      "codex-evidence/models/LIFECYCLE_REGISTRY.yaml": "725547176a0c55c695053d4f4a128e9dd5e1fcc502b9dd02f417cbb9c99a7e94",
+      "codex-evidence/models/MODEL_USAGE.csv": "697252aa27722e0ebad45fc0ba390031d62018f5484bfa6d635dc4cd850e3708",
+      "codex-evidence/models/MODEL_REPORT.md": "db1bd9a2ea67ac14f1e39299860f1abdc03253624916a6d4a75029e9cf9f0dc7",
+      "codex-evidence/models/MODEL_METRICS.json": "953fbef39568a1b52fcaf0d5fd7bf4de95ec664b75a1acbeeda49782fa422bd6",
+      "frontend/public/analytics/model-metrics.json": "953fbef39568a1b52fcaf0d5fd7bf4de95ec664b75a1acbeeda49782fa422bd6"
+    },
+    "patch_sha256": "85ef0ec60326247e605c9cf672661c769a0d54fa5d386d876df0463738ae21a7",
+    "report_tests_passed": 17,
+    "patch_check": "pass",
+    "published_projection_byte_comparison": "identical"
+  },
+  "working_evidence_sha256": {
+    "build/sg-sub-08a/verified browser full/loan/receipt.json": "a08b36bbd8ad00ea656dad1a90bf7ad0c62e80f027c4790028c15c6ad81795f7",
+    "build/sg-sub-08a/verified browser full/secondary.json": "32c58bf579341bfcbc6d1ba188547e8aec1d8ba475ed7e835df021f723632bfe",
+    "build/sg-sub-08a/verified browser full/loan/native.xml": "1e32e48d39f238e52eeba3add7304eb5096dec7e89e9c1e21222d74b5fc779ca",
+    "build/sg-sub-08a/verified browser full/loan/audit.json": "6e3de14f15f5fe8c8099ddf5ee035539371897beaa854ffa5421929ecc56b450"
+  }
+}

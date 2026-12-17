@@ -1,0 +1,26 @@
+{
+  "release_id": 486694264,
+  "release_url": "https://github.com/SK7Cosmo/specGuard/releases/tag/v0.1.0",
+  "title": "SpecGuard 0.1.0 for Windows",
+  "published_at": "2026-12-17T16:42:44Z",
+  "target_commit": "020595845de1eedf382e44678ba479716a1fe119",
+  "remote_tag_refs": {
+    "refs/tags/v0.1.0": "020595845de1eedf382e44678ba479716a1fe119"
+  },
+  "public_release_http_200": true,
+  "release_notes_exact_after_newline_normalization": true,
+  "public_assets": {
+    "SpecGuard-0.1.0-windows-x64.zip": {
+      "id": 896767268,
+      "bytes": 5376973,
+      "sha256": "26c74265c543d4f5add3182cc04b9ef40cace85bcc3aecddf9f253c55d228d3a",
+      "url": "https://github.com/SK7Cosmo/specGuard/releases/download/v0.1.0/SpecGuard-0.1.0-windows-x64.zip"
+    },
+    "SpecGuard-0.1.0-windows-x64.zip.sha256": {
+      "id": 896767271,
+      "bytes": 98,
+      "sha256": "dc8749a4f3ee1af361f797536ad31ce1073a1ce1abe55fa3dc56d77e839708c6",
+      "url": "https://github.com/SK7Cosmo/specGuard/releases/download/v0.1.0/SpecGuard-0.1.0-windows-x64.zip.sha256"
+    }
+  }
+}

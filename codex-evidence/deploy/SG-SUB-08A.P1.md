@@ -1,0 +1,42 @@
+# Phase 07 | DEPLOY | SG-SUB-08A.P1 | Packaging Notice Remediation
+
+**Corrected candidate ready for independent focused review.** The original ZIP's notice gap is fixed. Publication awaits the independent review and confirmation of the project redistribution authority described below. No GitHub release was created.
+
+| Identity | Verified value |
+| --- | --- |
+| Candidate | `dist/sg-sub-08a-p1/SpecGuard-0.1.0-windows-x64.zip`, 5,376,973 bytes |
+| SHA-256 | `26c74265c543d4f5add3182cc04b9ef40cace85bcc3aecddf9f253c55d228d3a` |
+| Checksum | `SpecGuard-0.1.0-windows-x64.zip.sha256` next to the ZIP |
+| Application and tag target | `020595845de1eedf382e44678ba479716a1fe119` for `v0.1.0` |
+| Profiles and samples | Local Engineering, unchanged analytics and sample pins |
+
+## Notice inventory and provenance
+
+- The Next.js 16.4.6 nomodule polyfill imports `core-js` 3.38.1, `whatwg-fetch` 3.0.0 and `object-assign` 4.1.1. The package builder now includes their complete MIT notices from the exact npm releases. The core-js notice also matched the upstream Git tag byte for byte, including the copyright attribution. The ZIP carries all three under `licenses/`. [Exact Next.js polyfill imports](https://raw.githubusercontent.com/vercel/next.js/v16.4.6/packages/next-polyfill-nomodule/src/index.js) · [Exact dependency versions](https://raw.githubusercontent.com/vercel/next.js/v16.4.6/packages/next-polyfill-nomodule/package.json) · [core-js license](https://github.com/zloirock/core-js/blob/v3.38.1/LICENSE) · [whatwg-fetch license](https://github.com/github/fetch/blob/v3.0.0/LICENSE) · [object-assign license](https://github.com/sindresorhus/object-assign/blob/v4.1.1/license)
+- A disposable build captured Webpack client chunk modules and matched the original shipped code-bearing JS and CSS chunks byte for byte. The separately generated route manifest differed only in the representation of two empty-filter values. The attribution build's output was excluded from the candidate. The module inventory identified Next.js, React, React DOM, Scheduler, Next.js's vendored `path-to-regexp` and browser `process` shim, and `@swc/helpers` 0.5.23. The archive already contained the matching licenses for all except SWC helpers. The corrected archive adds the unmodified Apache-2.0 license from the installed locked package. Its package directory had no separate NOTICE. Scheduler's shipped npm license bytes match the retained Next.js Scheduler notice. No font file ships. [Apache-2.0 terms](https://www.apache.org/licenses/LICENSE-2.0)
+- The static parser inventory is the five locked packages in `specguard/_static/package-lock.json`. Their license files are retained in the package, including the TypeScript third-party notice. Python wheels and prerequisite tooling are installed separately. Parser code and notices have the same bytes as the qualified ZIP.
+
+| Project content | Observed provenance and authority |
+| --- | --- |
+| SpecGuard source, packaging and artwork | The shipped project source matches the pinned Git archive. The source history is under SK7Cosmo and includes Codex and disposable-candidate commits tied to project work by the retained implementation records. The favicon is traceable to the project release commit, but the records identify its first inclusion rather than its original creation or license. The revision does not include a project-wide license. Conditional owner authorization covers original code to the extent rights are held. [Project fixture provenance](../implement/SG-05H-B01-build.md) · [Favicon closure](SG-SUB-07-production-closure.md) · [GitHub licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository) |
+| Order export | The specification, source, tests and authored JUnit are inline synthetic fixtures from the project onboarding commit `7463387`. The package recreates the same Order Git pin. No external source or separate license grant was identified for these fixtures. |
+| Loan API | The standalone sample has one synthetic-author root commit, no upstream remote in its creation record, and matching bundle, tree, lock and specification hashes. The repository records it as owner-controlled. No separate license grant is present in that root tree. [Creation and pin](../implement/SG-SUB-04C.md) · [Owner-controlled sample handoff](../implement/SG-SUB-04C/native-runner-handoff.md) |
+| External material | The bundled vendor code is covered by the upstream notices above. The repository contains project activity records and first-party synthetic fixture text. Project commit authorship and repository visibility do not supply permission for third-party content. The applicable OpenAI Terms address rights as between OpenAI and the customer and exclude third-party output from the assignment. [OpenAI ownership terms](https://openai.com/policies/terms-of-use/#content) |
+
+The owner gave conditional distribution authority for original project code and synthetic samples. A short confirmation that the owner created or holds redistribution permission for the shipped project material, including the favicon and both samples, would close the remaining project-rights question. A general open-source license or source change is unnecessary for this scoped permission.
+
+## Focused verification and portability
+
+Ran `python -B -m scripts.build_windows_release` twice against the retained approved staging directory. Both archives and sidecars matched. The independently implemented [candidate verifier](SG-SUB-08A.P1/verify_candidate.py) checked both sidecars, ZIP CRCs, exact inventories, all 454 candidate manifest entries and each added license hash. It found 449 unchanged payload entries, one changed notice index, four new license files and no removals. Only the packaging-task identifier and inventory changed in the manifest. The previous ZIP and checksum sidecar retain their bytes.
+
+Extracted the corrected ZIP to a new directory with spaces. The shipped launcher used the dedicated environment installed online in SG-SUB-08A.R1. Chrome received the expected signed-out denial, authenticated with the printed terminal code, staged the exact Loan sample pin with six requirements and 13 criteria, and served the unchanged polyfill hash. No browser page errors were observed. This focused smoke reused the prior online setup, native run, Order, reopen and reset qualification. A separate clean Windows machine, VM or user environment was not tested. The owner's same-host amendment remains specific to the challenge submission. [Online setup and broader runtime receipt](SG-SUB-08A.R1/receipt.json) · [Owner amendment](SG-SUB-08A-publication.md)
+
+## Release handoff
+
+The prepared release notes specify Windows 11 x64, PowerShell 7, CPython 3.12.7 x64, Node.js 26.3.0 x64, Git for Windows, uv, a current desktop browser, PyPI and its wheel host, the pinned source and the same-host qualification. After rights confirmation and independent approval of this exact checksum, check that the remote tag is unused. Publish the reviewed ZIP and matching sidecar at `v0.1.0` targeting the full source SHA. Verify the tag and signed-out asset downloads by byte count and SHA-256 before reporting the public URL. No remote tag or public assets were verified during this remediation.
+
+## Execution tracking
+
+Task `SG-SUB-08A.P1`, execution `SG-SUB-08A.P1-20261217-01`, session `01a284a2-e526-7d41-91e6-430d399f1b64`, P07 `deploy`, activity `remediation`, execution mode `unavailable`, record origin `contemporaneous`. Starting commit `020595845de1eedf382e44678ba479716a1fe119`. Desktop reported `gpt-6.2-sol` at `medium`, appropriate for focused dependency attribution, archive comparison and smoke verification. Duration, token use and cost are unavailable.
+
+Working receipts and scripts are in `build/sg-sub-08a-p1`. Owner intervention was the packaging-only authorization and conditional permission to publish. A scoped escalation permitted reading the upstream npm and GitHub license artifacts. The deferred projection registered the task before adding its ledger row and regenerated both metrics and the report at 170 records using `python -B -m scripts.generate_model_report`. A second generation produced identical bytes. All 17 report-generator tests and `git apply --check` passed. The consolidated patch SHA-256 is `1e22df8079d05e3d96a7ef61fa49e5aced24ed1e170e2cb62549d40bf06cd8e4`. Prior deferred records and the approved analytics bytes were preserved.

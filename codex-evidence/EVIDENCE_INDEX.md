@@ -68,7 +68,23 @@ The December 12 SG-P06-R01R1 repeat verification confirmed the trace closure and
 
 [SG-SUB-06.CI-01](automate/SG-SUB-06.CI-01.md) records the focused fix for the ambiguous generic Sol Playwright assertion in PR #32. The previous independent approval applies to the unchanged candidate. Merge awaits successful Engineering verification and artifact inspection for the corrected revision.
 
-[SG-SUB-07](deploy/SG-SUB-07.md) records the initial Vercel qualification, the published revision and signed-out verification, and the approved SG-SUB-07.R2 replacement candidate. Publication and production verification remain pending.
+[SG-SUB-07](deploy/SG-SUB-07.md) records the initial Vercel qualification and independent review. The [final production closure](deploy/SG-SUB-07-production-closure.md) confirms the approved release, matching CI and deployment, and signed-out verification.
+
+[SG-SUB-08](test/SG-SUB-08.md) passes the protected Local Engineering walkthrough with the approved Loan API pin, native execution, five reviewed assertions and byte-identical export after restart. [Audit receipt](test/SG-SUB-08/receipt.json) · [SG-SUB-08A runnable-release handoff](test/SG-SUB-08/SG-SUB-08A-handoff.md) · [SG-SUB-09 storyboard](test/SG-SUB-08/SG-SUB-09-storyboard.md)
+
+[SG-SUB-08A](deploy/SG-SUB-08A.md) records the local Windows ZIP, extracted-package validation, clean-machine gate and consolidated deferred tracking. [Qualification receipt](deploy/SG-SUB-08A/receipt.json) · [Release notes](../release/windows/RELEASE-NOTES.md)
+
+[SG-SUB-08A.R1](deploy/SG-SUB-08A.R1.md) independently verifies the exact Windows candidate, first-time online setup and focused runtime behavior. Publication is conditional on owner disposition of the clean-Windows acceptance item, distribution rights and authorization. [Independent receipt](deploy/SG-SUB-08A.R1/receipt.json)
+
+[SG-SUB-08A owner acceptance and publication](deploy/SG-SUB-08A-publication.md) records the submission-specific Windows amendment, conditional authorization and redistribution blocker in the exact ZIP.
+
+[SG-SUB-08A.P1](deploy/SG-SUB-08A.P1.md) records the rebuilt candidate, browser and parser notice inventory, exact archive delta, focused smoke and outstanding publication gates. [Candidate verifier](deploy/SG-SUB-08A.P1/verify_candidate.py)
+
+[SG-SUB-08A.P1.R1](deploy/SG-SUB-08A.P1.R1.md) conditionally approves the corrected ZIP after separate archive and upstream license verification, favicon provenance reproduction and a remote tag check. Owner redistribution confirmation remains open.
+
+[SG-SUB-08A final release](deploy/SG-SUB-08A-release.md) records the owner's rights confirmation, publication at the approved source SHA, and verified signed-out downloads for the ZIP and sidecar. [Public release](https://github.com/SK7Cosmo/specGuard/releases/tag/v0.1.0) · [Publication receipt](deploy/SG-SUB-08A-release/receipt.json)
+
+[SG-SUB-09A](deploy/SG-SUB-09A.md) records the validated captioned Local Engineering master, 15 screenshots and the frozen analytics capture. [Validation receipt](deploy/SG-SUB-09A/validation.json)
 
 SG-P06-R01F2 independently closed T01-02 and R01R1-01, retained T01-01 closure and cleared the combined R01 candidate for a controlled component PR. P06 remains in progress. [Closure report](debug-improve/SG-P06-R01F2.md) · [Independent browser driver](debug-improve/sg_p06_r01f2_browser.py) · [R01 receipt](debug-improve/SG-P06-R01F2/ordering-prior.json) · [F1 receipt](debug-improve/SG-P06-R01F2/ordering-candidate.json) · [Preservation receipt](debug-improve/SG-P06-R01F2/preservation.json)
 

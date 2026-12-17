@@ -1,0 +1,100 @@
+{
+  "task": "SG-SUB-08A.R1",
+  "publication_disposition": "conditional",
+  "publication_conditions": [
+    "Owner approves the narrow substitution for SG-SUB-08A acceptance item 2.",
+    "Owner confirms distribution rights for the application and both sample assets.",
+    "Owner explicitly authorizes publication."
+  ],
+  "candidate": {
+    "path": "dist/sg-sub-08a/SpecGuard-0.1.0-windows-x64.zip",
+    "bytes": 5369819,
+    "sha256": "a4912f7a6165cedc2fff3c286c28b70b974820328dc43155be4ce0be1200fcf3",
+    "source_commit": "020595845de1eedf382e44678ba479716a1fe119",
+    "proposed_tag": "v0.1.0",
+    "manifest_entries_verified": 450,
+    "git_archive_file_matches": 52,
+    "packaging_template_file_matches": 6,
+    "reassembly": "byte-identical from retained build inputs",
+    "frontend_notice_file_count": 134,
+    "parser_packages_with_licenses": 5,
+    "engineering_verification_run": 50060149882
+  },
+  "setup": {
+    "platform": "Windows x64 build 26300 on development host",
+    "first_restricted_attempt": "DNS denied for files.pythonhosted.org; no successful install",
+    "first_network_escalation": "Automatic approval review did not execute the command due to its usage limit",
+    "network_enabled_setup": "passed from empty cache; independently repeated from a new extraction and empty cache",
+    "app_packages_installed": 17,
+    "loan_packages_installed": 22,
+    "offline_setup": "passed from a private copy of the prior cache",
+    "clean_windows_machine_vm_or_user_environment": "not available"
+  },
+  "functional": {
+    "sample_object_ids": "match",
+    "runtime_import_origins": "extracted source and new app venv; no original checkout imports",
+    "terminal_signin": "signed out 403; printed code authenticated",
+    "browser": "158.0.8127.108",
+    "native": {
+      "id": "native-c7fe2a0d74e9cc779d420bb6e1a46f00",
+      "status": "completed",
+      "counts": {
+        "passed": 31,
+        "failed": 3,
+        "skipped": 0,
+        "error": 0
+      },
+      "commit": "3c04a45b9afe098b45c3ca04a758270be8013997",
+      "tree": "fc20624f3555aeccc17b4f3d395618b9ecf89709",
+      "exit_code": 1,
+      "junit_digest": "bbec9d7090ebfbe23e7d9dfa8486a741761938fc4c5c8cb17adf33dca6910ecd"
+    },
+    "report_origin": "matched",
+    "original_export_sha256": "0e99f595895c3c8d5e5cf603fb3d77c968805e0de22ec82ff3a4d9ec073f5fe3",
+    "reopen": "byte-identical JSON after re-authentication from relocated package",
+    "integrity": "ok",
+    "reset": "distinct empty workspace; original database SHA-256 unchanged",
+    "database_sha256": "558b2c93c0f83f4f1e4d9d2c1acad03183e20c88602c237d638d668a5ec31ec7",
+    "order": "terminal login, exact pin, authored JUnit with matched origin"
+  },
+  "tracking": {
+    "row": {
+      "date": "2026-12-17",
+      "lifecycle_phase": "deploy",
+      "phase_id": "P07",
+      "activity_type": "review",
+      "execution_mode": "unavailable",
+      "record_origin": "contemporaneous",
+      "task_id": "SG-SUB-08A.R1",
+      "execution_id": "SG-SUB-08A.R1-20261217-01",
+      "session_id": "01a284a2-e526-7d41-91e6-430d399f1b64",
+      "task_scope": "Independently review the exact Windows release candidate for challenge submission.",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "selection_rationale": "Codex Desktop reported this model and effort. Medium fit the bounded release provenance and cross-layer runtime checks.",
+      "starting_git_commit": "020595845de1eedf382e44678ba479716a1fe119",
+      "completion_status": "partial",
+      "escalation": "yes",
+      "escalation_outcome": "permitted",
+      "validation_results": "450 manifest entries and exact reassembly; empty-cache public PyPI setup and private-cache setup passed. Both terminal sign-ins, pinned Loan native run, identical relocated reopen, fresh workspace reset, Order authored import and 17 report tests passed.",
+      "duration_seconds": "unavailable",
+      "input_tokens": "unavailable",
+      "output_tokens": "unavailable",
+      "resource_usage": "unavailable",
+      "resource_usage_source": "unavailable",
+      "notes": "Sandbox DNS and an initial automatic review usage limit blocked early attempts. A later permitted network run and a repeat from a fresh extraction completed empty-cache setup. No separate clean Windows environment was available. Publication and deferred analytics application remain separate owner decisions."
+    },
+    "recorded_executions": 168,
+    "projection_sha256": {
+      "codex-evidence/models/LIFECYCLE_REGISTRY.yaml": "26521386faf1fea782e2226e44fd4be1b31adfaf0bfc7ca3522b20d13755f84b",
+      "codex-evidence/models/MODEL_USAGE.csv": "6c1a7e24acc1e598098187ac38fcab216b119faa8b9edf89086292eacc2cdf4e",
+      "codex-evidence/models/MODEL_REPORT.md": "1233e90b659723de6b7e5d2039b6bb00da963308ec6e84332f2642d961ed6d60",
+      "codex-evidence/models/MODEL_METRICS.json": "8eef36f46addb0d53c81bffef596fa863e8a18d270d23f9832690d114ea4a354",
+      "frontend/public/analytics/model-metrics.json": "8eef36f46addb0d53c81bffef596fa863e8a18d270d23f9832690d114ea4a354"
+    },
+    "patch_sha256": "8eeabef1c8fbe66e87330728235dffb7919e9a7d3f9b18e1a126174a39e4b649",
+    "patch": "build/sg-sub-08a-r1/deferred tracking/SG-SUB-07-08-08A-R1-deferred-model-tracking.patch",
+    "report_tests_passed": 17,
+    "patch_check": "pass"
+  }
+}

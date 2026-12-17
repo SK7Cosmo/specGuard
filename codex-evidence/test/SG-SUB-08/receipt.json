@@ -1,0 +1,750 @@
+{
+  "browser": "158.0.8127.108",
+  "coverage": "partial",
+  "gaps": [
+    {
+      "requirement": {
+        "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+        "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+        "object_id": "SG-R901",
+        "revision": 1
+      },
+      "state": "scope-incomplete"
+    },
+    {
+      "requirement": {
+        "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+        "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+        "object_id": "SG-R902",
+        "revision": 1
+      },
+      "state": "scope-incomplete"
+    },
+    {
+      "requirement": {
+        "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+        "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+        "object_id": "SG-R903",
+        "revision": 1
+      },
+      "state": "scope-incomplete"
+    },
+    {
+      "requirement": {
+        "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+        "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+        "object_id": "SG-R904",
+        "revision": 1
+      },
+      "state": "scope-incomplete"
+    },
+    {
+      "requirement": {
+        "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+        "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+        "object_id": "SG-R905",
+        "revision": 1
+      },
+      "state": "scope-incomplete"
+    },
+    {
+      "requirement": {
+        "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+        "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+        "object_id": "SG-R906",
+        "revision": 1
+      },
+      "state": "scope-incomplete"
+    }
+  ],
+  "deterministic_links": 0,
+  "ghost_findings": 0,
+  "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+  "baseline": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+  "commit": "3c04a45b9afe098b45c3ca04a758270be8013997",
+  "specification_digest": "b7466bc2f406e1ba82585b42de3f13146816f3f01532acaa57b4c66dbf0942ee",
+  "initial_verdicts": {
+    "SG-R901-AC01": "unresolved",
+    "SG-R901-AC02": "unresolved",
+    "SG-R901-AC03": "unresolved",
+    "SG-R902-AC01": "unresolved",
+    "SG-R902-AC02": "unresolved",
+    "SG-R903-AC01": "unresolved",
+    "SG-R904-AC01": "unresolved",
+    "SG-R904-AC02": "unresolved",
+    "SG-R905-AC01": "unresolved",
+    "SG-R905-AC02": "unresolved",
+    "SG-R905-AC03": "unresolved",
+    "SG-R906-AC01": "unresolved",
+    "SG-R906-AC02": "unresolved"
+  },
+  "files": {
+    "loan_api/__init__.py": "57df9d28765a0ff12b6b1ec26ad2755e7a1d616b",
+    "loan_api/api.py": "0d68d66f01a50ae1013a2f1333255f88e1fa0878",
+    "loan_api/models.py": "8547b400e4cce2c49ed6aad2b2741db23621dc3d",
+    "loan_api/underwriting.py": "1d10ef72cf445cadb490c1f829b3c76d8caebc4f",
+    "tests/test_applications.py": "84e3c9dfe30d3d5cea00c6a6e6f1aa2fea1fca5d"
+  },
+  "artifacts": 23,
+  "artifact_kinds": {
+    "python-class": 4,
+    "python-function": 6,
+    "python-test": 8,
+    "source-file": 4,
+    "test-file": 1
+  },
+  "ai": [
+    {
+      "id": "208835cd5d0c4ea59eb79269e7c19566",
+      "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+      "baseline": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+      "version": 1,
+      "actor": "operator-9201e844953d37f2b6e946d5a1f6e22c",
+      "decision": "decline",
+      "status": "consent-declined",
+      "decided_at": "2026-12-17T13:56:31.010216+00:00",
+      "expiry_policy": "local-session",
+      "approval_deadline": null,
+      "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "endpoint_digest": "dfd2a15f09373fda210f3abc40f9c258363058225f1ec5b33ce607d37ff1ae57",
+      "model": "openai/gpt-oss-120b",
+      "payload_digest": "c409afe83407c28679f952cb2c2e5f49ec90940d059265e43e3f36e66e582f1f",
+      "policy": "sg-05g-controlled-v1/groq-controlled-v3/deadline-30s",
+      "secret_policy": "sg-04r-candidate-v1",
+      "redacted_classes": [],
+      "transport": "gated",
+      "send_outcome": "not-submitted",
+      "suggestions": []
+    },
+    {
+      "id": "9ee13a3d72e24289be3b332d6e2084b1",
+      "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+      "baseline": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+      "version": 1,
+      "actor": "operator-9201e844953d37f2b6e946d5a1f6e22c",
+      "decision": "approve",
+      "status": "consent-revoked",
+      "decided_at": "2026-12-17T13:56:31.576744+00:00",
+      "expiry_policy": "local-session",
+      "approval_deadline": "2026-12-17T21:56:24.560744+00:00",
+      "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "endpoint_digest": "dfd2a15f09373fda210f3abc40f9c258363058225f1ec5b33ce607d37ff1ae57",
+      "model": "openai/gpt-oss-120b",
+      "payload_digest": "c409afe83407c28679f952cb2c2e5f49ec90940d059265e43e3f36e66e582f1f",
+      "policy": "sg-05g-controlled-v1/groq-controlled-v3/deadline-30s",
+      "secret_policy": "sg-04r-candidate-v1",
+      "redacted_classes": [],
+      "transport": "gated",
+      "send_outcome": "not-submitted",
+      "suggestions": [],
+      "revoked_at": "2026-12-17T13:56:32.012487+00:00"
+    }
+  ],
+  "preview_digest": "c409afe83407c28679f952cb2c2e5f49ec90940d059265e43e3f36e66e582f1f",
+  "manual_trace": {
+    "id": "8d9f385a06b438244a5c7ec4812da4de52b7c792938de88411377003782dce12",
+    "target": {
+      "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+      "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+      "object_id": "SG-R902-AC01",
+      "revision": 1
+    },
+    "artifact": {
+      "id": "7b3657acba7157fadb7b3a9245712f4bc7e3dd18801e2f4acc6564cef593cd1d",
+      "kind": "python-function",
+      "name": "rejection_reasons",
+      "span": {
+        "source": {
+          "commit": "3c04a45b9afe098b45c3ca04a758270be8013997",
+          "tree": "fc20624f3555aeccc17b4f3d395618b9ecf89709",
+          "path": "loan_api/underwriting.py",
+          "object_id": "1d10ef72cf445cadb490c1f829b3c76d8caebc4f",
+          "mode": "100644",
+          "byte_length": 1993
+        },
+        "start_byte": 353,
+        "end_byte": 1282,
+        "line": 16,
+        "column": 1
+      },
+      "route_method": null,
+      "route_path": null,
+      "test_only": false,
+      "assertions": []
+    },
+    "origin": "manual",
+    "provenance": "reviewer-confirmed",
+    "state": "confirmed",
+    "signal_span": null,
+    "reviewer": "operator-9201e844953d37f2b6e946d5a1f6e22c",
+    "rationale": "Compared the pinned source with the Loan API specification."
+  },
+  "rule": {
+    "revision": {
+      "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+      "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+      "object_id": "9a01f6d9bbdbc893af990fc67df5bbbe454bc2ac9f9bbb2bcdd831c6788519f2",
+      "revision": 1
+    },
+    "criterion": {
+      "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+      "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+      "object_id": "SG-R902-AC01",
+      "revision": 1
+    },
+    "definition": {
+      "condition": "Otherwise eligible loan",
+      "trigger": "Credit score of 679",
+      "expected": "Reject with credit_score_below_minimum."
+    },
+    "reviewer": "operator-9201e844953d37f2b6e946d5a1f6e22c",
+    "rationale": "Compared the pinned source with the Loan API specification.",
+    "trace_links": [],
+    "kind": "DocumentedFailure"
+  },
+  "approved_case": "b60faa41f89d25e72289da4a7c09750e4aae7e66a103c038147aab5801b1e3ed",
+  "expected_outcome": "Reject with credit_score_below_minimum.",
+  "unchanged_rule_and_draft": true,
+  "native": {
+    "id": "native-603993202bbd883d2b24eab5f14eef15",
+    "mode": "native",
+    "status": "completed",
+    "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+    "baseline": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+    "baseline_version": 5,
+    "commit": "3c04a45b9afe098b45c3ca04a758270be8013997",
+    "tree": "fc20624f3555aeccc17b4f3d395618b9ecf89709",
+    "snapshot_digest": "b186860362095a0c6e264c2c0e6c57555b814766cce976bf10b9429d5516d173",
+    "lock_digest": "20207ea3ba231bb5b0c0aeb5055e4dc17339670ebccf3bdffdf82e3e0b11ab18",
+    "specification_digest": "b7466bc2f406e1ba82585b42de3f13146816f3f01532acaa57b4c66dbf0942ee",
+    "policy": "loan-api-windows-pytest-v1",
+    "started_at": "2026-12-17T13:56:34.517737+00:00",
+    "reason": null,
+    "exit_code": 1,
+    "counts": {
+      "passed": 31,
+      "failed": 3,
+      "skipped": 0,
+      "error": 0
+    },
+    "junit_digest": "e08e7305d02548874a20644826a1a5e46f69e8ac0289e36bfa8660ff733c07b2",
+    "duration_ms": 16078,
+    "report_id": "a7d8caee92ff105c44274b883967f5139f9689364d1eb8a1760441a043b6b292",
+    "finished_at": "2026-12-17T13:56:50.672059+00:00"
+  },
+  "process_log_sha256": "d952d2b82bbfa553bf4f1b87373bf1c6c94919a7d2783a43b2e71dad869e0e33",
+  "assessments": [
+    {
+      "id": "720538815c02bf6aa2ce37f4aaa0cd402b1331afe4eb8640ac4c97fe7e01c150",
+      "review": {
+        "report_id": "a7d8caee92ff105c44274b883967f5139f9689364d1eb8a1760441a043b6b292",
+        "result_id": "d489dc65ffaa890b6b1daf759b80b007f77655ab1318305896da609c11a2eacc",
+        "criterion": {
+          "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+          "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+          "object_id": "SG-R902-AC01",
+          "revision": 1
+        },
+        "test_id": "325cc37004609478f20b1d74bbf30b4b047ea67a2ce931711daee564af6a8642",
+        "line": 118,
+        "statement": "assert body[\"rejection_reasons\"] == reasons",
+        "expected": "**Minimum credit score**\n\nA credit score of at least 680 meets the credit policy. A lower score adds credit_score_below_minimum. With other values eligible, 679 rejects and 680 approves.",
+        "observed": "failed",
+        "observation": "The implementation returned no rejection reason for a credit score of 679.",
+        "relevance": "relevant",
+        "reviewer": "operator-9201e844953d37f2b6e946d5a1f6e22c",
+        "rationale": "Compared the pinned source with the Loan API specification.",
+        "case": {
+          "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+          "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+          "object_id": "b60faa41f89d25e72289da4a7c09750e4aae7e66a103c038147aab5801b1e3ed",
+          "revision": 2
+        },
+        "requirement": {
+          "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+          "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+          "object_id": "SG-R902",
+          "revision": 1
+        },
+        "case_expected": "Reject with credit_score_below_minimum.",
+        "provenance": "reviewer-confirmed"
+      },
+      "analyzer_version": "sg-05d-v3",
+      "assertion_span": {
+        "source": {
+          "commit": "3c04a45b9afe098b45c3ca04a758270be8013997",
+          "tree": "fc20624f3555aeccc17b4f3d395618b9ecf89709",
+          "path": "tests/test_applications.py",
+          "object_id": "84e3c9dfe30d3d5cea00c6a6e6f1aa2fea1fca5d",
+          "mode": "100644",
+          "byte_length": 6068
+        },
+        "start_byte": 4119,
+        "end_byte": 4162,
+        "line": 118,
+        "column": 5
+      },
+      "assertion_digest": "80116acaf3f448945f90fabbfb7fd5a8683974d35635ff3affbc812ca4e481b6",
+      "case_link": {
+        "case": {
+          "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+          "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+          "object_id": "b60faa41f89d25e72289da4a7c09750e4aae7e66a103c038147aab5801b1e3ed",
+          "revision": 2
+        },
+        "criterion": {
+          "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+          "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+          "object_id": "SG-R902-AC01",
+          "revision": 1
+        },
+        "test": {
+          "id": "325cc37004609478f20b1d74bbf30b4b047ea67a2ce931711daee564af6a8642",
+          "kind": "python-test",
+          "name": "test_underwriting_boundaries",
+          "span": {
+            "source": {
+              "commit": "3c04a45b9afe098b45c3ca04a758270be8013997",
+              "tree": "fc20624f3555aeccc17b4f3d395618b9ecf89709",
+              "path": "tests/test_applications.py",
+              "object_id": "84e3c9dfe30d3d5cea00c6a6e6f1aa2fea1fca5d",
+              "mode": "100644",
+              "byte_length": 6068
+            },
+            "start_byte": 3778,
+            "end_byte": 4307,
+            "line": 110,
+            "column": 1
+          },
+          "route_method": null,
+          "route_path": null,
+          "test_only": true,
+          "assertions": []
+        },
+        "analyzer_version": "sg-05d-v3",
+        "reviewer": "operator-9201e844953d37f2b6e946d5a1f6e22c",
+        "rationale": "Compared the pinned source with the Loan API specification."
+      },
+      "reason": null,
+      "current_exclusion": null
+    },
+    {
+      "id": "92b26569b0dc8c4e1ef6d93da1733d2941c59c9909096d6cd67160e62005fda6",
+      "review": {
+        "report_id": "a7d8caee92ff105c44274b883967f5139f9689364d1eb8a1760441a043b6b292",
+        "result_id": "6cedf75d3651b4916b5612cae29b812f3da514cdc53def78bc6823c2fad1978e",
+        "criterion": {
+          "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+          "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+          "object_id": "SG-R903-AC01",
+          "revision": 1
+        },
+        "test_id": "325cc37004609478f20b1d74bbf30b4b047ea67a2ce931711daee564af6a8642",
+        "line": 118,
+        "statement": "assert body[\"rejection_reasons\"] == reasons",
+        "expected": "**Inclusive debt-to-income cap**\n\nCompute monthly_debt_usd × 12 / annual_income_usd. A ratio up to and including 40 percent meets the debt policy. A greater ratio adds debt_to_income_above_maximum. At 60000 USD annual income, monthly debt of 1999 and 2000 meets the policy and 2001 exceeds it.",
+        "observed": "failed",
+        "observation": "An otherwise eligible application at the exact DTI cap was rejected.",
+        "relevance": "relevant",
+        "reviewer": "operator-9201e844953d37f2b6e946d5a1f6e22c",
+        "rationale": "Compared the pinned source with the Loan API specification.",
+        "case": null,
+        "requirement": {
+          "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+          "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+          "object_id": "SG-R903",
+          "revision": 1
+        },
+        "case_expected": null,
+        "provenance": "reviewer-confirmed"
+      },
+      "analyzer_version": "sg-05d-v3",
+      "assertion_span": {
+        "source": {
+          "commit": "3c04a45b9afe098b45c3ca04a758270be8013997",
+          "tree": "fc20624f3555aeccc17b4f3d395618b9ecf89709",
+          "path": "tests/test_applications.py",
+          "object_id": "84e3c9dfe30d3d5cea00c6a6e6f1aa2fea1fca5d",
+          "mode": "100644",
+          "byte_length": 6068
+        },
+        "start_byte": 4119,
+        "end_byte": 4162,
+        "line": 118,
+        "column": 5
+      },
+      "assertion_digest": "80116acaf3f448945f90fabbfb7fd5a8683974d35635ff3affbc812ca4e481b6",
+      "case_link": null,
+      "reason": null,
+      "current_exclusion": null
+    },
+    {
+      "id": "2f5e0dfc4b7b590726c03aa02ded835e291eb7733a56b634545f1844b4315c58",
+      "review": {
+        "report_id": "a7d8caee92ff105c44274b883967f5139f9689364d1eb8a1760441a043b6b292",
+        "result_id": "c5f9de8a47bf4d2c6aeb3fd076a34027e94a62d6d9d72b9bd420ae6817008a84",
+        "criterion": {
+          "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+          "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+          "object_id": "SG-R905-AC02",
+          "revision": 1
+        },
+        "test_id": "e5869e580b072bfe96abf761f8b4f004717b0a11cb0af18a62c3ae7e562966db",
+        "line": 159,
+        "statement": "assert response.json()[\"annual_interest_rate_percent\"] == rate",
+        "expected": "**Base pricing tiers**\n\nFor approved loans up to 36 months, the annual base rate is 8.00 percent at scores 680 through 739 and 6.50 percent at scores 740 and above. Return the rate as a string with two decimal places.",
+        "observed": "passed",
+        "observation": "The 36-month response rate was 6.50 for score 740.",
+        "relevance": "relevant",
+        "reviewer": "operator-9201e844953d37f2b6e946d5a1f6e22c",
+        "rationale": "Compared the pinned source with the Loan API specification.",
+        "case": null,
+        "requirement": {
+          "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+          "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+          "object_id": "SG-R905",
+          "revision": 1
+        },
+        "case_expected": null,
+        "provenance": "reviewer-confirmed"
+      },
+      "analyzer_version": "sg-05d-v3",
+      "assertion_span": {
+        "source": {
+          "commit": "3c04a45b9afe098b45c3ca04a758270be8013997",
+          "tree": "fc20624f3555aeccc17b4f3d395618b9ecf89709",
+          "path": "tests/test_applications.py",
+          "object_id": "84e3c9dfe30d3d5cea00c6a6e6f1aa2fea1fca5d",
+          "mode": "100644",
+          "byte_length": 6068
+        },
+        "start_byte": 5617,
+        "end_byte": 5679,
+        "line": 159,
+        "column": 5
+      },
+      "assertion_digest": "6ae82f431f72322a6e5a3fd3c5042303d87475f8e65a858d49e9f4094ebadfb5",
+      "case_link": null,
+      "reason": null,
+      "current_exclusion": null
+    },
+    {
+      "id": "522676dcbaa3f5bf26ce6bcce2cb7c7bf625287bfa363ce15a468ab72e7d7fb1",
+      "review": {
+        "report_id": "a7d8caee92ff105c44274b883967f5139f9689364d1eb8a1760441a043b6b292",
+        "result_id": "e3aa6d16ce043bd8fde874a0b22092456e9908b99e73f84f6e6fb80621a85802",
+        "criterion": {
+          "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+          "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+          "object_id": "SG-R905-AC02",
+          "revision": 1
+        },
+        "test_id": "e5869e580b072bfe96abf761f8b4f004717b0a11cb0af18a62c3ae7e562966db",
+        "line": 159,
+        "statement": "assert response.json()[\"annual_interest_rate_percent\"] == rate",
+        "expected": "**Base pricing tiers**\n\nFor approved loans up to 36 months, the annual base rate is 8.00 percent at scores 680 through 739 and 6.50 percent at scores 740 and above. Return the rate as a string with two decimal places.",
+        "observed": "passed",
+        "observation": "The 36-month response rate was 8.00 for score 739.",
+        "relevance": "relevant",
+        "reviewer": "operator-9201e844953d37f2b6e946d5a1f6e22c",
+        "rationale": "Compared the pinned source with the Loan API specification.",
+        "case": null,
+        "requirement": {
+          "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+          "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+          "object_id": "SG-R905",
+          "revision": 1
+        },
+        "case_expected": null,
+        "provenance": "reviewer-confirmed"
+      },
+      "analyzer_version": "sg-05d-v3",
+      "assertion_span": {
+        "source": {
+          "commit": "3c04a45b9afe098b45c3ca04a758270be8013997",
+          "tree": "fc20624f3555aeccc17b4f3d395618b9ecf89709",
+          "path": "tests/test_applications.py",
+          "object_id": "84e3c9dfe30d3d5cea00c6a6e6f1aa2fea1fca5d",
+          "mode": "100644",
+          "byte_length": 6068
+        },
+        "start_byte": 5617,
+        "end_byte": 5679,
+        "line": 159,
+        "column": 5
+      },
+      "assertion_digest": "6ae82f431f72322a6e5a3fd3c5042303d87475f8e65a858d49e9f4094ebadfb5",
+      "case_link": null,
+      "reason": null,
+      "current_exclusion": null
+    },
+    {
+      "id": "e90a126478de8028c47fa64394b0aa593932dc15069cb3384061d81ce2e71e9e",
+      "review": {
+        "report_id": "a7d8caee92ff105c44274b883967f5139f9689364d1eb8a1760441a043b6b292",
+        "result_id": "380b6a7ae74f0b37496b8da5f45defc3cfeb11f527fbe1c61a415d2f495b69c2",
+        "criterion": {
+          "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+          "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+          "object_id": "SG-R905-AC03",
+          "revision": 1
+        },
+        "test_id": "e5869e580b072bfe96abf761f8b4f004717b0a11cb0af18a62c3ae7e562966db",
+        "line": 159,
+        "statement": "assert response.json()[\"annual_interest_rate_percent\"] == rate",
+        "expected": "**Extended term rate premium**\n\nFor approved loans exceeding 36 months, add 1.25 percentage points to the applicable base rate. A score of 740 with a 37-month term receives \"7.75\".",
+        "observed": "failed",
+        "observation": "The 37-month response rate was 6.50 instead of 7.75.",
+        "relevance": "relevant",
+        "reviewer": "operator-9201e844953d37f2b6e946d5a1f6e22c",
+        "rationale": "Compared the pinned source with the Loan API specification.",
+        "case": null,
+        "requirement": {
+          "audit_id": "audit-c6fdfc51a872d71ddcb8fb59172e3991",
+          "baseline_id": "20791a30d4eb7fc8e689bd1f521b9fbedb36cad41a9a3a755097323789d8c186",
+          "object_id": "SG-R905",
+          "revision": 1
+        },
+        "case_expected": null,
+        "provenance": "reviewer-confirmed"
+      },
+      "analyzer_version": "sg-05d-v3",
+      "assertion_span": {
+        "source": {
+          "commit": "3c04a45b9afe098b45c3ca04a758270be8013997",
+          "tree": "fc20624f3555aeccc17b4f3d395618b9ecf89709",
+          "path": "tests/test_applications.py",
+          "object_id": "84e3c9dfe30d3d5cea00c6a6e6f1aa2fea1fca5d",
+          "mode": "100644",
+          "byte_length": 6068
+        },
+        "start_byte": 5617,
+        "end_byte": 5679,
+        "line": 159,
+        "column": 5
+      },
+      "assertion_digest": "6ae82f431f72322a6e5a3fd3c5042303d87475f8e65a858d49e9f4094ebadfb5",
+      "case_link": null,
+      "reason": null,
+      "current_exclusion": null
+    }
+  ],
+  "verdicts": {
+    "SG-R901-AC01": "unresolved",
+    "SG-R901-AC02": "unresolved",
+    "SG-R901-AC03": "unresolved",
+    "SG-R902-AC01": "failed",
+    "SG-R902-AC02": "unresolved",
+    "SG-R903-AC01": "failed",
+    "SG-R904-AC01": "unresolved",
+    "SG-R904-AC02": "unresolved",
+    "SG-R905-AC01": "unresolved",
+    "SG-R905-AC02": "verified",
+    "SG-R905-AC03": "failed",
+    "SG-R906-AC01": "unresolved",
+    "SG-R906-AC02": "unresolved"
+  },
+  "reviews": [
+    {
+      "criterion": "SG-R902-AC01",
+      "name": "test_underwriting_boundaries[credit_score-679-reasons1]",
+      "line": 118,
+      "case": "b60faa41f89d25e72289da4a7c09750e4aae7e66a103c038147aab5801b1e3ed",
+      "observation": "The implementation returned no rejection reason for a credit score of 679.",
+      "result": "d489dc65ffaa890b6b1daf759b80b007f77655ab1318305896da609c11a2eacc",
+      "outcome": "failed"
+    },
+    {
+      "criterion": "SG-R903-AC01",
+      "name": "test_underwriting_boundaries[monthly_debt_usd-2000-reasons6]",
+      "line": 118,
+      "case": null,
+      "observation": "An otherwise eligible application at the exact DTI cap was rejected.",
+      "result": "6cedf75d3651b4916b5612cae29b812f3da514cdc53def78bc6823c2fad1978e",
+      "outcome": "failed"
+    },
+    {
+      "criterion": "SG-R905-AC03",
+      "name": "test_approved_rate_by_credit_band_and_term[740-37-7.75]",
+      "line": 159,
+      "case": null,
+      "observation": "The 37-month response rate was 6.50 instead of 7.75.",
+      "result": "380b6a7ae74f0b37496b8da5f45defc3cfeb11f527fbe1c61a415d2f495b69c2",
+      "outcome": "failed"
+    },
+    {
+      "criterion": "SG-R905-AC02",
+      "name": "test_approved_rate_by_credit_band_and_term[739-36-8.00]",
+      "line": 159,
+      "case": null,
+      "observation": "The 36-month response rate was 8.00 for score 739.",
+      "result": "e3aa6d16ce043bd8fde874a0b22092456e9908b99e73f84f6e6fb80621a85802",
+      "outcome": "passed"
+    },
+    {
+      "criterion": "SG-R905-AC02",
+      "name": "test_approved_rate_by_credit_band_and_term[740-36-6.50]",
+      "line": 159,
+      "case": null,
+      "observation": "The 36-month response rate was 6.50 for score 740.",
+      "result": "c5f9de8a47bf4d2c6aeb3fd076a34027e94a62d6d9d72b9bd420ae6817008a84",
+      "outcome": "passed"
+    }
+  ],
+  "reopened": true,
+  "export_sha256": "555ea154bb1db282d7c963a5bcff0afe3580966830a0579ae7c3e79a2bc82540",
+  "github": "live-disabled",
+  "analytics_execution_count": 164,
+  "analytics_sha256": "4cc83fb6a675bf6347f2b7066456e0064c1a387595a9b49859561255b51a8f8c",
+  "browser_health": {
+    "console_errors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "page_errors": [],
+    "http_errors": [
+      [
+        403,
+        "http://127.0.0.1:64903/api/v1/session"
+      ],
+      [
+        403,
+        "http://127.0.0.1:59235/api/v1/session"
+      ]
+    ],
+    "failed_requests": [
+      [
+        "net::ERR_ABORTED",
+        "http://127.0.0.1:59235/api/v1/session"
+      ],
+      [
+        "net::ERR_ABORTED",
+        "http://127.0.0.1:59235/api/v1/workflow"
+      ],
+      [
+        "net::ERR_ABORTED",
+        "http://127.0.0.1:59235/api/v1/session"
+      ],
+      [
+        "net::ERR_ABORTED",
+        "http://127.0.0.1:59235/api/v1/workflow"
+      ],
+      [
+        "net::ERR_ABORTED",
+        "http://127.0.0.1:59235/api/v1/session"
+      ],
+      [
+        "net::ERR_ABORTED",
+        "http://127.0.0.1:59235/api/v1/workflow"
+      ]
+    ],
+    "blocked_non_loopback": 0
+  },
+  "sqlite_integrity": "ok",
+  "durable_provider_dispatches": 0,
+  "vault_report_sha256": "376f1ae886a9dd6c8c64be7e31d55e159bb247d9feb3b6399fe08d320541a7a7",
+  "specguard_commit": "020595845de1eedf382e44678ba479716a1fe119",
+  "verdict": "PASS",
+  "supplemental": {
+    "reopened_historical_ai": {
+      "viewport": {
+        "width": 1280,
+        "height": 1000
+      },
+      "historical_review": "confirmed inferred trace retained",
+      "send_control": "absent"
+    },
+    "order_authored_import": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "authored_import": "matched",
+      "counts": {
+        "verified": 1,
+        "failed": 1,
+        "unresolved": 1
+      }
+    },
+    "loan_mobile_reopen": {
+      "viewport_width": 390,
+      "document_widths": {
+        "Overview": 390,
+        "Verdicts": 390,
+        "Evidence Vault": 390,
+        "Expanded process log": 390,
+        "History & export": 390,
+        "Codex Development Analytics": 390
+      },
+      "page_errors": [],
+      "http_errors": [
+        [
+          "GET",
+          403,
+          "/api/v1/session"
+        ]
+      ],
+      "verdict_support_link": "admissible observation",
+      "native_process_log_rendered": true,
+      "verified_assertion_digests": 5,
+      "analytics_filters": "test phase and task, reset"
+    }
+  },
+  "model_tracking": {
+    "row": {
+      "date": "2026-12-17",
+      "lifecycle_phase": "test",
+      "phase_id": "P05",
+      "activity_type": "testing",
+      "execution_mode": "unavailable",
+      "record_origin": "contemporaneous",
+      "task_id": "SG-SUB-08",
+      "execution_id": "SG-SUB-08-20261217-01",
+      "session_id": "01a28445-2cc7-7fc0-b2d8-97eff2f60850",
+      "task_scope": "Verify the approved Local Engineering sample and document the runnable release and recording handoffs.",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "selection_rationale": "Desktop reported the selection and the owner confirmed Sol Medium. Medium fits the bounded cross-layer browser, execution and evidence reconciliation.",
+      "starting_git_commit": "020595845de1eedf382e44678ba479716a1fe119",
+      "completion_status": "complete",
+      "escalation": "no",
+      "escalation_outcome": "unavailable",
+      "validation_results": "Protected browser audit completed. Native suite 31 passed and 3 expected failures. Five assertion reviews yielded 1 verified, 3 failed and 9 unresolved. Reopen and JSON bytes matched. Keyless Order import and retained AI review also verified.",
+      "duration_seconds": "unavailable",
+      "input_tokens": "unavailable",
+      "output_tokens": "unavailable",
+      "resource_usage": "unavailable",
+      "resource_usage_source": "unavailable",
+      "notes": "Owner authorized the SG-SUB-08 walkthrough and selected a runnable release for SG-SUB-08A. No provider sends. Projections generated separately from published analytics."
+    },
+    "report_tests_passed": 17,
+    "records_in_deferred_projection": 165,
+    "projection_sha256": {
+      "codex-evidence/models/MODEL_REPORT.md": "a85470acd2b96eccc2cacc42a6cc39064c08054d75bdd76f428e63cd10ecbd28",
+      "codex-evidence/models/MODEL_METRICS.json": "77ddda13c92d7e0c4f2cdaea252ea710b58c5064fcc0cd68316c6a9563244b94",
+      "frontend/public/analytics/model-metrics.json": "77ddda13c92d7e0c4f2cdaea252ea710b58c5064fcc0cd68316c6a9563244b94"
+    }
+  },
+  "working_evidence_sha256": {
+    "build/sg-sub-08/loan-walkthrough/00-local-session.png": "2c0910e39da0a44a9650986111a3cd17ab9671665d51ce9d11b0617cb4053834",
+    "build/sg-sub-08/loan-walkthrough/01-staged.png": "9230a59e1f8010dbc1a8d4c0847dd7058c9e3fa002d4c2f6277dd8fbd8f35533",
+    "build/sg-sub-08/loan-walkthrough/02-static.png": "f035a11dd98f25547745340bd997160bd61a38d2e06b3f18ec708c8f0448d5d4",
+    "build/sg-sub-08/loan-walkthrough/03-consent.png": "eeea49d2deee058d17e43fb9a538974c67af5c9f65747f2992cd47aac55fbc6d",
+    "build/sg-sub-08/loan-walkthrough/04-rule.png": "fcaf147f825e005f9a8ca914d530b402bf95c784696821648b078fabd55aceec",
+    "build/sg-sub-08/loan-walkthrough/05-approved.png": "6682e3723f7f8ae7a3303f187033f2b007fc820e84691618f1223027dc508870",
+    "build/sg-sub-08/loan-walkthrough/06-native.png": "34a92fa6b2fe42d00d74740db92409e62757e75e60fb41d55d2cadb32893c877",
+    "build/sg-sub-08/loan-walkthrough/07-vault.png": "e4f3827aa9e6562d28dbd5b6491f99d2dbc6993a6acb4a9f2162c2e7ff339e39",
+    "build/sg-sub-08/loan-walkthrough/07b-assertion-form.png": "d414ce8b1a5c2e00e2d392252e045fef476411b53738d532b622a700473f0eb6",
+    "build/sg-sub-08/loan-walkthrough/07c-assertion-reviewed.png": "e475af65e62d5aa6039a05209747de0fc1ede082e47a3912cb103bf1fcade3a7",
+    "build/sg-sub-08/loan-walkthrough/08-verdict.png": "ea3037fb16c2b1c8c5bf6ed077dd48336ccdfd7b2c0881e1df147c478a3b2517",
+    "build/sg-sub-08/loan-walkthrough/09-reopened.png": "6765c191d309a220aaf69f6d351b9be144cd71289ba87d2eb57f558c46939d5e",
+    "build/sg-sub-08/loan-walkthrough/10-github-gated.png": "6619c46832e277c09089df8776b16f0b060c6bfee4b7f6c6608b36added94655",
+    "build/sg-sub-08/loan-walkthrough/11-analytics.png": "7f694555d4ab6f25f1b05c547e05a1172f25b7bf89fc74e1cf75660f5601b268",
+    "build/sg-sub-08/03d-historical-ai-review.png": "c7b4ef00379d3df5dfb384f8183e942c829629792618ab870f19184f3b1f538d",
+    "build/sg-sub-08/12-order-import.png": "a9ed40ed0102d95a93137b7b1b6b85df816a5dc9d8e07f472537284c0c32c0a2",
+    "build/sg-sub-08/loan-walkthrough/audit.json": "555ea154bb1db282d7c963a5bcff0afe3580966830a0579ae7c3e79a2bc82540",
+    "build/sg-sub-08/loan-walkthrough/native.xml": "e08e7305d02548874a20644826a1a5e46f69e8ac0289e36bfa8660ff733c07b2",
+    "build/sg-sub-08/loan-walkthrough/native-process.log": "d952d2b82bbfa553bf4f1b87373bf1c6c94919a7d2783a43b2e71dad869e0e33",
+    "build/sg-sub-08/model-tracking/deferred-model-tracking.patch": "4c6682f291c5e684449525e0e0213ade8540915f799022ae58af367d331d7a9d"
+  }
+}

@@ -1,6 +1,6 @@
 # SG-SUB-07 | Phase 07 DEPLOY | Vercel Hosted Demo
 
-**Production is available. Final qualification is pending.** The owner published the independently approved `e101e414fe39e4d6c45166f20725ede47718f09f`. The live release passed the audit walkthrough and analytics checks. The GitHub Insights disclosure, public repository link and favicon passed independent review for the replacement deployment.
+**Complete.** The current production deployment passed final qualification at `020595845de1eedf382e44678ba479716a1fe119`. The accepted deployment ID, CI, manifest reconciliation and signed-out verification are recorded in the [final production closure](SG-SUB-07-production-closure.md). The sections below preserve the earlier production and independent review evidence.
 
 ## Production verification · SG-SUB-07-20261217-02
 

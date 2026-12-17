@@ -1,0 +1,99 @@
+{
+  "prior_records": 164,
+  "added": 8,
+  "final": 172,
+  "baseline_phase": {
+    "P01": 3,
+    "P02": 8,
+    "P03": 8,
+    "P04": 94,
+    "P05": 19,
+    "P06": 26,
+    "P08": 3,
+    "P07": 3
+  },
+  "added_phase": {
+    "P07": 7,
+    "P05": 1
+  },
+  "final_phase": {
+    "P01": 3,
+    "P02": 8,
+    "P03": 8,
+    "P04": 94,
+    "P05": 20,
+    "P06": 26,
+    "P08": 3,
+    "P07": 10
+  },
+  "added_outcomes": {
+    "complete": 3,
+    "partial": 4,
+    "blocked": 1
+  },
+  "final_outcomes": {
+    "complete": 142,
+    "partial": 26,
+    "blocked": 4
+  },
+  "known_platform_sessions": 90,
+  "metadata_completeness": {
+    "activity_type": {
+      "available_count": 172,
+      "missing_count": 0
+    },
+    "completion_status": {
+      "available_count": 172,
+      "missing_count": 0
+    },
+    "duration_seconds": {
+      "available_count": 0,
+      "missing_count": 172
+    },
+    "execution_mode": {
+      "available_count": 124,
+      "missing_count": 48
+    },
+    "input_tokens": {
+      "available_count": 0,
+      "missing_count": 172
+    },
+    "model": {
+      "available_count": 170,
+      "missing_count": 2
+    },
+    "output_tokens": {
+      "available_count": 0,
+      "missing_count": 172
+    },
+    "phase_id": {
+      "available_count": 172,
+      "missing_count": 0
+    },
+    "reasoning_effort": {
+      "available_count": 169,
+      "missing_count": 3
+    },
+    "record_origin": {
+      "available_count": 172,
+      "missing_count": 0
+    },
+    "resource_usage": {
+      "available_count": 0,
+      "missing_count": 172
+    },
+    "session_id": {
+      "available_count": 155,
+      "missing_count": 17
+    }
+  },
+  "added_execution_modes": {
+    "unavailable": 8
+  },
+  "version_unconfirmed_execution_ids": [
+    "SG-SUB-07-20261217-03",
+    "SG-SUB-08A-20261217-01"
+  ],
+  "canonical_and_frontend_metrics_sha256": "83b2b7b5e948b7d284a0bc7708930d79df249995ae897df2cc2a8893af5c4264",
+  "published_analytics_execution_count": 164
+}

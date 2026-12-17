@@ -64,3 +64,6 @@
 /codex-evidence/models/MODEL_REPORT.md text eol=lf
 /codex-evidence/models/MODEL_METRICS.json text eol=lf
 /frontend/public/analytics/model-metrics.json text eol=lf
+
+# Preserve verbatim upstream license files for the Windows release archive.
+/release/windows/licenses/** -text
