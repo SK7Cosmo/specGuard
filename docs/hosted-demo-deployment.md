@@ -1,6 +1,8 @@
 # Deploy the SpecGuard Hosted Demo
 
-Public URL, Vercel deployment ID and deployed Git revision are pending. Follow the [SG-SUB-07 checkpoint](../codex-evidence/deploy/SG-SUB-07.md) for the latest qualification evidence. For the protected loopback workflow, use the [Local Engineering launch instructions](../README.md#exercise-the-protected-local-engineering-workflow).
+The [public Hosted Demo](https://spec-guard-audit.vercel.app/) serves the owner-published release from `e101e414fe39e4d6c45166f20725ede47718f09f`. Vercel identifies it as `dpl_JCVtjRHqo4wUNrrCypwEyDm5Vkzx`, Ready and Current in Production. The uncached deployment built successfully with 15 static assets and zero deployed Functions. The public analytics asset matches that revision byte for byte. [Vercel deployment](https://vercel.com/skailash71998-1531s-projects/spec-guard/JCVtjRHqo4wUNrrCypwEyDm5Vkzx) · [Approved source](https://github.com/SK7Cosmo/SpecGuard/commit/e101e414fe39e4d6c45166f20725ede47718f09f)
+
+The uncommitted GitHub Insights disclosure, repository link and favicon passed independent review. Final qualification awaits owner approval, exact-commit CI and verification of the replacement deployment. The [SG-SUB-07 checkpoint](../codex-evidence/deploy/SG-SUB-07.md) records the release checks. For the protected loopback workflow, see the [Local Engineering launch instructions](../README.md#exercise-the-protected-local-engineering-workflow).
 
 ## Vercel project settings
 

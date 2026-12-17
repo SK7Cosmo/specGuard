@@ -81,7 +81,16 @@ class GitHubInsightsBrowserTests(unittest.TestCase):
             expect(page.get_by_role("heading", name=heading)).to_be_visible()
         main = page.get_by_role("main")
         expect(main.get_by_role("button")).to_have_count(0)
-        expect(main.get_by_role("link")).to_have_count(0)
+        expect(
+            main.get_by_text(
+                "Local Engineering implements a read-only GitHub API integration", exact=False
+            )
+        ).to_be_visible()
+        repository = main.get_by_role("link", name="SpecGuard public GitHub repository")
+        expect(repository).to_be_visible()
+        expect(repository).to_have_attribute("href", "https://github.com/SK7Cosmo/SpecGuard")
+        repository.focus()
+        expect(repository).to_be_focused()
         self.assert_responsive(page)
         self.assertTrue(served)
         self.assertTrue(

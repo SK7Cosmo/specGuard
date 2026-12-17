@@ -24,6 +24,11 @@ const sample = {
 export default function HostedGitHubInsights() {
   return <>
     <p className="empty">Synthetic GitHub fixture. All activity and counts are illustrative.</p>
+    <p>
+      Local Engineering implements a read-only GitHub API integration for public repository metadata.
+      Explore the implementation, documentation and verification evidence in the{" "}
+      <a href="https://github.com/SK7Cosmo/SpecGuard">SpecGuard public GitHub repository</a>.
+    </p>
     <GitHubSnapshot snapshot={sample} />
   </>;
 }

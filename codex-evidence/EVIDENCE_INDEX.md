@@ -68,7 +68,7 @@ The December 12 SG-P06-R01R1 repeat verification confirmed the trace closure and
 
 [SG-SUB-06.CI-01](automate/SG-SUB-06.CI-01.md) records the focused fix for the ambiguous generic Sol Playwright assertion in PR #32. The previous independent approval applies to the unchanged candidate. Merge awaits successful Engineering verification and artifact inspection for the corrected revision.
 
-[SG-SUB-07](deploy/SG-SUB-07.md) records the confirmed PR #32 merge, the Vercel candidate, local Hosted Demo checks and the gates for public qualification.
+[SG-SUB-07](deploy/SG-SUB-07.md) records the initial Vercel qualification, the published revision and signed-out verification, and the approved SG-SUB-07.R2 replacement candidate. Publication and production verification remain pending.
 
 SG-P06-R01F2 independently closed T01-02 and R01R1-01, retained T01-01 closure and cleared the combined R01 candidate for a controlled component PR. P06 remains in progress. [Closure report](debug-improve/SG-P06-R01F2.md) · [Independent browser driver](debug-improve/sg_p06_r01f2_browser.py) · [R01 receipt](debug-improve/SG-P06-R01F2/ordering-prior.json) · [F1 receipt](debug-improve/SG-P06-R01F2/ordering-candidate.json) · [Preservation receipt](debug-improve/SG-P06-R01F2/preservation.json)
 
