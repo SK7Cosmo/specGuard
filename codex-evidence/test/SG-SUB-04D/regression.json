@@ -1,0 +1,31 @@
+{
+  "backend": {
+    "log": "backend-candidate.log",
+    "passed": 298,
+    "skipped": 26,
+    "sha256": "b4b5af08461ee5220eac4b8777635cccab1a73d1d1c123700bee9cbf8e19a454"
+  },
+  "browser_primary": {
+    "log": "browser-candidate.log",
+    "passed": 18,
+    "skipped": 0,
+    "sha256": "d2ef92f22df1e48b75447e38dfeaaa9aed06efcfc9738d67d6f17096e18e7551"
+  },
+  "browser_remaining": {
+    "log": "browser-remaining.log",
+    "passed": 8,
+    "skipped": 0,
+    "sha256": "521e0e0e3a83ccca0891fcc824676f23c26ae5a8ddfdeb4c504292848172e931"
+  },
+  "browser_skip_set_matched": true,
+  "frontend": {
+    "passed": 8
+  },
+  "model_report": {
+    "passed": 17
+  },
+  "hosted_analytics": {
+    "sha256": "3f089890af1e9a4508136baabd10d8f16bf862377042d0c0fc3cb07bb4f0c883",
+    "browser_smoke_passed": true
+  }
+}

@@ -366,8 +366,9 @@ class LocalWorkflowReferenceTests(local.LocalWorkflowHarness):
     async def test_canonical_catalog_round_trip_through_protected_intake(self):
         source = (REFERENCE.parents[1] / "docs" / "REQUIREMENTS.yaml").read_bytes()
         source = source.replace(b"\r\n", b"\n")
+        # Owner-approved SG-SUB-04B.3 handoff wording, recorded in 6691694.
         expected_digest = (
-            "9d399e0068278a02404707a3de040cc9f18d73479f3421ea7e52544efc21a877"
+            "149d3fe48b4d497a6716ba6b0a2de406441d1accab0903207632baad42fbb358"
         )
         self.assertEqual(hashlib.sha256(source).hexdigest(), expected_digest)
         expected = re.findall(rb"(?m)^  - id: (SG-R[0-9]{3})\b", source)

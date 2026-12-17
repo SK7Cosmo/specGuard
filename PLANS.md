@@ -141,6 +141,8 @@ SG-04F0–F8 and SG-04G were proposals only. The SG-05 work packages retain the 
 
 ## Consolidated remaining work
 
+The SG-SUB-04D Local Engineering walkthrough completed on the merged restricted-runner baseline. The pinned Loan API audit produced a live, reviewed Groq trace, native execution evidence and the same deterministic verdicts as the no-dispatch audit. [Independent review](codex-evidence/test/SG-SUB-04D.R.md) approved the frozen candidate for commit, pull request and merge. SG-SUB-05 follows merge. [SG-SUB-04D checkpoint](codex-evidence/test/SG-SUB-04D.md)
+
 The three management phases organize the remaining work. The eight lifecycle phases, approved scope, activation rules, mandatory conditions and original acceptance oracles govern every phase. The [implementation roadmap](docs/design/SG-04R-implementation-roadmap.md), [mandatory register](docs/adr/SG-03D-m3-mandatory-conditions.md) and [test plan](docs/TEST_PLAN.md) remain authoritative.
 
 ### 1. Product Completion and Integration
