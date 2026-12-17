@@ -147,6 +147,8 @@ SG-SUB-05 adds deterministic GitHub Actions verification and documents existing 
 
 SG-SUB-06 is a P04 BUILD candidate for the dedicated Codex Development Analytics dashboard in Local Engineering, Controlled and Hosted Demo. Independent review and owner approval are required before publication. SG-SUB-07 owns the subsequent Vercel deployment. [SG-SUB-06 checkpoint](codex-evidence/implement/SG-SUB-06.md)
 
+SG-SUB-07 is P07 DEPLOY. PR #32 merged the analytics dashboard into `main`. The Hosted Demo Vercel candidate requires independent review, owner authorization and verification of the served commit and analytics asset. [SG-SUB-07 checkpoint](codex-evidence/deploy/SG-SUB-07.md)
+
 The three management phases organize the remaining work. The eight lifecycle phases, approved scope, activation rules, mandatory conditions and original acceptance oracles govern every phase. The [implementation roadmap](docs/design/SG-04R-implementation-roadmap.md), [mandatory register](docs/adr/SG-03D-m3-mandatory-conditions.md) and [test plan](docs/TEST_PLAN.md) remain authoritative.
 
 ### 1. Product Completion and Integration

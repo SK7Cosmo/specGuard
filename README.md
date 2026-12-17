@@ -53,7 +53,9 @@ npm.cmd run build:hosted --prefix frontend
 
 Open [the local static demo](http://127.0.0.1:8080/) after starting the file server.
 
-The static site is emitted to `frontend/out-hosted`. Overview includes the approved Order export sample. Switch between three recorded snapshots and follow links to the specification, source excerpts, case, evidence and verdicts. The site also includes capability information and development ledger analytics. It serves static files only. Repository access, uploads, report reviews, test execution and live verification are unavailable. Vercel verification is tracked separately.
+The static site is emitted to `frontend/out-hosted`. Overview includes the approved Order export sample. Switch between three recorded snapshots and follow links to the specification, source excerpts, case, evidence and verdicts. The site also includes capability information and Codex development analytics. It serves recorded synthetic data. Audit JSON export, repository access, new audits, uploads, report import, live AI and test execution require an authorized Local Engineering workflow where supported.
+
+The public Hosted Demo URL is pending deployment and verification. [Vercel configuration and release procedure](docs/hosted-demo-deployment.md)
 
 ## Explore Codex Development Analytics
 
@@ -159,7 +161,7 @@ The [engineering workflow](.github/workflows/engineering-verification.yml) runs 
 
 ## Scope and limitations
 
-The submission scope covers published public Git commits and prepared synthetic repositories, with synthetic specifications and reports. Private repositories, confidential or unpublished material, GitHub OAuth and write-back are outside scope. The local runner executes the one pinned Loan API suite on owner-provisioned Windows CPython 3.12.7. Other audit inputs use imported evidence. Live AI dispatch and live GitHub Insights require separate approval. Hosted Demo is a static walkthrough and Vercel verification remains a separate delivery step. [Goals and boundaries](GOALS.md) · [Audit operating decision](docs/adr/0001-audit-operating-boundary.md)
+The submission scope covers published public Git commits and prepared synthetic repositories, with synthetic specifications and reports. Private repositories, confidential or unpublished material, GitHub OAuth and write-back are outside scope. The local runner executes the one pinned Loan API suite on owner-provisioned Windows CPython 3.12.7. Other audit inputs use imported evidence. Live AI dispatch and live GitHub Insights require separate approval. [Goals and boundaries](GOALS.md) · [Audit operating decision](docs/adr/0001-audit-operating-boundary.md)
 
 ## Project records
 
