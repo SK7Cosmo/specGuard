@@ -32,3 +32,5 @@ coverage/
 .idea/
 .DS_Store
 Thumbs.db
+
+generate_codex_evidence_pack*.py
