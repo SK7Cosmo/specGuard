@@ -1,0 +1,235 @@
+1
+00:00:00,450 --> 00:00:03,589
+Passing tests tell you what the suite checked.
+
+2
+00:00:03,589 --> 00:00:07,512
+SpecGuard audits software against its
+specification, connecting each conclusion to
+
+3
+00:00:07,512 --> 00:00:09,474
+evidence a reviewer can inspect.
+
+4
+00:00:16,300 --> 00:00:21,790
+This Loan API audit starts with acceptance
+criteria and an exact Git revision, so someone
+
+5
+00:00:21,790 --> 00:00:25,084
+can reproduce the review even after the source
+changes.
+
+6
+00:00:27,000 --> 00:00:29,910
+Static analysis points reviewers to likely
+coverage gaps.
+
+7
+00:00:29,910 --> 00:00:35,730
+The indexed file and line range make each link
+checkable, including the link from the credit
+
+8
+00:00:35,730 --> 00:00:38,640
+criterion to the code that builds rejection
+reasons.
+
+9
+00:00:49,300 --> 00:00:52,063
+AI can suggest gaps and draft test cases.
+
+10
+00:00:52,063 --> 00:00:57,244
+The request preview lets a person inspect what
+would be shared before authorizing a send.
+
+11
+00:00:58,100 --> 00:01:03,833
+This reopened AI review contains an earlier
+authorized proposal and a human decision.
+
+12
+00:01:03,833 --> 00:01:05,156
+Suggestions guide investigation.
+
+13
+00:01:05,156 --> 00:01:08,684
+Verification requires evidence of what the
+software did.
+
+14
+00:01:09,250 --> 00:01:14,516
+The rule asks what happens to an otherwise
+eligible applicant with a credit score of six
+
+15
+00:01:14,516 --> 00:01:16,162
+seventy-nine, just below the cutoff.
+
+16
+00:01:17,500 --> 00:01:22,450
+Approving the case ties that expectation to an
+existing boundary test in the pinned revision.
+
+17
+00:01:22,450 --> 00:01:25,420
+A reviewer can check exactly what the test
+asserts.
+
+18
+00:01:27,250 --> 00:01:32,735
+Windows runs the restricted test suite for
+this trusted sample, so the audit can examine
+
+19
+00:01:32,735 --> 00:01:33,466
+observed behavior.
+
+20
+00:01:35,300 --> 00:01:39,207
+Thirty-one tests pass and three fail as
+expected in this sample.
+
+21
+00:01:39,207 --> 00:01:43,825
+Those deliberate gaps show how the audit
+handles contradictions even when most tests
+
+22
+00:01:43,825 --> 00:01:44,180
+pass.
+
+23
+00:01:45,400 --> 00:01:48,050
+The process log shows one contradiction
+clearly.
+
+24
+00:01:48,050 --> 00:01:53,349
+The program returned an empty list where the
+specification called for a credit rejection
+
+25
+00:01:53,349 --> 00:01:53,728
+reason.
+
+26
+00:01:54,400 --> 00:01:59,776
+The JUnit report preserves individual results
+and links them to the run and baseline, so a
+
+27
+00:01:59,776 --> 00:02:02,800
+reviewer can trace a result back to its
+origin.
+
+28
+00:02:09,800 --> 00:02:12,002
+Review happens at the assertion level.
+
+29
+00:02:12,002 --> 00:02:17,140
+A test may check several behaviors, so the
+reviewer records which observation bears on
+
+30
+00:02:17,140 --> 00:02:18,608
+the criterion and why.
+
+31
+00:02:28,000 --> 00:02:33,524
+Reviewed evidence can support a Verified
+verdict, as it does for the thirty-six-month
+
+32
+00:02:33,524 --> 00:02:33,949
+rate.
+
+33
+00:02:33,949 --> 00:02:36,074
+A demonstrated contradiction yields Failed.
+
+34
+00:02:36,074 --> 00:02:39,898
+Where the evidence falls short, the criterion
+stays Unresolved.
+
+35
+00:02:39,898 --> 00:02:42,448
+Thirty-one passes cannot fill those gaps.
+
+36
+00:02:48,600 --> 00:02:53,296
+After restarting, the same audit reopens with
+its run and reviews intact.
+
+37
+00:02:53,296 --> 00:02:57,600
+The JSON export lets someone inspect that
+record outside the workspace.
+
+38
+00:02:59,050 --> 00:03:02,303
+The Loan bundle has no public remote.
+
+39
+00:03:02,303 --> 00:03:04,162
+SpecGuard metadata adds context.
+
+40
+00:03:05,450 --> 00:03:08,699
+The separate Order audit imports a
+project-authored fixture.
+
+41
+00:03:08,699 --> 00:03:13,978
+Its mix of Verified, Failed and Unresolved
+outcomes shows how imported reports support
+
+42
+00:03:13,978 --> 00:03:15,602
+the same review workflow.
+
+43
+00:03:18,200 --> 00:03:22,185
+Codex development analytics show model use
+across eight phases.
+
+44
+00:03:22,185 --> 00:03:27,056
+This snapshot records one hundred seventy-two
+executions and ninety known sessions.
+
+45
+00:03:31,250 --> 00:03:36,223
+Filtering the Test phase by the recorded Sol
+model narrows twenty records to sixteen.
+
+46
+00:03:36,223 --> 00:03:41,196
+Date selection and task search let reviewers
+trace decisions and release work through the
+
+47
+00:03:41,196 --> 00:03:41,906
+development ledger.
+
+48
+00:03:48,350 --> 00:03:53,238
+GitHub Actions passed engineering verification
+on the source revision used for the public
+
+49
+00:03:53,238 --> 00:03:53,990
+Windows release.
+
+50
+00:03:56,200 --> 00:03:58,384
+SpecGuard is a research-grade audit tool.
+
+51
+00:03:58,384 --> 00:04:02,752
+Download the Windows release to see how a
+verdict earns its evidence.

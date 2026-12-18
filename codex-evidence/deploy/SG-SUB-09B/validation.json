@@ -1,0 +1,93 @@
+{
+  "render_status": "pass",
+  "segments": 20,
+  "scenes": 33,
+  "words": 460,
+  "clip_seconds": 173.856,
+  "overlaps": 0,
+  "scene_boundary_violations": 0,
+  "silent_master_sha256": "ac5f7125761cab740e0024093ba514ac75e2f7cc26eb3e0e1046a7089a27b77c",
+  "approved_screenshots_verified": 15,
+  "duration_seconds": 245,
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "frame_rate": 30,
+  "file_bytes": 29711930,
+  "sha256": "a62d4831c5ac562e04c5c32b1d52f1d0e5a3301b35da2e7e3479d5f406361fce",
+  "identical_video_packets_and_timestamps": 7350,
+  "decoded_video_frames": 7350,
+  "audio": {
+    "codec": "AAC LC",
+    "sample_rate": 48000,
+    "channels": 1,
+    "integrated_lufs": -17.37,
+    "true_peak_dbtp": -1.74
+  },
+  "voice": {
+    "provider": "edge-tts",
+    "version": "7.4.2",
+    "name": "en-US-AndrewNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "chrome": {
+    "openingFrame": 0.033333,
+    "seeks": [
+      {
+        "time": 37,
+        "frame": 37.033333
+      },
+      {
+        "time": 96,
+        "frame": 96.033333
+      },
+      {
+        "time": 116,
+        "frame": 116
+      },
+      {
+        "time": 159,
+        "frame": 159
+      },
+      {
+        "time": 207,
+        "frame": 207.033333
+      },
+      {
+        "time": 230,
+        "frame": 230
+      },
+      {
+        "time": 241,
+        "frame": 241
+      }
+    ],
+    "duration": 245,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "decodedAudioBytes": 312109,
+    "status": "pass",
+    "version": "159.0.8154.108"
+  },
+  "human_listening": "not performed",
+  "original_unaffected_video_packets_identical": 7170,
+  "original_narration_clips_identical": 19,
+  "original_screenshots_verified": 15,
+  "new_screenshots_verified": 2,
+  "original_analytics_snapshot_preserved": true,
+  "narration_segments": 20,
+  "unchanged_narration_pcm_outside_replacement": true,
+  "unchanged_prior_caption_cues": 49,
+  "subtitle_cues": 51,
+  "offline_speech_review": {
+    "engine": "faster-whisper base.en CPU int8",
+    "scope": "changed six-second AAC interval",
+    "recognized": "The loan bundle has no public remote. SpecGuard metadata adds context.",
+    "human_listening": "pending owner review"
+  },
+  "revised_silent_master_matches_manifest": true
+}

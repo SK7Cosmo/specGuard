@@ -1,0 +1,695 @@
+{
+  "source_master": "showcase/SpecGuard-0.1.0-showcase.mp4",
+  "expected_sha256": "ac5f7125761cab740e0024093ba514ac75e2f7cc26eb3e0e1046a7089a27b77c",
+  "duration_seconds": 245,
+  "voice": {
+    "provider": "edge-tts",
+    "version": "7.4.2",
+    "name": "en-US-AndrewNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "segments": [
+    {
+      "id": "opening",
+      "scene_start": 0,
+      "scene_end": 16,
+      "start": 0.45,
+      "text": "Passing tests tell you what the suite checked. SpecGuard audits software against its specification, connecting each conclusion to evidence a reviewer can inspect.",
+      "source_evidence": [
+        "../../codex-evidence/deploy/SG-SUB-09A.md"
+      ],
+      "scene_ids": [
+        "00-local-session",
+        "01-staged"
+      ],
+      "synthesis_text": "Passing tests tell you what the suite checked. Spec Guard audits software against its specification, connecting each conclusion to evidence a reviewer can inspect.",
+      "end": 9.474,
+      "generated_duration": 9.024,
+      "clip": "clips/opening.mp3",
+      "source_audio_sha256": "d8afec3975f150b383746befd72be76e2d65acf2283707a2c0bcba7205f2c1ad",
+      "synchronization": {
+        "overlap": false,
+        "scene_boundary_violation": false,
+        "scene_tail_seconds": 6.526,
+        "pcm_peak": 26029,
+        "quiet_head_seconds": 0.2472,
+        "quiet_tail_seconds": 0.3386
+      },
+      "synthesis_voice": {
+        "provider": "edge-tts",
+        "version": "7.4.2",
+        "name": "en-US-AndrewNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      }
+    },
+    {
+      "id": "baseline",
+      "scene_start": 16,
+      "scene_end": 26,
+      "start": 16.3,
+      "text": "This Loan API audit starts with acceptance criteria and an exact Git revision, so someone can reproduce the review even after the source changes.",
+      "source_evidence": [
+        "../../codex-evidence/test/SG-SUB-08.md"
+      ],
+      "scene_ids": [
+        "01b-criterion"
+      ],
+      "synthesis_text": "This Loan A P I audit starts with acceptance criteria and an exact Git revision, so someone can reproduce the review even after the source changes.",
+      "end": 25.084,
+      "generated_duration": 8.784,
+      "clip": "clips/baseline.mp3",
+      "source_audio_sha256": "a8a1fcb83d813953192f0df8feb44b9099fab1858ae9b55c91a84ff87ff479d5",
+      "synchronization": {
+        "overlap": false,
+        "scene_boundary_violation": false,
+        "scene_tail_seconds": 0.916,
+        "pcm_peak": 26029,
+        "quiet_head_seconds": 0.2462,
+        "quiet_tail_seconds": 0.3302
+      },
+      "synthesis_voice": {
+        "provider": "edge-tts",
+        "version": "7.4.2",
+        "name": "en-US-AndrewNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      }
+    },
+    {
+      "id": "traceability",
+      "scene_start": 26,
+      "scene_end": 49,
+      "start": 27,
+      "text": "Static analysis points reviewers to likely coverage gaps. The indexed file and line range make each link checkable, including the link from the credit criterion to the code that builds rejection reasons.",
+      "source_evidence": [
+        "../../codex-evidence/test/SG-SUB-08.md"
+      ],
+      "scene_ids": [
+        "02-static",
+        "02b-indexed-source",
+        "03c-manual-trace"
+      ],
+      "synthesis_text": "Static analysis points reviewers to likely coverage gaps. The indexed file and line range make each link checkable, including the link from the credit criterion to the code that builds rejection reasons.",
+      "end": 38.64,
+      "generated_duration": 11.64,
+      "clip": "clips/traceability.mp3",
+      "source_audio_sha256": "133ca090dc1fc0eae649c87d6bc4d1fa6c12fac3e7d75bdb2c3d76b1c864a83b",
+      "synchronization": {
+        "overlap": false,
+        "scene_boundary_violation": false,
+        "scene_tail_seconds": 10.36,
+        "pcm_peak": 26029,
+        "quiet_head_seconds": 0.2482,
+        "quiet_tail_seconds": 0.3349
+      },
+      "synthesis_voice": {
+        "provider": "edge-tts",
+        "version": "7.4.2",
+        "name": "en-US-AndrewNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      }
+    },
+    {
+      "id": "preview",
+      "scene_start": 49,
+      "scene_end": 58,
+      "start": 49.3,
+      "text": "AI can suggest gaps and draft test cases. The request preview lets a person inspect what would be shared before authorizing a send.",
+      "source_evidence": [
+        "../../codex-evidence/deploy/SG-SUB-09A.md"
+      ],
+      "scene_ids": [
+        "03b-preview"
+      ],
+      "synthesis_text": "A I can suggest gaps and draft test cases. The request preview lets a person inspect what would be shared before authorizing a send.",
+      "end": 57.244,
+      "generated_duration": 7.944,
+      "clip": "clips/preview.mp3",
+      "source_audio_sha256": "b6bfddb3495d78a81e9742ae6f51de73be1bcb04375093fbe987923af02ab351",
+      "synchronization": {
+        "overlap": false,
+        "scene_boundary_violation": false,
+        "scene_tail_seconds": 0.756,
+        "pcm_peak": 26029,
+        "quiet_head_seconds": 0.2506,
+        "quiet_tail_seconds": 0.3382
+      },
+      "synthesis_voice": {
+        "provider": "edge-tts",
+        "version": "7.4.2",
+        "name": "en-US-AndrewNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      }
+    },
+    {
+      "id": "history-ai",
+      "scene_start": 58,
+      "scene_end": 69,
+      "start": 58.1,
+      "text": "This reopened AI review contains an earlier authorized proposal and a human decision. Suggestions guide investigation. Verification requires evidence of what the software did.",
+      "source_evidence": [
+        "../../codex-evidence/test/SG-SUB-04D.md"
+      ],
+      "scene_ids": [
+        "03d-history-ai"
+      ],
+      "synthesis_text": "This reopened A I review contains an earlier authorized proposal and a human decision. Suggestions guide investigation. Verification requires evidence of what the software did.",
+      "end": 68.684,
+      "generated_duration": 10.584,
+      "clip": "clips/history-ai.mp3",
+      "source_audio_sha256": "7778a6d82306b1fcf4972e63d63bb4be1e906f6b8b29bcccd87d2266d56b877d",
+      "synchronization": {
+        "overlap": false,
+        "scene_boundary_violation": false,
+        "scene_tail_seconds": 0.316,
+        "pcm_peak": 26029,
+        "quiet_head_seconds": 0.2478,
+        "quiet_tail_seconds": 0.3495
+      },
+      "synthesis_voice": {
+        "provider": "edge-tts",
+        "version": "7.4.2",
+        "name": "en-US-AndrewNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      }
+    },
+    {
+      "id": "credit-rule",
+      "scene_start": 69,
+      "scene_end": 77,
+      "start": 69.25,
+      "text": "The rule asks what happens to an otherwise eligible applicant with a credit score of six seventy-nine, just below the cutoff.",
+      "source_evidence": [
+        "../../codex-evidence/test/SG-SUB-08.md"
+      ],
+      "scene_ids": [
+        "04-rule"
+      ],
+      "synthesis_text": "The rule asks what happens to an otherwise eligible applicant with a credit score of six seventy-nine, just below the cutoff.",
+      "end": 76.162,
+      "generated_duration": 6.912,
+      "clip": "clips/credit-rule.mp3",
+      "source_audio_sha256": "f1ced7d6bbd6a6142c67d64661fa8ae224b7b76e9d32249515fc1944fc92be00",
+      "synchronization": {
+        "overlap": false,
+        "scene_boundary_violation": false,
+        "scene_tail_seconds": 0.838,
+        "pcm_peak": 26029,
+        "quiet_head_seconds": 0.2445,
+        "quiet_tail_seconds": 0.3406
+      },
+      "synthesis_voice": {
+        "provider": "edge-tts",
+        "version": "7.4.2",
+        "name": "en-US-AndrewNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      }
+    },
+    {
+      "id": "case-review",
+      "scene_start": 77,
+      "scene_end": 87,
+      "start": 77.5,
+      "text": "Approving the case ties that expectation to an existing boundary test in the pinned revision. A reviewer can check exactly what the test asserts.",
+      "source_evidence": [
+        "../../codex-evidence/test/SG-SUB-08.md"
+      ],
+      "scene_ids": [
+        "05-approved"
+      ],
+      "synthesis_text": "Approving the case ties that expectation to an existing boundary test in the pinned revision. A reviewer can check exactly what the test asserts.",
+      "end": 85.42,
+      "generated_duration": 7.92,
+      "clip": "clips/case-review.mp3",
+      "source_audio_sha256": "1b2cddee7c4bc79fe3eed23a6b14d88e996c2e6f7cb227effa5a6d96a8ebf15e",
+      "synchronization": {
+        "overlap": false,
+        "scene_boundary_violation": false,
+        "scene_tail_seconds": 1.58,
+        "pcm_peak": 26029,
+        "quiet_head_seconds": 0.2519,
+        "quiet_tail_seconds": 0.3333
+      },
+      "synthesis_voice": {
+        "provider": "edge-tts",
+        "version": "7.4.2",
+        "name": "en-US-AndrewNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      }
+    },
+    {
+      "id": "native",
+      "scene_start": 87,
+      "scene_end": 95,
+      "start": 87.25,
+      "text": "Windows runs the restricted test suite for this trusted sample, so the audit can examine observed behavior.",
+      "source_evidence": [
+        "../../codex-evidence/test/SG-SUB-08.md"
+      ],
+      "scene_ids": [
+        "05b-ready-to-run",
+        "05c-running"
+      ],
+      "synthesis_text": "Windows runs the restricted test suite for this trusted sample, so the audit can examine observed behavior.",
+      "end": 93.466,
+      "generated_duration": 6.216,
+      "clip": "clips/native.mp3",
+      "source_audio_sha256": "eb58fbac3f16273112cc44a9a8a4e1289727ba48702bb31b2f4a4503d2972fbd",
+      "synchronization": {
+        "overlap": false,
+        "scene_boundary_violation": false,
+        "scene_tail_seconds": 1.534,
+        "pcm_peak": 26029,
+        "quiet_head_seconds": 0.2462,
+        "quiet_tail_seconds": 0.3486
+      },
+      "synthesis_voice": {
+        "provider": "edge-tts",
+        "version": "7.4.2",
+        "name": "en-US-AndrewNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      }
+    },
+    {
+      "id": "results",
+      "scene_start": 95,
+      "scene_end": 105,
+      "start": 95.3,
+      "text": "Thirty-one tests pass and three fail as expected in this sample. Those deliberate gaps show how the audit handles contradictions even when most tests pass.",
+      "source_evidence": [
+        "../../codex-evidence/deploy/SG-SUB-09A.md"
+      ],
+      "scene_ids": [
+        "06-native"
+      ],
+      "synthesis_text": "Thirty-one tests pass and three fail as expected in this sample. Those deliberate gaps show how the audit handles contradictions even when most tests pass.",
+      "end": 104.18,
+      "generated_duration": 8.88,
+      "clip": "clips/results.mp3",
+      "source_audio_sha256": "61a6ea985c7537f300e3a10639db55221ddf2ad14b064fe34296d7a8b8ac6bf3",
+      "synchronization": {
+        "overlap": false,
+        "scene_boundary_violation": false,
+        "scene_tail_seconds": 0.82,
+        "pcm_peak": 26028,
+        "quiet_head_seconds": 0.2691,
+        "quiet_tail_seconds": 0.3528
+      },
+      "synthesis_voice": {
+        "provider": "edge-tts",
+        "version": "7.4.2",
+        "name": "en-US-AndrewNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      }
+    },
+    {
+      "id": "process-log",
+      "scene_start": 105,
+      "scene_end": 114,
+      "start": 105.4,
+      "text": "The process log shows one contradiction clearly. The program returned an empty list where the specification called for a credit rejection reason.",
+      "source_evidence": [
+        "../../codex-evidence/test/SG-SUB-08.md"
+      ],
+      "scene_ids": [
+        "06b-process-log"
+      ],
+      "synthesis_text": "The process log shows one contradiction clearly. The program returned an empty list where the specification called for a credit rejection reason.",
+      "end": 113.728,
+      "generated_duration": 8.328,
+      "clip": "clips/process-log.mp3",
+      "source_audio_sha256": "2caa751cce52386f54185484d6cb6027783891bf03f6e4ee5ca6ea65cbad51c0",
+      "synchronization": {
+        "overlap": false,
+        "scene_boundary_violation": false,
+        "scene_tail_seconds": 0.272,
+        "pcm_peak": 26018,
+        "quiet_head_seconds": 0.2472,
+        "quiet_tail_seconds": 0.3325
+      },
+      "synthesis_voice": {
+        "provider": "edge-tts",
+        "version": "7.4.2",
+        "name": "en-US-AndrewNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      }
+    },
+    {
+      "id": "junit",
+      "scene_start": 114,
+      "scene_end": 129,
+      "start": 114.4,
+      "text": "The JUnit report preserves individual results and links them to the run and baseline, so a reviewer can trace a result back to its origin.",
+      "source_evidence": [
+        "../../codex-evidence/deploy/SG-SUB-09A.md"
+      ],
+      "scene_ids": [
+        "06c-native-junit",
+        "07-vault"
+      ],
+      "synthesis_text": "The J Unit report preserves individual results and links them to the run and baseline, so a reviewer can trace a result back to its origin.",
+      "end": 122.8,
+      "generated_duration": 8.4,
+      "clip": "clips/junit.mp3",
+      "source_audio_sha256": "e8cc112c2bd0f0f57daaed8505d0520f5392217e21910e83abaf0c648f3785ce",
+      "synchronization": {
+        "overlap": false,
+        "scene_boundary_violation": false,
+        "scene_tail_seconds": 6.2,
+        "pcm_peak": 26018,
+        "quiet_head_seconds": 0.2472,
+        "quiet_tail_seconds": 0.3149
+      },
+      "synthesis_voice": {
+        "provider": "edge-tts",
+        "version": "7.4.2",
+        "name": "en-US-AndrewNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      }
+    },
+    {
+      "id": "assertion",
+      "scene_start": 129,
+      "scene_end": 147,
+      "start": 129.8,
+      "text": "Review happens at the assertion level. A test may check several behaviors, so the reviewer records which observation bears on the criterion and why.",
+      "source_evidence": [
+        "../../codex-evidence/test/SG-SUB-08.md"
+      ],
+      "scene_ids": [
+        "07b-assertion-form",
+        "07c-assertion-reviewed"
+      ],
+      "synthesis_text": "Review happens at the assertion level. A test may check several behaviors, so the reviewer records which observation bears on the criterion and why.",
+      "end": 138.608,
+      "generated_duration": 8.808,
+      "clip": "clips/assertion.mp3",
+      "source_audio_sha256": "ab7f70cf393869f3c3100ce6f088a1775bc3adc3ce75c7409d2b8fddfc5f50ab",
+      "synchronization": {
+        "overlap": false,
+        "scene_boundary_violation": false,
+        "scene_tail_seconds": 8.392,
+        "pcm_peak": 26029,
+        "quiet_head_seconds": 0.2435,
+        "quiet_tail_seconds": 0.3147
+      },
+      "synthesis_voice": {
+        "provider": "edge-tts",
+        "version": "7.4.2",
+        "name": "en-US-AndrewNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      }
+    },
+    {
+      "id": "verdicts",
+      "scene_start": 147,
+      "scene_end": 168,
+      "start": 148,
+      "text": "Reviewed evidence can support a Verified verdict, as it does for the thirty-six-month rate. A demonstrated contradiction yields Failed. Where the evidence falls short, the criterion stays Unresolved. Thirty-one passes cannot fill those gaps.",
+      "source_evidence": [
+        "../../codex-evidence/test/SG-SUB-08.md"
+      ],
+      "scene_ids": [
+        "08b-verified-evidence",
+        "08c-overview"
+      ],
+      "synthesis_text": "Reviewed evidence can support a Verified verdict, as it does for the thirty-six-month rate. A demonstrated contradiction yields Failed. Where the evidence falls short, the criterion stays Unresolved. Thirty-one passes cannot fill those gaps.",
+      "end": 162.448,
+      "generated_duration": 14.448,
+      "clip": "clips/verdicts.mp3",
+      "source_audio_sha256": "4c637483425ef346c41e3807d06e9373e0fc025986c3ad50271fcd94366b3389",
+      "synchronization": {
+        "overlap": false,
+        "scene_boundary_violation": false,
+        "scene_tail_seconds": 5.552,
+        "pcm_peak": 26029,
+        "quiet_head_seconds": 0.2389,
+        "quiet_tail_seconds": 0.3416
+      },
+      "synthesis_voice": {
+        "provider": "edge-tts",
+        "version": "7.4.2",
+        "name": "en-US-AndrewNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      }
+    },
+    {
+      "id": "persistence",
+      "scene_start": 168,
+      "scene_end": 179,
+      "start": 168.6,
+      "text": "After restarting, the same audit reopens with its run and reviews intact. The JSON export lets someone inspect that record outside the workspace.",
+      "source_evidence": [
+        "../../codex-evidence/deploy/SG-SUB-09A.md"
+      ],
+      "scene_ids": [
+        "09-reopened"
+      ],
+      "synthesis_text": "After restarting, the same audit reopens with its run and reviews intact. The Jay son export lets someone inspect that record outside the workspace.",
+      "end": 177.6,
+      "generated_duration": 9.0,
+      "clip": "clips/persistence.mp3",
+      "source_audio_sha256": "c4fc0975388718d21a16dc827508b413d404be2ef8254887fcb38f6df8427caa",
+      "synchronization": {
+        "overlap": false,
+        "scene_boundary_violation": false,
+        "scene_tail_seconds": 1.4,
+        "pcm_peak": 26027,
+        "quiet_head_seconds": 0.2533,
+        "quiet_tail_seconds": 0.3491
+      },
+      "synthesis_voice": {
+        "provider": "edge-tts",
+        "version": "7.4.2",
+        "name": "en-US-AndrewNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      }
+    },
+    {
+      "id": "github-insights",
+      "scene_start": 179,
+      "scene_end": 185,
+      "start": 179.05,
+      "text": "The Loan bundle has no public remote. SpecGuard metadata adds context.",
+      "source_evidence": [
+        "github-receipt.json"
+      ],
+      "synthesis_text": "The Loan bundle has no public remote. Spec Guard metadata adds context.",
+      "synthesis_voice": {
+        "provider": "edge-tts",
+        "version": "7.4.2",
+        "name": "en-US-AndrewNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      },
+      "source_audio_sha256": "9afe8968df887c46e2c4f9b8c0bbc42cc0e38baf241e9e6a7fd0db90dc163d5c",
+      "scene_ids": [
+        "10-github-insights"
+      ],
+      "end": 184.162,
+      "generated_duration": 5.112,
+      "clip": "clips/github-insights.mp3",
+      "synchronization": {
+        "overlap": false,
+        "scene_boundary_violation": false,
+        "scene_tail_seconds": 0.838,
+        "pcm_peak": 26029,
+        "quiet_head_seconds": 0.2451,
+        "quiet_tail_seconds": 0.3299
+      }
+    },
+    {
+      "id": "order",
+      "scene_start": 185,
+      "scene_end": 198,
+      "start": 185.45,
+      "text": "The separate Order audit imports a project-authored fixture. Its mix of Verified, Failed and Unresolved outcomes shows how imported reports support the same review workflow.",
+      "source_evidence": [
+        "../../codex-evidence/deploy/SG-SUB-09A.md"
+      ],
+      "scene_ids": [
+        "10a-order-report",
+        "10b-order-overview"
+      ],
+      "synthesis_text": "The separate Order audit imports a project-authored fixture. Its mix of Verified, Failed and Unresolved outcomes shows how imported reports support the same review workflow.",
+      "end": 195.602,
+      "generated_duration": 10.152,
+      "clip": "clips/order.mp3",
+      "source_audio_sha256": "693b60fa9c5309a6800028b80fe55a8c45bcb33f1c3b03ecfd2a53f1ea142bd6",
+      "synchronization": {
+        "overlap": false,
+        "scene_boundary_violation": false,
+        "scene_tail_seconds": 2.398,
+        "pcm_peak": 26027,
+        "quiet_head_seconds": 0.2453,
+        "quiet_tail_seconds": 0.3226
+      },
+      "synthesis_voice": {
+        "provider": "edge-tts",
+        "version": "7.4.2",
+        "name": "en-US-AndrewNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      }
+    },
+    {
+      "id": "analytics",
+      "scene_start": 198,
+      "scene_end": 211,
+      "start": 198.2,
+      "text": "Codex development analytics show model use across eight phases. This snapshot records one hundred seventy-two executions and ninety known sessions.",
+      "source_evidence": [
+        "../../codex-evidence/deploy/SG-SUB-09A.md"
+      ],
+      "scene_ids": [
+        "11-overview",
+        "11a-phase",
+        "11b-model-before"
+      ],
+      "synthesis_text": "Codex development analytics show model use across eight phases. This snapshot records one hundred seventy-two executions and ninety known sessions.",
+      "end": 207.056,
+      "generated_duration": 8.856,
+      "clip": "clips/analytics.mp3",
+      "source_audio_sha256": "57ccd6b2cef12d729920df059c5fbf9bb591a10fe05339fe74d825495c194f8a",
+      "synchronization": {
+        "overlap": false,
+        "scene_boundary_violation": false,
+        "scene_tail_seconds": 3.944,
+        "pcm_peak": 26029,
+        "quiet_head_seconds": 0.2473,
+        "quiet_tail_seconds": 0.3336
+      },
+      "synthesis_voice": {
+        "provider": "edge-tts",
+        "version": "7.4.2",
+        "name": "en-US-AndrewNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      }
+    },
+    {
+      "id": "filters",
+      "scene_start": 211,
+      "scene_end": 228,
+      "start": 211.25,
+      "text": "Filtering the Test phase by the recorded Sol model narrows twenty records to sixteen. Date selection and task search let reviewers trace decisions and release work through the development ledger.",
+      "source_evidence": [
+        "../../codex-evidence/deploy/SG-SUB-09A.md"
+      ],
+      "scene_ids": [
+        "11c-model-after",
+        "11d-timeline-before",
+        "11e-timeline-after",
+        "11f-release-search"
+      ],
+      "synthesis_text": "Filtering the Test phase by the recorded Sol model narrows twenty records to sixteen. Date selection and task search let reviewers trace decisions and release work through the development ledger.",
+      "end": 221.906,
+      "generated_duration": 10.656,
+      "clip": "clips/filters.mp3",
+      "source_audio_sha256": "47a60016ee5dae1ad4dc5237e9edfcca84984816986e78c88f8216d86399ce86",
+      "synchronization": {
+        "overlap": false,
+        "scene_boundary_violation": false,
+        "scene_tail_seconds": 6.094,
+        "pcm_peak": 26035,
+        "quiet_head_seconds": 0.276,
+        "quiet_tail_seconds": 0.3382
+      },
+      "synthesis_voice": {
+        "provider": "edge-tts",
+        "version": "7.4.2",
+        "name": "en-US-AndrewNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      }
+    },
+    {
+      "id": "ci",
+      "scene_start": 228,
+      "scene_end": 236,
+      "start": 228.35,
+      "text": "GitHub Actions passed engineering verification on the source revision used for the public Windows release.",
+      "source_evidence": [
+        "../../codex-evidence/deploy/SG-SUB-08A-release.md"
+      ],
+      "scene_ids": [
+        "public-workflow"
+      ],
+      "synthesis_text": "GitHub Actions passed engineering verification on the source revision used for the public Windows release.",
+      "end": 233.99,
+      "generated_duration": 5.64,
+      "clip": "clips/ci.mp3",
+      "source_audio_sha256": "b15060e26a4231169f6bac1739f155951d2a885331bc14e7fca9cb512b65216a",
+      "synchronization": {
+        "overlap": false,
+        "scene_boundary_violation": false,
+        "scene_tail_seconds": 2.01,
+        "pcm_peak": 26012,
+        "quiet_head_seconds": 0.2448,
+        "quiet_tail_seconds": 0.3329
+      },
+      "synthesis_voice": {
+        "provider": "edge-tts",
+        "version": "7.4.2",
+        "name": "en-US-AndrewNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      }
+    },
+    {
+      "id": "close",
+      "scene_start": 236,
+      "scene_end": 245,
+      "start": 236.2,
+      "text": "SpecGuard is a research-grade audit tool. Download the Windows release to see how a verdict earns its evidence.",
+      "source_evidence": [
+        "../../codex-evidence/deploy/SG-SUB-08A-release.md"
+      ],
+      "scene_ids": [
+        "end-card"
+      ],
+      "synthesis_text": "Spec Guard is a research-grade audit tool. Download the Windows release to see how a verdict earns its evidence.",
+      "end": 242.752,
+      "generated_duration": 6.552,
+      "clip": "clips/close.mp3",
+      "source_audio_sha256": "dcaf22ab13365208330305193e9257cb2bc0f593a74c423bc4a5185923049a4e",
+      "synchronization": {
+        "overlap": false,
+        "scene_boundary_violation": false,
+        "scene_tail_seconds": 2.248,
+        "pcm_peak": 26029,
+        "quiet_head_seconds": 0.2481,
+        "quiet_tail_seconds": 0.3323
+      },
+      "synthesis_voice": {
+        "provider": "edge-tts",
+        "version": "7.4.2",
+        "name": "en-US-AndrewNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      }
+    }
+  ],
+  "validation": {
+    "segments": 20,
+    "scenes": 33,
+    "words": 460,
+    "clip_seconds": 173.856,
+    "overlaps": 0,
+    "scene_boundary_violations": 0
+  }
+}

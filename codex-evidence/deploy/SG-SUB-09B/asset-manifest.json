@@ -1,0 +1,201 @@
+{
+  "video": {
+    "file": "SpecGuard-0.1.0-showcase.mp4",
+    "bytes": 26082065,
+    "sha256": "ac5f7125761cab740e0024093ba514ac75e2f7cc26eb3e0e1046a7089a27b77c",
+    "seconds": 245,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "release": "https://github.com/SK7Cosmo/specGuard/releases/tag/v0.1.0"
+  },
+  "screenshots": [
+    {
+      "file": "screenshots/01-audit-workspace.png",
+      "page": "Overview",
+      "purpose": "Audit workspace and the reviewed criterion totals",
+      "placement": "README lead image",
+      "source": "SG-SUB-09A fresh pinned Loan API audit",
+      "frame": "08c-overview",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "8a9af217c3bb422bc7d411ebaa1547b9397364bdcf87ac9125dead37f5eeea9a"
+    },
+    {
+      "file": "screenshots/02-acceptance-criteria.png",
+      "page": "Requirements",
+      "purpose": "Loan API credit boundary and criterion source metadata",
+      "placement": "Specification intake",
+      "source": "SG-SUB-09A fresh pinned Loan API audit",
+      "frame": "01b-criterion",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "4c5968157b9bcdc9d5bb6b6f26f6c06ca4790f06d76072e57ff8115527182798"
+    },
+    {
+      "file": "screenshots/03-pinned-git-commit.png",
+      "page": "Requirements",
+      "purpose": "Approved specification and complete pinned commit",
+      "placement": "Reproducible baselines",
+      "source": "SG-SUB-09A fresh pinned Loan API audit",
+      "frame": "01-staged",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "0b29f0189d6640b13d7576f677a7742294710da6bc54cb637ecbe735619a8ec2"
+    },
+    {
+      "file": "screenshots/04-indexed-source-spans.png",
+      "page": "Traceability",
+      "purpose": "Indexed source locations and spans",
+      "placement": "Source analysis",
+      "source": "SG-SUB-09A fresh pinned Loan API audit",
+      "frame": "02b-indexed-source",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "827e6b4c6b824d9b5eb98d90dccde6a840deb88f21017849388d4e04460cfab0"
+    },
+    {
+      "file": "screenshots/05-coverage-gaps.png",
+      "page": "Traceability",
+      "purpose": "Partial scope and potential requirement gaps",
+      "placement": "Traceability",
+      "source": "SG-SUB-09A fresh pinned Loan API audit",
+      "frame": "02-static",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "34e4491f9d5cf0e7d2581f8747e0cecd88ca80f63f8c6014afd456ee08365e5a"
+    },
+    {
+      "file": "screenshots/06-historical-ai-human-review.png",
+      "page": "Capabilities",
+      "purpose": "Reopened authorized SG-SUB-04D AI proposal and human confirmation",
+      "placement": "AI provenance",
+      "source": "SG-SUB-04D retained audit",
+      "frame": "03d-history-ai",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "fded2f796a5dfe6dcc0fc375c403f8ee61f555f2e2a39a2bb5f72f143cb078f5"
+    },
+    {
+      "file": "screenshots/07-approved-boundary-case.png",
+      "page": "Adversarial cases",
+      "purpose": "Approved 679 credit case and pinned test linkage",
+      "placement": "Boundary cases",
+      "source": "SG-SUB-09A fresh pinned Loan API audit",
+      "frame": "05-approved",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "e61701259fbd9e3b3fd6f71a54ddc15fe414aa53d5e8d24ed0207f10acee3073"
+    },
+    {
+      "file": "screenshots/08-native-execution-results.png",
+      "page": "Evidence Vault",
+      "purpose": "Actual native execution counts and evidence downloads",
+      "placement": "Native execution",
+      "source": "SG-SUB-09A fresh pinned Loan API audit",
+      "frame": "06-native",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "2ffd13c5c7642e9d3ae0608ca96a96735eac1fb7995a227d0dfc96d151ed9649"
+    },
+    {
+      "file": "screenshots/09-native-process-log.png",
+      "page": "Evidence Vault",
+      "purpose": "Native process output and failing assertion",
+      "placement": "Execution evidence",
+      "source": "SG-SUB-09A fresh pinned Loan API audit",
+      "frame": "06b-process-log",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "16ed74f2325ac28f26c99d6b22aaaa9c614f64347dc07f610bbd8b59dbd9f6df"
+    },
+    {
+      "file": "screenshots/10-junit-report-origin.png",
+      "page": "Evidence Vault",
+      "purpose": "Matched JUnit origin, run and commit",
+      "placement": "Evidence provenance",
+      "source": "SG-SUB-09A fresh pinned Loan API audit",
+      "frame": "07-vault",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "5ef351d107ca8e3ca4197020d5adaf3a677b13e2265f3c9ad9fb43e1b21a3022"
+    },
+    {
+      "file": "screenshots/11-reviewed-assertion.png",
+      "page": "Evidence Vault",
+      "purpose": "Admissible human-reviewed credit observation",
+      "placement": "Review controls",
+      "source": "SG-SUB-09A fresh pinned Loan API audit",
+      "frame": "07c-assertion-reviewed",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "fc8078484002d0ea52a4dd73b93ab95d805c04adf7be6d1faf018bfa69f05d8c"
+    },
+    {
+      "file": "screenshots/12-reopened-audit-export.png",
+      "page": "History & export",
+      "purpose": "Persistence, integrity check and audit JSON",
+      "placement": "Audit handoff",
+      "source": "SG-SUB-09A fresh pinned Loan API audit",
+      "frame": "09-reopened",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "1344c6d3296ce19e06b5977e341580045745baa93908f1932e4545fb794833f7"
+    },
+    {
+      "file": "screenshots/13-development-analytics.png",
+      "page": "Development Analytics",
+      "purpose": "172 recorded executions and eight lifecycle phases",
+      "placement": "Engineering analytics",
+      "source": "172-execution repository ledger",
+      "frame": "11-overview",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "39351dd351c48e2b20181ccd56f477f33659e7c39037b37da496c7bc5c8f615a"
+    },
+    {
+      "file": "screenshots/14-model-and-effort-filters.png",
+      "page": "Development Analytics",
+      "purpose": "Test plus recorded-model filter and updated effort chart",
+      "placement": "Interactive analytics",
+      "source": "172-execution repository ledger",
+      "frame": "11c-model-after",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "ea0af56260745cb04e16159b15f4cc921886355b4d515fbac5691d49daa02c1b"
+    },
+    {
+      "file": "screenshots/15-release-execution-search.png",
+      "page": "Development Analytics",
+      "purpose": "Filtered Windows packaging and publication executions",
+      "placement": "Engineering timeline",
+      "source": "172-execution repository ledger",
+      "frame": "11f-release-search",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "4db04f4a7798361c3950f5f4638051f0b723ebc4da681479e867957dddac7f7d"
+    }
+  ],
+  "supplemental_screenshots": [
+    {
+      "file": "screenshots/16-github-refreshed.png",
+      "sha256": "eedb9fbaea093c65a12151c75e9be8200ad194954d452287f802f5e2e84f8c9c",
+      "source": "Owner-authorized public SpecGuard GitHub metadata, capture or exact response replay",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "screenshots/17-github-activity-observed.png",
+      "sha256": "a5b447f21bcdb9e3634329256933e1106de2cd47657edb44b2eaf3822a1f7c4a",
+      "source": "Owner-authorized public SpecGuard GitHub metadata, capture or exact response replay",
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "preservation": {
+    "original_silent_sha256": "ebc33e12999b2558441109b9cd01089f71a723e08fecdeb1efdbf06afda10b29",
+    "unaffected_video_packets_identical": 7170,
+    "replaced_video_packets": 180,
+    "replaced_scene": 21
+  }
+}

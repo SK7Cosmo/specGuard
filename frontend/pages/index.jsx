@@ -6,13 +6,14 @@ import HostedGitHubInsights from "../components/HostedGitHubInsights";
 import LocalGitHubInsights from "../components/LocalGitHubInsights";
 import controlledClient from "../components/controlled-client.mjs";
 import localClient from "../components/local-client.mjs";
+import Showcase from "../components/Showcase";
 
 const HostedSample = process.env.NEXT_PUBLIC_SPECGUARD_PROFILE === "hosted"
   ? require("../components/HostedSample").default : null;
 const LocalAI = process.env.NEXT_PUBLIC_SPECGUARD_PROFILE === "hosted"
   ? undefined : require("../components/LocalAI").default;
 
-export default function Index() {
+export function AuditWorkspace() {
   const hosted = process.env.NEXT_PUBLIC_SPECGUARD_PROFILE === "hosted";
   const controlled = process.env.NEXT_PUBLIC_SPECGUARD_PROFILE === "controlled";
   const GitHubPanel = hosted ? HostedGitHubInsights : controlled ? undefined : LocalGitHubInsights;
@@ -30,4 +31,8 @@ export default function Index() {
     </Head>
     {hosted || controlled ? workspace() : <LocalSession>{workspace}</LocalSession>}
   </>;
+}
+
+export default function Index() {
+  return process.env.NEXT_PUBLIC_SPECGUARD_SHOWCASE === "1" ? <Showcase /> : <AuditWorkspace />;
 }

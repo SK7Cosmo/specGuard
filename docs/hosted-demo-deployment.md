@@ -1,5 +1,7 @@
 # Deploy the SpecGuard Hosted Demo
 
+SG-SUB-09B.10A prepares the public showcase replacement on this same project. The [showcase delivery decision and production handoff](adr/SG-SUB-09B.10A-showcase-delivery.md) describes the candidate configuration and pending approval. The historical Hosted Demo settings and evidence below describe the existing deployment profile.
+
 The [public Hosted Demo](https://spec-guard-audit.vercel.app/) serves the owner-published release from `e101e414fe39e4d6c45166f20725ede47718f09f`. Vercel identifies it as `dpl_JCVtjRHqo4wUNrrCypwEyDm5Vkzx`, Ready and Current in Production. The uncached deployment built successfully with 15 static assets and zero deployed Functions. The public analytics asset matches that revision byte for byte. [Vercel deployment](https://vercel.com/skailash71998-1531s-projects/spec-guard/JCVtjRHqo4wUNrrCypwEyDm5Vkzx) · [Approved source](https://github.com/SK7Cosmo/SpecGuard/commit/e101e414fe39e4d6c45166f20725ede47718f09f)
 
 The uncommitted GitHub Insights disclosure, repository link and favicon passed independent review. Final qualification awaits owner approval, exact-commit CI and verification of the replacement deployment. The [SG-SUB-07 checkpoint](../codex-evidence/deploy/SG-SUB-07.md) records the release checks. For the protected loopback workflow, see the [Local Engineering launch instructions](../README.md#exercise-the-protected-local-engineering-workflow).
