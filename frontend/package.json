@@ -5,6 +5,7 @@
   "scripts": {
     "build": "node build.mjs",
     "build:hosted": "node build.mjs hosted",
+    "build:showcase": "node build.mjs showcase",
     "build:controlled": "node build.mjs controlled",
     "test": "node --test checks/*.test.mjs"
   },

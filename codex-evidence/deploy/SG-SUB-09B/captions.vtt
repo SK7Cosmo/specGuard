@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+SpecGuard connects specifications, pinned source, tests and human review.
+
+00:00:08.000 --> 00:00:16.000
+Stage the approved Loan API specification against an exact Git commit.
+
+00:00:16.000 --> 00:00:26.000
+Six requirements define 13 criteria. At 679, the loan must be rejected.
+
+00:00:26.000 --> 00:00:34.000
+Static analysis indexes 23 artifacts and identifies six potential coverage gaps.
+
+00:00:34.000 --> 00:00:41.000
+Each indexed artifact points back to a file and span in the pinned repository.
+
+00:00:41.000 --> 00:00:49.000
+Confirm the link from the credit criterion to the rejection-reasons implementation.
+
+00:00:49.000 --> 00:00:58.000
+Inspect the exact Groq request in this audit. Provider dispatch is gated.
+
+00:00:58.000 --> 00:01:09.000
+Reopened SG-SUB-04D evidence shows an authorized AI proposal and its human review.
+
+00:01:09.000 --> 00:01:17.000
+Record the failure rule for a credit score of 679 and generate a draft case.
+
+00:01:17.000 --> 00:01:27.000
+Approve the case and link it to the pinned underwriting boundary test.
+
+00:01:27.000 --> 00:01:32.000
+Run the restricted Loan API test suite against the pinned source.
+
+00:01:32.000 --> 00:01:35.000
+SpecGuard starts the approved runner. The execution wait is condensed.
+
+00:01:35.000 --> 00:01:45.000
+The suite returned 31 passes and three expected failures in the Loan API sample.
+
+00:01:45.000 --> 00:01:54.000
+The process log preserves the failed assertion and the actual empty reason list.
+
+00:01:54.000 --> 00:02:00.000
+The native JUnit download contains 34 test cases and three failures.
+
+00:02:00.000 --> 00:02:09.000
+The JUnit report is linked to the exact native run and receiving baseline.
+
+00:02:09.000 --> 00:02:17.000
+Tie a test result to the pinned assertion, the criterion and the approved case.
+
+00:02:17.000 --> 00:02:27.000
+Record why the observed result can support a verdict. Five assertions were reviewed.
+
+00:02:27.000 --> 00:02:37.000
+Two reviewed rate assertions support verification of the 36-month criterion.
+
+00:02:37.000 --> 00:02:48.000
+One Verified, three Failed, nine Unresolved. Passing tests alone cannot verify the specification.
+
+00:02:48.000 --> 00:02:59.000
+Restart, reopen the same saved audit, check integrity and download its JSON evidence.
+
+00:02:59.000 --> 00:03:05.000
+Loan API has no public remote. SpecGuard's observed GitHub metadata supplies context.
+
+00:03:05.000 --> 00:03:12.000
+A separate Local Engineering audit imports the project-authored Order XML fixture.
+
+00:03:12.000 --> 00:03:18.000
+The Order fixture ends with one Verified, one Failed and one Unresolved criterion.
+
+00:03:18.000 --> 00:03:23.000
+The canonical ledger records 172 executions. Known platform sessions are deduplicated.
+
+00:03:23.000 --> 00:03:27.000
+Select Test to filter the distributions, timeline and execution explorer.
+
+00:03:27.000 --> 00:03:31.000
+Switch to recorded model labels and inspect the reasoning-effort distribution.
+
+00:03:31.000 --> 00:03:36.000
+Choose the recorded Sol model. The matching count and effort distribution update.
+
+00:03:36.000 --> 00:03:39.000
+Inspect an earlier calendar day.
+
+00:03:39.000 --> 00:03:43.000
+Select release day to see its daily and cumulative counts.
+
+00:03:43.000 --> 00:03:48.000
+Find Windows packaging, review and publication by task ID.
+
+00:03:48.000 --> 00:03:56.000
+GitHub Actions verified the same source revision used by the public Windows release.
+
+00:03:56.000 --> 00:04:05.000
+Download the runnable Windows release.

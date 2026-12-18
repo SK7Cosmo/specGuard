@@ -15,6 +15,7 @@ node_modules/
 /frontend/.next/
 /frontend/out/
 /frontend/out-hosted/
+/frontend/out-showcase/
 /frontend/out-controlled/
 npm-debug.log*
 

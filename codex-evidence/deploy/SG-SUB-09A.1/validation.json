@@ -1,0 +1,117 @@
+{
+  "render_status": "pass",
+  "segments": 19,
+  "scenes": 33,
+  "words": 449,
+  "clip_seconds": 168.744,
+  "overlaps": 0,
+  "scene_boundary_violations": 0,
+  "silent_master_sha256": "ebc33e12999b2558441109b9cd01089f71a723e08fecdeb1efdbf06afda10b29",
+  "silent_master_matches_approved": true,
+  "approved_screenshots_verified": 15,
+  "duration_seconds": 245,
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "frame_rate": 30,
+  "file_bytes": 29213474,
+  "sha256": "daadeeece0d121fe8fd669910969d5324c8bfadd15c68769b86186a17f0782bb",
+  "identical_video_packets_and_timestamps": 7350,
+  "decoded_video_frames": 7350,
+  "audio": {
+    "codec": "AAC LC",
+    "sample_rate": 48000,
+    "channels": 1,
+    "integrated_lufs": -17.38,
+    "true_peak_dbtp": -1.74
+  },
+  "voice": {
+    "provider": "edge-tts",
+    "version": "7.4.2",
+    "name": "en-US-AndrewNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "chrome": {
+    "openingFrame": 0.033333,
+    "seeks": [
+      {
+        "time": 37,
+        "frame": 37
+      },
+      {
+        "time": 96,
+        "frame": 96.033333
+      },
+      {
+        "time": 116,
+        "frame": 116
+      },
+      {
+        "time": 159,
+        "frame": 159.033333
+      },
+      {
+        "time": 207,
+        "frame": 207.033333
+      },
+      {
+        "time": 230,
+        "frame": 230
+      },
+      {
+        "time": 241,
+        "frame": 241
+      }
+    ],
+    "duration": 245,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "decodedAudioBytes": 310295,
+    "status": "pass",
+    "version": "158.0.8127.108"
+  },
+  "human_listening": "not performed",
+  "status": "pass",
+  "subtitle_cues": 49,
+  "smallest_quiet_clip_head_seconds": 0.2389,
+  "smallest_quiet_clip_tail_seconds": 0.3147,
+  "content_review": {
+    "status": "pass",
+    "method": "full transcript vs approved timeline, captions, footage samples and checkpoint evidence",
+    "historical_runtime_ai_and_live_inference_distinguished": true,
+    "analytics_snapshot": {
+      "executions": 172,
+      "known_sessions": 90
+    }
+  },
+  "offline_speech_review": {
+    "status": "pass with recognition substitutions",
+    "engine": "faster-whisper 1.2.1, CPU int8",
+    "model": "Systran/faster-whisper-base.en",
+    "model_sha256": "2a166925539a16005f14ff328359f9b9adb9dc4fb631bb3b227526862e93e2ef",
+    "narration_windows_with_recognized_speech": 19,
+    "recognized_technical_terms_and_figures": [
+      "SpecGuard",
+      "Codex",
+      "GitHub",
+      "API",
+      "JUnit",
+      "AI",
+      "679",
+      "172 executions",
+      "90-known sessions",
+      "20 records to 16",
+      "31 tests pass and 3 fail"
+    ],
+    "examples_of_recognition_substitutions": [
+      "lone for Loan",
+      "get for Git",
+      "sole for Sol"
+    ],
+    "human_pronunciation_check": "pending owner review"
+  }
+}

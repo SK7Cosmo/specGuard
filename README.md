@@ -4,6 +4,12 @@
 
 SpecGuard is a research-grade audit workbench for developers and reviewers who need to tell whether an implementation satisfies its original specification. It brings the requirement, exact source revision, test evidence and review decision into one record so a reported pass can be traced back to the assertion that supports it.
 
+[Public showcase](https://spec-guard-audit.vercel.app/) · [Download Windows x64](https://github.com/SK7Cosmo/specGuard/releases/download/v0.1.0/SpecGuard-0.1.0-windows-x64.zip) · [Codex development analytics](https://spec-guard-audit.vercel.app/development-analytics)
+
+![Loan API audit overview](frontend/showcase-assets/01-audit-workspace.png)
+
+The application pairs a Next.js/React interface with a Python FastAPI loopback service, pinned Git snapshots, a SQLite audit store and a restricted native test runner. See the [architecture overview](docs/architecture/README.md) for the evidence and execution boundaries.
+
 ## How an audit works
 
 1. Stage a Markdown or YAML specification against a full pinned Git commit.
@@ -55,7 +61,7 @@ Open [the local static demo](http://127.0.0.1:8080/) after starting the file ser
 
 The static site is emitted to `frontend/out-hosted`. Overview includes the approved Order export sample. Switch between three recorded snapshots and follow links to the specification, source excerpts, case, evidence and verdicts. The site also includes capability information and Codex development analytics. It serves recorded synthetic data. Audit JSON export, repository access, new audits, uploads, report import, live AI and test execution require an authorized Local Engineering workflow where supported.
 
-The [public Hosted Demo](https://spec-guard-audit.vercel.app/) is available without signing in. The deployment record identifies the published revision and tracks final qualification. [Vercel deployment record](docs/hosted-demo-deployment.md)
+The [public SpecGuard site](https://spec-guard-audit.vercel.app/) is available without signing in. The showcase deployment candidate places the narrated walkthrough and Windows download at the root, with the saved Hosted Demo at `/hosted-demo`. See the [submission links and publication status](docs/submission-packet.md) and [Vercel deployment record](docs/hosted-demo-deployment.md).
 
 ## Explore Codex Development Analytics
 
@@ -130,6 +136,8 @@ Stage the Loan API specification, then open **Evidence Vault → Native test exe
 Open **GitHub Insights** from the workspace navigation. Hosted Demo shows illustrative activity and language shares from a synthetic snapshot built into the static export. The public repository contains the Local Engineering GitHub API implementation, documentation and verification evidence. [SpecGuard on GitHub](https://github.com/SK7Cosmo/SpecGuard)
 
 Local Engineering implements a read-only GitHub API adapter for public repository metadata. Start a session with the synthetic workflow as described above. The view defaults to `SK7Cosmo/SpecGuard`. Set a different public repository at startup by appending `--github-repository OWNER/REPO`. The ordinary launcher keeps live transport disabled and displays the unavailable state. The controlled adapter uses credential-free requests and distinguishes fresh, stale and unavailable metadata, including missing repositories and rate limits. The controlled tests exercise manual refresh and GitHub links through deterministic responses. GitHub metadata is separate from the audit record and verdicts. [Integration boundary](docs/adr/SG-GH-01-github-insights.md) · [Controlled live evidence](codex-evidence/verify/SG-05I-G10.md#github-live-proof)
+
+The approved Loan API is a standalone Git bundle with no public GitHub remote. GitHub Insights therefore do not apply to that audit. The revised showcase separately demonstrates authorized public metadata for the SpecGuard repository, including commits, pull requests, workflow runs and languages. The Windows release retains its default offline GitHub transport.
 
 ## Exercise the intercepted component fixture
 

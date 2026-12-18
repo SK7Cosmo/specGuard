@@ -1084,6 +1084,7 @@ export default function Workspace({ profile, hosted, client: configuredClient, e
         <StageLink key={key} stage={key} aria-current={stageId === key ? "page" : undefined}>{value}</StageLink>
       )}{githubEnabled && <StageLink stage="github-insights" aria-current={insights ? "page" : undefined}>GitHub Insights</StageLink>}
         <a href="/development-analytics.html">Codex Development Analytics</a>
+        {hosted && process.env.NEXT_PUBLIC_SPECGUARD_SHOWCASE === "1" && <a href="/">Back to SpecGuard showcase</a>}
       </nav>
       <p className="profile"><span className="profile-dot" aria-hidden="true" />{profile}</p>
       {mode && <p className="workspace-mode">{mode}</p>}

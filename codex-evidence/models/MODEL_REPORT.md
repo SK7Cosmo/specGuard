@@ -11,10 +11,10 @@ Model and effort labels use trimmed, case-insensitive values and verified model 
 
 | Measure | Count |
 |---|---:|
-| Recorded executions | 173 |
-| Distinct tasks | 134 |
-| Records with session ID | 156 |
-| Distinct known platform sessions | 91 |
+| Recorded executions | 176 |
+| Distinct tasks | 137 |
+| Records with session ID | 159 |
+| Distinct known platform sessions | 94 |
 | Records missing session ID | 17 |
 | Retrospective records | 2 |
 
@@ -32,7 +32,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | Build | P04 | 94 | unavailable |
 | Test | P05 | 20 | unavailable |
 | Debug & Improve | P06 | 26 | unavailable |
-| Deploy | P07 | 11 | unavailable |
+| Deploy | P07 | 14 | unavailable |
 | Automate | P08 | 3 | unavailable |
 
 ## Model distribution
@@ -43,7 +43,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | gpt-6-luna | 13 |
 | gpt-6.1 sol | 1 |
 | gpt-6.2-astra | 13 |
-| gpt-6.2-sol | 128 |
+| gpt-6.2-sol | 131 |
 | sol | 15 |
 | unavailable | 2 |
 
@@ -52,7 +52,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | Value | Count |
 |---|---:|
 | high | 101 |
-| medium | 67 |
+| medium | 70 |
 | unavailable | 3 |
 | xhigh | 2 |
 
@@ -63,9 +63,9 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | architecture | 10 |
 | automation | 1 |
 | deployment | 5 |
-| documentation | 3 |
+| documentation | 4 |
 | feasibility | 3 |
-| implementation | 26 |
+| implementation | 28 |
 | initialization | 1 |
 | metadata_maintenance | 4 |
 | planning | 1 |
@@ -82,15 +82,15 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | agent | 1 |
 | default | 119 |
 | plan | 4 |
-| unavailable | 49 |
+| unavailable | 52 |
 
 ## Completion status distribution
 
 | Value | Count |
 |---|---:|
 | blocked | 4 |
-| complete | 143 |
-| partial | 26 |
+| complete | 144 |
+| partial | 28 |
 
 ## Phase by model
 
@@ -102,7 +102,7 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | build | 1 | 3 | 1 | 13 | 70 | 5 | 1 |
 | test | 0 | 0 | 0 | 0 | 16 | 4 | 0 |
 | debug_improve | 0 | 0 | 0 | 0 | 25 | 1 | 0 |
-| deploy | 0 | 0 | 0 | 0 | 8 | 3 | 0 |
+| deploy | 0 | 0 | 0 | 0 | 11 | 3 | 0 |
 | automate | 0 | 0 | 0 | 0 | 1 | 2 | 0 |
 
 ## Phase by reasoning effort
@@ -115,21 +115,21 @@ Lifecycle progression status is unavailable from execution counts and is not inf
 | build | 67 | 25 | 2 | 0 |
 | test | 3 | 17 | 0 | 0 |
 | debug_improve | 16 | 8 | 0 | 2 |
-| deploy | 0 | 11 | 0 | 0 |
+| deploy | 0 | 14 | 0 | 0 |
 | automate | 0 | 3 | 0 | 0 |
 
 ## Escalations
 
-Known escalation values: 165; escalated: 99; unavailable: 8.
+Known escalation values: 168; escalated: 102; unavailable: 8.
 
 ## Resource measurements
 
 | Measure | Available | Missing | Total |
 |---|---:|---:|---:|
-| duration_seconds | 0 | 173 | N/A |
-| input_tokens | 0 | 173 | N/A |
-| output_tokens | 0 | 173 | N/A |
-| resource_usage | 0 | 173 | N/A |
+| duration_seconds | 0 | 176 | N/A |
+| input_tokens | 0 | 176 | N/A |
+| output_tokens | 0 | 176 | N/A |
+| resource_usage | 0 | 176 | N/A |
 
 ## Timeline records
 

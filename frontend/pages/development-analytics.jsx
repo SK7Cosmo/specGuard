@@ -30,7 +30,7 @@ export default function DevelopmentAnalyticsPage() {
     <a className="skip" href="#analytics-content">Skip to analytics content</a>
     <header className="analytics-top">
       <div><span className="brand-mark" aria-hidden="true">SG</span><strong>SpecGuard</strong></div>
-      <a href="/">Back to audit workspace</a>
+      <a href="/">{process.env.NEXT_PUBLIC_SPECGUARD_SHOWCASE === "1" ? "Back to SpecGuard showcase" : "Back to audit workspace"}</a>
     </header>
     <main id="analytics-content" className="analytics" tabIndex={-1}>
       <header className="analytics-hero">

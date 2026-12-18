@@ -1,0 +1,69 @@
+{
+  "url": "http://127.0.0.1:60851",
+  "public": false,
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "media": {
+        "duration": 245,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "opening": 0,
+        "seeks": [
+          {
+            "target": 61.25,
+            "decoded": 61.266667
+          },
+          {
+            "target": 183.75,
+            "decoded": 183.766667
+          },
+          {
+            "target": 241,
+            "decoded": 241
+          }
+        ],
+        "audioBytes": 173123,
+        "caption_cues": 49,
+        "fullscreen": true
+      },
+      "range_status": 206,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "media": {
+        "duration": 245,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "opening": 0,
+        "seeks": [
+          {
+            "target": 61.25,
+            "decoded": 61.266667
+          },
+          {
+            "target": 183.75,
+            "decoded": 183.766667
+          },
+          {
+            "target": 241,
+            "decoded": 241
+          }
+        ],
+        "audioBytes": 172257,
+        "caption_cues": 49,
+        "fullscreen": true
+      },
+      "range_status": 206,
+      "errors": []
+    }
+  ],
+  "browser": "159.0.8154.108"
+}

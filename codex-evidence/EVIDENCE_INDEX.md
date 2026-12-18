@@ -1,5 +1,9 @@
 # Evidence index
 
+[SG-SUB-09B.10A public product showcase](deploy/SG-SUB-09B.10A.md) records local candidate validation, the separate static showcase export, media integrity pins and the pending revised-media and owner-publication boundary.
+
+[SG-SUB-09B final showcase correction](deploy/SG-SUB-09B.md) records the reproduced GitHub Insights limitation, owner-authorized public SpecGuard metadata, selective media and caption changes, final local validation, and publication handoff.
+
 This index maps lifecycle stages to their evidence locations. Add links to concrete artifacts as work occurs; keep planned evidence distinct from completed evidence.
 
 | Stage | Evidence directory | Current state |
@@ -85,6 +89,8 @@ The December 12 SG-P06-R01R1 repeat verification confirmed the trace closure and
 [SG-SUB-08A final release](deploy/SG-SUB-08A-release.md) records the owner's rights confirmation, publication at the approved source SHA, and verified signed-out downloads for the ZIP and sidecar. [Public release](https://github.com/SK7Cosmo/specGuard/releases/tag/v0.1.0) · [Publication receipt](deploy/SG-SUB-08A-release/receipt.json)
 
 [SG-SUB-09A](deploy/SG-SUB-09A.md) records the validated captioned Local Engineering master, 15 screenshots and the frozen analytics capture. [Validation receipt](deploy/SG-SUB-09A/validation.json)
+
+[SG-SUB-09A.1](deploy/SG-SUB-09A.1.md) records the separate narrated showcase, voice generation, timeline alignment and media validation. [Validation receipt](deploy/SG-SUB-09A.1/validation.json)
 
 SG-P06-R01F2 independently closed T01-02 and R01R1-01, retained T01-01 closure and cleared the combined R01 candidate for a controlled component PR. P06 remains in progress. [Closure report](debug-improve/SG-P06-R01F2.md) · [Independent browser driver](debug-improve/sg_p06_r01f2_browser.py) · [R01 receipt](debug-improve/SG-P06-R01F2/ordering-prior.json) · [F1 receipt](debug-improve/SG-P06-R01F2/ordering-candidate.json) · [Preservation receipt](debug-improve/SG-P06-R01F2/preservation.json)
 
