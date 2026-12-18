@@ -1,5 +1,7 @@
 # Evidence index
 
+[SG-P06-GIT-01 Windows snapshot timeout regression](debug-improve/SG-P06-GIT-01.md) records the reproduced coarse-clock failure, the bounded worker-join correction and focused Windows validation.
+
 [SG-SUB-09B.10A public product showcase](deploy/SG-SUB-09B.10A.md) records local candidate validation, the separate static showcase export, media integrity pins and the pending revised-media and owner-publication boundary.
 
 [SG-SUB-09B final showcase correction](deploy/SG-SUB-09B.md) records the reproduced GitHub Insights limitation, owner-authorized public SpecGuard metadata, selective media and caption changes, final local validation, and publication handoff.

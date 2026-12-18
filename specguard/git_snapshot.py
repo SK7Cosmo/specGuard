@@ -223,6 +223,8 @@ def _git(git, args, scratch, env, deadline, exchange, failure):
         worker.start()
         try:
             worker.join(_remaining(deadline))
+            if worker.is_alive():
+                raise _Refused("snapshot_timeout")
         finally:
             if process.poll() is None:
                 process.kill()

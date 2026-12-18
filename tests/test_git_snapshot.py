@@ -11,7 +11,14 @@ from pathlib import Path
 from unittest.mock import patch
 
 from specguard.baseline import stage_baseline
-from specguard.git_snapshot import GitRejection, LocalGitRepository, Snapshot
+from specguard.git_snapshot import (
+    GitRejection,
+    LocalGitRepository,
+    Snapshot,
+    _environment,
+    _git,
+    _Refused,
+)
 from specguard.specification import SpecFormat, stage_specification
 from tests.test_specification import MARKDOWN
 
@@ -268,3 +275,21 @@ class SnapshotTests(unittest.TestCase):
         self.assertIsInstance(snapshot, Snapshot)
         self.assertEqual(len(snapshot.tree), 64)
         self.assertEqual(snapshot.read("file.txt"), b"synthetic sha256")
+
+    def test_git_worker_timeout_before_monotonic_clock_advances(self):
+        # The child waits for stdin EOF, so the worker cannot finish before
+        # the timed join. Simulate a deadline within one clock tick.
+        with (
+            patch("specguard.git_snapshot.time.monotonic", return_value=1000.0),
+            self.assertRaises(_Refused) as rejection,
+        ):
+            _git(
+                Path(GIT),
+                ["hash-object", "--stdin"],
+                self.root,
+                _environment(self.root),
+                1000.0 + 1e-12,
+                lambda stdin, stdout: stdout.read(),
+                "repository_metadata",
+            )
+        self.assertEqual(rejection.exception.code, "snapshot_timeout")
